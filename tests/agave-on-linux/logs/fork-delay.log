@@ -1,0 +1,39 @@
+U: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:b39f6a2b, client:Agave)
+P: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+N: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+W: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+machine: 64 | Linux 7.0.0-1021-gcp x86_64 | model name	: AMD EPYC 7B13 | 59.64 48.37 35.42 | 
+
+#### fork delay: five patched validators; the leader of the first slot of epoch 1 gets "delay 1500ms" on what it sends, from 12 slots before the boundary to 40 after (0 s)
+fork-delay: Genesis hash: 5YeE6VPnu3KFjVEdo2J9Qthv9DeFX5Lf4ncJ4L6XiKvL
+fork-delay: Slots per epoch: 256
+P0 (P) started with --no-genesis-fetch --no-snapshot-fetch --no-snapshots
+P1 (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.15.10:8001 --no-snapshots
+P2 (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.15.10:8001 --no-snapshots
+P3 (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.15.10:8001 --no-snapshots
+P4 (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.15.10:8001 --no-snapshots
+finalized slots [("P0", 9), ("P1", 9), ("P2", 9), ("P3", 9), ("P4", 9)]
+deployed probe_sbpv0.so (18920 bytes, sha256 89a0217f4f1422a1..., sBPF v0) as 8Awu3EEKZg1rvE3NcRq4iLQPPWph1tiMTBHjTAHzB8Yu in 2.2 s
+activation transaction ha41SJynvnVy6jkznAXjCc1XDtxrzCG5uT249vyn4J78Xo7exmykyq887xfmTshceKvZkkEf9BjnV2gtctEVVSe signed by the feature's key landed in slot 23; its epoch ends before slot 256
+leader of slots 256 to 259: P1 ([Some("P1"), Some("P1"), Some("P1"), Some("P1")])
+P1 cut at slot 244
+P1 reconnected at slot 296 (its own processed slot 296)
+
+#### fork delay: the evidence (189 s)
+PASS F1 a fork at activation was provoked: two different first banks of the new epoch activated the feature | activation slots logged per node {"P0": {256, 264}, "P1": {256, 264}, "P2": {256, 264}, "P3": {256, 264}, "P4": {256, 264}}; first block of the epoch in the final chain Some(264); banks P1 froze in the new epoch that are not in the final chain: [256, 257, 258, 259, 272, 273, 274, 275]
+PASS F2 every slot that two nodes froze has one bank hash, the orphaned ones included; nobody panicked or refused a block | 670 slots, 0 differ None; panics or mismatches per node [0, 0, 0, 0, 0]
+PASS F3 after the fork, every node has the feature active since the first block of the final chain's epoch | [("P0", Some(Some(264))), ("P1", Some(Some(264))), ("P2", Some(Some(264))), ("P3", Some(Some(264))), ("P4", Some(Some(264)))]
+PASS F4 P1 left its fork and kept up | finalized slots [722, 722, 722, 722, 721]
+PASS F5 traffic before the boundary | slots 20 to 255: BN254 747 ok 0 failed; correct calls with parameters = 1: 0 ok 745 failed; unknown values and malformed calls: 0 ok 496 failed (0 of 4417 sent never landed, or landed outside these slots)
+PASS F6 traffic after the boundary (the final chain) | slots 256 to 681: BN254 907 ok 0 failed; correct calls with parameters = 1: 908 ok 0 failed; unknown values and malformed calls: 0 ok 606 failed (0 of 4417 sent never landed, or landed outside these slots)
+PASS F7 P's ledger tool on P1's ledger: every bank hash equal to P1's | 738 slots, 0 differ; of P1's orphaned banks it replayed [256, 257, 258, 259, 272, 273, 274, 275]; exit status: 0
+replaying the ledger of P2
+PASS R replay by P: every bank hash equal | expected first difference None; slots 0 to 741: 730 equal, 0 differ (first None), 41 s, exit status: 0
+FAIL R replay by U (untouched): equal until the first slot of the new epoch, then it refuses | expected first difference Some(256); slots 0 to 264: 253 equal, 2 differ (first Some(256)), 39 s, exit status: 0
+     [2026-12-08T18:59:33.477034580Z WARN  solana_ledger::blockstore_processor] slot 256 failed to freeze, bank hash mismatch expected 29xZVhPZ9YQHG4dzUsUBPBpxe6ikzrsnfAR7JmyfzEhy computed 2t5qiUvT5CKSgtpcyD9ZvfGr9mKhDpN8b2uJXU5PnTup
+PASS R replay by control N (no gate): refuses the first block with a state-changing call that the gate refused | expected first difference Some(24); slots 0 to 24: 21 equal, 1 differ (first Some(24)), 16 s, exit status: 0
+     [2026-12-08T18:59:49.510048676Z WARN  solana_ledger::blockstore_processor] slot 24 failed to freeze, bank hash mismatch expected 9uwV7THpXsiX2x3dKd7oB9kFCrb2kCimfgBQjTsGvfus computed HMAxYW2MsJCUNetEKbAGS1EPm75C6PXc6aVaz4GA9shn
+PASS R replay by control W (one wrong digit): refuses the first block with a state-changing hash of 12 inputs | expected first difference Some(270); slots 0 to 270: 262 equal, 1 differ (first Some(270)), 6 s, exit status: 0
+     [2026-12-08T18:59:55.382187267Z WARN  solana_ledger::blockstore_processor] slot 270 failed to freeze, bank hash mismatch expected 65tdt1bYeU5xTP6yUTVea5ATx9KZ4jw5tMm1HrXGu7Uk computed GCdt8sWWqqrXtNq3zAddQqmymEYjHmzBaAm8GvLkHxYF
+
+RESULT: 10 PASS, 1 FAIL, 360 s

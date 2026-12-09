@@ -1,0 +1,35 @@
+# Differential fuzzer for sol_poseidon: drives Agave's and Firedancer's own sol_compat
+# libraries with the same SyscallContext and compares every field of the effects, and
+# both with a model: hash and order of checks from the proposal's text, memory rules from the runtime.
+[package]
+name = "pfuzz"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+protosol = "=17.0.0"
+prost = "0.14"
+libloading = "0.8"
+xxhash-rust = { version = "0.8", features = ["xxh64"] }
+sha2 = "0.10"
+bs58 = "0.5"
+libfuzzer-sys = { version = "0.4", optional = true }
+
+[features]
+lf = ["dep:libfuzzer-sys"]
+
+[[bin]]
+name = "pfuzz"
+path = "src/main.rs"
+
+[[bin]]
+name = "pfuzz-lf"
+path = "src/lf.rs"
+required-features = ["lf"]
+
+[profile.release]
+debug = 1
+opt-level = 3

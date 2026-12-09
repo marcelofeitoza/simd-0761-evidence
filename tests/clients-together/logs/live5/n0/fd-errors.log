@@ -1,0 +1,1 @@
+ERR     2026-12-08 20:29:20.416380591 GMT+00 2327842:2327842 user:machine-1:f32  ct0:[group]:main src/app/shared/commands/run/run.c(104)[parent_signal]: Received signal SIGTERM (Terminated)

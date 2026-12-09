@@ -1,0 +1,3 @@
+[2026-12-08T20:30:08.001320349Z INFO  solana_accounts_db::read_only_accounts_cache] AccountsReadCacheEvictor has stopped
+[2026-12-08T20:30:08.007755825Z INFO  agave_ledger_tool] ledger tool took 4.0s
+ledger tool exit 0

@@ -1,0 +1,26 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 843e013..0140008 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -470,7 +470,7 @@ solana-packet = "4.4.1"
+ solana-perf = { path = "perf", version = "=4.5.0-rc.1", features = ["agave-unstable-api"] }
+ solana-poh = { path = "poh", version = "=4.5.0-rc.1", features = ["agave-unstable-api"] }
+ solana-poh-config = "3.1.1"
+-solana-poseidon = "5.0.1"
++solana-poseidon = "6.0.0"
+ solana-precompile-error = "3.0.0"
+ solana-presigner = "4.0.0"
+ solana-program = { version = "5.1.0", default-features = false }
+diff --git a/programs/sbf/Cargo.toml b/programs/sbf/Cargo.toml
+index 8c9c8bd..6a940a1 100644
+--- a/programs/sbf/Cargo.toml
++++ b/programs/sbf/Cargo.toml
+@@ -134,7 +134,7 @@ solana-instruction = "4.0.0"
+ solana-instructions-sysvar = "=5.0.0"
+ solana-keccak-hasher = { version = "=3.1.0", features = ["sha3"] }
+ solana-msg = "=3.1.0"
+-solana-poseidon = "=5.0.1"
++solana-poseidon = "=6.0.0"
+ solana-program = "=5.1.0"
+ solana-program-binaries = { path = "../../program-binaries", version = "=4.5.0-rc.1" }
+ solana-program-entrypoint = "=3.1.1"

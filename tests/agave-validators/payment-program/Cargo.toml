@@ -1,0 +1,10 @@
+# The host side of the payment test program: only what makes the files the program embeds.
+[workspace]
+members = ["harness"]
+# program: the on-chain program, built with `cargo build-sbf` (its own lockfile).
+exclude = ["program"]
+resolver = "2"
+
+[profile.release]
+opt-level = 3
+debug = false

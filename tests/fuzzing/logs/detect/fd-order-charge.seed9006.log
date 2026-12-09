@@ -1,0 +1,10 @@
+--log-path ""
+No log
+PROBLEM 9006-0: Firedancer != model: cu_avail 1400000 vs 1398909 || Agave != Firedancer: cu_avail 1398909 vs 1400000 | model: 5: result does not map p0 | case: params=0x0 endian=0x1 vals=0x300000c90 n=0x3 result=0x5382948c9 cu=1400000 sbpf=2 loader=v3-upgradeable gate=true
+STOPPED after 1 calls (1 problems)
+SUMMARY seed 9006 in 0 s: 1 calls, 1 with a problem
+           1  # fault: access violation at nothing mapped
+           1  # feature direct_account_pointers_in_program_input on
+           1  # result in nothing mapped
+           1  5: result does not map p0 | gate on
+           1  ~ sbpf v2 | loader v3-upgradeable

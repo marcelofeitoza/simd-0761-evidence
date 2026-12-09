@@ -1,0 +1,11 @@
+--- agave/syscalls/src/lib.rs.orig	2026-12-08 18:42:43.875147252 +0000
++++ agave/syscalls/src/lib.rs	2026-12-08 18:42:43.880003254 +0000
+@@ -2467,7 +2467,7 @@
+             );
+             return Err(SyscallError::ArithmeticOverflow.into());
+         };
+-        invoke_context.consume_checked(cost.to_owned())?;
++        invoke_context.consume_checked(cost.to_owned() + u64::from(matches!(parameters, poseidon::Parameters::Bls12381X5)))?;
+ 
+         let abi = invoke_context.abi();
+         {

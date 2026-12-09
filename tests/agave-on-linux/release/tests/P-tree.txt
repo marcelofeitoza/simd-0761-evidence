@@ -1,0 +1,187 @@
+a114a93bab6db80ac7964ee8c73af5859f0d26aa Bump version to 4.5.0-rc.1 (#17134)
+ M Cargo.lock
+ M Cargo.toml
+ M dev-bins/Cargo.lock
+ M feature-set/src/lib.rs
+ M programs/sbf/Cargo.toml
+ M svm-feature-set/src/lib.rs
+ M syscalls/src/lib.rs
+diff --git a/Cargo.lock b/Cargo.lock
+index a01e556..4ca5a73 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -8207,6 +8207,10 @@ version = "5.3.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e4d02bb1453b6f9e1e705383a44b98a8722669b44adcdfe3643183987fdad72e"
+ 
++[[package]]
++name = "solana-define-syscall"
++version = "5.4.0"
++
+ [[package]]
+ name = "solana-derivation-path"
+ version = "3.0.0"
+@@ -9533,13 +9537,12 @@ dependencies = [
+ 
+ [[package]]
+ name = "solana-poseidon"
+-version = "5.0.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3a066cf8c003a052ee6cab5e639174b4ddb395d38816dc6fb33d1b86fd2cd13a"
++version = "6.0.0"
+ dependencies = [
+  "ark-bn254",
++ "ark-ff",
+  "light-poseidon",
+- "solana-define-syscall 5.3.0",
++ "solana-define-syscall 5.4.0",
+  "thiserror 2.0.21",
+ ]
+ 
+diff --git a/Cargo.toml b/Cargo.toml
+index 843e013..09409fa 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -470,7 +470,7 @@ solana-packet = "4.4.1"
+ solana-perf = { path = "perf", version = "=4.5.0-rc.1", features = ["agave-unstable-api"] }
+ solana-poh = { path = "poh", version = "=4.5.0-rc.1", features = ["agave-unstable-api"] }
+ solana-poh-config = "3.1.1"
+-solana-poseidon = "5.0.1"
++solana-poseidon = "6.0.0"
+ solana-precompile-error = "3.0.0"
+ solana-presigner = "4.0.0"
+ solana-program = { version = "5.1.0", default-features = false }
+@@ -646,6 +646,7 @@ lto = "fat"
+ codegen-units = 1
+ 
+ [patch.crates-io]
++solana-poseidon = { path = "../sdk-rel/poseidon" }
+ blstrs = { git = "https://github.com/anza-xyz/blstrs", rev = "a1faffa3420bdaf4102425c43f00cdd815d4f145" }
+ # for details, see https://github.com/anza-xyz/crossbeam/commit/5ee1c6ec671d94db14ed9238eb99e59a84555aad
+ crossbeam-epoch = { git = "https://github.com/anza-xyz/crossbeam", rev = "5ee1c6ec671d94db14ed9238eb99e59a84555aad" }
+diff --git a/dev-bins/Cargo.lock b/dev-bins/Cargo.lock
+index eadf963..746e0c3 100644
+--- a/dev-bins/Cargo.lock
++++ b/dev-bins/Cargo.lock
+@@ -6685,6 +6685,10 @@ version = "5.3.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e4d02bb1453b6f9e1e705383a44b98a8722669b44adcdfe3643183987fdad72e"
+ 
++[[package]]
++name = "solana-define-syscall"
++version = "5.4.0"
++
+ [[package]]
+ name = "solana-derivation-path"
+ version = "3.0.0"
+@@ -7604,13 +7608,12 @@ dependencies = [
+ 
+ [[package]]
+ name = "solana-poseidon"
+-version = "5.0.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3a066cf8c003a052ee6cab5e639174b4ddb395d38816dc6fb33d1b86fd2cd13a"
++version = "6.0.0"
+ dependencies = [
+  "ark-bn254",
++ "ark-ff",
+  "light-poseidon",
+- "solana-define-syscall 5.3.0",
++ "solana-define-syscall 5.4.0",
+  "thiserror 2.0.21",
+ ]
+ 
+diff --git a/feature-set/src/lib.rs b/feature-set/src/lib.rs
+index 10d289e..d166e50 100644
+--- a/feature-set/src/lib.rs
++++ b/feature-set/src/lib.rs
+@@ -84,6 +84,7 @@ pub struct FeatureSnapshot {
+     pub increase_tx_v1_account_lock_limit: bool,
+     pub invoke_signed_v2: bool,
+     pub loaderv3_programdata_size_floor: bool,
++    pub enable_poseidon_bls12_381: bool,
+ }
+ 
+ impl From<&AHashMap<Pubkey, u64>> for FeatureSnapshot {
+@@ -191,6 +192,7 @@ impl From<&AHashMap<Pubkey, u64>> for FeatureSnapshot {
+             increase_tx_v1_account_lock_limit: is_active(&increase_tx_v1_account_lock_limit::ID),
+             invoke_signed_v2: is_active(&invoke_signed_v2::ID),
+             loaderv3_programdata_size_floor: is_active(&loaderv3_programdata_size_floor::ID),
++            enable_poseidon_bls12_381: is_active(&enable_poseidon_bls12_381::ID),
+         }
+     }
+ }
+@@ -353,6 +355,7 @@ impl FeatureSet {
+             loader_v3_remove_extend_program: snapshot.loader_v3_remove_extend_program,
+             invoke_signed_v2: snapshot.invoke_signed_v2,
+             loaderv3_programdata_size_floor: snapshot.loaderv3_programdata_size_floor,
++            enable_poseidon_bls12_381: snapshot.enable_poseidon_bls12_381,
+         }
+     }
+ }
+@@ -1613,6 +1616,10 @@ pub mod loaderv3_programdata_size_floor {
+     solana_pubkey::declare_id!("8whkDenELnfwYLirBc4Wb4H2Z1z5K7tiykpdxJS7cWg1");
+ }
+ 
++pub mod enable_poseidon_bls12_381 {
++    solana_pubkey::declare_id!("8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc");
++}
++
+ pub static FEATURE_NAMES: LazyLock<AHashMap<Pubkey, &'static str>> = LazyLock::new(|| {
+     [
+         (secp256k1_program_enabled::id(), "secp256k1 program"),
+@@ -2759,6 +2766,7 @@ pub static FEATURE_NAMES: LazyLock<AHashMap<Pubkey, &'static str>> = LazyLock::n
+             loaderv3_programdata_size_floor::id(),
+             "Apply a minimum loaded data size to loader-v3 ProgramData accounts",
+         ),
++        (enable_poseidon_bls12_381::id(), "SIMD-0000: Poseidon BLS12"),
+         /*************** ADD NEW FEATURES HERE ***************/
+         /***** ADD NEW FEATURE BOOL TO `FeatureSnapshot` *****/
+     ]
+diff --git a/programs/sbf/Cargo.toml b/programs/sbf/Cargo.toml
+index 8c9c8bd..6a940a1 100644
+--- a/programs/sbf/Cargo.toml
++++ b/programs/sbf/Cargo.toml
+@@ -134,7 +134,7 @@ solana-instruction = "4.0.0"
+ solana-instructions-sysvar = "=5.0.0"
+ solana-keccak-hasher = { version = "=3.1.0", features = ["sha3"] }
+ solana-msg = "=3.1.0"
+-solana-poseidon = "=5.0.1"
++solana-poseidon = "=6.0.0"
+ solana-program = "=5.1.0"
+ solana-program-binaries = { path = "../../program-binaries", version = "=4.5.0-rc.1" }
+ solana-program-entrypoint = "=3.1.1"
+diff --git a/svm-feature-set/src/lib.rs b/svm-feature-set/src/lib.rs
+index 5524667..41edfb0 100644
+--- a/svm-feature-set/src/lib.rs
++++ b/svm-feature-set/src/lib.rs
+@@ -51,6 +51,7 @@ pub struct SVMFeatureSet {
+     pub loader_v3_remove_extend_program: bool,
+     pub invoke_signed_v2: bool,
+     pub loaderv3_programdata_size_floor: bool,
++    pub enable_poseidon_bls12_381: bool,
+ }
+ 
+ impl SVMFeatureSet {
+@@ -106,6 +107,7 @@ impl SVMFeatureSet {
+             loader_v3_remove_extend_program: true,
+             invoke_signed_v2: true,
+             loaderv3_programdata_size_floor: true,
++            enable_poseidon_bls12_381: true,
+         }
+     }
+ }
+diff --git a/syscalls/src/lib.rs b/syscalls/src/lib.rs
+index f3df2a2..ec318c7 100644
+--- a/syscalls/src/lib.rs
++++ b/syscalls/src/lib.rs
+@@ -2571,6 +2571,9 @@ impl BuiltinFunctionDefinition<InvokeContext<'_, '_>> for SyscallPoseidon {
+         vals_len: u64,
+         result_addr: u64,
+     ) -> Result<u64, Error> {
++        if parameters == 1 && !invoke_context.get_feature_set().enable_poseidon_bls12_381 {
++            return Err(poseidon::PoseidonSyscallError::InvalidParameters.into());
++        }
+         let parameters: poseidon::Parameters = parameters.try_into()?;
+         let endianness: poseidon::Endianness = endianness.try_into()?;
+ 

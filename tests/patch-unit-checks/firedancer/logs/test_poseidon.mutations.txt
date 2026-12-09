@@ -1,0 +1,34 @@
+validate: blst_sk_check, which refuses zero: built, test exit 1, test_poseidon.c(249): FAIL: fd_poseidon_bls12_381_append( pos, res, 32 )
+validate: always true: built, test exit 1, test_poseidon.c(248): FAIL: !fd_poseidon_bls12_381_append( fd_poseidon_init( pos, 1 ), (uchar const *)"\x73\xe
+override of fd_bn254_scalar_validate removed (BN254 operation used): built, test exit 1, test_poseidon.c(249): FAIL: fd_poseidon_bls12_381_append( pos, res, 32 )
+override of fd_bn254_scalar_add removed (BN254 operation used): built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+override of fd_bn254_scalar_mul removed (BN254 operation used): built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+override of fd_bn254_scalar_sqr removed (BN254 operation used): built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+override of fd_bn254_scalar_to_mont removed (BN254 operation used): built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+override of fd_bn254_scalar_from_mont removed (BN254 operation used): built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+partial rounds 55 for widths 2 to 5: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+partial rounds 56 for widths 6 to 13: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+partial rounds 57 from width 5 on: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+partial rounds of BN254: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+one digit of the second value of fd_poseidon_mds_2: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+one digit of the second value of fd_poseidon_mds_13: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+one digit of the second value of fd_poseidon_ark_start_7: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+one digit of the second value of fd_poseidon_ark_partial_13: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+one digit of the second value of fd_poseidon_ark_end_2: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+one digit of the second value of fd_poseidon_pre_sparse_mds_6: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+one digit of the second value of fd_poseidon_sparse_mds_row_9: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+one digit of the second value of fd_poseidon_sparse_mds_col_13: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+one digit of the last value of fd_poseidon_mds_13: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+one digit of the last value of fd_poseidon_ark_start_13: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+one digit of the last value of fd_poseidon_ark_partial_13: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+one digit of the last value of fd_poseidon_ark_end_13: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+one digit of the last value of fd_poseidon_pre_sparse_mds_13: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+one digit of the last value of fd_poseidon_sparse_mds_row_13: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+one digit of the last value of fd_poseidon_sparse_mds_col_13: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+expected hash, one byte: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1c\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+modulus replaced by modulus-1 (which must be accepted): built, test exit 1, test_poseidon.c(248): FAIL: !fd_poseidon_bls12_381_append( fd_poseidon_init( pos, 1 ), (uchar const *)"\x73\xe
+BN254 width 13: 64 partial rounds: built, test exit 1, test_poseidon.c(212): FAIL: memcmp(res.v, output, FD_POSEIDON_HASH_SZ) == 0
+first guard of fd_poseidon.c removed: build fails, error: redefinition of 'fd_poseidon_mds_2'
+second guard of fd_poseidon.c removed: built, test exit 1, test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xa
+unit test modulus replaced by modulus+1 (the unit test itself cannot see it): fdhash exit 1, RESULT: FAIL, test_poseidon.c: modulus NO
+restored: built, test exit 0, test_poseidon.c(272): pass

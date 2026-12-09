@@ -1,0 +1,48 @@
+--log-path ""
+No log
+PROBLEM 9008-12: Agave != model: error 0/0 vs 12/1; r0 1 vs 0 || Agave != Firedancer: error 0/0 vs 12/1; r0 1 vs 0 | model: 5: result does not map p0 | case: params=0x0 endian=0x0 vals=0x100000000 n=0xc result=0x100000178 cu=1400000 sbpf=1 loader=v1-deprecated gate=false
+STOPPED after 13 calls (1 problems)
+SUMMARY seed 9008 in 0 s: 13 calls, 1 with a problem
+           2  # an input in heap
+           1  # an input in input: instruction data
+           1  # an input in input: read-only account data
+           3  # an input in rodata
+           1  # an input in stack
+           1  # an input overlaps the descriptors
+           1  # an input value: 2^255 or more
+           1  # an input value: BN254 prime + 1
+           3  # an input value: below the BN254 prime
+           1  # an input value: between the BN254 prime and r
+           1  # descriptors in heap
+           1  # descriptors in input: instruction data
+           1  # descriptors in stack
+           1  # descriptors not 8-aligned, loader v1 (exempt)
+           1  # fault: access violation at nothing mapped
+           1  # fault: access violation at rodata
+           1  # fault: the range starts in a mapped region (crosses its end, or is read-only)
+           8  # feature direct_account_pointers_in_program_input on
+           1  # result in input: instruction data
+           1  # result in nothing mapped
+           1  # result in rodata
+           2  # result in stack
+           1  # result overlaps an input
+           2  # the same input twice
+           1  1: parameters unassigned | gate off
+           1  1: parameters unassigned | gate on
+           1  1: parameters=1, gate off | gate off
+           1  2: endianness p0 | gate on
+           1  2: endianness p1 | gate on
+           3  3: more than 12 inputs p1 | gate on
+           1  5: result does not map p0 | gate off
+           1  5: result does not map p1 | gate on
+           2  8: an input is not below the modulus p0 | gate on
+           1  9: hash written p1 n=1 | gate on
+           1  ~ sbpf v0 | loader v1-deprecated
+           2  ~ sbpf v0 | loader v3-upgradeable
+           2  ~ sbpf v0 | loader v4
+           2  ~ sbpf v1 | loader v1-deprecated
+           1  ~ sbpf v1 | loader v3-upgradeable
+           1  ~ sbpf v2 | loader v2
+           2  ~ sbpf v2 | loader v3-upgradeable
+           1  ~ sbpf v2 | loader v4
+           1  ~ sbpf v3 | loader v1-deprecated

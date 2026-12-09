@@ -1,0 +1,14 @@
+n0 FP: 919 slots with a bank hash, 415 of them led by it, 0 blocks it ruled dead []
+n2 fN: 48 slots with a bank hash, 0 of them led by it, 0 blocks it ruled dead []
+n3 fW: 512 slots with a bank hash, 0 of them led by it, 0 blocks it ruled dead []
+n4 fC: 534 slots with a bank hash, 0 of them led by it, 0 blocks it ruled dead []
+PASS the patched nodes ["n0 FP", "n1 AP"] freeze every slot with one bank hash, and each of them every slot from the first to the last test transaction | 920 slots seen, 919 frozen by two or more of them, 919 by all 2, 0 differ, first None; slots 46 to 863 (first and last test transaction): 818 frozen, 0 missing []
+PASS no patched node logs a bank hash mismatch or a panic | 0 lines
+PASS control n2 fN: leaves the chain where the transactions say | first slot it does not freeze with the cluster's hash: Some(48), predicted Some((48, 48)); last slot it froze 48; 798 lines refuse a block
+     machine:f32  ct2:[group]:replay:0 src/discof/replay/fd_replay_tile.c(1776)[replay_block_complete]: slot 48: bank hash mismatch, footer declares 8QLo7C3fvR2vabjnFoXE3uk1cQeoEENTEiWpSEsCWKMm but executed DiMPDEJeoCBuQahquy4eq88x5n4j5kw5QPUVrdKqw1ES. 
+PASS control n3 fW: leaves the chain where the transactions say | first slot it does not freeze with the cluster's hash: Some(512), predicted Some((512, 512)); last slot it froze 512; 563 lines refuse a block
+     machine:f32  ct3:[group]:replay:0 src/discof/replay/fd_replay_tile.c(1776)[replay_block_complete]: slot 512: bank hash mismatch, footer declares J6WG6EYYy6HxsB4Np7cFKQV5xoyecvz4pQPagWgL6aKN but executed FmT1v6Vb5z9Z1Jz3MC24zxDnNSrm4eyHmYauz4t7HtkG. 
+PASS control n4 fC: leaves the chain where the transactions say | first slot it does not freeze with the cluster's hash: Some(534), predicted Some((534, 534)); last slot it froze 534; 713 lines refuse a block
+     machine:f32  ct4:[group]:replay:0 src/discof/replay/fd_replay_tile.c(1776)[replay_block_complete]: slot 534: bank hash mismatch, footer declares GCgGzBdG6bWofyQTE3t879Q4ENZuE78ca4HAvMExwWia but executed 3qHmMM7SWKDL9ryTJxRXkq3XYDKRiwEvQxkgyu3FCtDz. 
+
+RESULT: 5 PASS, 0 FAIL, 1 s

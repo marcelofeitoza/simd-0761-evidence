@@ -1,0 +1,14 @@
+diff -u -r ~/shared/firedancer/P/src/ballet/bn254/fd_poseidon_bls12_381_params.c ~/shared/firedancer/W/src/ballet/bn254/fd_poseidon_bls12_381_params.c
+--- ~/shared/firedancer/P/src/ballet/bn254/fd_poseidon_bls12_381_params.c	2026-12-08 18:05:37.939622006 +0000
++++ ~/shared/firedancer/W/src/ballet/bn254/fd_poseidon_bls12_381_params.c	2026-12-08 18:06:00.188850695 +0000
+@@ -11074,7 +11074,7 @@
+ };
+ 
+ static const fd_bn254_scalar_t fd_poseidon_ark_start_13[] = {
+-  {{ 0x3b3b14ce0e0ea2c5, 0xf7742747a8a371dc, 0x2100bb1975e0e57e, 0x0bb16e4e1885c78f, }},
++  {{ 0x3b3b14ce0e0ea2c4, 0xf7742747a8a371dc, 0x2100bb1975e0e57e, 0x0bb16e4e1885c78f, }},
+   {{ 0xfd82dc5815a05d9d, 0x341aeb7262cae47c, 0x87698695e895bbff, 0x4e9da9ccacba0c5f, }},
+   {{ 0xd5d31ee1f01b36a1, 0x27dc8e9d6880606e, 0x8b1ac3ae621c1279, 0x0ac4a0f30bd09395, }},
+   {{ 0x85ac9bcceaaa888a, 0xef17de2995c0636d, 0x1cca34fa13ecc210, 0x390992336e5c1628, }},
+Only in ~/shared/firedancer/P/src/disco/gui: dist_cmp
+Only in ~/shared/firedancer/P/src/util: fd_version_generated.h

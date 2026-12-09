@@ -1,0 +1,67 @@
+# 2026-12-08T20:30:50Z Linux x86_64, cpu: AMD EPYC 7B13
+# avx512 flags of this cpu: 0 (0 = none: the prototype's JIT uses its fallback path)
+
+### temporalxyz/sbpf at 6a73ef1cf206f90582bfdf58bd7bc5f1c902fef2
+commit date and subject: 2026-11-20T17:36:39+00:00 Vector ops: 16 registers, 36 ops, one host instruction per op
+remote branches that contain it: origin/frank/src2 
+toolchain file: [toolchain] channel = "stable" components = ["clippy", "rustfmt"] 
+command: cargo test --release --test vector
+     Running tests/vector.rs (~/in-program-new-tools/target-proto-6a73ef1c/release/build/solana-sbpf/aae4715d25e7db9a/out/vector-aae4715d25e7db9a)
+test native::test_vector_memory_ops_against_native ... ok
+test native::test_vector_ops_against_native ... ok
+test test_vector_registers_survive_calls ... ok
+test test_vector_ops_instruction_meter ... ok
+test test_vector_registers_zeroed_per_execution ... ok
+test test_vector_ops_disabled ... ok
+test test_vector_q_lane_edge_values ... ok
+test test_vector_registers_across_whole_file ... ok
+test test_vector_memory_faults ... ok
+test test_scalar_memory_access_in_vector_program ... ok
+test test_vector_verifier ... ok
+test test_vector_ops_interpreter_vs_jit ... ok
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+### temporalxyz/sbpf at 13149d02a2c001a7ea91abe07ee0650ffbe0a6ea
+commit date and subject: 2026-10-28T22:14:47+00:00 Vector ops: ldn and stn are n single accesses
+remote branches that contain it: origin/full-isa 
+toolchain file: [toolchain] channel = "stable" components = ["clippy", "rustfmt"] 
+command: cargo test --release --test vector
+     Running tests/vector.rs (~/in-program-new-tools/target-proto-13149d02/release/build/solana-sbpf/aae4715d25e7db9a/out/vector-aae4715d25e7db9a)
+test native::test_arithmetic_edges_against_native ... ok
+test native::test_bit_ops_edges_against_native ... ok
+test native::test_data_movement_edges_against_native ... ok
+test native::test_gather_scatter_against_native ... ok
+test native::test_gf2p8_exhaustive_against_native ... ok
+test native::test_mask_ops_edges_against_native ... ok
+test native::test_masked_and_multi_register_memory_ops_against_native ... ok
+test native::test_narrow_and_broadcast_memory_ops_against_native ... ok
+test native::test_vector_memory_ops_against_native ... ok
+test native::test_vector_ops_against_native ... ok
+test test_gf2p8_identities ... ok
+test test_masked_memory_faults ... ok
+test test_crypto_known_answers ... ok
+test test_gather_scatter_model ... ok
+test test_memory_run_faults ... ok
+test test_memory_run_entered_in_the_middle ... ok
+test test_memory_run_boundaries ... ok
+test test_memory_run_region_kinds ... ok
+test test_vector_code_length_budget ... ok
+test test_multi_cu_register_ops_instruction_meter ... ok
+test test_scalar_memory_access_in_vector_program ... ok
+test test_vector_ops_disabled ... ok
+test test_memory_run_instruction_meter ... ok
+test test_vector_registers_across_whole_file ... ok
+test test_vector_ops_instruction_meter ... ok
+test test_multi_register_memory_faults ... ok
+test test_vector_registers_survive_calls ... ok
+test test_vector_registers_zeroed_per_execution ... ok
+test test_memory_run_region_index_boundary ... ok
+test test_memory_runs_random ... ok
+test test_vector_memory_faults ... ok
+test test_vector_verifier ... ok
+test test_multi_cu_instruction_meter ... ok
+test test_narrow_gather_scatter_model ... ok
+test test_multi_register_split_regions ... ok
+test test_vector_ops_interpreter_vs_jit ... ok
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+done

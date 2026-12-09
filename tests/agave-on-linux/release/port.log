@@ -1,0 +1,103 @@
++ R=~/agave-edge/src/rel
++ OUT=~/agave-edge/release
++ cd ~/agave-edge/src/rel
++ git checkout -q -- .
++ mkdir -p ~/agave-edge/release
++ F=feature-set/src/lib.rs
+++ line feature-set/src/lib.rs 'loaderv3_programdata_size_floor::id(),'
+++ grep -n -F -- 'loaderv3_programdata_size_floor::id(),' feature-set/src/lib.rs
+++ head -1
+++ cut -d: -f1
++ L=2759
++ add_after feature-set/src/lib.rs 2761 '        (enable_poseidon_bls12_381::id(), "SIMD-0000: Poseidon BLS12"),'
++ printf '%s\n' '        (enable_poseidon_bls12_381::id(), "SIMD-0000: Poseidon BLS12"),'
++ sed -i '2761r ~/agave-edge/release/.ins' feature-set/src/lib.rs
+++ line feature-set/src/lib.rs 'pub mod loaderv3_programdata_size_floor {'
+++ grep -n -F -- 'pub mod loaderv3_programdata_size_floor {' feature-set/src/lib.rs
+++ head -1
+++ cut -d: -f1
++ L=1612
++ add_after feature-set/src/lib.rs 1614 '
+pub mod enable_poseidon_bls12_381 {
+    solana_pubkey::declare_id!("EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU");
+}'
++ printf '%s\n' '
+pub mod enable_poseidon_bls12_381 {
+    solana_pubkey::declare_id!("EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU");
+}'
++ sed -i '1614r ~/agave-edge/release/.ins' feature-set/src/lib.rs
+++ line feature-set/src/lib.rs 'loaderv3_programdata_size_floor: snapshot.loaderv3_programdata_size_floor,'
+++ grep -n -F -- 'loaderv3_programdata_size_floor: snapshot.loaderv3_programdata_size_floor,' feature-set/src/lib.rs
+++ head -1
+++ cut -d: -f1
++ L=355
++ add_after feature-set/src/lib.rs 355 '            enable_poseidon_bls12_381: snapshot.enable_poseidon_bls12_381,'
++ printf '%s\n' '            enable_poseidon_bls12_381: snapshot.enable_poseidon_bls12_381,'
++ sed -i '355r ~/agave-edge/release/.ins' feature-set/src/lib.rs
+++ line feature-set/src/lib.rs 'loaderv3_programdata_size_floor: is_active(&loaderv3_programdata_size_floor::ID),'
+++ grep -n -F -- 'loaderv3_programdata_size_floor: is_active(&loaderv3_programdata_size_floor::ID),' feature-set/src/lib.rs
+++ head -1
+++ cut -d: -f1
++ L=193
++ add_after feature-set/src/lib.rs 193 '            enable_poseidon_bls12_381: is_active(&enable_poseidon_bls12_381::ID),'
++ printf '%s\n' '            enable_poseidon_bls12_381: is_active(&enable_poseidon_bls12_381::ID),'
++ sed -i '193r ~/agave-edge/release/.ins' feature-set/src/lib.rs
+++ line feature-set/src/lib.rs '    pub loaderv3_programdata_size_floor: bool,'
+++ grep -n -F -- '    pub loaderv3_programdata_size_floor: bool,' feature-set/src/lib.rs
+++ head -1
+++ cut -d: -f1
++ L=86
++ add_after feature-set/src/lib.rs 86 '    pub enable_poseidon_bls12_381: bool,'
++ printf '%s\n' '    pub enable_poseidon_bls12_381: bool,'
++ sed -i '86r ~/agave-edge/release/.ins' feature-set/src/lib.rs
++ S=svm-feature-set/src/lib.rs
+++ line svm-feature-set/src/lib.rs 'loaderv3_programdata_size_floor: true,'
+++ grep -n -F -- 'loaderv3_programdata_size_floor: true,' svm-feature-set/src/lib.rs
+++ head -1
+++ cut -d: -f1
++ L=108
++ add_after svm-feature-set/src/lib.rs 108 '            enable_poseidon_bls12_381: true,'
++ printf '%s\n' '            enable_poseidon_bls12_381: true,'
++ sed -i '108r ~/agave-edge/release/.ins' svm-feature-set/src/lib.rs
+++ line svm-feature-set/src/lib.rs '    pub loaderv3_programdata_size_floor: bool,'
+++ grep -n -F -- '    pub loaderv3_programdata_size_floor: bool,' svm-feature-set/src/lib.rs
+++ head -1
+++ cut -d: -f1
++ L=53
++ add_after svm-feature-set/src/lib.rs 53 '    pub enable_poseidon_bls12_381: bool,'
++ printf '%s\n' '    pub enable_poseidon_bls12_381: bool,'
++ sed -i '53r ~/agave-edge/release/.ins' svm-feature-set/src/lib.rs
++ Y=syscalls/src/lib.rs
+++ line syscalls/src/lib.rs 'let parameters: poseidon::Parameters = parameters.try_into()?;'
+++ grep -n -F -- 'let parameters: poseidon::Parameters = parameters.try_into()?;' syscalls/src/lib.rs
+++ head -1
+++ cut -d: -f1
++ L=2574
++ add_after syscalls/src/lib.rs 2573 '        if parameters == 1 && !invoke_context.get_feature_set().enable_poseidon_bls12_381 {
+            return Err(poseidon::PoseidonSyscallError::InvalidParameters.into());
+        }'
++ printf '%s\n' '        if parameters == 1 && !invoke_context.get_feature_set().enable_poseidon_bls12_381 {
+            return Err(poseidon::PoseidonSyscallError::InvalidParameters.into());
+        }'
++ sed -i '2573r ~/agave-edge/release/.ins' syscalls/src/lib.rs
++ git diff
++ sed -i 's/^solana-poseidon = "5.0.1"$/solana-poseidon = "6.0.0"/' Cargo.toml
++ sed -i 's/^solana-poseidon = "=5.0.1"$/solana-poseidon = "=6.0.0"/' programs/sbf/Cargo.toml
++ git diff -- Cargo.toml programs/sbf/Cargo.toml
++ git checkout -q -- Cargo.toml programs/sbf/Cargo.toml
++ grep -c '^[+-][^+-]' ~/agave-edge/release/1-agave-v4.5.0-rc.1-gate.patch ~/agave-edge/release/3-agave-v4.5.0-rc.1-bump.patch
+~/agave-edge/release/1-agave-v4.5.0-rc.1-gate.patch:12
+~/agave-edge/release/3-agave-v4.5.0-rc.1-bump.patch:4
++ diff /dev/fd/63 /dev/fd/62
+++ grep '^+[^+]' ~/agave-edge/release/1-agave-v4.5.0-rc.1-gate.patch
+++ grep '^+[^+]' ~/agave-edge/patches/1-agave-5426d0ee-gate.patch
+++ grep -v -e '^+            enable_poseidon_bls12_381,$'
++ echo 'added lines: those of patch 1, without the one of from_runtime_features'
+added lines: those of patch 1, without the one of from_runtime_features
++ . ~/.cargo/env
+++ case ":${PATH}:" in
+++ export PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ rustfmt +1.99.1 --check --edition 2024 feature-set/src/lib.rs svm-feature-set/src/lib.rs syscalls/src/lib.rs
+error: 'rustfmt' is not installed for the toolchain '1.99.1-x86_64-unknown-linux-gnu'.
+help: run `rustup component add --toolchain 1.99.1-x86_64-unknown-linux-gnu rustfmt` to install it

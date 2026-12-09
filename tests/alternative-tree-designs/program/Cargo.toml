@@ -1,0 +1,21 @@
+[package]
+name = "forest-program"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+# The same SDK crates and versions as simd-poseidon-bls-e2e/program. Syscalls are declared through
+# solana-define-syscall, so the program does not depend on any patched crate.
+[dependencies]
+solana-define-syscall = "=5.4.0"
+solana-program-entrypoint = "3"
+solana-account-info = "3"
+solana-pubkey = "3"
+solana-program-error = "3"
+
+[lints.rust]
+unexpected_cfgs = { level = "allow" }
+
+[workspace]

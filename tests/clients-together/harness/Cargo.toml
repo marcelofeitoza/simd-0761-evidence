@@ -1,0 +1,41 @@
+[package]
+name = "ct"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "ct"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+base64 = "0.22"
+bincode = "1"
+sha2 = "0.10"
+solana-bn254 = "3"
+solana-hash = "4"
+solana-instruction = "4"
+solana-keypair = "4"
+solana-pubkey = "4"
+solana-signer = "4"
+solana-transaction = { version = "5", features = ["serde", "wincode", "verify"] }
+# Only to make expected BN254 hashes; every expected BLS12-381 hash comes from arkworks arithmetic (refhash.rs).
+solana-poseidon = { path = "../../../simd-poseidon-bls-minimal/agave/final/patched/solana-poseidon" }
+ark-ff = "0.6"
+ark-ec = "0.6"
+ark-std = "0.6"
+ark-serialize = "0.6"
+ark-bls12-381 = "0.6"
+ark-bn254 = "0.6"
+ark-relations = "0.6"
+ark-r1cs-std = "0.6"
+ark-groth16 = "0.6"
+ark-snark = "0.6"
+light-poseidon = "0.4"
+ark-bn254-05 = { package = "ark-bn254", version = "0.5" }
+ark-ff-05 = { package = "ark-ff", version = "0.5" }
+
+[profile.release]
+debug = false
+
+[workspace]

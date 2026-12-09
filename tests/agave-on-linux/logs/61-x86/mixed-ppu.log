@@ -1,0 +1,35 @@
+U: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:b39f6a2b, client:Agave)
+P: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+
+#### TEST 5 (ppu). three voting validators, equal stake: [P, P, U] (0 s)
+mixed-ppu: Genesis hash: Ef5qPwqy8BEBuVEtUvywC4c8GvWnaEFQtSLA6wnWZsk9
+mixed-ppu: Slots per epoch: 256
+mixed-ppu: nodes P0 P1 U2 running, finalized slots [9, 9, 9]
+deployed <work>/sbf/probe_program.so (18920 bytes, sha256 89a0217f4f1422a1..., sBPF v0) as 7BK6bcysZBoJ2Az6n4KMuiZBUdNGCHwZabzbsByrpHEE by transactions in 2.1 s
+deployed ../simd-poseidon-bls-e2e/sbf-out/e2e_program.so (107824 bytes, sha256 1184b99cf69025bc..., sBPF v0) as BsTBFnGrp8tuaPZTp76s4HnGACj2HnWWq3rqKfRT24gH by transactions in 2.1 s
+PASS 5.1 gate off: the BN254 flow works | ok, 141215 CU, root read from U2
+PASS 5.2 gate off: the BLS12-381 flow fails | {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters.
+PASS 5.3 gate off: all three nodes freeze the same bank hash in every slot | 601 slots frozen by all three (27 to 627), 0 differ; blocks by leader {"P0": 188, "P1": 225, "U2": 188}
+PASS 5.4 gate off: no node reports a bank hash mismatch | [0, 0, 0]
+PASS 5.5 gate off: the traffic in those blocks | BN254 2233 ok 0 failed; correct calls with parameters = 1: 0 ok 2232 failed; unknown values and malformed calls: 0 ok 1488 failed; the last two kinds by leader {"P0": 1130, "P1": 1434, "U2": 1156}
+activation transaction 5n2y3K1pMVVDCwFGjcxUb26XfXQi2VWqpdebhQZ9YTCuDcVQTaQLYBAS7GwuiLjn8mYMj2SgjU2GmmCCdKcj2DPt signed by the feature's key landed in slot 643; epoch 2 ends before slot 768
+feature account after the boundary 768: P0: Some(Some(768)), P1: Some(Some(768))
+PASS 5.6 up to the last slot before activation all nodes agree | 741 slots from 27 to 767, 0 differ
+PASS 5.7 after activation the two P nodes keep agreeing, and finalize | 204 slots frozen by both, 0 differ None; 204 finalized blocks in slots 768 to 1075, 0 differ; by leader {"P0": 112, "P1": 92}
+PASS 5.8 the U node refuses the first block of the new epoch and stops | first slot it froze with another hash: Some(768) (boundary 768); process: exit status: 1
+     [2026-12-08T18:24:25.105391396Z WARN  solana_core::replay_stage] For slot 768 the leader said the bank hash should be: Bj3Sca3YTopSASGvmAYX3ZoByhLeMBM3S2tV6aZ9VhVp however we computed: 4BdDhdgbKBxgLCfCmSAaveYUTnsTMw8RQzN3jdriCHBt
+     thread 'solVotorEvLoop' (307501) panicked at votor/src/event_handler.rs:1009:21:
+     9M78npEBXACuXumguuePxmSiqyUSdLW4686XzaMsP6hf: Block Block { slot: 768, block_id: BlockId(DMvCaKZDqVtuCMDycUQGwNeYTBjySTGbLBkMEywuDdMk) } has been finalized, however we have a bank hash mismatch. The cluster bank hash is Bj3Sca3YTopSASGvmAYX3ZoByhLeMBM3S2tV6aZ9VhVp however we computed 4BdDhdgbKBxgLCfCmSAaveYUTnsTMw8RQzN3jdriCHBt. At this point we will be unable to recover. Ensure that you are running a supported Agave version for this cluster. If this is not operator error,please save a copy of your ledger to share on discord and restart from a snapshot > 768.
+PASS 5.9 the BLS12-381 flow in one transaction on the patched majority | ok, slot 1104, 142207 CU, root equal to the reference: true
+PASS 5.10 after activation: the traffic in those blocks | BN254 1018 ok 0 failed; correct calls with parameters = 1: 1017 ok 0 failed; unknown values and malformed calls: 0 ok 679 failed; the last two kinds by leader {"P0": 991, "P1": 705}
+
+#### TEST 6 (ppu). replay of P0's ledger from genesis (256 s)
+PASS 6.1 P's ledger tool: every bank hash equal | slots 0 to 1131: 1004 bank hashes equal, 0 differ (first None), activation in slot 768, 9 s, exit status: 0
+PASS 6.2 U's ledger tool: equal up to activation, then it refuses | slots 0 to 768: 768 bank hashes equal, 1 differ (first Some(768)), activation in slot 768, 6 s, exit status: 0
+     [2026-12-08T18:25:55.408310990Z WARN  solana_ledger::blockstore_processor] slot 768 failed to freeze, bank hash mismatch expected Bj3Sca3YTopSASGvmAYX3ZoByhLeMBM3S2tV6aZ9VhVp computed 4BdDhdgbKBxgLCfCmSAaveYUTnsTMw8RQzN3jdriCHBt
+PASS 6.3 control, P without the gate: refuses the first block with a correct call with parameters = 1 | expected slot Some(28); slots 0 to 28: 28 bank hashes equal, 1 differ (first Some(28)), activation in slot 768, 2 s, exit status: 0
+     [2026-12-08T18:25:57.357386487Z WARN  solana_ledger::blockstore_processor] slot 28 failed to freeze, bank hash mismatch expected QFwmUQ1oYKR8pxcwKNhQSFKGBW2aWEfnQ5ecAsTfJ2y computed 6QEWgccEbJHg6EbbmC5PV6Es4BouXrxVqwv6xC1YTEmr
+PASS 6.4 control, P with one digit of one constant wrong (12 inputs): refuses the first block with such a hash | expected slot Some(778); slots 0 to 778: 778 bank hashes equal, 1 differ (first Some(778)), activation in slot 768, 7 s, exit status: 0
+     [2026-12-08T18:26:03.891949427Z WARN  solana_ledger::blockstore_processor] slot 778 failed to freeze, bank hash mismatch expected 7YVKFAb8ms5jVLWb15dp87uQizgHftVo9Yc8p4nAuBTG computed zPQtMTggpwQh9pbLwg8WDa2ZWRctBEM6fSto32oapwY
+
+RESULT: 14 PASS, 0 FAIL, 280 s

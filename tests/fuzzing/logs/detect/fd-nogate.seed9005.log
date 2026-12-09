@@ -1,0 +1,51 @@
+--log-path ""
+No log
+PROBLEM 9005-12: Firedancer != model: error 12/1 vs -101/2; cu_avail 1392077 vs 1400000 || Agave != Firedancer: error -101/2 vs 12/1; cu_avail 1400000 vs 1392077 | model: 1: parameters=1, gate off | case: params=0x1 endian=0x0 vals=0x200001000 n=0xb result=0x3001074e9 cu=1400000 sbpf=3 loader=v1-deprecated gate=false
+STOPPED after 13 calls (1 problems)
+SUMMARY seed 9005 in 0 s: 13 calls, 1 with a problem
+           4  # an input in heap
+           1  # an input in input: instruction data
+           2  # an input in input: writable account data
+           2  # an input in nothing mapped
+           3  # an input in rodata
+           1  # an input in stack
+           1  # an input value: 0
+           1  # an input value: 1
+           2  # an input value: 2^255 or more
+           1  # an input value: BN254 prime
+           4  # an input value: below the BN254 prime
+           2  # an input value: between the BN254 prime and r
+           1  # an input value: r - 1
+           1  # descriptors in heap
+           2  # descriptors in input: instruction data
+           1  # descriptors in input: writable account data
+           2  # descriptors in rodata
+           1  # descriptors in stack
+           1  # fault: access violation at nothing mapped
+           1  # fault: stack access violation at nothing mapped
+           8  # feature direct_account_pointers_in_program_input on
+           2  # result in heap
+           2  # result in input: writable account data
+           3  # result in stack
+           2  # result overlaps an input
+           1  # result overlaps the descriptors
+           1  # the same input twice
+           2  1: parameters unassigned | gate on
+           1  1: parameters=1, gate off | gate off
+           1  3: more than 12 inputs p0 | gate on
+           2  3: more than 12 inputs p1 | gate on
+           1  7: input does not map p0 | gate on
+           1  7: input does not map p1 | gate on
+           1  8: an input is not below the modulus p0 | gate off
+           2  8: an input is not below the modulus p1 | gate on
+           1  9: hash written p1 n=11 | gate on
+           1  9: hash written p1 n=3 | gate on
+           1  ~ sbpf v0 | loader v1-deprecated
+           1  ~ sbpf v0 | loader v2
+           2  ~ sbpf v0 | loader v3-upgradeable
+           1  ~ sbpf v1 | loader v1-deprecated
+           1  ~ sbpf v2 | loader native
+           2  ~ sbpf v2 | loader v3-upgradeable
+           1  ~ sbpf v2 | loader v4
+           2  ~ sbpf v3 | loader v1-deprecated
+           2  ~ sbpf v3 | loader v3-upgradeable

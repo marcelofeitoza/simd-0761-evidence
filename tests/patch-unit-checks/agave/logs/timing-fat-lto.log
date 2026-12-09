@@ -1,0 +1,22 @@
+# release profile with fat LTO and one codegen unit (Agave's release-with-lto profile), Apple M3 Max, Rust 1.98.1
+18:16  up 1 day, 23:16, 8 users, load averages: 34.18 27.26 26.89
+ns per hash, 75 interleaved samples of 2000/inputs hashes each: best (median) median against untouched
+                                             1 input                 2 inputs                 3 inputs                12 inputs
+BN254 untouched 5.0.1             9836 (10194) +0.0%      15978 (16470) +0.0%      23432 (24176) +0.0%    206539 (214872) +0.0%
+BN254 untouched, 2nd copy         9897 (10155) -0.4%      15910 (16531) +0.4%      23422 (24134) -0.2%    205841 (214106) -0.4%
+BN254 patched                     9879 (10174) -0.2%      15851 (16452) -0.1%      23478 (24114) -0.3%    208127 (214511) -0.2%
+BLS12-381 patched                 8051 (8291) -18.7%     12426 (12785) -22.4%     17883 (18503) -23.5%   141190 (148200) -31.0%
+18:16  up 1 day, 23:17, 8 users, load averages: 34.48 27.87 27.12
+ns per hash, 75 interleaved samples of 2000/inputs hashes each: best (median) median against untouched
+                                             1 input                 2 inputs                 3 inputs                12 inputs
+BN254 untouched 5.0.1             9932 (10186) +0.0%      15751 (16418) +0.0%      23338 (24087) +0.0%    205287 (214388) +0.0%
+BN254 untouched, 2nd copy         9854 (10157) -0.3%      16008 (16411) -0.0%      23406 (24115) +0.1%    205528 (213605) -0.4%
+BN254 patched                     9795 (10163) -0.2%      15829 (16392) -0.2%      23459 (24186) +0.4%    206458 (214070) -0.1%
+BLS12-381 patched                 8033 (8274) -18.8%     12149 (12584) -23.4%     17982 (18637) -22.6%   141449 (147908) -31.0%
+18:17  up 1 day, 23:17, 8 users, load averages: 35.34 28.60 27.41
+ns per hash, 75 interleaved samples of 2000/inputs hashes each: best (median) median against untouched
+                                             1 input                 2 inputs                 3 inputs                12 inputs
+BN254 untouched 5.0.1             9933 (10131) +0.0%      15983 (16462) +0.0%      23398 (23993) +0.0%    206193 (213234) +0.0%
+BN254 untouched, 2nd copy         9918 (10151) +0.2%      15832 (16352) -0.7%      23401 (24142) +0.6%    205023 (212902) -0.2%
+BN254 patched                     9845 (10189) +0.6%      15870 (16441) -0.1%      23496 (24182) +0.8%    205683 (212931) -0.1%
+BLS12-381 patched                 8026 (8298) -18.1%     12183 (12604) -23.4%     18903 (19456) -18.9%   141532 (147381) -30.9%

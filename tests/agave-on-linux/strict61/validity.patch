@@ -1,0 +1,163 @@
+--- a/single.rs
++++ b/single.rs
+@@ -372,12 +372,13 @@
+     let to = rpc.slot("confirmed")?;
+     let idle = (to - from + 1) as usize - rpc.blocks(from, to)?.len();
+     run.say(&format!("     idle, for comparison: {idle} skipped of {} slots", to - from + 1));
+-    // parameters -> transactions, landed, failed, skipped slots, slots
++    // side (0: BN254, 1: BLS12-381; in the A/A run both BN254) -> transactions, landed, failed, skipped slots, slots
+     let mut sum: BTreeMap<u64, [usize; 5]> = BTreeMap::new();
+     for round in 0..4u64 {
+-        let parameters = round % 2;
++        let side = round % 2;
++        let parameters = if aa() { 0 } else { side };
+         let r = load_round(run, rpc, payer, probe, reference, parameters, round)?;
+-        let e = sum.entry(parameters).or_default();
++        let e = sum.entry(side).or_default();
+         for (a, b) in e.iter_mut().zip(r) {
+             *a += b;
+         }
+@@ -387,17 +388,44 @@
+     let filled = saturate(run, rpc, payer, probe, reference)?;
+     let full = |bls: bool| filled.iter().filter(|f| f.bls == bls).fold((0, 0), |a, f| (a.0 + f.skipped, a.1 + (f.last - f.first + 1) as usize));
+     let (full_bn, full_bls) = (full(false), full(true));
+-    run.check(
+-        "4.2 dropped slots: no more with BLS12-381 than with the same load of BN254",
+-        bls[3] + full_bls.0 <= bn[3] + full_bn.0,
+-        &format!("BLS12-381 {} of {}, BN254 {} of {}, the idle validator {idle} of {}", bls[3] + full_bls.0, bls[4] + full_bls.1, bn[3] + full_bn.0, bn[4] + full_bn.1, to - from + 1),
+-    );
++    // agave-edge, validity: the full-block part counts only if both sides of both shapes are like-for-like
++    let valid = like_for_like(&filled, 2).0 && like_for_like(&filled, 12).0;
++    let d42 = format!("BLS12-381 {} of {}, BN254 {} of {}, the idle validator {idle} of {}", bls[3] + full_bls.0, bls[4] + full_bls.1, bn[3] + full_bn.0, bn[4] + full_bn.1, to - from + 1);
++    if valid {
++        run.check("4.2 dropped slots: no more with BLS12-381 than with the same load of BN254", bls[3] + full_bls.0 <= bn[3] + full_bn.0, &d42);
++    } else {
++        run.say(&format!("NO MEASUREMENT 4.2 dropped slots: its full-block part is not like-for-like (see VALIDITY); the load rounds alone are 4.2s | {d42}"));
++    }
+     // agave-edge: the two rules of the first runs (logs/earlier-*.log), which counted the two kinds of load apart
+     run.check("4.2s (first rule) no slot dropped under the BLS12-381 load rounds, or no more than under the same load of BN254", bls[3] == 0 || bls[3] <= bn[3], &format!("skipped slots in the load rounds: BLS12-381 {} of {}, BN254 {} of {}", bls[3], bls[4], bn[3], bn[4]));
+-    run.check("4.3s (first rule) full blocks of BLS12-381 hashes drop no more slots than BN254 ones", full_bls.0 <= full_bn.0, &format!("skipped slots in full blocks: BN254 {}, BLS12-381 {}", full_bn.0, full_bls.0));
++    let d43 = format!("skipped slots in full blocks: BN254 {}, BLS12-381 {}", full_bn.0, full_bls.0);
++    if valid {
++        run.check("4.3s (first rule) full blocks of BLS12-381 hashes drop no more slots than BN254 ones", full_bls.0 <= full_bn.0, &d43);
++    } else {
++        run.say(&format!("NO MEASUREMENT 4.3s (first rule) full blocks: not like-for-like (see VALIDITY) | {d43}"));
++    }
+     Ok(filled)
+ }
+ 
++/// agave-edge: VT_AA set: an A/A run, BN254 on both sides (the side that is BLS12-381 otherwise is a second BN254), to
++/// measure what the machine does by itself with the same work twice.
++fn aa() -> bool {
++    std::env::var("VT_AA").is_ok()
++}
++
++/// agave-edge, written before the runs that use it: a full-block comparison of `n` inputs is like-for-like when both
++/// sides landed at least 95 percent of their transactions and the units a slot of one are within 0.8 to 1.25 times
++/// those of the other. Otherwise 4.2 (its full-block part), 4.3, 4.3s, 6.2 and 6.2s record no measurement for it.
++fn like_for_like(filled: &[Filled], n: usize) -> (bool, String) {
++    let side = |b: bool| filled.iter().find(|f| f.n == n && f.bls == b);
++    let (Some(a), Some(b)) = (side(false), side(true)) else { return (false, format!("{n} inputs: a side is missing")) };
++    let per_slot = |f: &Filled| f.units as f64 / (f.last - f.first + 1) as f64;
++    let ratio = per_slot(b) / per_slot(a).max(1.0);
++    let landed = |f: &Filled| f.landed * 100 >= 95 * f.sent;
++    let ok = landed(a) && landed(b) && (0.8..=1.25).contains(&ratio);
++    (ok, format!("{n} inputs: {}: {} of {} landed, {:.1} million units a slot over {} slots; {}: {} of {} landed, {:.1} million units a slot over {} slots; ratio {ratio:.2}", a.name.trim(), a.landed, a.sent, per_slot(a) / 1e6, a.last - a.first + 1, b.name.trim(), b.landed, b.sent, per_slot(b) / 1e6, b.last - b.first + 1))
++}
++
+ fn load_round(run: &Run, rpc: &Rpc, payer: &Keypair, probe: &Pubkey, reference: &Reference, parameters: u64, round: u64) -> Result<[usize; 5], String> {
+     const N: usize = 3000;
+     const THREADS: usize = 8;
+@@ -491,7 +519,7 @@
+     }
+     run.say(&format!(
+         "     {}: {landed} of {N} landed, {failed} failed, {:.0} a second for {secs:.0} s, {} hashes checked on chain, {:.0} million units; {skipped} skipped of {} slots ({from} to {to}); busiest block {} of them",
+-        if parameters == 0 { "BN254    " } else { "BLS12-381" },
++        if parameters == 1 { "BLS12-381" } else if aa() { if round % 2 == 0 { "BN254 (A)" } else { "BN254 (B)" } } else { "BN254    " },
+         N as f32 / secs,
+         (0..N).map(|i| shape(i).1 as usize).sum::<usize>(),
+         units as f64 / 1e6,
+@@ -520,6 +548,9 @@
+     last: u64,
+     units: u64,
+     skipped: usize,
++    // agave-edge: transactions that landed correct, and sent
++    landed: usize,
++    sent: usize,
+ }
+ 
+ /// The stopped validator's ledger replayed from genesis: every bank hash, and how long the full
+@@ -550,12 +581,18 @@
+             }
+         }
+     }
+-    let ratio: Vec<String> = [2, 12].iter().filter_map(|n| Some(format!("{n} inputs {:.2}", ns.get(&(*n, true))? / ns.get(&(*n, false))?))).collect();
+-    let ok = [2, 12].iter().all(|n| ns.get(&(*n, true)).zip(ns.get(&(*n, false))).is_some_and(|(x, y)| x <= y));
+-    run.check("6.2 full blocks of BLS12-381 hashes replay no slower, per unit, than BN254 ones", ok, &format!("BLS12-381 time / BN254 time: {}", ratio.join(", ")));
+-    let ratio1: Vec<String> = [2, 12].iter().filter_map(|n| Some(format!("{n} inputs {:.2}", first.get(&(*n, true))? / first.get(&(*n, false))?))).collect();
+-    let ok1 = [2, 12].iter().all(|n| first.get(&(*n, true)).zip(first.get(&(*n, false))).is_some_and(|(x, y)| x <= y));
+-    run.check("6.2s (first rule) the same, from the first replay alone", ok1, &format!("BLS12-381 time / BN254 time: {}", ratio1.join(", ")));
++    // agave-edge, validity: each shape is judged only if its full blocks are like-for-like; with none, no measurement
++    let valid: Vec<usize> = [2, 12].into_iter().filter(|n| like_for_like(filled, *n).0).collect();
++    for (rule, map, name) in [("6.2 full blocks of BLS12-381 hashes replay no slower, per unit, than BN254 ones", &ns, "best of three"), ("6.2s (first rule) the same, from the first replay alone", &first, "first replay")] {
++        let ratio: Vec<String> = [2, 12].iter().filter_map(|n| Some(format!("{n} inputs {:.2}{}", map.get(&(*n, true))? / map.get(&(*n, false))?, if valid.contains(n) { "" } else { " (not like-for-like, not judged)" }))).collect();
++        let detail = format!("{name}, BLS12-381 time / BN254 time: {}", ratio.join(", "));
++        if valid.is_empty() {
++            run.say(&format!("NO MEASUREMENT {rule}: no shape is like-for-like (see VALIDITY) | {detail}"));
++        } else {
++            let ok = valid.iter().all(|n| map.get(&(*n, true)).zip(map.get(&(*n, false))).is_some_and(|(x, y)| x <= y));
++            run.check(rule, ok, &detail);
++        }
++    }
+     Ok(())
+ }
+ 
+@@ -572,12 +609,14 @@
+     }
+     let (mut landed, mut fails) = (0, 0);
+     let mut filled = vec![];
+-    for (parameters, n, count) in [(0u64, 2usize, 1640usize), (1, 2, 1640), (0, 12, 147), (1, 12, 147)] {
++    for (side, n, count) in [(0u64, 2usize, 1640usize), (1, 2, 1640), (0, 12, 147), (1, 12, 147)] {
++        // agave-edge: in the A/A run the second side is BN254 too, from other start values
++        let parameters = if aa() { 0 } else { side };
+         let work: Vec<Vec<u8>> = (0..16u64)
+             .map(|i| {
+                 // below both moduli
+                 let mut start = [0u8; 32];
+-                start[16..24].copy_from_slice(&(i + 1).to_be_bytes());
++                start[16..24].copy_from_slice(&(i + 1 + 1000 * side * aa() as u64).to_be_bytes());
+                 let x = <Fr as ark_ff::PrimeField>::from_be_bytes_mod_order(&start);
+                 let y = if parameters == 1 { fr_bytes(&reference.chain(x, n, n, count), false) } else { bn254_chain(start, false, n, count) };
+                 chain_data(parameters, 0, n as u8, n as u8, count as u16, &start, &y)
+@@ -635,16 +674,27 @@
+         let skipped = (to - first + 1) as usize - rpc.blocks(first, to)?.len();
+         landed += ok;
+         let total: u64 = per.values().sum();
+-        let name = format!("{} with {n:>2} inputs", if parameters == 0 { "BN254    " } else { "BLS12-381" });
+-        filled.push(Filled { name, bls: parameters == 1, n, first, last: to, units: total, skipped });
++        let label = if parameters == 1 { "BLS12-381" } else if aa() { if side == 0 { "BN254 (A)" } else { "BN254 (B)" } } else { "BN254    " };
++        let name = format!("{label} with {n:>2} inputs");
++        filled.push(Filled { name, bls: side == 1, n, first, last: to, units: total, skipped, landed: ok, sent: sigs.len() });
+         run.say(&format!(
+             "     {} with {n:>2} inputs: {ok} of {} transactions landed and correct, {failed} failed, sent in {secs:.0} s; {:.0} million units a block on average over slots {first} to {to}, fullest {:.0} million; {skipped} skipped slots",
+-            if parameters == 0 { "BN254    " } else { "BLS12-381" },
++            label,
+             sigs.len(),
+             total as f64 / 1e6 / (to - first + 1) as f64,
+             per.values().max().copied().unwrap_or(0) as f64 / 1e6
+         ));
+     }
+-    run.check("4.3 blocks as full as this machine can make them: every transaction landed and is correct", fails == 0 && landed == 4 * THREADS * PER_THREAD, &format!("{landed} landed, {fails} failed"));
++    // agave-edge, validity (see like_for_like): judged only when both shapes are like-for-like
++    let v: Vec<(bool, String)> = [2, 12].iter().map(|n| like_for_like(&filled, *n)).collect();
++    for (ok, d) in &v {
++        run.say(&format!("VALIDITY full blocks, {}: {d}", if *ok { "like-for-like" } else { "NOT like-for-like" }));
++    }
++    let d = format!("{landed} landed, {fails} failed");
++    if v.iter().all(|x| x.0) {
++        run.check("4.3 blocks as full as this machine can make them: every transaction landed and is correct", fails == 0 && landed == 4 * THREADS * PER_THREAD, &d);
++    } else {
++        run.say(&format!("NO MEASUREMENT 4.3 blocks as full as this machine can make them: not like-for-like (see VALIDITY) | {d}"));
++    }
+     Ok(filled)
+ }

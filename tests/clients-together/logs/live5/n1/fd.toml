@@ -1,0 +1,93 @@
+# Firedancer node of the two-client test. Telemetry goes only to a local collector, or nowhere.
+name = "ct1"
+user = "user"
+telemetry = true
+
+[paths]
+    base = "~/clients-together/run/live5/n1/fd"
+    identity_key = "~/clients-together/run/live5/n1/id.json"
+    vote_account = "~/clients-together/run/live5/n1/vote.json"
+    genesis = "~/clients-together/run/live5/n1/fd/genesis.bin"
+
+[log]
+    path = "~/clients-together/run/live5/n1/fd.log"
+    colorize = "false"
+    level_logfile = "INFO"
+    level_stderr = "NOTICE"
+
+[gossip]
+    entrypoints = []
+    port = 8001
+    host = "10.77.0.12"
+
+[snapshots]
+    incremental_snapshots = false
+    genesis_download = false
+
+[consensus]
+    expected_shred_version = 17772
+    expected_genesis_hash = "8fjMYfPEyrEnUZq5yYRGkfxsBR476jxR82nTNDhBrHt7"
+
+[accounts]
+    max_accounts = 4_000_000
+    cache_size_gib = 4
+
+[runtime]
+    max_live_slots = 512
+    program_cache_size_mib = 512
+    transaction_cache_size_mib = 128
+    stake_delegation_cache_cnt = 4096
+
+[layout]
+    mode = "efficient"
+    enable_block_production = true
+    affinity = "f64"
+    net_tile_count = 1
+    quic_tile_count = 1
+    resolv_tile_count = 1
+    verify_tile_count = 1
+    gossvf_tile_count = 1
+    execle_tile_count = 1
+    execrp_tile_count = 2
+    snapdc_tile_count = 1
+    snapin_tile_count = 1
+    shred_tile_count = 1
+    sign_tile_count = 2
+
+[hugetlbfs]
+    mount_path = "/mnt/.fdct"
+    max_page_size = "huge"
+
+[net]
+    provider = "socket"
+    interface = "ct1"
+    bind_address = "10.77.0.12"
+
+[tiles]
+    [tiles.metric]
+        prometheus_listen_address = "10.77.0.12"
+    [tiles.event]
+        url = "http://127.0.0.1:7881"
+    [tiles.gui]
+        enabled = false
+    [tiles.rpc]
+        enabled = true
+        rpc_listen_address = "10.77.0.12"
+        rpc_listen_port = 8899
+        delay_startup = false
+
+[failover]
+    listen_address = "10.77.0.12"
+
+[development]
+    bootstrap = true
+    [development.gossip]
+        allow_private_address = true
+    [development.genesis]
+        validate_genesis_hash = false
+    [development.event]
+        report_transactions = true
+        report_runtime_diffs = true
+        max_upload_rate_mbps = 1000
+    [development.hugetlbfs]
+        min_size = false

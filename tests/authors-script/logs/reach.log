@@ -1,0 +1,52 @@
+Field: BLS12-381 scalar, log2 p = 254.857; alpha = 5; target M = 128 bits. R = RF + RP.
+
+Univariate CICO-1 attack, 2-round skip (t >= 3): reaches R = 49 (2026/150 costing), R = 49 (ToSC 2025 Eq. 11 costing).
+At t = 2 only the first round is free (1-round skip): reaches R = 48 (2026/150 costing).
+Other cost models of the same attack: the EF survey's d^(R-2)(R-2)log_d(R-2) reaches R = 54; 2025/1916's memory-bound model
+  (5^(R-2)/7^15)^(4/3) 2^59 SHA-256 evaluations reaches R = 42 (its value at R-2 = 63: 197.9 bits; the paper prints about 2^198).
+Check of the costing against 2026/150's own Poseidon-256 numbers: (6,8) -> 43.1 bits (paper: 43.1), (6,9) -> 45.6 (paper: 45.6).
+
+=== proposal (8; 56 for t<=5, 57 for t>=6)
+ t | RP |  R | P19 interp reach, left | P19 GB1, GB2 reach | (t-1)RF+RP: the set, GB3 needs, ABM23 needs | script 2023/537 term | univariate CICO-1 (skip 2, or 1 at t=2): bits at R, over 128, rounds left | GKR25 FW-GB bits (l=t-2), with l=2(t-2) as 2026/1792 states | 2026/1905 CICO-2 bits | hypothetical, in no paper for 4 initial full rounds: skip + (t-2) partial, reach, left
+ 2 | 56 | 64 | 57,  7 |  55.1, 19.4 |  64,  27.6,  17.7 |  254 bits | 165.0, +37.0, 16 |   436,   436 |   241 | 48, 16
+ 3 | 56 | 64 | 57,  7 |  55.1, 15.8 |  72,  28.6,  18.7 |  277 bits | 162.6, +34.6, 15 |   572,   562 |   241 | 50, 14
+ 4 | 56 | 64 | 57,  7 |  55.1, 14.0 |  80,  29.6,  19.7 |  289 bits | 162.6, +34.6, 15 |   703,   680 |   241 | 51, 13
+ 5 | 56 | 64 | 57,  7 |  55.1, 13.2 |  88,  30.6,  20.7 |  300 bits | 162.6, +34.6, 15 |   829,   787 |   241 | 52, 12
+ 6 | 57 | 65 | 58,  7 |  55.1, 12.9 |  97,  31.6,  21.7 |  326 bits | 165.0, +37.0, 16 |   966,   901 |   245 | 53, 12
+ 7 | 57 | 65 | 58,  7 |  55.1, 12.9 | 105,  32.6,  22.7 |  337 bits | 165.0, +37.0, 16 |  1085,   992 |   245 | 54, 11
+ 8 | 57 | 65 | 58,  7 |  55.1, 13.1 | 113,  33.6,  23.7 |  346 bits | 165.0, +37.0, 16 |  1199,  1074 |   245 | 55, 10
+ 9 | 57 | 65 | 58,  7 |  55.1, 13.5 | 121,  34.6,  24.7 |  369 bits | 165.0, +37.0, 16 |  1308,  1146 |   245 | 56,  9
+10 | 57 | 65 | 58,  7 |  55.1, 14.0 | 129,  35.6,  25.7 |  378 bits | 165.0, +37.0, 16 |  1413,  1208 |   245 | 57,  8
+11 | 57 | 65 | 58,  7 |  55.1, 14.6 | 137,  36.6,  26.7 |  387 bits | 165.0, +37.0, 16 |  1512,  1262 |   245 | 58,  7
+12 | 57 | 65 | 58,  7 |  55.1, 15.2 | 145,  37.6,  27.7 |  409 bits | 165.0, +37.0, 16 |  1607,  1305 |   245 | 59,  6
+13 | 57 | 65 | 58,  7 |  55.1, 15.9 | 153,  38.6,  28.7 |  417 bits | 165.0, +37.0, 16 |  1697,  1340 |   245 | 60,  5
+
+=== Bn254X5 deployed numbers (same rule, rounded up to a multiple of t)
+ t | RP |  R | P19 interp reach, left | P19 GB1, GB2 reach | (t-1)RF+RP: the set, GB3 needs, ABM23 needs | script 2023/537 term | univariate CICO-1 (skip 2, or 1 at t=2): bits at R, over 128, rounds left | GKR25 FW-GB bits (l=t-2), with l=2(t-2) as 2026/1792 states | 2026/1905 CICO-2 bits | hypothetical, in no paper for 4 initial full rounds: skip + (t-2) partial, reach, left
+ 2 | 56 | 64 | 57,  7 |  55.1, 19.4 |  64,  27.6,  17.7 |  254 bits | 165.0, +37.0, 16 |   436,   436 |   241 | 48, 16
+ 3 | 57 | 65 | 57,  8 |  55.1, 15.8 |  73,  28.6,  18.7 |  281 bits | 165.0, +37.0, 16 |   581,   572 |   245 | 50, 15
+ 4 | 56 | 64 | 57,  7 |  55.1, 14.0 |  80,  29.6,  19.7 |  289 bits | 162.6, +34.6, 15 |   703,   680 |   241 | 51, 13
+ 5 | 60 | 68 | 57, 11 |  55.1, 13.2 |  92,  30.6,  20.7 |  316 bits | 172.0, +44.0, 19 |   885,   843 |   255 | 52, 16
+ 6 | 60 | 68 | 58, 10 |  55.1, 12.9 | 100,  31.6,  21.7 |  339 bits | 172.0, +44.0, 19 |  1015,   950 |   255 | 53, 15
+ 7 | 63 | 71 | 58, 13 |  55.1, 12.9 | 111,  32.6,  22.7 |  361 bits | 179.1, +51.1, 22 |  1197,  1104 |   266 | 54, 17
+ 8 | 64 | 72 | 58, 14 |  55.1, 13.1 | 120,  33.6,  23.7 |  375 bits | 181.5, +53.5, 23 |  1345,  1220 |   269 | 55, 17
+ 9 | 63 | 71 | 58, 13 |  55.1, 13.5 | 127,  34.6,  24.7 |  393 bits | 179.1, +51.1, 22 |  1448,  1285 |   266 | 56, 15
+10 | 60 | 68 | 58, 10 |  55.1, 14.0 | 132,  35.6,  25.7 |  390 bits | 172.0, +44.0, 19 |  1489,  1285 |   255 | 57, 11
+11 | 66 | 74 | 58, 16 |  55.1, 14.6 | 146,  36.6,  26.7 |  425 bits | 186.2, +58.2, 25 |  1763,  1512 |   276 | 58, 16
+12 | 60 | 68 | 58, 10 |  55.1, 15.2 | 148,  37.6,  27.7 |  421 bits | 172.0, +44.0, 19 |  1698,  1396 |   255 | 59,  9
+13 | 65 | 73 | 58, 15 |  55.1, 15.9 | 161,  38.6,  28.7 |  451 bits | 183.8, +55.8, 24 |  1958,  1600 |   273 | 60, 13
+
+2026/150 formula at (6,12): 52.9 bits; at (6,16): 62.7 bits (2026/150 Table 2 prints 62.7 in a row labelled RP = 12)
+(6, 8): 2026/150 costing 43.1 | EF attack estimate 31, gap 12.1 | EF label 24, gap 19.1 | survey formula 32.1
+(6, 9): 2026/150 costing 45.6 | EF attack estimate 36, gap 9.6 | EF label 28, gap 17.6 | survey formula 34.6
+(6,11): 2026/150 costing 50.5 | EF attack estimate 38, gap 12.5 | EF label 32, gap 18.5 | survey formula 39.5
+(6,16): 2026/150 costing 62.7 | EF attack estimate 50, gap 12.7 | EF label 40, gap 22.7 | survey formula 51.7
+(a) EF attack estimates, largest gap 12.7 bits: reach R = 54; R = 64 keeps 10 rounds (21.9 bits), R = 65 keeps 11 (24.3 bits)
+(b) EF labels read as costs, largest gap 22.7 bits: reach R = 58; R = 64 keeps 6 rounds (11.9 bits), R = 65 keeps 7 (14.3 bits)
+The same details page gives 149 bits (interpolation) for its 128-bit Poseidon-256 row; it does not state that row's RF and RP.
+  For comparison, 2026/150 costing: R = 58 (RF 6, RP 52, the script without margin) 148.5; R = 62 (RF 6, RP 56) 157.9; R = 65 (8, 57) 165.0.
+
+t = 3 with RP = 57 (the published instance and the Solana Foundation example): R = 65, univariate bits 165.0, rounds left 16
+
+Controls (must hold): reduced instance (RF,RP)=(6,8): univariate 43.1 bits < 128: yes; (8,40) at t=3: 124.8 bits < 128: yes; P19 interpolation flags R=57 at t=3 (needs R > reach 57): yes
+Control: 2025/1916's model at 5^63 gives 197.9 bits; the paper prints about 2^198: yes

@@ -1,0 +1,40 @@
+queried at 2026-12-08T21:06:11Z from https://api.mainnet-beta.solana.com
+vote accounts: 636 current, 38 delinquent; nodes in gossip: 3666
+
+version | percent of all vote-account stake | percent of current (not delinquent) stake | vote accounts
+4.5.0-rc.1 | 76.76 | 76.8 | 455
+26.11.2 | 15.54 | 15.55 | 71
+4.4.2 | 4.23 | 4.23 | 54
+26.11.1 | 1.52 | 1.52 | 29
+0.1.1 | 0.6 | 0.6 | 5
+26.11.3 | 0.54 | 0.54 | 3
+4.4.1 | 0.31 | 0.31 | 13
+0.0.0 | 0.25 | 0.25 | 1
+5.0.0-alpha.1 | 0.15 | 0.15 | 6
+not in gossip | 0.04 | 0 | 32
+4.4.0 | 0.03 | 0.03 | 1
+5.0.0-alpha.2 | 0.01 | 0.01 | 1
+26.10.8 | 0 | 0 | 1
+0.1.0 | 0 | 0 | 1
+0.19.0 | 0 | 0 | 1
+
+version and client (clientId of getClusterNodes) | percent of all vote-account stake
+4.5.0-rc.1 AgaveBam | 35.17
+4.5.0-rc.1 HarmonicAgave | 21.62
+4.5.0-rc.1 JitoLabs | 18.06
+26.11.2 HarmonicFiredancer | 10.54
+26.11.2 Firedancer | 2.63
+26.11.2 FireBAM | 2.37
+4.4.2 AgaveBam | 2.24
+4.5.0-rc.1 Agave | 1.11
+4.4.2 JitoLabs | 1.08
+4.4.2 HarmonicAgave | 0.87
+26.11.1 Firedancer | 0.78
+4.5.0-rc.1 Rakurai | 0.63
+0.1.1 Firedancer | 0.6
+26.11.3 Firedancer | 0.54
+26.11.1 FireBAM | 0.43
+26.11.1 HarmonicFiredancer | 0.31
+4.4.1 AgaveBam | 0.27
+0.0.0 Unknown(16) | 0.25
+5.0.0-alpha.1 Agave | 0.15

@@ -1,0 +1,45 @@
+# one change at a time in a copy of the patched crate, then the crate's own tests (cargo +1.98.1 test --lib)
+control, nothing changed: diff lines 0, passes, 7 passed; 0 failed
+first round constant of width 2 (line 18), last digit: diff lines 2, caught, 6 passed; 1 failed
+last round constant of width 13 (line 903), last digit: diff lines 2, caught, 6 passed; 1 failed
+matrix of width 3: first two values of row 1 swapped: diff lines 2, caught, 6 passed; 1 failed
+partial rounds of width 6: 57 to 56: diff lines 2, caught, 6 passed; 1 failed
+full rounds of width 13: 8 to 6: diff lines 2, caught, 6 passed; 1 failed
+full and partial rounds exchanged in width 3: diff lines 2, caught, 6 passed; 1 failed
+exponent of width 2: 5 to 3: diff lines 2, caught, 6 passed; 1 failed
+first round of width 13 missing: diff lines 1, caught, 6 passed; 1 failed
+last matrix row of width 13 missing: diff lines 1, caught, 6 passed; 1 failed
+arms of 5 and 6 inputs exchanged: diff lines 4, caught, 6 passed; 1 failed
+arm of 1 input never matches: diff lines 2, caught, 6 passed; 1 failed
+modulus of BN254: diff lines 2, caught, 6 passed; 1 failed
+last expected byte of the test: diff lines 2, caught, 6 passed; 1 failed
+first expected byte of the test: diff lines 2, caught, 6 passed; 1 failed
+byte orders exchanged in hashv: diff lines 2, caught, 3 passed; 4 failed
+the two arms of hashv exchanged: diff lines 4, caught, 1 passed; 6 failed
+hashv passes one input too few to the BLS12-381 arm: diff lines 2, caught, 6 passed; 1 failed
+Bn254X5 = 1, Bls12381X5 = 0: diff lines 4, caught, 6 passed; 1 failed
+enum value 1 to 255: diff lines 2, caught, 6 passed; 1 failed
+cfg of the module inverted: diff lines 2, caught, error[E0433]: cannot find module or crate `bls12381_x5` in this scope
+From<Parameters> for u64: 1 to 2 (checks/check only): diff lines 2, passes, 7 passed; 0 failed
+
+20 of 20 caught. The last line passes, as expected: nothing in the crate's tests reads the u64 conversion that on-chain callers use
+(checks/check does, below). `diff lines` counts removed and added lines of the change.
+
+# one change at a time in the gate or in the feature set (Agave 5426d0ee + patch 1), then checks-agave-master
+control, nothing changed: diff lines 0, passes
+gate without the ! (active feature blocks): diff lines 2, caught: syscall_boundary_probes, syscall_boundary.rs:272
+gate on != 1: diff lines 2, caught: syscall_boundary_probes, syscall_boundary.rs:268
+gate ignores the feature (always blocks 1): diff lines 2, caught: syscall_boundary_probes, syscall_boundary.rs:272
+gate returns InvalidEndianness: diff lines 2, caught: syscall_boundary_probes, syscall_boundary.rs:289
+gate moved behind the endianness conversion: diff lines 5, caught: syscall_boundary_probes, syscall_boundary.rs:289
+SVMFeatureSet::all_enabled gives false: diff lines 2, caught: syscall_boundary_probes, syscall_boundary.rs:253
+runtime_features always true: diff lines 2, caught: feature_id_reaches_the_runtime_flag, feature_set.rs:10
+snapshot reads poseidon_enforce_padding: diff lines 2, caught: feature_id_reaches_the_runtime_flag, feature_set.rs:13
+from_runtime_features line missing: caught by cargo check with dev-context-only-utils: error: pattern requires `..` due to inaccessible fields
+
+9 of 9 caught.
+
+# two changes at once in a copy of this folder, then the whole of checks/check
+one digit of one expected output of test-vectors.json: [1] 95 of 96
+From<Parameters> for u64 gives 2 for Bls12381X5: [4] FAIL
+RESULT: FAILED, exit 1

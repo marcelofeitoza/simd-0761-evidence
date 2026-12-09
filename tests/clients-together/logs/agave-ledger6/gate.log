@@ -1,0 +1,3 @@
+PASS the gate at the boundary: correct calls with parameters = 1 fail in the slot before activation and succeed in its slot | activation slot 512; correct calls with parameters = 1 near it: 507: 4 failed 0 ok (4 of the 4 compute a hash), 508: 6 failed 0 ok (6 of the 6 compute a hash), 509: 8 failed 0 ok (8 of the 8 compute a hash), 510: 8 failed 0 ok (8 of the 8 compute a hash), 511: 7 failed 0 ok (7 of the 7 compute a hash), 512: 0 failed 7 ok (7 of the 7 compute a hash), 513: 0 failed 7 ok (7 of the 7 compute a hash), 514: 0 failed 8 ok (8 of the 8 compute a hash), 515: 0 failed 8 ok (8 of the 8 compute a hash), 516: 0 failed 6 ok (6 of the 6 compute a hash), 517: 0 failed 3 ok (3 of the 3 compute a hash)
+
+RESULT: 1 PASS, 0 FAIL, 0 s

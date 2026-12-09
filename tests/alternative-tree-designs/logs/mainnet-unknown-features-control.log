@@ -1,0 +1,11 @@
+# CONTROL: b1sgUiJ3qu7hYm3tNDyyqZNQd6gLGJmJppnLNa93PCQ removed from the 4.4.2 list on purpose
+# 2026-12-08 19:52:05 UTC rpc https://api.mainnet-beta.solana.com
+# feature ids declared: 4.4.2 (ext/spike-vendor, with the proposal's placeholder gate) 292, agave v4.5.0-rc.1 303, agave master 309
+# union: 344 ids
+# active on mainnet among the union: 259
+# active on mainnet and declared by v442: 258
+# active on mainnet and declared by v4.5.0-rc.1: 259
+# active on mainnet and declared by master: 259
+UNKNOWN-TO-4.4.2 b1sgUiJ3qu7hYm3tNDyyqZNQd6gLGJmJppnLNa93PCQ enable_bls12_381_syscall
+RESULT mainnet-active features unknown to Agave 4.4.2: 1 | active on mainnet but not declared by v4.5.0-rc.1: 0 | FAIL: the Bank lacks these mainnet features
+# wrote logs/mainnet-active-features-v4.5.0-rc.1.txt (259 ids)

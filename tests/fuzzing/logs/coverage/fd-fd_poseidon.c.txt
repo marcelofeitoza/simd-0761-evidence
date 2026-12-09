@@ -1,0 +1,311 @@
+Excerpt of the llvm-cov listing of Firedancer src/ballet/bn254/fd_poseidon.c, commit 63597192 with patches/firedancer-poseidon-bls12381.diff applied: source lines 158 to 253 (fd_poseidon_init, fd_poseidon_append, fd_poseidon_fini), each function followed by its two instantiations. The other functions of the file have no missed line (fd-functions.txt).
+  158|       |/* Poseidon interface */
+  159|       |
+  160|       |fd_poseidon_t *
+  161|       |fd_poseidon_init( fd_poseidon_t * pos,
+  162|  75.8k|                  int const       big_endian ) {
+  163|  75.8k|  if( FD_UNLIKELY( pos==NULL ) ) {
+  164|      0|    return NULL;
+  165|      0|  }
+  166|  75.8k|  pos->big_endian = big_endian;
+  167|  75.8k|  pos->cnt = 0UL;
+  168|  75.8k|  fd_memset( pos->state, 0, sizeof(pos->state) );
+  169|  75.8k|  return pos;
+  170|  75.8k|}
+  ------------------
+  | fd_poseidon_init:
+  |  162|  75.8k|                  int const       big_endian ) {
+  |  163|  75.8k|  if( FD_UNLIKELY( pos==NULL ) ) {
+  |  164|      0|    return NULL;
+  |  165|      0|  }
+  |  166|  75.8k|  pos->big_endian = big_endian;
+  |  167|  75.8k|  pos->cnt = 0UL;
+  |  168|  75.8k|  fd_memset( pos->state, 0, sizeof(pos->state) );
+  |  169|  75.8k|  return pos;
+  |  170|  75.8k|}
+  ------------------
+  | Unexecuted instantiation: fd_poseidon_bls12_381_init
+  ------------------
+  171|       |
+  172|       |fd_poseidon_t *
+  173|       |fd_poseidon_append( fd_poseidon_t * pos,
+  174|       |                    uchar const *   data,
+  175|   319k|                    ulong           sz ) {
+  176|   319k|  if( FD_UNLIKELY( pos==NULL ) ) {
+  177|      0|    return NULL;
+  178|      0|  }
+  179|   319k|  if( FD_UNLIKELY( pos->cnt >= FD_POSEIDON_MAX_WIDTH ) ) {
+  180|      0|    return NULL;
+  181|      0|  }
+  182|   319k|  if( FD_UNLIKELY( sz!=32UL ) ) {
+  183|  2.62k|    return NULL;
+  184|  2.62k|  }
+  185|       |
+  186|       |  /* Handle endianness */
+  187|   316k|  fd_bn254_scalar_t cur[1] = { 0 };
+  188|   316k|  fd_memcpy( cur->buf, data, 32UL );
+  189|   316k|  if( pos->big_endian ) {
+  190|   142k|    fd_uint256_bswap( cur, cur );
+  191|   142k|  }
+  192|       |
+  193|   316k|  if( FD_UNLIKELY( !fd_bn254_scalar_validate( cur ) ) ) {
+  194|  13.5k|    return NULL;
+  195|  13.5k|  }
+  196|   302k|  pos->cnt++;
+  197|   302k|  fd_bn254_scalar_to_mont( &pos->state[ pos->cnt ], cur );
+                ^149k
+  198|       |
+  199|   302k|  return pos;
+  200|   316k|}
+  ------------------
+  | fd_poseidon_append:
+  |  175|   161k|                    ulong           sz ) {
+  |  176|   161k|  if( FD_UNLIKELY( pos==NULL ) ) {
+  |  177|      0|    return NULL;
+  |  178|      0|  }
+  |  179|   161k|  if( FD_UNLIKELY( pos->cnt >= FD_POSEIDON_MAX_WIDTH ) ) {
+  |  180|      0|    return NULL;
+  |  181|      0|  }
+  |  182|   161k|  if( FD_UNLIKELY( sz!=32UL ) ) {
+  |  183|  1.25k|    return NULL;
+  |  184|  1.25k|  }
+  |  185|       |
+  |  186|       |  /* Handle endianness */
+  |  187|   160k|  fd_bn254_scalar_t cur[1] = { 0 };
+  |  188|   160k|  fd_memcpy( cur->buf, data, 32UL );
+  |  189|   160k|  if( pos->big_endian ) {
+  |  190|  62.8k|    fd_uint256_bswap( cur, cur );
+  |  191|  62.8k|  }
+  |  192|       |
+  |  193|   160k|  if( FD_UNLIKELY( !fd_bn254_scalar_validate( cur ) ) ) {
+  |  194|  7.41k|    return NULL;
+  |  195|  7.41k|  }
+  |  196|   153k|  pos->cnt++;
+  |  197|   153k|  fd_bn254_scalar_to_mont( &pos->state[ pos->cnt ], cur );
+  |  198|       |
+  |  199|   153k|  return pos;
+  |  200|   160k|}
+  ------------------
+  | fd_poseidon_bls12_381_append:
+  |  175|   157k|                    ulong           sz ) {
+  |  176|   157k|  if( FD_UNLIKELY( pos==NULL ) ) {
+  |  177|      0|    return NULL;
+  |  178|      0|  }
+  |  179|   157k|  if( FD_UNLIKELY( pos->cnt >= FD_POSEIDON_MAX_WIDTH ) ) {
+  |  180|      0|    return NULL;
+  |  181|      0|  }
+  |  182|   157k|  if( FD_UNLIKELY( sz!=32UL ) ) {
+  |  183|  1.37k|    return NULL;
+  |  184|  1.37k|  }
+  |  185|       |
+  |  186|       |  /* Handle endianness */
+  |  187|   155k|  fd_bn254_scalar_t cur[1] = { 0 };
+  |  188|   155k|  fd_memcpy( cur->buf, data, 32UL );
+  |  189|   155k|  if( pos->big_endian ) {
+  |  190|  79.4k|    fd_uint256_bswap( cur, cur );
+  |  191|  79.4k|  }
+  |  192|       |
+  |  193|   155k|  if( FD_UNLIKELY( !fd_bn254_scalar_validate( cur ) ) ) {
+  |  194|  6.16k|    return NULL;
+  |  195|  6.16k|  }
+  |  196|   149k|  pos->cnt++;
+  |  197|   149k|  fd_bn254_scalar_to_mont( &pos->state[ pos->cnt ], cur );
+  |  198|       |
+  |  199|   149k|  return pos;
+  |  200|   155k|}
+  ------------------
+  201|       |
+  202|       |uchar *
+  203|       |fd_poseidon_fini( fd_poseidon_t * pos,
+  204|  59.6k|                  uchar           hash[ FD_POSEIDON_HASH_SZ ] ) {
+  205|  59.6k|  if( FD_UNLIKELY( pos==NULL ) ) {
+  206|      0|    return NULL;
+  207|      0|  }
+  208|  59.6k|  if( FD_UNLIKELY( !pos->cnt ) ) {
+  209|      0|    return NULL;
+  210|      0|  }
+  211|  59.6k|  const ulong width = pos->cnt+1;
+  212|  59.6k|  fd_poseidon_par_t params[1] = { 0 };
+  213|  59.6k|  fd_poseidon_get_params( params, width );
+  214|  59.6k|  if( FD_UNLIKELY(
+  215|  59.6k|                   !params->mds            ||
+  216|  59.6k|                   !params->ark_start      ||
+  217|  59.6k|                   !params->ark_partial    ||
+  218|  59.6k|                   !params->ark_end        ||
+  219|  59.6k|                   !params->pre_sparse_mds ||
+  220|  59.6k|                   !params->sparse_mds_row ||
+  221|  59.6k|                   !params->sparse_mds_col ) ) {
+  222|      0|    return NULL;
+  223|      0|  }
+  224|       |
+  225|       |#ifndef FD_POSEIDON_PERMUTE_CASE
+  226|  29.7k|#define FD_POSEIDON_PERMUTE_CASE(w,p) case (w): fd_poseidon_permute( pos->state, (w), params, (p) ); break
+  227|       |#endif
+  228|  59.6k|  switch( width ) {
+  229|  12.4k|  FD_POSEIDON_PERMUTE_CASE( 2UL,  56UL );
+                                        ^0
+  230|  10.8k|  FD_POSEIDON_PERMUTE_CASE( 3UL,  57UL );
+                                        ^0
+  231|  10.0k|  FD_POSEIDON_PERMUTE_CASE( 4UL,  56UL );
+                                        ^0
+  232|  3.60k|  FD_POSEIDON_PERMUTE_CASE( 5UL,  60UL );
+                                        ^0
+  233|  3.31k|  FD_POSEIDON_PERMUTE_CASE( 6UL,  60UL );
+                                        ^0
+  234|  3.25k|  FD_POSEIDON_PERMUTE_CASE( 7UL,  63UL );
+                                        ^0
+  235|  2.44k|  FD_POSEIDON_PERMUTE_CASE( 8UL,  64UL );
+                                        ^0
+  236|  2.86k|  FD_POSEIDON_PERMUTE_CASE( 9UL,  63UL );
+                                        ^0
+  237|  2.30k|  FD_POSEIDON_PERMUTE_CASE( 10UL, 60UL );
+                                        ^0
+  238|  2.08k|  FD_POSEIDON_PERMUTE_CASE( 11UL, 66UL );
+                                        ^0
+  239|  2.38k|  FD_POSEIDON_PERMUTE_CASE( 12UL, 60UL );
+                                        ^0
+  240|  3.98k|  FD_POSEIDON_PERMUTE_CASE( 13UL, 65UL );
+                                        ^0
+  241|      0|  default: return NULL;
+  242|  59.6k|  }
+  243|  59.6k|#undef FD_POSEIDON_PERMUTE_CASE
+  244|       |
+  245|       |  /* Convert through a local scalar: hash only needs to be byte aligned. */
+  246|  59.6k|  fd_bn254_scalar_t scalar_hash[1];
+  247|  59.6k|  fd_bn254_scalar_from_mont( scalar_hash, &pos->state[0] );
+                ^29.8k
+  248|  59.6k|  if( pos->big_endian ) {
+  249|  27.1k|    fd_uint256_bswap( scalar_hash, scalar_hash );
+  250|  27.1k|  }
+  251|  59.6k|  fd_memcpy( hash, scalar_hash, 32 );
+  252|  59.6k|  return hash;
+  253|  59.6k|}
+  ------------------
+  | fd_poseidon_fini:
+  |  204|  29.7k|                  uchar           hash[ FD_POSEIDON_HASH_SZ ] ) {
+  |  205|  29.7k|  if( FD_UNLIKELY( pos==NULL ) ) {
+  |  206|      0|    return NULL;
+  |  207|      0|  }
+  |  208|  29.7k|  if( FD_UNLIKELY( !pos->cnt ) ) {
+  |  209|      0|    return NULL;
+  |  210|      0|  }
+  |  211|  29.7k|  const ulong width = pos->cnt+1;
+  |  212|  29.7k|  fd_poseidon_par_t params[1] = { 0 };
+  |  213|  29.7k|  fd_poseidon_get_params( params, width );
+  |  214|  29.7k|  if( FD_UNLIKELY(
+  |  215|  29.7k|                   !params->mds            ||
+  |  216|  29.7k|                   !params->ark_start      ||
+  |  217|  29.7k|                   !params->ark_partial    ||
+  |  218|  29.7k|                   !params->ark_end        ||
+  |  219|  29.7k|                   !params->pre_sparse_mds ||
+  |  220|  29.7k|                   !params->sparse_mds_row ||
+  |  221|  29.7k|                   !params->sparse_mds_col ) ) {
+  |  222|      0|    return NULL;
+  |  223|      0|  }
+  |  224|       |
+  |  225|  29.7k|#ifndef FD_POSEIDON_PERMUTE_CASE
+  |  226|  29.7k|#define FD_POSEIDON_PERMUTE_CASE(w,p) case (w): fd_poseidon_permute( pos->state, (w), params, (p) ); break
+  |  227|  29.7k|#endif
+  |  228|  29.7k|  switch( width ) {
+  |  229|  5.82k|  FD_POSEIDON_PERMUTE_CASE( 2UL,  56UL );
+  |                                        ^0
+  |  230|  5.13k|  FD_POSEIDON_PERMUTE_CASE( 3UL,  57UL );
+  |                                        ^0
+  |  231|  4.97k|  FD_POSEIDON_PERMUTE_CASE( 4UL,  56UL );
+  |                                        ^0
+  |  232|  2.11k|  FD_POSEIDON_PERMUTE_CASE( 5UL,  60UL );
+  |                                        ^0
+  |  233|  1.90k|  FD_POSEIDON_PERMUTE_CASE( 6UL,  60UL );
+  |                                        ^0
+  |  234|  1.92k|  FD_POSEIDON_PERMUTE_CASE( 7UL,  63UL );
+  |                                        ^0
+  |  235|  1.21k|  FD_POSEIDON_PERMUTE_CASE( 8UL,  64UL );
+  |                                        ^0
+  |  236|  1.33k|  FD_POSEIDON_PERMUTE_CASE( 9UL,  63UL );
+  |                                        ^0
+  |  237|  1.20k|  FD_POSEIDON_PERMUTE_CASE( 10UL, 60UL );
+  |                                        ^0
+  |  238|  1.05k|  FD_POSEIDON_PERMUTE_CASE( 11UL, 66UL );
+  |                                        ^0
+  |  239|  1.31k|  FD_POSEIDON_PERMUTE_CASE( 12UL, 60UL );
+  |                                        ^0
+  |  240|  1.76k|  FD_POSEIDON_PERMUTE_CASE( 13UL, 65UL );
+  |                                        ^0
+  |  241|      0|  default: return NULL;
+  |  242|  29.7k|  }
+  |  243|  29.7k|#undef FD_POSEIDON_PERMUTE_CASE
+  |  244|       |
+  |  245|       |  /* Convert through a local scalar: hash only needs to be byte aligned. */
+  |  246|  29.7k|  fd_bn254_scalar_t scalar_hash[1];
+  |  247|  29.7k|  fd_bn254_scalar_from_mont( scalar_hash, &pos->state[0] );
+  |  248|  29.7k|  if( pos->big_endian ) {
+  |  249|  11.9k|    fd_uint256_bswap( scalar_hash, scalar_hash );
+  |  250|  11.9k|  }
+  |  251|  29.7k|  fd_memcpy( hash, scalar_hash, 32 );
+  |  252|  29.7k|  return hash;
+  |  253|  29.7k|}
+  ------------------
+  | fd_poseidon_bls12_381_fini:
+  |  204|  29.8k|                  uchar           hash[ FD_POSEIDON_HASH_SZ ] ) {
+  |  205|  29.8k|  if( FD_UNLIKELY( pos==NULL ) ) {
+  |  206|      0|    return NULL;
+  |  207|      0|  }
+  |  208|  29.8k|  if( FD_UNLIKELY( !pos->cnt ) ) {
+  |  209|      0|    return NULL;
+  |  210|      0|  }
+  |  211|  29.8k|  const ulong width = pos->cnt+1;
+  |  212|  29.8k|  fd_poseidon_par_t params[1] = { 0 };
+  |  213|  29.8k|  fd_poseidon_get_params( params, width );
+  |  214|  29.8k|  if( FD_UNLIKELY(
+  |  215|  29.8k|                   !params->mds            ||
+  |  216|  29.8k|                   !params->ark_start      ||
+  |  217|  29.8k|                   !params->ark_partial    ||
+  |  218|  29.8k|                   !params->ark_end        ||
+  |  219|  29.8k|                   !params->pre_sparse_mds ||
+  |  220|  29.8k|                   !params->sparse_mds_row ||
+  |  221|  29.8k|                   !params->sparse_mds_col ) ) {
+  |  222|      0|    return NULL;
+  |  223|      0|  }
+  |  224|       |
+  |  225|       |#ifndef FD_POSEIDON_PERMUTE_CASE
+  |  226|       |#define FD_POSEIDON_PERMUTE_CASE(w,p) case (w): fd_poseidon_permute( pos->state, (w), params, (p) ); break
+  |  227|       |#endif
+  |  228|  29.8k|  switch( width ) {
+  |  229|  6.63k|  FD_POSEIDON_PERMUTE_CASE( 2UL,  56UL );
+  |                                        ^0
+  |  230|  5.69k|  FD_POSEIDON_PERMUTE_CASE( 3UL,  57UL );
+  |                                        ^0
+  |  231|  5.10k|  FD_POSEIDON_PERMUTE_CASE( 4UL,  56UL );
+  |                                        ^0
+  |  232|  1.49k|  FD_POSEIDON_PERMUTE_CASE( 5UL,  60UL );
+  |                                        ^0
+  |  233|  1.41k|  FD_POSEIDON_PERMUTE_CASE( 6UL,  60UL );
+  |                                        ^0
+  |  234|  1.32k|  FD_POSEIDON_PERMUTE_CASE( 7UL,  63UL );
+  |                                        ^0
+  |  235|  1.23k|  FD_POSEIDON_PERMUTE_CASE( 8UL,  64UL );
+  |                                        ^0
+  |  236|  1.53k|  FD_POSEIDON_PERMUTE_CASE( 9UL,  63UL );
+  |                                        ^0
+  |  237|  1.09k|  FD_POSEIDON_PERMUTE_CASE( 10UL, 60UL );
+  |                                        ^0
+  |  238|  1.02k|  FD_POSEIDON_PERMUTE_CASE( 11UL, 66UL );
+  |                                        ^0
+  |  239|  1.07k|  FD_POSEIDON_PERMUTE_CASE( 12UL, 60UL );
+  |                                        ^0
+  |  240|  2.21k|  FD_POSEIDON_PERMUTE_CASE( 13UL, 65UL );
+  |                                        ^0
+  |  241|      0|  default: return NULL;
+  |  242|  29.8k|  }
+  |  243|  29.8k|#undef FD_POSEIDON_PERMUTE_CASE
+  |  244|       |
+  |  245|       |  /* Convert through a local scalar: hash only needs to be byte aligned. */
+  |  246|  29.8k|  fd_bn254_scalar_t scalar_hash[1];
+  |  247|  29.8k|  fd_bn254_scalar_from_mont( scalar_hash, &pos->state[0] );
+  |  248|  29.8k|  if( pos->big_endian ) {
+  |  249|  15.2k|    fd_uint256_bswap( scalar_hash, scalar_hash );
+  |  250|  15.2k|  }
+  |  251|  29.8k|  fd_memcpy( hash, scalar_hash, 32 );
+  |  252|  29.8k|  return hash;
+  |  253|  29.8k|}
+  ------------------

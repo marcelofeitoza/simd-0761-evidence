@@ -1,0 +1,102 @@
+diff --git a/feature-set/src/lib.rs b/feature-set/src/lib.rs
+index 9d96512..2a92615 100644
+--- a/feature-set/src/lib.rs
++++ b/feature-set/src/lib.rs
+@@ -86,6 +86,7 @@ pub struct FeatureSnapshot {
+     pub raise_block_limit_200ms_90m: bool,
+     pub raise_block_limit_200ms_100m: bool,
+     pub increase_tx_v1_account_lock_limit_128: bool,
++    pub enable_poseidon_bls12_381: bool,
+ }
+ 
+ impl From<&AHashMap<Pubkey, u64>> for FeatureSnapshot {
+@@ -199,6 +200,7 @@ impl From<&AHashMap<Pubkey, u64>> for FeatureSnapshot {
+             increase_tx_v1_account_lock_limit_128: is_active(
+                 &increase_tx_v1_account_lock_limit_128::ID,
+             ),
++            enable_poseidon_bls12_381: is_active(&enable_poseidon_bls12_381::ID),
+         }
+     }
+ }
+@@ -358,6 +360,7 @@ impl FeatureSet {
+             loader_v3_allow_prefunded_programdata: snapshot.loader_v3_allow_prefunded_programdata,
+             loader_v3_remove_extend_program: snapshot.loader_v3_remove_extend_program,
+             invoke_signed_v2: snapshot.invoke_signed_v2,
++            enable_poseidon_bls12_381: snapshot.enable_poseidon_bls12_381,
+         }
+     }
+ 
+@@ -428,6 +431,7 @@ impl FeatureSet {
+             loader_v3_allow_prefunded_programdata,
+             loader_v3_remove_extend_program,
+             invoke_signed_v2,
++            enable_poseidon_bls12_381,
+         }
+     }
+ }
+@@ -1712,6 +1716,10 @@ pub mod increase_tx_v1_account_lock_limit_128 {
+     solana_pubkey::declare_id!("u1288hz6VPRfZtyvENv3Y6vt9pZFVViPMkoouSB5Hkm");
+ }
+ 
++pub mod enable_poseidon_bls12_381 {
++    solana_pubkey::declare_id!("EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU");
++}
++
+ pub static FEATURE_NAMES: LazyLock<AHashMap<Pubkey, &'static str>> = LazyLock::new(|| {
+     [
+         (secp256k1_program_enabled::id(), "secp256k1 program"),
+@@ -2882,6 +2890,7 @@ pub static FEATURE_NAMES: LazyLock<AHashMap<Pubkey, &'static str>> = LazyLock::n
+             increase_tx_v1_account_lock_limit_128::id(),
+             "SIMD-0743: Increase transaction v1 account lock limit to 128",
+         ),
++        (enable_poseidon_bls12_381::id(), "SIMD-0000: Poseidon BLS12"),
+         /*************** ADD NEW FEATURES HERE ***************/
+         /***** ADD NEW FEATURE BOOL TO `FeatureSnapshot` *****/
+     ]
+diff --git a/runtime/src/bank/tests.rs b/runtime/src/bank/tests.rs
+index 7d6d202..3f70f2a 100644
+--- a/runtime/src/bank/tests.rs
++++ b/runtime/src/bank/tests.rs
+@@ -5947,7 +5947,7 @@ fn test_bank_hash_deterministic_with_stakes_cache() {
+ 
+     assert_eq!(
+         bank2.hash().to_string(),
+-        "9f3U1RDhJVFbZeTAn6UvE6KsaJBmLfnN1LSmDDcszNfq",
++        "4viWPVQmasXBDGxojDzBkzWigwCJ5515SmLbm6ecgRY",
+     );
+ }
+ 
+diff --git a/svm-feature-set/src/lib.rs b/svm-feature-set/src/lib.rs
+index 28bf645..b6396df 100644
+--- a/svm-feature-set/src/lib.rs
++++ b/svm-feature-set/src/lib.rs
+@@ -48,6 +48,7 @@ pub struct SVMFeatureSet {
+     pub loader_v3_allow_prefunded_programdata: bool,
+     pub loader_v3_remove_extend_program: bool,
+     pub invoke_signed_v2: bool,
++    pub enable_poseidon_bls12_381: bool,
+ }
+ 
+ impl SVMFeatureSet {
+@@ -100,6 +101,7 @@ impl SVMFeatureSet {
+             loader_v3_allow_prefunded_programdata: true,
+             loader_v3_remove_extend_program: true,
+             invoke_signed_v2: true,
++            enable_poseidon_bls12_381: true,
+         }
+     }
+ }
+diff --git a/syscalls/src/lib.rs b/syscalls/src/lib.rs
+index c57be51..50cac50 100644
+--- a/syscalls/src/lib.rs
++++ b/syscalls/src/lib.rs
+@@ -2444,6 +2444,9 @@ impl BuiltinFunctionDefinition<InvokeContext<'_, '_>> for SyscallPoseidon {
+         vals_len: u64,
+         result_addr: u64,
+     ) -> Result<u64, Error> {
++        if parameters == 1 && !invoke_context.get_feature_set().enable_poseidon_bls12_381 {
++            return Err(poseidon::PoseidonSyscallError::InvalidParameters.into());
++        }
+         let parameters: poseidon::Parameters = parameters.try_into()?;
+         let endianness: poseidon::Endianness = endianness.try_into()?;
+ 

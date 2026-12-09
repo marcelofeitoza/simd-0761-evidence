@@ -1,0 +1,18 @@
+[package]
+name = "xtask"
+version = "0.2.0"
+edition = "2021"
+description = "The runner: generates the constant tables, builds every variant for every sBPF version, measures each program file in mollusk-svm and prints one table. Spawns only cargo."
+# run.sh runs `cargo run -p xtask`: that is the runner. The second program, src/bin/logdiff.rs,
+# compares the results.log of two runs and is started by name.
+default-run = "xtask"
+
+[dependencies]
+harness = { path = "../harness" }
+ark-ff = "0.6"
+ark-bls12-381 = "0.6"
+sha2 = "0.10"
+libc = "0.2"
+mollusk-svm = "0.18.1"
+solana-instruction = "3"
+solana-pubkey = "3"

@@ -1,0 +1,91 @@
+# Firedancer node of the four-machine test. Adapted from clients-together/fd.toml.in: this machine is the node's own,
+# so it runs in the production scheduling mode ("performance": every tile on a core of its own), on the real network
+# interface. Telemetry is off.
+name = "rc-FP"
+user = "user"
+telemetry = false
+
+[paths]
+    base = "~/rc/nodes/FP/fd"
+    identity_key = "~/rc/keys/FP/id.json"
+    vote_account = "~/rc/keys/FP/vote.json"
+    genesis = "~/rc/nodes/FP/fd/genesis.bin"
+
+[log]
+    path = "~/rc/nodes/FP/fd.log"
+    colorize = "false"
+    level_logfile = "INFO"
+    level_stderr = "NOTICE"
+
+[gossip]
+    entrypoints = ["192.0.2.3:8001", "192.0.2.6:8001", "192.0.2.4:8001"]
+    port = 8001
+    host = "192.0.2.5"
+
+[snapshots]
+    incremental_snapshots = true
+    genesis_download = false
+    [snapshots.sources]
+        # the Agave nodes of this cluster, by their RPC port (no peer was found over gossip)
+        servers = ["http://192.0.2.3:8899", "http://192.0.2.6:8899", "http://192.0.2.4:8899"]
+
+[consensus]
+    expected_shred_version = 18658
+    expected_genesis_hash = "FW6DzmuG6n3D2xhxpT6BR5b2yRLd87dPFXMowjbpvM6M"
+
+[accounts]
+    max_accounts = 4_000_000
+    cache_size_gib = 4
+
+[runtime]
+    max_live_slots = 512
+    program_cache_size_mib = 512
+    transaction_cache_size_mib = 128
+    stake_delegation_cache_cnt = 4096
+
+[layout]
+    mode = "performance"
+    affinity = "auto"
+    net_tile_count = 1
+    quic_tile_count = 1
+    resolv_tile_count = 1
+    verify_tile_count = 2
+    gossvf_tile_count = 1
+    execle_tile_count = 2
+    execrp_tile_count = 4
+    snapdc_tile_count = 1
+    snapin_tile_count = 1
+    shred_tile_count = 1
+    sign_tile_count = 2
+
+[hugetlbfs]
+    mount_path = "/mnt/.fdrc"
+    max_page_size = "gigantic"
+
+[net]
+    provider = "socket"
+    interface = "ens4"
+    bind_address = "192.0.2.5"
+
+[tiles]
+    [tiles.event]
+        url = ""
+    [tiles.metric]
+        prometheus_listen_address = "192.0.2.5"
+    [tiles.gui]
+        enabled = false
+    [tiles.rpc]
+        enabled = true
+        rpc_listen_address = "192.0.2.5"
+        rpc_listen_port = 8899
+        delay_startup = false
+
+[failover]
+    listen_address = "192.0.2.5"
+
+[development]
+    bootstrap = true
+    [development.gossip]
+        allow_private_address = true
+    [development.genesis]
+        validate_genesis_hash = false

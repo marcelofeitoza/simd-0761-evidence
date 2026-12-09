@@ -1,0 +1,797 @@
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+--log-path ""
+No log
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 311532948
+INFO: Loaded 2 modules   (114373 inline 8-bit counters): 62143 [0x729dfd0e89c0, 0x729dfd0f7c7f), 52230 [0x729dfbfc70e0, 0x729dfbfd3ce6), 
+INFO: Loaded 2 PC tables (114373 PCs): 62143 [0x729dfd0f7c80,0x729dfd1ea870), 52230 [0x729dfbfd3ce8,0x729dfc09fd48), 
+INFO:       14 files found in ~/fuzz/lf/lf1/corpus
+INFO: seed corpus: files: 14 min: 1b max: 3b total: 27b rss: 4702Mb
+#15	INITED cov: 1575 ft: 4346 corp: 13/25b exec/s: 0 rss: 4703Mb
+	NEW_FUNC[1/3]: 0x729dfd013351
+	NEW_FUNC[2/3]: 0x729dfd013f91
+#16	NEW    cov: 1584 ft: 4384 corp: 14/28b lim: 4 exec/s: 0 rss: 4703Mb L: 3/3 MS: 1 CopyPart-
+#17	NEW    cov: 1585 ft: 4399 corp: 15/31b lim: 4 exec/s: 0 rss: 4703Mb L: 3/3 MS: 1 InsertByte-
+#18	NEW    cov: 1585 ft: 4406 corp: 16/34b lim: 4 exec/s: 0 rss: 4703Mb L: 3/3 MS: 1 ChangeBit-
+#19	NEW    cov: 1585 ft: 4412 corp: 17/35b lim: 4 exec/s: 0 rss: 4703Mb L: 1/3 MS: 1 EraseBytes-
+#20	NEW    cov: 1585 ft: 4413 corp: 18/37b lim: 4 exec/s: 0 rss: 4703Mb L: 2/3 MS: 1 CopyPart-
+#21	NEW    cov: 1585 ft: 4419 corp: 19/40b lim: 4 exec/s: 0 rss: 4703Mb L: 3/3 MS: 1 InsertByte-
+#22	NEW    cov: 1588 ft: 4430 corp: 20/43b lim: 4 exec/s: 0 rss: 4703Mb L: 3/3 MS: 1 InsertByte-
+#23	NEW    cov: 1589 ft: 4433 corp: 21/44b lim: 4 exec/s: 0 rss: 4703Mb L: 1/3 MS: 1 ChangeBit-
+#26	NEW    cov: 1589 ft: 4434 corp: 22/47b lim: 4 exec/s: 0 rss: 4703Mb L: 3/3 MS: 3 CopyPart-ShuffleBytes-CrossOver-
+#27	NEW    cov: 1589 ft: 4435 corp: 23/49b lim: 4 exec/s: 0 rss: 4703Mb L: 2/3 MS: 1 InsertByte-
+#29	NEW    cov: 1589 ft: 4436 corp: 24/52b lim: 4 exec/s: 0 rss: 4703Mb L: 3/3 MS: 2 ShuffleBytes-ChangeBit-
+#30	NEW    cov: 1589 ft: 4438 corp: 25/53b lim: 4 exec/s: 0 rss: 4703Mb L: 1/3 MS: 1 EraseBytes-
+#31	NEW    cov: 1589 ft: 4441 corp: 26/54b lim: 4 exec/s: 0 rss: 4703Mb L: 1/3 MS: 1 ChangeByte-
+#32	NEW    cov: 1589 ft: 4446 corp: 27/57b lim: 4 exec/s: 0 rss: 4703Mb L: 3/3 MS: 1 ShuffleBytes-
+#33	NEW    cov: 1589 ft: 4470 corp: 28/61b lim: 4 exec/s: 0 rss: 4703Mb L: 4/4 MS: 1 CopyPart-
+#34	NEW    cov: 1589 ft: 4471 corp: 29/63b lim: 4 exec/s: 0 rss: 4703Mb L: 2/4 MS: 1 ChangeBit-
+#35	NEW    cov: 1589 ft: 4472 corp: 30/67b lim: 4 exec/s: 0 rss: 4703Mb L: 4/4 MS: 1 CopyPart-
+#36	NEW    cov: 1590 ft: 4478 corp: 31/71b lim: 4 exec/s: 0 rss: 4703Mb L: 4/4 MS: 1 CMP- DE: "\001\000"-
+#38	NEW    cov: 1590 ft: 4479 corp: 32/72b lim: 4 exec/s: 0 rss: 4703Mb L: 1/4 MS: 2 ShuffleBytes-ShuffleBytes-
+#39	NEW    cov: 1590 ft: 4485 corp: 33/75b lim: 4 exec/s: 0 rss: 4703Mb L: 3/4 MS: 1 ChangeBinInt-
+#41	NEW    cov: 1590 ft: 4491 corp: 34/78b lim: 4 exec/s: 0 rss: 4703Mb L: 3/4 MS: 2 CopyPart-CrossOver-
+#42	NEW    cov: 1590 ft: 4494 corp: 35/79b lim: 4 exec/s: 0 rss: 4703Mb L: 1/4 MS: 1 EraseBytes-
+#44	NEW    cov: 1590 ft: 4495 corp: 36/81b lim: 4 exec/s: 0 rss: 4703Mb L: 2/4 MS: 2 PersAutoDict-EraseBytes- DE: "\001\000"-
+#45	NEW    cov: 1590 ft: 4496 corp: 37/85b lim: 4 exec/s: 0 rss: 4703Mb L: 4/4 MS: 1 CopyPart-
+#47	NEW    cov: 1590 ft: 4511 corp: 38/89b lim: 4 exec/s: 0 rss: 4703Mb L: 4/4 MS: 2 CopyPart-PersAutoDict- DE: "\001\000"-
+#48	NEW    cov: 1590 ft: 4515 corp: 39/93b lim: 4 exec/s: 0 rss: 4703Mb L: 4/4 MS: 1 InsertByte-
+#50	NEW    cov: 1590 ft: 4516 corp: 40/95b lim: 4 exec/s: 0 rss: 4704Mb L: 2/4 MS: 2 ShuffleBytes-EraseBytes-
+#51	NEW    cov: 1590 ft: 4517 corp: 41/97b lim: 4 exec/s: 0 rss: 4704Mb L: 2/4 MS: 1 EraseBytes-
+#53	NEW    cov: 1590 ft: 4519 corp: 42/99b lim: 4 exec/s: 0 rss: 4704Mb L: 2/4 MS: 2 CrossOver-EraseBytes-
+#54	NEW    cov: 1590 ft: 4520 corp: 43/101b lim: 4 exec/s: 0 rss: 4704Mb L: 2/4 MS: 1 CrossOver-
+#56	NEW    cov: 1590 ft: 4521 corp: 44/102b lim: 4 exec/s: 0 rss: 4704Mb L: 1/4 MS: 2 ChangeByte-ChangeBit-
+#60	NEW    cov: 1590 ft: 4522 corp: 45/103b lim: 4 exec/s: 0 rss: 4704Mb L: 1/4 MS: 4 EraseBytes-ChangeBit-ChangeBit-CopyPart-
+#62	NEW    cov: 1590 ft: 4526 corp: 46/107b lim: 4 exec/s: 0 rss: 4704Mb L: 4/4 MS: 2 PersAutoDict-ShuffleBytes- DE: "\001\000"-
+#63	NEW    cov: 1590 ft: 4529 corp: 47/111b lim: 4 exec/s: 0 rss: 4704Mb L: 4/4 MS: 1 CopyPart-
+#64	NEW    cov: 1590 ft: 4533 corp: 48/114b lim: 4 exec/s: 0 rss: 4704Mb L: 3/4 MS: 1 ChangeBit-
+#65	NEW    cov: 1590 ft: 4534 corp: 49/118b lim: 4 exec/s: 0 rss: 4704Mb L: 4/4 MS: 1 ChangeBit-
+#70	NEW    cov: 1590 ft: 4537 corp: 50/122b lim: 4 exec/s: 0 rss: 4704Mb L: 4/4 MS: 5 CrossOver-PersAutoDict-ShuffleBytes-CrossOver-CopyPart- DE: "\001\000"-
+#72	NEW    cov: 1590 ft: 4538 corp: 51/123b lim: 4 exec/s: 0 rss: 4704Mb L: 1/4 MS: 2 InsertByte-EraseBytes-
+#73	NEW    cov: 1590 ft: 4540 corp: 52/126b lim: 4 exec/s: 0 rss: 4704Mb L: 3/4 MS: 1 ShuffleBytes-
+#74	NEW    cov: 1590 ft: 4545 corp: 53/129b lim: 4 exec/s: 0 rss: 4704Mb L: 3/4 MS: 1 ChangeBit-
+#76	NEW    cov: 1590 ft: 4547 corp: 54/131b lim: 4 exec/s: 0 rss: 4704Mb L: 2/4 MS: 2 ChangeBit-CopyPart-
+#77	NEW    cov: 1590 ft: 4550 corp: 55/134b lim: 4 exec/s: 0 rss: 4704Mb L: 3/4 MS: 1 InsertByte-
+#78	NEW    cov: 1590 ft: 4559 corp: 56/138b lim: 4 exec/s: 0 rss: 4704Mb L: 4/4 MS: 1 CrossOver-
+#79	NEW    cov: 1590 ft: 4570 corp: 57/142b lim: 4 exec/s: 0 rss: 4704Mb L: 4/4 MS: 1 InsertByte-
+#82	NEW    cov: 1590 ft: 4583 corp: 58/145b lim: 4 exec/s: 0 rss: 4704Mb L: 3/4 MS: 3 InsertByte-InsertByte-CopyPart-
+#89	NEW    cov: 1590 ft: 4584 corp: 59/147b lim: 4 exec/s: 0 rss: 4704Mb L: 2/4 MS: 2 ChangeByte-ShuffleBytes-
+#90	NEW    cov: 1590 ft: 4586 corp: 60/148b lim: 4 exec/s: 0 rss: 4704Mb L: 1/4 MS: 1 EraseBytes-
+#101	NEW    cov: 1590 ft: 4590 corp: 61/152b lim: 4 exec/s: 0 rss: 4705Mb L: 4/4 MS: 1 CrossOver-
+#102	NEW    cov: 1591 ft: 4595 corp: 62/155b lim: 4 exec/s: 0 rss: 4705Mb L: 3/4 MS: 1 ChangeByte-
+#105	NEW    cov: 1591 ft: 4599 corp: 63/159b lim: 4 exec/s: 0 rss: 4705Mb L: 4/4 MS: 3 ChangeASCIIInt-CopyPart-PersAutoDict- DE: "\001\000"-
+#108	NEW    cov: 1591 ft: 4603 corp: 64/162b lim: 4 exec/s: 0 rss: 4705Mb L: 3/4 MS: 3 CopyPart-ChangeByte-InsertByte-
+#109	NEW    cov: 1591 ft: 4604 corp: 65/166b lim: 4 exec/s: 0 rss: 4705Mb L: 4/4 MS: 1 PersAutoDict- DE: "\001\000"-
+#110	NEW    cov: 1591 ft: 4606 corp: 66/168b lim: 4 exec/s: 0 rss: 4705Mb L: 2/4 MS: 1 ShuffleBytes-
+#112	NEW    cov: 1591 ft: 4619 corp: 67/171b lim: 4 exec/s: 0 rss: 4705Mb L: 3/4 MS: 2 ChangeBit-CrossOver-
+#118	NEW    cov: 1591 ft: 4620 corp: 68/175b lim: 4 exec/s: 0 rss: 4705Mb L: 4/4 MS: 1 InsertByte-
+#122	NEW    cov: 1591 ft: 4624 corp: 69/179b lim: 4 exec/s: 0 rss: 4705Mb L: 4/4 MS: 4 PersAutoDict-ChangeBit-InsertByte-CopyPart- DE: "\001\000"-
+#124	NEW    cov: 1591 ft: 4629 corp: 70/183b lim: 4 exec/s: 0 rss: 4705Mb L: 4/4 MS: 2 ChangeByte-CopyPart-
+#127	NEW    cov: 1592 ft: 4633 corp: 71/184b lim: 4 exec/s: 0 rss: 4705Mb L: 1/4 MS: 3 ChangeBit-ShuffleBytes-CrossOver-
+#128	NEW    cov: 1592 ft: 4638 corp: 72/185b lim: 4 exec/s: 0 rss: 4705Mb L: 1/4 MS: 1 ChangeByte-
+#129	NEW    cov: 1592 ft: 4639 corp: 73/187b lim: 4 exec/s: 0 rss: 4705Mb L: 2/4 MS: 1 EraseBytes-
+#135	NEW    cov: 1592 ft: 4640 corp: 74/189b lim: 4 exec/s: 0 rss: 4705Mb L: 2/4 MS: 1 ShuffleBytes-
+#166	NEW    cov: 1592 ft: 4646 corp: 75/192b lim: 4 exec/s: 0 rss: 4705Mb L: 3/4 MS: 1 ChangeBinInt-
+#175	NEW    cov: 1592 ft: 4647 corp: 76/195b lim: 4 exec/s: 0 rss: 4705Mb L: 3/4 MS: 4 ShuffleBytes-EraseBytes-ChangeASCIIInt-ChangeBit-
+#188	NEW    cov: 1592 ft: 4648 corp: 77/199b lim: 4 exec/s: 0 rss: 4705Mb L: 4/4 MS: 3 ChangeBit-ChangeBit-CopyPart-
+#195	NEW    cov: 1592 ft: 4649 corp: 78/203b lim: 4 exec/s: 0 rss: 4705Mb L: 4/4 MS: 2 CopyPart-PersAutoDict- DE: "\001\000"-
+#205	NEW    cov: 1592 ft: 4650 corp: 79/206b lim: 4 exec/s: 0 rss: 4706Mb L: 3/4 MS: 5 ChangeByte-PersAutoDict-ShuffleBytes-ChangeByte-CrossOver- DE: "\001\000"-
+#206	NEW    cov: 1592 ft: 4651 corp: 80/210b lim: 4 exec/s: 0 rss: 4706Mb L: 4/4 MS: 1 CopyPart-
+#208	NEW    cov: 1592 ft: 4652 corp: 81/213b lim: 4 exec/s: 0 rss: 4706Mb L: 3/4 MS: 2 ShuffleBytes-CrossOver-
+#224	NEW    cov: 1592 ft: 4654 corp: 82/217b lim: 4 exec/s: 0 rss: 4706Mb L: 4/4 MS: 1 ChangeByte-
+#255	NEW    cov: 1592 ft: 4657 corp: 83/219b lim: 4 exec/s: 0 rss: 4706Mb L: 2/4 MS: 1 ChangeByte-
+#256	NEW    cov: 1592 ft: 4662 corp: 84/222b lim: 4 exec/s: 0 rss: 4706Mb L: 3/4 MS: 1 ShuffleBytes-
+#257	NEW    cov: 1592 ft: 4663 corp: 85/224b lim: 4 exec/s: 257 rss: 4706Mb L: 2/4 MS: 1 ChangeBinInt-
+#512	pulse  cov: 1592 ft: 4803 corp: 116/327b lim: 4 exec/s: 256 rss: 4706Mb
+#580	RELOAD cov: 1592 ft: 4812 corp: 123/350b lim: 4 exec/s: 290 rss: 4706Mb
+#586	NEW    cov: 1592 ft: 4813 corp: 124/352b lim: 6 exec/s: 293 rss: 4706Mb L: 2/4 MS: 1 EraseBytes-
+#642	NEW    cov: 1592 ft: 4814 corp: 125/358b lim: 6 exec/s: 321 rss: 4706Mb L: 6/6 MS: 1 InsertRepeatedBytes-
+#704	REDUCE cov: 1592 ft: 4814 corp: 125/357b lim: 6 exec/s: 352 rss: 4706Mb L: 2/6 MS: 2 EraseBytes-CrossOver-
+#735	NEW    cov: 1592 ft: 4815 corp: 126/362b lim: 6 exec/s: 245 rss: 4706Mb L: 5/6 MS: 1 PersAutoDict- DE: "\001\000"-
+#739	NEW    cov: 1592 ft: 4816 corp: 127/366b lim: 6 exec/s: 246 rss: 4706Mb L: 4/6 MS: 4 ChangeByte-InsertByte-InsertByte-ShuffleBytes-
+#750	REDUCE cov: 1592 ft: 4816 corp: 127/365b lim: 6 exec/s: 250 rss: 4706Mb L: 3/6 MS: 1 EraseBytes-
+#811	REDUCE cov: 1592 ft: 4816 corp: 127/364b lim: 6 exec/s: 270 rss: 4706Mb L: 3/6 MS: 1 EraseBytes-
+#841	NEW    cov: 1592 ft: 4820 corp: 128/369b lim: 6 exec/s: 280 rss: 4706Mb L: 5/6 MS: 5 CrossOver-ChangeBit-ShuffleBytes-CopyPart-ChangeBit-
+#858	NEW    cov: 1592 ft: 4821 corp: 129/373b lim: 6 exec/s: 286 rss: 4706Mb L: 4/6 MS: 2 PersAutoDict-ChangeBit- DE: "\001\000"-
+#861	NEW    cov: 1592 ft: 4822 corp: 130/375b lim: 6 exec/s: 287 rss: 4706Mb L: 2/6 MS: 3 EraseBytes-ShuffleBytes-ChangeASCIIInt-
+#885	NEW    cov: 1592 ft: 4823 corp: 131/380b lim: 6 exec/s: 295 rss: 4706Mb L: 5/6 MS: 4 ShuffleBytes-InsertByte-ChangeASCIIInt-ChangeBinInt-
+#909	NEW    cov: 1592 ft: 4831 corp: 132/386b lim: 6 exec/s: 303 rss: 4706Mb L: 6/6 MS: 4 InsertByte-CrossOver-InsertByte-ChangeByte-
+#966	NEW    cov: 1592 ft: 4832 corp: 133/388b lim: 6 exec/s: 322 rss: 4706Mb L: 2/6 MS: 2 InsertByte-EraseBytes-
+#972	NEW    cov: 1592 ft: 4836 corp: 134/394b lim: 6 exec/s: 324 rss: 4706Mb L: 6/6 MS: 1 CrossOver-
+#973	NEW    cov: 1592 ft: 4837 corp: 135/397b lim: 6 exec/s: 324 rss: 4706Mb L: 3/6 MS: 1 InsertByte-
+#1017	REDUCE cov: 1592 ft: 4837 corp: 135/396b lim: 6 exec/s: 339 rss: 4706Mb L: 2/6 MS: 4 CopyPart-EraseBytes-ShuffleBytes-EraseBytes-
+#1023	NEW    cov: 1592 ft: 4840 corp: 136/398b lim: 6 exec/s: 341 rss: 4706Mb L: 2/6 MS: 1 CrossOver-
+#1024	pulse  cov: 1592 ft: 4845 corp: 136/398b lim: 6 exec/s: 341 rss: 4706Mb
+#1024	NEW    cov: 1592 ft: 4845 corp: 137/401b lim: 6 exec/s: 341 rss: 4706Mb L: 3/6 MS: 1 ChangeBit-
+#1025	NEW    cov: 1592 ft: 4846 corp: 138/403b lim: 6 exec/s: 341 rss: 4706Mb L: 2/6 MS: 1 InsertByte-
+#1045	NEW    cov: 1592 ft: 4847 corp: 139/407b lim: 6 exec/s: 348 rss: 4706Mb L: 4/6 MS: 5 CopyPart-EraseBytes-InsertByte-ChangeASCIIInt-ChangeASCIIInt-
+#1202	RELOAD cov: 1592 ft: 4920 corp: 155/476b lim: 6 exec/s: 400 rss: 4706Mb
+#1260	NEW    cov: 1592 ft: 4921 corp: 156/479b lim: 8 exec/s: 420 rss: 4706Mb L: 3/6 MS: 3 CopyPart-EraseBytes-PersAutoDict- DE: "\001\000"-
+#1396	NEW    cov: 1592 ft: 4922 corp: 157/481b lim: 8 exec/s: 349 rss: 4706Mb L: 2/6 MS: 1 CopyPart-
+#1490	NEW    cov: 1592 ft: 4923 corp: 158/489b lim: 8 exec/s: 372 rss: 4706Mb L: 8/8 MS: 4 CrossOver-CopyPart-ChangeBit-InsertByte-
+#1617	NEW    cov: 1592 ft: 4924 corp: 159/493b lim: 8 exec/s: 404 rss: 4706Mb L: 4/8 MS: 2 ChangeBit-CopyPart-
+#1926	RELOAD cov: 1592 ft: 4942 corp: 163/518b lim: 8 exec/s: 385 rss: 4706Mb
+#1997	NEW    cov: 1592 ft: 4943 corp: 164/526b lim: 11 exec/s: 399 rss: 4706Mb L: 8/8 MS: 1 PersAutoDict- DE: "\001\000"-
+#2047	NEW    cov: 1592 ft: 4946 corp: 165/535b lim: 11 exec/s: 409 rss: 4706Mb L: 9/9 MS: 5 ChangeBit-InsertByte-InsertRepeatedBytes-PersAutoDict-ChangeASCIIInt- DE: "\001\000"-
+#2048	pulse  cov: 1592 ft: 4950 corp: 165/535b lim: 11 exec/s: 409 rss: 4706Mb
+#2048	NEW    cov: 1592 ft: 4950 corp: 166/537b lim: 11 exec/s: 409 rss: 4706Mb L: 2/9 MS: 1 ShuffleBytes-
+#2049	NEW    cov: 1592 ft: 4951 corp: 167/545b lim: 11 exec/s: 409 rss: 4706Mb L: 8/9 MS: 1 ChangeASCIIInt-
+#2113	NEW    cov: 1592 ft: 4952 corp: 168/548b lim: 11 exec/s: 422 rss: 4706Mb L: 3/9 MS: 4 CopyPart-CopyPart-PersAutoDict-CrossOver- DE: "\001\000"-
+#2176	NEW    cov: 1592 ft: 4953 corp: 169/550b lim: 11 exec/s: 435 rss: 4706Mb L: 2/9 MS: 3 ChangeByte-EraseBytes-InsertByte-
+#2215	NEW    cov: 1592 ft: 4961 corp: 170/558b lim: 11 exec/s: 443 rss: 4706Mb L: 8/9 MS: 4 ChangeByte-InsertByte-ChangeBit-ChangeBinInt-
+#2237	NEW    cov: 1592 ft: 4962 corp: 171/560b lim: 11 exec/s: 447 rss: 4706Mb L: 2/9 MS: 2 ChangeBit-ChangeByte-
+#2297	REDUCE cov: 1592 ft: 4962 corp: 171/558b lim: 11 exec/s: 459 rss: 4706Mb L: 4/9 MS: 5 ChangeBinInt-InsertRepeatedBytes-ChangeByte-CrossOver-CrossOver-
+#2318	REDUCE cov: 1592 ft: 4962 corp: 171/557b lim: 11 exec/s: 463 rss: 4706Mb L: 2/9 MS: 1 EraseBytes-
+#2462	RELOAD cov: 1592 ft: 4983 corp: 176/587b lim: 11 exec/s: 410 rss: 4706Mb
+#2464	NEW    cov: 1592 ft: 4991 corp: 177/591b lim: 11 exec/s: 410 rss: 4706Mb L: 4/11 MS: 2 InsertByte-EraseBytes-
+#2830	NEW    cov: 1592 ft: 4992 corp: 178/593b lim: 14 exec/s: 404 rss: 4706Mb L: 2/11 MS: 1 EraseBytes-
+#2890	RELOAD cov: 1592 ft: 4996 corp: 179/602b lim: 14 exec/s: 412 rss: 4706Mb
+#3242	NEW    cov: 1592 ft: 4997 corp: 180/607b lim: 17 exec/s: 405 rss: 4706Mb L: 5/11 MS: 2 CopyPart-InsertByte-
+#3290	RELOAD cov: 1592 ft: 5001 corp: 181/615b lim: 17 exec/s: 411 rss: 4706Mb
+#3546	NEW    cov: 1592 ft: 5002 corp: 182/618b lim: 17 exec/s: 394 rss: 4706Mb L: 3/11 MS: 1 CrossOver-
+#3584	NEW    cov: 1592 ft: 5003 corp: 183/620b lim: 17 exec/s: 398 rss: 4706Mb L: 2/11 MS: 3 CopyPart-ChangeBit-EraseBytes-
+#3739	REDUCE cov: 1592 ft: 5004 corp: 184/632b lim: 17 exec/s: 415 rss: 4706Mb L: 12/12 MS: 4 CrossOver-ShuffleBytes-InsertRepeatedBytes-EraseBytes-
+#3964	NEW    cov: 1592 ft: 5005 corp: 185/638b lim: 17 exec/s: 396 rss: 4706Mb L: 6/12 MS: 5 InsertByte-ChangeByte-CopyPart-CopyPart-InsertByte-
+#4045	NEW    cov: 1592 ft: 5006 corp: 186/642b lim: 17 exec/s: 404 rss: 4706Mb L: 4/12 MS: 1 ChangeByte-
+#4071	REDUCE cov: 1592 ft: 5006 corp: 186/641b lim: 17 exec/s: 407 rss: 4706Mb L: 1/12 MS: 1 EraseBytes-
+#4095	NEW    cov: 1592 ft: 5009 corp: 187/655b lim: 17 exec/s: 409 rss: 4706Mb L: 14/14 MS: 4 ShuffleBytes-InsertRepeatedBytes-ShuffleBytes-ShuffleBytes-
+#4096	pulse  cov: 1592 ft: 5044 corp: 187/655b lim: 17 exec/s: 409 rss: 4706Mb
+	NEW_FUNC[1/5]: 0x729dfd0130f1
+	NEW_FUNC[2/5]: 0x729dfd013e11
+#4096	NEW    cov: 1607 ft: 5044 corp: 188/659b lim: 17 exec/s: 409 rss: 4706Mb L: 4/14 MS: 1 ChangeASCIIInt-
+#4097	NEW    cov: 1607 ft: 5045 corp: 189/663b lim: 17 exec/s: 409 rss: 4706Mb L: 4/14 MS: 1 InsertByte-
+#4119	RELOAD cov: 1607 ft: 5061 corp: 192/693b lim: 17 exec/s: 411 rss: 4706Mb
+#4287	REDUCE cov: 1607 ft: 5061 corp: 192/692b lim: 17 exec/s: 428 rss: 4706Mb L: 2/18 MS: 3 EraseBytes-ChangeByte-CopyPart-
+#4480	NEW    cov: 1607 ft: 5062 corp: 193/702b lim: 17 exec/s: 407 rss: 4706Mb L: 10/18 MS: 3 ChangeByte-InsertRepeatedBytes-ChangeByte-
+#4496	NEW    cov: 1607 ft: 5063 corp: 194/707b lim: 17 exec/s: 408 rss: 4706Mb L: 5/18 MS: 1 CopyPart-
+#4548	RELOAD cov: 1607 ft: 5071 corp: 196/731b lim: 17 exec/s: 413 rss: 4706Mb
+#4889	REDUCE cov: 1607 ft: 5071 corp: 196/729b lim: 17 exec/s: 407 rss: 4706Mb L: 2/18 MS: 1 EraseBytes-
+#5410	NEW    cov: 1607 ft: 5072 corp: 197/741b lim: 21 exec/s: 416 rss: 4707Mb L: 12/18 MS: 4 ChangeBit-PersAutoDict-ChangeByte-CopyPart- DE: "\001\000"-
+#5709	NEW    cov: 1608 ft: 5073 corp: 198/752b lim: 21 exec/s: 407 rss: 4707Mb L: 11/18 MS: 5 EraseBytes-InsertRepeatedBytes-InsertRepeatedBytes-InsertByte-ChangeBit-
+#5866	REDUCE cov: 1608 ft: 5074 corp: 199/756b lim: 21 exec/s: 419 rss: 4707Mb L: 4/18 MS: 2 ChangeByte-ShuffleBytes-
+#5994	RELOAD cov: 1624 ft: 5231 corp: 205/975b lim: 21 exec/s: 428 rss: 4707Mb
+#5995	NEW    cov: 1624 ft: 5232 corp: 206/977b lim: 21 exec/s: 428 rss: 4707Mb L: 2/37 MS: 1 EraseBytes-
+#6031	REDUCE cov: 1624 ft: 5232 corp: 206/976b lim: 21 exec/s: 430 rss: 4707Mb L: 4/37 MS: 1 EraseBytes-
+#6269	REDUCE cov: 1624 ft: 5232 corp: 206/975b lim: 21 exec/s: 417 rss: 4707Mb L: 1/37 MS: 3 EraseBytes-ChangeBit-CopyPart-
+	NEW_FUNC[1/7]: 0x729dfca089a1
+	NEW_FUNC[2/7]: 0x729dfca09191
+#6513	RELOAD cov: 1652 ft: 5458 corp: 220/1494b lim: 21 exec/s: 434 rss: 4707Mb
+#6849	NEW    cov: 1652 ft: 5466 corp: 221/1532b lim: 25 exec/s: 428 rss: 4707Mb L: 38/38 MS: 1 ChangeBinInt-
+#6963	REDUCE cov: 1652 ft: 5466 corp: 221/1531b lim: 25 exec/s: 435 rss: 4707Mb L: 1/38 MS: 4 ShuffleBytes-ChangeByte-EraseBytes-ChangeByte-
+#7002	NEW    cov: 1652 ft: 5482 corp: 222/1569b lim: 25 exec/s: 437 rss: 4707Mb L: 38/38 MS: 4 ChangeBit-ChangeByte-ChangeByte-CopyPart-
+	NEW_FUNC[1/1]: 0x729dfba389e1
+	NEW_FUNC[1/29]: 0x729dfc9be371
+	NEW_FUNC[2/29]: 0x729dfc9d4fe1
+#7079	RELOAD cov: 1812 ft: 6243 corp: 243/2355b lim: 25 exec/s: 442 rss: 4708Mb
+#7275	NEW    cov: 1812 ft: 6251 corp: 244/2389b lim: 25 exec/s: 427 rss: 4709Mb L: 34/38 MS: 1 ChangeBinInt-
+#7335	NEW    cov: 1812 ft: 6252 corp: 245/2393b lim: 25 exec/s: 431 rss: 4709Mb L: 4/38 MS: 5 CrossOver-ChangeByte-ShuffleBytes-EraseBytes-EraseBytes-
+#7356	NEW    cov: 1812 ft: 6253 corp: 246/2395b lim: 25 exec/s: 432 rss: 4709Mb L: 2/38 MS: 1 EraseBytes-
+#7387	NEW    cov: 1812 ft: 6255 corp: 247/2433b lim: 25 exec/s: 434 rss: 4709Mb L: 38/38 MS: 1 CopyPart-
+#7424	NEW    cov: 1812 ft: 6256 corp: 248/2435b lim: 25 exec/s: 436 rss: 4709Mb L: 2/38 MS: 2 ChangeByte-ShuffleBytes-
+#7465	NEW    cov: 1812 ft: 6275 corp: 249/2473b lim: 25 exec/s: 439 rss: 4709Mb L: 38/38 MS: 1 CopyPart-
+
+thread '<unnamed>' (514708) panicked at src/lf.rs:67:9:
+DIFFERENCE (6: zero inputs p1): Agave != model: Some(SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 0, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 18374515593971847303, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 3953849283491902123, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 }) vs SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 0, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 18374515593971847303, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 10904997639006435299, is_writable: true }, InputDataRegion { offset: 10432, content_hash: 0, is_writable: true }, InputDataRegion { offset: 20672, content_hash: 8017778179707732340, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 } || Agave != Firedancer
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+~/fuzz/libs/fd-cov.so(+0x90ea62) [0x729dfbf0ea62]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x729dfd245330]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x729dfd29ebec]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x729dfd24527e]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xdf) [0x729dfd2288ff]
+~/fuzz/libs/pfuzz-lf(+0x1815aa) [0x6141c601c5aa]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking12default_hook+0) [0x6141c6015c69]
+~/fuzz/libs/pfuzz-lf(+0xcb924) [0x6141c5f66924]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking15panic_with_hook+0xcc) [0x6141c6016062]
+~/fuzz/libs/pfuzz-lf(+0x156632) [0x6141c5ff1632]
+~/fuzz/libs/pfuzz-lf(+0x14a299) [0x6141c5fe5299]
+~/fuzz/libs/pfuzz-lf(+0x157e6d) [0x6141c5ff2e6d]
+~/fuzz/libs/pfuzz-lf(+0x1cd6bc) [0x6141c60686bc]
+~/fuzz/libs/pfuzz-lf(+0xbca1a) [0x6141c5f57a1a]
+~/fuzz/libs/pfuzz-lf(rust_fuzzer_test_input+0xc3) [0x6141c5f58153]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm+0x139) [0x6141c5f6e3b9]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer6RunOneEPKhmbPNS_9InputInfoEbPb+0x6a) [0x6141c5f75a3a]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer16MutateAndTestOneEv+0x2bb) [0x6141c5f76b4b]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE+0x228) [0x6141c5f77ab8]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE+0x27c8) [0x6141c5f9a888]
+~/fuzz/libs/pfuzz-lf(main+0x27) [0x6141c5f66ba7]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x729dfd22a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x729dfd22a28b]
+~/fuzz/libs/pfuzz-lf(_start+0x25) [0x6141c5f4c285]
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+--log-path ""
+No log
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 998603928
+INFO: Loaded 2 modules   (114373 inline 8-bit counters): 62143 [0x7cbe3c4e89c0, 0x7cbe3c4f7c7f), 52230 [0x7cbe3b3c70e0, 0x7cbe3b3d3ce6), 
+INFO: Loaded 2 PC tables (114373 PCs): 62143 [0x7cbe3c4f7c80,0x7cbe3c5ea870), 52230 [0x7cbe3b3d3ce8,0x7cbe3b49fd48), 
+INFO:      903 files found in ~/fuzz/lf/lf1/corpus
+INFO: seed corpus: files: 903 min: 1b max: 46b total: 8278b rss: 4701Mb
+#904	INITED cov: 1857 ft: 6958 corp: 266/4476b exec/s: 452 rss: 4707Mb
+#906	NEW    cov: 1857 ft: 6960 corp: 267/4523b lim: 48 exec/s: 453 rss: 4707Mb L: 47/47 MS: 2 ShuffleBytes-InsertRepeatedBytes-
+
+thread '<unnamed>' (523395) panicked at src/lf.rs:67:9:
+DIFFERENCE (6: zero inputs p1): Agave != model: Some(SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 1075154516150150118, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 13786349392172008097, is_writable: true }, InputDataRegion { offset: 59, content_hash: 430842550369820072, is_writable: true }, InputDataRegion { offset: 151, content_hash: 12373990698385903499, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 }) vs SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 1075154516150150118, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 13786349392172008097, is_writable: true }, InputDataRegion { offset: 59, content_hash: 430842550369820072, is_writable: true }, InputDataRegion { offset: 151, content_hash: 430842550369820072, is_writable: true }, InputDataRegion { offset: 243, content_hash: 430842550369820072, is_writable: true }, InputDataRegion { offset: 335, content_hash: 12530139889157197682, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 } || Agave != Firedancer
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+~/fuzz/libs/fd-cov.so(+0x90ea62) [0x7cbe3b30ea62]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x7cbe3c645330]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x7cbe3c69ebec]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x7cbe3c64527e]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xdf) [0x7cbe3c6288ff]
+~/fuzz/libs/pfuzz-lf(+0x1815aa) [0x5f2dbb5a45aa]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking12default_hook+0) [0x5f2dbb59dc69]
+~/fuzz/libs/pfuzz-lf(+0xcb924) [0x5f2dbb4ee924]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking15panic_with_hook+0xcc) [0x5f2dbb59e062]
+~/fuzz/libs/pfuzz-lf(+0x156632) [0x5f2dbb579632]
+~/fuzz/libs/pfuzz-lf(+0x14a299) [0x5f2dbb56d299]
+~/fuzz/libs/pfuzz-lf(+0x157e6d) [0x5f2dbb57ae6d]
+~/fuzz/libs/pfuzz-lf(+0x1cd6bc) [0x5f2dbb5f06bc]
+~/fuzz/libs/pfuzz-lf(+0xbca1a) [0x5f2dbb4dfa1a]
+~/fuzz/libs/pfuzz-lf(rust_fuzzer_test_input+0xc3) [0x5f2dbb4e0153]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm+0x139) [0x5f2dbb4f63b9]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer6RunOneEPKhmbPNS_9InputInfoEbPb+0x6a) [0x5f2dbb4fda3a]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer16MutateAndTestOneEv+0x2bb) [0x5f2dbb4feb4b]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE+0x228) [0x5f2dbb4ffab8]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE+0x27c8) [0x5f2dbb522888]
+~/fuzz/libs/pfuzz-lf(main+0x27) [0x5f2dbb4eeba7]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7cbe3c62a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7cbe3c62a28b]
+~/fuzz/libs/pfuzz-lf(_start+0x25) [0x5f2dbb4d4285]
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+--log-path ""
+No log
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 760464225
+INFO: Loaded 2 modules   (114373 inline 8-bit counters): 62143 [0x7729d78e89c0, 0x7729d78f7c7f), 52230 [0x7729d67c70e0, 0x7729d67d3ce6), 
+INFO: Loaded 2 PC tables (114373 PCs): 62143 [0x7729d78f7c80,0x7729d79ea870), 52230 [0x7729d67d3ce8,0x7729d689fd48), 
+INFO:      982 files found in ~/fuzz/lf/lf1/corpus
+INFO: seed corpus: files: 982 min: 1b max: 55b total: 11120b rss: 4702Mb
+#983	INITED cov: 1869 ft: 7197 corp: 305/6315b exec/s: 491 rss: 4708Mb
+#984	NEW    cov: 1869 ft: 7198 corp: 306/6318b lim: 60 exec/s: 492 rss: 4708Mb L: 3/55 MS: 1 ChangeBinInt-
+#998	NEW    cov: 1869 ft: 7199 corp: 307/6349b lim: 60 exec/s: 499 rss: 4708Mb L: 31/55 MS: 4 ShuffleBytes-EraseBytes-ShuffleBytes-CrossOver-
+#999	NEW    cov: 1869 ft: 7212 corp: 308/6393b lim: 60 exec/s: 499 rss: 4708Mb L: 44/55 MS: 1 CopyPart-
+#1002	NEW    cov: 1869 ft: 7213 corp: 309/6437b lim: 60 exec/s: 501 rss: 4708Mb L: 44/55 MS: 3 ShuffleBytes-InsertRepeatedBytes-CopyPart-
+#1023	NEW    cov: 1869 ft: 7218 corp: 310/6486b lim: 60 exec/s: 511 rss: 4708Mb L: 49/55 MS: 1 InsertRepeatedBytes-
+#1024	pulse  cov: 1869 ft: 7223 corp: 310/6486b lim: 60 exec/s: 512 rss: 4708Mb
+#1024	NEW    cov: 1869 ft: 7223 corp: 311/6524b lim: 60 exec/s: 512 rss: 4708Mb L: 38/55 MS: 1 ShuffleBytes-
+#1025	NEW    cov: 1869 ft: 7224 corp: 312/6561b lim: 60 exec/s: 512 rss: 4708Mb L: 37/55 MS: 1 InsertByte-
+#1058	NEW    cov: 1869 ft: 7229 corp: 313/6619b lim: 60 exec/s: 529 rss: 4708Mb L: 58/58 MS: 3 CopyPart-ChangeBinInt-CopyPart-
+#1069	NEW    cov: 1869 ft: 7231 corp: 314/6664b lim: 60 exec/s: 534 rss: 4708Mb L: 45/58 MS: 1 InsertByte-
+#1075	NEW    cov: 1869 ft: 7233 corp: 315/6721b lim: 60 exec/s: 537 rss: 4708Mb L: 57/58 MS: 1 CopyPart-
+#1086	NEW    cov: 1869 ft: 7234 corp: 316/6758b lim: 60 exec/s: 543 rss: 4708Mb L: 37/58 MS: 1 ShuffleBytes-
+
+thread '<unnamed>' (530442) panicked at src/lf.rs:67:9:
+DIFFERENCE (6: zero inputs p1): Agave != model: Some(SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 0, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 11267313845873460686, is_writable: true }, InputDataRegion { offset: 59, content_hash: 1919518237329184306, is_writable: true }, InputDataRegion { offset: 151, content_hash: 15645174335012736073, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 }) vs SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 0, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 11267313845873460686, is_writable: true }, InputDataRegion { offset: 59, content_hash: 1919518237329184306, is_writable: true }, InputDataRegion { offset: 151, content_hash: 1919518237329184306, is_writable: true }, InputDataRegion { offset: 243, content_hash: 1919518237329184306, is_writable: true }, InputDataRegion { offset: 335, content_hash: 13763586574352574701, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 } || Agave != Firedancer
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+~/fuzz/libs/fd-cov.so(+0x90ea62) [0x7729d670ea62]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x7729d7a45330]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x7729d7a9ebec]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x7729d7a4527e]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xdf) [0x7729d7a288ff]
+~/fuzz/libs/pfuzz-lf(+0x1815aa) [0x5c8289fe05aa]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking12default_hook+0) [0x5c8289fd9c69]
+~/fuzz/libs/pfuzz-lf(+0xcb924) [0x5c8289f2a924]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking15panic_with_hook+0xcc) [0x5c8289fda062]
+~/fuzz/libs/pfuzz-lf(+0x156632) [0x5c8289fb5632]
+~/fuzz/libs/pfuzz-lf(+0x14a299) [0x5c8289fa9299]
+~/fuzz/libs/pfuzz-lf(+0x157e6d) [0x5c8289fb6e6d]
+~/fuzz/libs/pfuzz-lf(+0x1cd6bc) [0x5c828a02c6bc]
+~/fuzz/libs/pfuzz-lf(+0xbca1a) [0x5c8289f1ba1a]
+~/fuzz/libs/pfuzz-lf(rust_fuzzer_test_input+0xc3) [0x5c8289f1c153]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm+0x139) [0x5c8289f323b9]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer6RunOneEPKhmbPNS_9InputInfoEbPb+0x6a) [0x5c8289f39a3a]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer16MutateAndTestOneEv+0x2bb) [0x5c8289f3ab4b]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE+0x228) [0x5c8289f3bab8]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE+0x27c8) [0x5c8289f5e888]
+~/fuzz/libs/pfuzz-lf(main+0x27) [0x5c8289f2aba7]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7729d7a2a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7729d7a2a28b]
+~/fuzz/libs/pfuzz-lf(_start+0x25) [0x5c8289f10285]
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+--log-path ""
+No log
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 459057936
+INFO: Loaded 2 modules   (114373 inline 8-bit counters): 62143 [0x7a2f18ce89c0, 0x7a2f18cf7c7f), 52230 [0x7a2f17bc70e0, 0x7a2f17bd3ce6), 
+INFO: Loaded 2 PC tables (114373 PCs): 62143 [0x7a2f18cf7c80,0x7a2f18dea870), 52230 [0x7a2f17bd3ce8,0x7a2f17c9fd48), 
+INFO:     1058 files found in ~/fuzz/lf/lf1/corpus
+INFO: seed corpus: files: 1058 min: 1b max: 63b total: 13893b rss: 4701Mb
+#1024	pulse  cov: 1870 ft: 7282 corp: 336/6932b exec/s: 512 rss: 4708Mb
+#1059	INITED cov: 1870 ft: 7359 corp: 361/8263b exec/s: 529 rss: 4708Mb
+#1060	NEW    cov: 1870 ft: 7360 corp: 362/8266b lim: 66 exec/s: 530 rss: 4708Mb L: 3/61 MS: 1 CMP- DE: "\000\001"-
+#1108	NEW    cov: 1870 ft: 7361 corp: 363/8329b lim: 66 exec/s: 554 rss: 4708Mb L: 63/63 MS: 3 ChangeByte-CopyPart-InsertRepeatedBytes-
+
+thread '<unnamed>' (538263) panicked at src/lf.rs:67:9:
+DIFFERENCE (6: zero inputs p1): Agave != model: Some(SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 16868645884941057529, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 16277362490773165445, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 1861511763956045386, is_writable: true }, InputDataRegion { offset: 10432, content_hash: 0, is_writable: true }, InputDataRegion { offset: 20672, content_hash: 333244904870152436, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 }) vs SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 16868645884941057529, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 16277362490773165445, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 1861511763956045386, is_writable: true }, InputDataRegion { offset: 10432, content_hash: 0, is_writable: true }, InputDataRegion { offset: 20672, content_hash: 1861511763956045386, is_writable: true }, InputDataRegion { offset: 20768, content_hash: 0, is_writable: true }, InputDataRegion { offset: 31008, content_hash: 1861511763956045386, is_writable: true }, InputDataRegion { offset: 31104, content_hash: 0, is_writable: true }, InputDataRegion { offset: 41344, content_hash: 5458054808664621335, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 } || Agave != Firedancer
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+~/fuzz/libs/fd-cov.so(+0x90ea62) [0x7a2f17b0ea62]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x7a2f18e45330]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x7a2f18e9ebec]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x7a2f18e4527e]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xdf) [0x7a2f18e288ff]
+~/fuzz/libs/pfuzz-lf(+0x1815aa) [0x6264bdc8c5aa]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking12default_hook+0) [0x6264bdc85c69]
+~/fuzz/libs/pfuzz-lf(+0xcb924) [0x6264bdbd6924]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking15panic_with_hook+0xcc) [0x6264bdc86062]
+~/fuzz/libs/pfuzz-lf(+0x156632) [0x6264bdc61632]
+~/fuzz/libs/pfuzz-lf(+0x14a299) [0x6264bdc55299]
+~/fuzz/libs/pfuzz-lf(+0x157e6d) [0x6264bdc62e6d]
+~/fuzz/libs/pfuzz-lf(+0x1cd6bc) [0x6264bdcd86bc]
+~/fuzz/libs/pfuzz-lf(+0xbca1a) [0x6264bdbc7a1a]
+~/fuzz/libs/pfuzz-lf(rust_fuzzer_test_input+0xc3) [0x6264bdbc8153]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm+0x139) [0x6264bdbde3b9]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer6RunOneEPKhmbPNS_9InputInfoEbPb+0x6a) [0x6264bdbe5a3a]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer16MutateAndTestOneEv+0x2bb) [0x6264bdbe6b4b]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE+0x228) [0x6264bdbe7ab8]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE+0x27c8) [0x6264bdc0a888]
+~/fuzz/libs/pfuzz-lf(main+0x27) [0x6264bdbd6ba7]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7a2f18e2a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7a2f18e2a28b]
+~/fuzz/libs/pfuzz-lf(_start+0x25) [0x6264bdbbc285]
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+--log-path ""
+No log
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 322851891
+INFO: Loaded 2 modules   (114373 inline 8-bit counters): 62143 [0x7c9360ee89c0, 0x7c9360ef7c7f), 52230 [0x7c935fdc70e0, 0x7c935fdd3ce6), 
+INFO: Loaded 2 PC tables (114373 PCs): 62143 [0x7c9360ef7c80,0x7c9360fea870), 52230 [0x7c935fdd3ce8,0x7c935fe9fd48), 
+INFO:     1079 files found in ~/fuzz/lf/lf1/corpus
+INFO: seed corpus: files: 1079 min: 1b max: 66b total: 14643b rss: 4701Mb
+#1024	pulse  cov: 1871 ft: 7295 corp: 328/6621b exec/s: 341 rss: 4705Mb
+#1080	INITED cov: 1871 ft: 7401 corp: 367/8653b exec/s: 360 rss: 4705Mb
+#1081	NEW    cov: 1871 ft: 7405 corp: 368/8712b lim: 68 exec/s: 360 rss: 4705Mb L: 59/63 MS: 1 InsertRepeatedBytes-
+#1092	REDUCE cov: 1871 ft: 7405 corp: 368/8708b lim: 68 exec/s: 364 rss: 4705Mb L: 24/63 MS: 1 EraseBytes-
+#1116	NEW    cov: 1871 ft: 7408 corp: 369/8759b lim: 68 exec/s: 372 rss: 4705Mb L: 51/63 MS: 4 ChangeBinInt-CrossOver-EraseBytes-InsertRepeatedBytes-
+#1117	NEW    cov: 1871 ft: 7412 corp: 370/8777b lim: 68 exec/s: 372 rss: 4705Mb L: 18/63 MS: 1 ShuffleBytes-
+#1133	NEW    cov: 1871 ft: 7414 corp: 371/8818b lim: 68 exec/s: 377 rss: 4705Mb L: 41/63 MS: 1 CrossOver-
+#1134	NEW    cov: 1871 ft: 7415 corp: 372/8856b lim: 68 exec/s: 378 rss: 4705Mb L: 38/63 MS: 1 ChangeASCIIInt-
+#1210	NEW    cov: 1871 ft: 7418 corp: 373/8921b lim: 68 exec/s: 403 rss: 4705Mb L: 65/65 MS: 1 InsertRepeatedBytes-
+
+thread '<unnamed>' (547332) panicked at src/lf.rs:67:9:
+DIFFERENCE (6: zero inputs p1): Agave != model: Some(SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 16868645884941057529, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 13108066939526513777, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 15660589882168432652, is_writable: true }, InputDataRegion { offset: 10432, content_hash: 0, is_writable: true }, InputDataRegion { offset: 20672, content_hash: 14542510948394558383, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 }) vs SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 16868645884941057529, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 13108066939526513777, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 15660589882168432652, is_writable: true }, InputDataRegion { offset: 10432, content_hash: 0, is_writable: true }, InputDataRegion { offset: 20672, content_hash: 15660589882168432652, is_writable: true }, InputDataRegion { offset: 20768, content_hash: 0, is_writable: true }, InputDataRegion { offset: 31008, content_hash: 15660589882168432652, is_writable: true }, InputDataRegion { offset: 31104, content_hash: 0, is_writable: true }, InputDataRegion { offset: 41344, content_hash: 15101669175700971471, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 } || Agave != Firedancer
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+~/fuzz/libs/fd-cov.so(+0x90ea62) [0x7c935fd0ea62]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x7c9361045330]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x7c936109ebec]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x7c936104527e]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xdf) [0x7c93610288ff]
+~/fuzz/libs/pfuzz-lf(+0x1815aa) [0x6096d806b5aa]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking12default_hook+0) [0x6096d8064c69]
+~/fuzz/libs/pfuzz-lf(+0xcb924) [0x6096d7fb5924]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking15panic_with_hook+0xcc) [0x6096d8065062]
+~/fuzz/libs/pfuzz-lf(+0x156632) [0x6096d8040632]
+~/fuzz/libs/pfuzz-lf(+0x14a299) [0x6096d8034299]
+~/fuzz/libs/pfuzz-lf(+0x157e6d) [0x6096d8041e6d]
+~/fuzz/libs/pfuzz-lf(+0x1cd6bc) [0x6096d80b76bc]
+~/fuzz/libs/pfuzz-lf(+0xbca1a) [0x6096d7fa6a1a]
+~/fuzz/libs/pfuzz-lf(rust_fuzzer_test_input+0xc3) [0x6096d7fa7153]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm+0x139) [0x6096d7fbd3b9]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer6RunOneEPKhmbPNS_9InputInfoEbPb+0x6a) [0x6096d7fc4a3a]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer16MutateAndTestOneEv+0x2bb) [0x6096d7fc5b4b]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE+0x228) [0x6096d7fc6ab8]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE+0x27c8) [0x6096d7fe9888]
+~/fuzz/libs/pfuzz-lf(main+0x27) [0x6096d7fb5ba7]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7c936102a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7c936102a28b]
+~/fuzz/libs/pfuzz-lf(_start+0x25) [0x6096d7f9b285]
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+--log-path ""
+No log
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 223297951
+INFO: Loaded 2 modules   (114373 inline 8-bit counters): 62143 [0x7df8f18e89c0, 0x7df8f18f7c7f), 52230 [0x7df8f07c70e0, 0x7df8f07d3ce6), 
+INFO: Loaded 2 PC tables (114373 PCs): 62143 [0x7df8f18f7c80,0x7df8f19ea870), 52230 [0x7df8f07d3ce8,0x7df8f089fd48), 
+INFO:     1118 files found in ~/fuzz/lf/lf1/corpus
+INFO: seed corpus: files: 1118 min: 1b max: 71b total: 16347b rss: 4701Mb
+#1024	pulse  cov: 1868 ft: 7192 corp: 323/6304b exec/s: 341 rss: 4706Mb
+#1119	INITED cov: 1873 ft: 7468 corp: 391/9813b exec/s: 373 rss: 4706Mb
+#1120	NEW    cov: 1873 ft: 7469 corp: 392/9847b lim: 77 exec/s: 373 rss: 4706Mb L: 34/71 MS: 1 ChangeBinInt-
+#1154	NEW    cov: 1873 ft: 7478 corp: 393/9894b lim: 77 exec/s: 384 rss: 4706Mb L: 47/71 MS: 4 InsertByte-InsertRepeatedBytes-ChangeBit-ChangeByte-
+
+thread '<unnamed>' (553581) panicked at src/lf.rs:67:9:
+DIFFERENCE (6: zero inputs p1): Agave != model: Some(SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 16868645884941057529, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 5016480122388191376, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 6126033941796369987, is_writable: true }, InputDataRegion { offset: 10432, content_hash: 0, is_writable: true }, InputDataRegion { offset: 20672, content_hash: 9112561908598408722, is_writable: true }], frame_count: 0, rodata_hash: 14668866045821706598, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 }) vs SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 16868645884941057529, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 5016480122388191376, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 6126033941796369987, is_writable: true }, InputDataRegion { offset: 10432, content_hash: 0, is_writable: true }, InputDataRegion { offset: 20672, content_hash: 6126033941796369987, is_writable: true }, InputDataRegion { offset: 20768, content_hash: 0, is_writable: true }, InputDataRegion { offset: 31008, content_hash: 6126033941796369987, is_writable: true }, InputDataRegion { offset: 31104, content_hash: 0, is_writable: true }, InputDataRegion { offset: 41344, content_hash: 16722448418079715719, is_writable: true }], frame_count: 0, rodata_hash: 14668866045821706598, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 } || Agave != Firedancer
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+~/fuzz/libs/fd-cov.so(+0x90ea62) [0x7df8f070ea62]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x7df8f1a45330]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x7df8f1a9ebec]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x7df8f1a4527e]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xdf) [0x7df8f1a288ff]
+~/fuzz/libs/pfuzz-lf(+0x1815aa) [0x5853586195aa]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking12default_hook+0) [0x585358612c69]
+~/fuzz/libs/pfuzz-lf(+0xcb924) [0x585358563924]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking15panic_with_hook+0xcc) [0x585358613062]
+~/fuzz/libs/pfuzz-lf(+0x156632) [0x5853585ee632]
+~/fuzz/libs/pfuzz-lf(+0x14a299) [0x5853585e2299]
+~/fuzz/libs/pfuzz-lf(+0x157e6d) [0x5853585efe6d]
+~/fuzz/libs/pfuzz-lf(+0x1cd6bc) [0x5853586656bc]
+~/fuzz/libs/pfuzz-lf(+0xbca1a) [0x585358554a1a]
+~/fuzz/libs/pfuzz-lf(rust_fuzzer_test_input+0xc3) [0x585358555153]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm+0x139) [0x58535856b3b9]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer6RunOneEPKhmbPNS_9InputInfoEbPb+0x6a) [0x585358572a3a]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer16MutateAndTestOneEv+0x2bb) [0x585358573b4b]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE+0x228) [0x585358574ab8]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE+0x27c8) [0x585358597888]
+~/fuzz/libs/pfuzz-lf(main+0x27) [0x585358563ba7]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7df8f1a2a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7df8f1a2a28b]
+~/fuzz/libs/pfuzz-lf(_start+0x25) [0x585358549285]
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+--log-path ""
+No log
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 4170254647
+INFO: Loaded 2 modules   (114373 inline 8-bit counters): 62143 [0x73c561ae89c0, 0x73c561af7c7f), 52230 [0x73c5609c70e0, 0x73c5609d3ce6), 
+INFO: Loaded 2 PC tables (114373 PCs): 62143 [0x73c561af7c80,0x73c561bea870), 52230 [0x73c5609d3ce8,0x73c560a9fd48), 
+INFO:     1149 files found in ~/fuzz/lf/lf1/corpus
+INFO: seed corpus: files: 1149 min: 1b max: 78b total: 17770b rss: 4702Mb
+#1024	pulse  cov: 1866 ft: 7166 corp: 314/6065b exec/s: 512 rss: 4707Mb
+#1150	INITED cov: 1873 ft: 7514 corp: 403/10680b exec/s: 383 rss: 4708Mb
+#1157	NEW    cov: 1873 ft: 7517 corp: 404/10733b lim: 84 exec/s: 385 rss: 4708Mb L: 53/78 MS: 2 EraseBytes-InsertRepeatedBytes-
+#1172	NEW    cov: 1873 ft: 7518 corp: 405/10807b lim: 84 exec/s: 390 rss: 4708Mb L: 74/78 MS: 5 InsertRepeatedBytes-ChangeBit-InsertRepeatedBytes-ChangeByte-ChangeBit-
+#1203	NEW    cov: 1873 ft: 7519 corp: 406/10843b lim: 84 exec/s: 401 rss: 4708Mb L: 36/78 MS: 1 ShuffleBytes-
+
+thread '<unnamed>' (558581) panicked at ~/fuzz/src/agave/svm/src/conformance/setup.rs:59:40:
+called `Result::unwrap()` on an `Err` value: UnsupportedSysvar
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread '<unnamed>' (558581) panicked at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/panicking.rs:225:5:
+panic in a function that cannot unwind
+stack backtrace:
+   0:     0x73c561a407a1 - <<std[68c81ae915296b05]::sys::backtrace::BacktraceLock>::print::DisplayBacktrace as core[efd5e57aef94d71e]::fmt::Display>::fmt
+   1:     0x73c561a540da - core[efd5e57aef94d71e]::fmt::write
+   2:     0x73c561a441fc - <std[68c81ae915296b05]::sys::stdio::unix::Stderr as core[efd5e57aef94d71e]::io::write::Write>::write_fmt
+   3:     0x73c561a2af26 - std[68c81ae915296b05]::panicking::default_hook::{closure#0}
+   4:     0x73c561a3db91 - std[68c81ae915296b05]::panicking::default_hook
+   5:     0x73c561a3dd4b - std[68c81ae915296b05]::panicking::panic_with_hook
+   6:     0x73c561a2b004 - std[68c81ae915296b05]::panicking::panic_handler::{closure#0}
+   7:     0x73c561a23cf9 - std[68c81ae915296b05]::sys::backtrace::__rust_end_short_backtrace::<std[68c81ae915296b05]::panicking::panic_handler::{closure#0}, !>
+   8:     0x73c561a2b77d - __rustc[3d2f79520d6fa809]::rust_begin_unwind
+   9:     0x73c561a5468d - core[efd5e57aef94d71e]::panicking::panic_nounwind_fmt
+  10:     0x73c561a5460b - core[efd5e57aef94d71e]::panicking::panic_nounwind
+  11:     0x73c561a54797 - core[efd5e57aef94d71e]::panicking::panic_cannot_unwind
+  12:     0x73c5613ee70c - sol_compat_vm_syscall_execute_v1
+  13:     0x55f0a791a7ba - <pfuzz_lf[1549e793c07fbb82]::pb::Lib>::run
+                               at ~/fuzz/pfuzz/src/pb.rs:121:27
+  14:     0x55f0a7917f3a - pfuzz_lf[1549e793c07fbb82]::_::__libfuzzer_sys_run::{closure#0}
+                               at ~/fuzz/pfuzz/src/lf.rs:48:36
+  15:     0x55f0a7917f3a - <core[c0acaeba6ab4c2e0]::option::Option<&mut pfuzz_lf[1549e793c07fbb82]::pb::Lib>>::map::<core[c0acaeba6ab4c2e0]::option::Option<protosol[42efaded19f0a3dd]::protos::SyscallEffects>, pfuzz_lf[1549e793c07fbb82]::_::__libfuzzer_sys_run::{closure#0}>
+                               at /rustc/48a229ceaefd4985c50990b14116b6d856af0985/library/core/src/option.rs:1163:29
+  16:     0x55f0a7917f3a - pfuzz_lf[1549e793c07fbb82]::_::__libfuzzer_sys_run
+                               at ~/fuzz/pfuzz/src/lf.rs:48:26
+  17:     0x55f0a7919153 - rust_fuzzer_test_input
+                               at ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.13/src/lib.rs:276:60
+  18:     0x55f0a792f3b9 - _ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm
+                               at ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.13/libfuzzer/FuzzerLoop.cpp:619:15
+  19:     0x55f0a7936a3a - _ZN6fuzzer6Fuzzer6RunOneEPKhmbPNS_9InputInfoEbPb
+                               at ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.13/libfuzzer/FuzzerLoop.cpp:516:22
+  20:     0x55f0a7937b4b - _ZN6fuzzer6Fuzzer16MutateAndTestOneEv
+                               at ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.13/libfuzzer/FuzzerLoop.cpp:765:25
+  21:     0x55f0a7938ab8 - _ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE
+                               at ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.13/libfuzzer/FuzzerLoop.cpp:910:21
+  22:     0x55f0a795b888 - _ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE
+                               at ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.13/libfuzzer/FuzzerDriver.cpp:923:10
+  23:     0x55f0a7927ba7 - main
+                               at ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.13/libfuzzer/FuzzerMain.cpp:20:30
+  24:     0x73c561c2a1ca - <unknown>
+  25:     0x73c561c2a28b - __libc_start_main
+  26:     0x55f0a790d285 - _start
+  27:                0x0 - <unknown>
+thread caused non-unwinding panic. aborting.
+~/fuzz/libs/fd-cov.so(+0x90ea62) [0x73c56090ea62]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x73c561c45330]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x73c561c9ebec]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x73c561c4527e]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xdf) [0x73c561c288ff]
+~/fuzz/libs/agave-cov.so(+0xa3ef7a) [0x73c561a3ef7a]
+~/fuzz/libs/agave-cov.so(+0xa3daf9) [0x73c561a3daf9]
+~/fuzz/libs/agave-cov.so(+0xa3de63) [0x73c561a3de63]
+~/fuzz/libs/agave-cov.so(+0xa2b004) [0x73c561a2b004]
+~/fuzz/libs/agave-cov.so(+0xa23cf9) [0x73c561a23cf9]
+~/fuzz/libs/agave-cov.so(+0xa2b77d) [0x73c561a2b77d]
+~/fuzz/libs/agave-cov.so(+0xa5468d) [0x73c561a5468d]
+~/fuzz/libs/agave-cov.so(+0xa5460b) [0x73c561a5460b]
+~/fuzz/libs/agave-cov.so(+0xa54797) [0x73c561a54797]
+~/fuzz/libs/agave-cov.so(+0x3ee70c) [0x73c5613ee70c]
+~/fuzz/libs/pfuzz-lf(+0xbe7ba) [0x55f0a791a7ba]
+~/fuzz/libs/pfuzz-lf(+0xbbf3a) [0x55f0a7917f3a]
+~/fuzz/libs/pfuzz-lf(rust_fuzzer_test_input+0xc3) [0x55f0a7919153]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm+0x139) [0x55f0a792f3b9]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer6RunOneEPKhmbPNS_9InputInfoEbPb+0x6a) [0x55f0a7936a3a]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer16MutateAndTestOneEv+0x2bb) [0x55f0a7937b4b]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE+0x228) [0x55f0a7938ab8]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE+0x27c8) [0x55f0a795b888]
+~/fuzz/libs/pfuzz-lf(main+0x27) [0x55f0a7927ba7]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x73c561c2a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x73c561c2a28b]
+~/fuzz/libs/pfuzz-lf(_start+0x25) [0x55f0a790d285]
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+--log-path ""
+No log
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3977828852
+INFO: Loaded 2 modules   (114373 inline 8-bit counters): 62143 [0x7fb09aee89c0, 0x7fb09aef7c7f), 52230 [0x7fb099dc70e0, 0x7fb099dd3ce6), 
+INFO: Loaded 2 PC tables (114373 PCs): 62143 [0x7fb09aef7c80,0x7fb09afea870), 52230 [0x7fb099dd3ce8,0x7fb099e9fd48), 
+INFO:     1165 files found in ~/fuzz/lf/lf1/corpus
+INFO: seed corpus: files: 1165 min: 1b max: 78b total: 18338b rss: 4702Mb
+#1024	pulse  cov: 1844 ft: 6777 corp: 317/6002b exec/s: 512 rss: 4705Mb
+#1166	INITED cov: 1882 ft: 7544 corp: 416/11006b exec/s: 388 rss: 4707Mb
+#1193	NEW    cov: 1882 ft: 7545 corp: 417/11035b lim: 84 exec/s: 397 rss: 4707Mb L: 29/78 MS: 2 CrossOver-InsertRepeatedBytes-
+#1195	REDUCE cov: 1882 ft: 7545 corp: 417/11029b lim: 84 exec/s: 398 rss: 4707Mb L: 18/78 MS: 2 ChangeBinInt-EraseBytes-
+#1197	NEW    cov: 1882 ft: 7547 corp: 418/11067b lim: 84 exec/s: 399 rss: 4707Mb L: 38/78 MS: 2 ChangeBinInt-InsertByte-
+#1208	REDUCE cov: 1882 ft: 7547 corp: 418/11053b lim: 84 exec/s: 402 rss: 4707Mb L: 20/78 MS: 1 EraseBytes-
+#1216	NEW    cov: 1882 ft: 7548 corp: 419/11126b lim: 84 exec/s: 405 rss: 4707Mb L: 73/78 MS: 3 CrossOver-ChangeASCIIInt-InsertRepeatedBytes-
+#1217	REDUCE cov: 1882 ft: 7548 corp: 419/11112b lim: 84 exec/s: 405 rss: 4707Mb L: 24/78 MS: 1 EraseBytes-
+
+thread '<unnamed>' (561732) panicked at src/lf.rs:67:9:
+DIFFERENCE (6: zero inputs p1): Agave != model: Some(SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 16868645884941057529, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 751211210982587708, is_writable: true }, InputDataRegion { offset: 59, content_hash: 18392584413268990747, is_writable: true }, InputDataRegion { offset: 151, content_hash: 17982832352174256613, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 }) vs SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 16868645884941057529, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 751211210982587708, is_writable: true }, InputDataRegion { offset: 59, content_hash: 18392584413268990747, is_writable: true }, InputDataRegion { offset: 151, content_hash: 18392584413268990747, is_writable: true }, InputDataRegion { offset: 243, content_hash: 491149433964090371, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 } || Agave != Firedancer
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+~/fuzz/libs/fd-cov.so(+0x90ea62) [0x7fb099d0ea62]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x7fb09b045330]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x7fb09b09ebec]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x7fb09b04527e]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xdf) [0x7fb09b0288ff]
+~/fuzz/libs/pfuzz-lf(+0x1815aa) [0x57184ec365aa]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking12default_hook+0) [0x57184ec2fc69]
+~/fuzz/libs/pfuzz-lf(+0xcb924) [0x57184eb80924]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking15panic_with_hook+0xcc) [0x57184ec30062]
+~/fuzz/libs/pfuzz-lf(+0x156632) [0x57184ec0b632]
+~/fuzz/libs/pfuzz-lf(+0x14a299) [0x57184ebff299]
+~/fuzz/libs/pfuzz-lf(+0x157e6d) [0x57184ec0ce6d]
+~/fuzz/libs/pfuzz-lf(+0x1cd6bc) [0x57184ec826bc]
+~/fuzz/libs/pfuzz-lf(+0xbca1a) [0x57184eb71a1a]
+~/fuzz/libs/pfuzz-lf(rust_fuzzer_test_input+0xc3) [0x57184eb72153]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm+0x139) [0x57184eb883b9]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer6RunOneEPKhmbPNS_9InputInfoEbPb+0x6a) [0x57184eb8fa3a]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer16MutateAndTestOneEv+0x2bb) [0x57184eb90b4b]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE+0x228) [0x57184eb91ab8]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE+0x27c8) [0x57184ebb4888]
+~/fuzz/libs/pfuzz-lf(main+0x27) [0x57184eb80ba7]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7fb09b02a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7fb09b02a28b]
+~/fuzz/libs/pfuzz-lf(_start+0x25) [0x57184eb66285]
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+--log-path ""
+No log
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3716424878
+INFO: Loaded 2 modules   (114373 inline 8-bit counters): 62143 [0x70e5fd2e89c0, 0x70e5fd2f7c7f), 52230 [0x70e5fc1c70e0, 0x70e5fc1d3ce6), 
+INFO: Loaded 2 PC tables (114373 PCs): 62143 [0x70e5fd2f7c80,0x70e5fd3ea870), 52230 [0x70e5fc1d3ce8,0x70e5fc29fd48), 
+INFO:     1209 files found in ~/fuzz/lf/lf1/corpus
+INFO: seed corpus: files: 1209 min: 1b max: 83b total: 20130b rss: 4702Mb
+#1024	pulse  cov: 1837 ft: 6720 corp: 306/5487b exec/s: 512 rss: 4706Mb
+#1210	INITED cov: 1886 ft: 7617 corp: 429/11624b exec/s: 605 rss: 4708Mb
+#1211	NEW    cov: 1886 ft: 7618 corp: 430/11639b lim: 89 exec/s: 605 rss: 4708Mb L: 15/83 MS: 1 ChangeBinInt-
+#1232	REDUCE cov: 1886 ft: 7618 corp: 430/11629b lim: 89 exec/s: 410 rss: 4708Mb L: 24/83 MS: 1 EraseBytes-
+#1241	NEW    cov: 1886 ft: 7619 corp: 431/11684b lim: 89 exec/s: 413 rss: 4708Mb L: 55/83 MS: 4 ChangeBinInt-CrossOver-CopyPart-CMP- DE: "\000\000\000\000\000\000\000\015"-
+#1252	NEW    cov: 1886 ft: 7622 corp: 432/11732b lim: 89 exec/s: 417 rss: 4708Mb L: 48/83 MS: 1 PersAutoDict- DE: "\000\000\000\000\000\000\000\015"-
+
+thread '<unnamed>' (565492) panicked at src/lf.rs:67:9:
+DIFFERENCE (6: zero inputs p1): Agave != model: Some(SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 0, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 3376972390454148266, is_writable: true }, InputDataRegion { offset: 59, content_hash: 13649281942935430729, is_writable: true }, InputDataRegion { offset: 151, content_hash: 1698511953147261759, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 }) vs SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 0, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 3376972390454148266, is_writable: true }, InputDataRegion { offset: 59, content_hash: 13649281942935430729, is_writable: true }, InputDataRegion { offset: 151, content_hash: 9420136880361820686, is_writable: true }, InputDataRegion { offset: 243, content_hash: 9420136880361820686, is_writable: true }, InputDataRegion { offset: 335, content_hash: 6160247614467839025, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 } || Agave != Firedancer
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+~/fuzz/libs/fd-cov.so(+0x90ea62) [0x70e5fc10ea62]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x70e5fd445330]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x70e5fd49ebec]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x70e5fd44527e]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xdf) [0x70e5fd4288ff]
+~/fuzz/libs/pfuzz-lf(+0x1815aa) [0x5f0d666a85aa]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking12default_hook+0) [0x5f0d666a1c69]
+~/fuzz/libs/pfuzz-lf(+0xcb924) [0x5f0d665f2924]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking15panic_with_hook+0xcc) [0x5f0d666a2062]
+~/fuzz/libs/pfuzz-lf(+0x156632) [0x5f0d6667d632]
+~/fuzz/libs/pfuzz-lf(+0x14a299) [0x5f0d66671299]
+~/fuzz/libs/pfuzz-lf(+0x157e6d) [0x5f0d6667ee6d]
+~/fuzz/libs/pfuzz-lf(+0x1cd6bc) [0x5f0d666f46bc]
+~/fuzz/libs/pfuzz-lf(+0xbca1a) [0x5f0d665e3a1a]
+~/fuzz/libs/pfuzz-lf(rust_fuzzer_test_input+0xc3) [0x5f0d665e4153]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm+0x139) [0x5f0d665fa3b9]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer6RunOneEPKhmbPNS_9InputInfoEbPb+0x6a) [0x5f0d66601a3a]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer16MutateAndTestOneEv+0x2bb) [0x5f0d66602b4b]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE+0x228) [0x5f0d66603ab8]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE+0x27c8) [0x5f0d66626888]
+~/fuzz/libs/pfuzz-lf(main+0x27) [0x5f0d665f2ba7]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x70e5fd42a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x70e5fd42a28b]
+~/fuzz/libs/pfuzz-lf(_start+0x25) [0x5f0d665d8285]
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+--log-path ""
+No log
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3499971597
+INFO: Loaded 2 modules   (114373 inline 8-bit counters): 62143 [0x761931ee89c0, 0x761931ef7c7f), 52230 [0x761930dc70e0, 0x761930dd3ce6), 
+INFO: Loaded 2 PC tables (114373 PCs): 62143 [0x761931ef7c80,0x761931fea870), 52230 [0x761930dd3ce8,0x761930e9fd48), 
+INFO:     1235 files found in ~/fuzz/lf/lf1/corpus
+INFO: seed corpus: files: 1235 min: 1b max: 88b total: 21478b rss: 4702Mb
+#1024	pulse  cov: 1820 ft: 6688 corp: 290/5297b exec/s: 512 rss: 4705Mb
+#1236	INITED cov: 1890 ft: 7684 corp: 426/12303b exec/s: 618 rss: 4707Mb
+#1237	NEW    cov: 1890 ft: 7686 corp: 427/12305b lim: 94 exec/s: 618 rss: 4707Mb L: 2/88 MS: 1 ChangeByte-
+	NEW_FUNC[1/4]: 0x7619317d1c71
+	NEW_FUNC[2/4]: 0x761931802b61
+#1260	NEW    cov: 1937 ft: 7832 corp: 428/12396b lim: 94 exec/s: 630 rss: 4707Mb L: 91/91 MS: 3 CopyPart-InsertByte-InsertRepeatedBytes-
+#1278	NEW    cov: 1937 ft: 7839 corp: 429/12437b lim: 94 exec/s: 639 rss: 4707Mb L: 41/91 MS: 3 ChangeBit-ShuffleBytes-CopyPart-
+#1279	NEW    cov: 1937 ft: 7840 corp: 430/12440b lim: 94 exec/s: 639 rss: 4707Mb L: 3/91 MS: 1 CrossOver-
+#1282	NEW    cov: 1937 ft: 7841 corp: 431/12508b lim: 94 exec/s: 641 rss: 4707Mb L: 68/91 MS: 3 ChangeASCIIInt-InsertRepeatedBytes-CopyPart-
+#1293	NEW    cov: 1937 ft: 7842 corp: 432/12551b lim: 94 exec/s: 431 rss: 4707Mb L: 43/91 MS: 1 ChangeBit-
+
+thread '<unnamed>' (567809) panicked at src/lf.rs:67:9:
+DIFFERENCE (6: zero inputs p1): Agave != model: Some(SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 0, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 15789995864758039108, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 367602208116940997, is_writable: true }, InputDataRegion { offset: 10432, content_hash: 0, is_writable: true }, InputDataRegion { offset: 20672, content_hash: 4480001163217403724, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 }) vs SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 0, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 15789995864758039108, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 367602208116940997, is_writable: true }, InputDataRegion { offset: 10432, content_hash: 0, is_writable: true }, InputDataRegion { offset: 20672, content_hash: 367602208116940997, is_writable: true }, InputDataRegion { offset: 20768, content_hash: 0, is_writable: true }, InputDataRegion { offset: 31008, content_hash: 367602208116940997, is_writable: true }, InputDataRegion { offset: 31104, content_hash: 0, is_writable: true }, InputDataRegion { offset: 41344, content_hash: 10455782351538530327, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 } || Agave != Firedancer
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+~/fuzz/libs/fd-cov.so(+0x90ea62) [0x761930d0ea62]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x761932045330]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x76193209ebec]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x76193204527e]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xdf) [0x7619320288ff]
+~/fuzz/libs/pfuzz-lf(+0x1815aa) [0x6367bb71a5aa]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking12default_hook+0) [0x6367bb713c69]
+~/fuzz/libs/pfuzz-lf(+0xcb924) [0x6367bb664924]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking15panic_with_hook+0xcc) [0x6367bb714062]
+~/fuzz/libs/pfuzz-lf(+0x156632) [0x6367bb6ef632]
+~/fuzz/libs/pfuzz-lf(+0x14a299) [0x6367bb6e3299]
+~/fuzz/libs/pfuzz-lf(+0x157e6d) [0x6367bb6f0e6d]
+~/fuzz/libs/pfuzz-lf(+0x1cd6bc) [0x6367bb7666bc]
+~/fuzz/libs/pfuzz-lf(+0xbca1a) [0x6367bb655a1a]
+~/fuzz/libs/pfuzz-lf(rust_fuzzer_test_input+0xc3) [0x6367bb656153]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm+0x139) [0x6367bb66c3b9]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer6RunOneEPKhmbPNS_9InputInfoEbPb+0x6a) [0x6367bb673a3a]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer16MutateAndTestOneEv+0x2bb) [0x6367bb674b4b]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE+0x228) [0x6367bb675ab8]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE+0x27c8) [0x6367bb698888]
+~/fuzz/libs/pfuzz-lf(main+0x27) [0x6367bb664ba7]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x76193202a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x76193202a28b]
+~/fuzz/libs/pfuzz-lf(_start+0x25) [0x6367bb64a285]
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+--log-path ""
+No log
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3195617730
+INFO: Loaded 2 modules   (114373 inline 8-bit counters): 62143 [0x7230eace89c0, 0x7230eacf7c7f), 52230 [0x7230e9bc70e0, 0x7230e9bd3ce6), 
+INFO: Loaded 2 PC tables (114373 PCs): 62143 [0x7230eacf7c80,0x7230eadea870), 52230 [0x7230e9bd3ce8,0x7230e9c9fd48), 
+INFO:     1259 files found in ~/fuzz/lf/lf1/corpus
+INFO: seed corpus: files: 1259 min: 1b max: 91b total: 22472b rss: 4702Mb
+#1024	pulse  cov: 1824 ft: 6693 corp: 297/5170b exec/s: 512 rss: 4706Mb
+#1260	INITED cov: 1941 ft: 7922 corp: 442/12648b exec/s: 630 rss: 4708Mb
+#1261	NEW    cov: 1941 ft: 7923 corp: 443/12653b lim: 97 exec/s: 630 rss: 4708Mb L: 5/91 MS: 1 InsertByte-
+#1262	NEW    cov: 1941 ft: 7924 corp: 444/12681b lim: 97 exec/s: 631 rss: 4708Mb L: 28/91 MS: 1 EraseBytes-
+#1309	NEW    cov: 1941 ft: 7925 corp: 445/12736b lim: 97 exec/s: 436 rss: 4708Mb L: 55/91 MS: 2 CrossOver-ChangeBinInt-
+#1310	NEW    cov: 1941 ft: 7926 corp: 446/12754b lim: 97 exec/s: 436 rss: 4708Mb L: 18/91 MS: 1 ChangeBinInt-
+#1311	NEW    cov: 1941 ft: 7928 corp: 447/12805b lim: 97 exec/s: 437 rss: 4708Mb L: 51/91 MS: 1 ChangeBinInt-
+
+thread '<unnamed>' (569785) panicked at src/lf.rs:67:9:
+DIFFERENCE (6: zero inputs p1): Agave != model: Some(SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 16868645884941057529, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 1606385098115262282, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 5556272101844314584, is_writable: true }, InputDataRegion { offset: 10432, content_hash: 0, is_writable: true }, InputDataRegion { offset: 20672, content_hash: 6667958982107447149, is_writable: true }], frame_count: 0, rodata_hash: 307830275860345829, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 }) vs SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 16868645884941057529, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 1606385098115262282, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 5556272101844314584, is_writable: true }, InputDataRegion { offset: 10432, content_hash: 0, is_writable: true }, InputDataRegion { offset: 20672, content_hash: 5556272101844314584, is_writable: true }, InputDataRegion { offset: 20768, content_hash: 0, is_writable: true }, InputDataRegion { offset: 31008, content_hash: 5556272101844314584, is_writable: true }, InputDataRegion { offset: 31104, content_hash: 0, is_writable: true }, InputDataRegion { offset: 41344, content_hash: 3475170911945951061, is_writable: true }], frame_count: 0, rodata_hash: 307830275860345829, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 } || Agave != Firedancer
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+~/fuzz/libs/fd-cov.so(+0x90ea62) [0x7230e9b0ea62]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x7230eae45330]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x7230eae9ebec]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x7230eae4527e]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xdf) [0x7230eae288ff]
+~/fuzz/libs/pfuzz-lf(+0x1815aa) [0x5a98ad71b5aa]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking12default_hook+0) [0x5a98ad714c69]
+~/fuzz/libs/pfuzz-lf(+0xcb924) [0x5a98ad665924]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking15panic_with_hook+0xcc) [0x5a98ad715062]
+~/fuzz/libs/pfuzz-lf(+0x156632) [0x5a98ad6f0632]
+~/fuzz/libs/pfuzz-lf(+0x14a299) [0x5a98ad6e4299]
+~/fuzz/libs/pfuzz-lf(+0x157e6d) [0x5a98ad6f1e6d]
+~/fuzz/libs/pfuzz-lf(+0x1cd6bc) [0x5a98ad7676bc]
+~/fuzz/libs/pfuzz-lf(+0xbca1a) [0x5a98ad656a1a]
+~/fuzz/libs/pfuzz-lf(rust_fuzzer_test_input+0xc3) [0x5a98ad657153]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm+0x139) [0x5a98ad66d3b9]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer6RunOneEPKhmbPNS_9InputInfoEbPb+0x6a) [0x5a98ad674a3a]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer16MutateAndTestOneEv+0x2bb) [0x5a98ad675b4b]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE+0x228) [0x5a98ad676ab8]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE+0x27c8) [0x5a98ad699888]
+~/fuzz/libs/pfuzz-lf(main+0x27) [0x5a98ad665ba7]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7230eae2a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7230eae2a28b]
+~/fuzz/libs/pfuzz-lf(_start+0x25) [0x5a98ad64b285]
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+--log-path ""
+No log
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3056849323
+INFO: Loaded 2 modules   (114373 inline 8-bit counters): 62143 [0x76242d2e89c0, 0x76242d2f7c7f), 52230 [0x76242c1c70e0, 0x76242c1d3ce6), 
+INFO: Loaded 2 PC tables (114373 PCs): 62143 [0x76242d2f7c80,0x76242d3ea870), 52230 [0x76242c1d3ce8,0x76242c29fd48), 
+INFO:     1278 files found in ~/fuzz/lf/lf1/corpus
+INFO: seed corpus: files: 1278 min: 1b max: 94b total: 23340b rss: 4702Mb
+#1024	pulse  cov: 1812 ft: 6635 corp: 292/4871b exec/s: 512 rss: 4706Mb
+#1279	INITED cov: 1941 ft: 7961 corp: 457/13352b exec/s: 426 rss: 4708Mb
+#1280	NEW    cov: 1941 ft: 7962 corp: 458/13409b lim: 100 exec/s: 426 rss: 4708Mb L: 57/94 MS: 1 CopyPart-
+#1291	NEW    cov: 1941 ft: 7964 corp: 459/13447b lim: 100 exec/s: 430 rss: 4708Mb L: 38/94 MS: 1 CMP- DE: "\001\000\000\000\000\000\000\003"-
+#1297	REDUCE cov: 1941 ft: 7964 corp: 459/13442b lim: 100 exec/s: 432 rss: 4708Mb L: 23/94 MS: 1 EraseBytes-
+#1305	NEW    cov: 1941 ft: 7965 corp: 460/13480b lim: 100 exec/s: 435 rss: 4708Mb L: 38/94 MS: 3 ChangeBit-CrossOver-ChangeASCIIInt-
+#1359	NEW    cov: 1941 ft: 7966 corp: 461/13559b lim: 100 exec/s: 453 rss: 4708Mb L: 79/94 MS: 4 CMP-ChangeBit-ChangeByte-CrossOver- DE: "\006\247\325\027\030\307t\311(Vc\230i\035^\266\213^\270\243\233Km\\sU[!\000\000\000\000"-
+#1370	NEW    cov: 1941 ft: 7967 corp: 462/13643b lim: 100 exec/s: 456 rss: 4708Mb L: 84/94 MS: 1 InsertRepeatedBytes-
+
+thread '<unnamed>' (571293) panicked at src/lf.rs:67:9:
+DIFFERENCE (6: zero inputs p1): Agave != model: Some(SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 16868645884941057529, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 17285271708779976764, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 8306584816216449753, is_writable: true }, InputDataRegion { offset: 10432, content_hash: 0, is_writable: true }, InputDataRegion { offset: 20672, content_hash: 14952959258877662544, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 }) vs SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 16868645884941057529, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 17285271708779976764, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 8306584816216449753, is_writable: true }, InputDataRegion { offset: 10432, content_hash: 0, is_writable: true }, InputDataRegion { offset: 20672, content_hash: 8306584816216449753, is_writable: true }, InputDataRegion { offset: 20768, content_hash: 0, is_writable: true }, InputDataRegion { offset: 31008, content_hash: 13145665017616945438, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 } || Agave != Firedancer
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+~/fuzz/libs/fd-cov.so(+0x90ea62) [0x76242c10ea62]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x76242d445330]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x76242d49ebec]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x76242d44527e]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xdf) [0x76242d4288ff]
+~/fuzz/libs/pfuzz-lf(+0x1815aa) [0x5f28171095aa]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking12default_hook+0) [0x5f2817102c69]
+~/fuzz/libs/pfuzz-lf(+0xcb924) [0x5f2817053924]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking15panic_with_hook+0xcc) [0x5f2817103062]
+~/fuzz/libs/pfuzz-lf(+0x156632) [0x5f28170de632]
+~/fuzz/libs/pfuzz-lf(+0x14a299) [0x5f28170d2299]
+~/fuzz/libs/pfuzz-lf(+0x157e6d) [0x5f28170dfe6d]
+~/fuzz/libs/pfuzz-lf(+0x1cd6bc) [0x5f28171556bc]
+~/fuzz/libs/pfuzz-lf(+0xbca1a) [0x5f2817044a1a]
+~/fuzz/libs/pfuzz-lf(rust_fuzzer_test_input+0xc3) [0x5f2817045153]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm+0x139) [0x5f281705b3b9]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer6RunOneEPKhmbPNS_9InputInfoEbPb+0x6a) [0x5f2817062a3a]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer16MutateAndTestOneEv+0x2bb) [0x5f2817063b4b]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE+0x228) [0x5f2817064ab8]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE+0x27c8) [0x5f2817087888]
+~/fuzz/libs/pfuzz-lf(main+0x27) [0x5f2817053ba7]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x76242d42a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x76242d42a28b]
+~/fuzz/libs/pfuzz-lf(_start+0x25) [0x5f2817039285]
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+--log-path ""
+No log
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2746680965
+INFO: Loaded 2 modules   (114373 inline 8-bit counters): 62143 [0x7e724bae89c0, 0x7e724baf7c7f), 52230 [0x7e724a9c70e0, 0x7e724a9d3ce6), 
+INFO: Loaded 2 PC tables (114373 PCs): 62143 [0x7e724baf7c80,0x7e724bbea870), 52230 [0x7e724a9d3ce8,0x7e724aa9fd48), 
+INFO:     1300 files found in ~/fuzz/lf/lf1/corpus
+INFO: seed corpus: files: 1300 min: 1b max: 101b total: 24659b rss: 4702Mb
+#1024	pulse  cov: 1822 ft: 6635 corp: 294/4855b exec/s: 512 rss: 4706Mb
+#1301	INITED cov: 1944 ft: 7993 corp: 474/14342b exec/s: 650 rss: 4708Mb
+#1307	NEW    cov: 1944 ft: 7995 corp: 475/14361b lim: 107 exec/s: 653 rss: 4708Mb L: 19/101 MS: 1 CrossOver-
+#1342	NEW    cov: 1944 ft: 7997 corp: 476/14426b lim: 107 exec/s: 671 rss: 4708Mb L: 65/101 MS: 5 ChangeBinInt-ChangeASCIIInt-InsertRepeatedBytes-ShuffleBytes-ChangeBinInt-
+#1354	REDUCE cov: 1944 ft: 7997 corp: 476/14413b lim: 107 exec/s: 677 rss: 4708Mb L: 25/101 MS: 2 ChangeByte-CrossOver-
+
+thread '<unnamed>' (572703) panicked at src/lf.rs:67:9:
+DIFFERENCE (6: zero inputs p1): Agave != model: Some(SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 15536308438103435072, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 12950863987651231197, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 4664009000670790454, is_writable: true }, InputDataRegion { offset: 10432, content_hash: 0, is_writable: true }, InputDataRegion { offset: 20672, content_hash: 17924559376155593478, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 }) vs SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 15536308438103435072, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 12950863987651231197, is_writable: true }, InputDataRegion { offset: 96, content_hash: 0, is_writable: true }, InputDataRegion { offset: 10336, content_hash: 4664009000670790454, is_writable: true }, InputDataRegion { offset: 10432, content_hash: 0, is_writable: true }, InputDataRegion { offset: 20672, content_hash: 4664009000670790454, is_writable: true }, InputDataRegion { offset: 20768, content_hash: 0, is_writable: true }, InputDataRegion { offset: 31008, content_hash: 4664009000670790454, is_writable: true }, InputDataRegion { offset: 31104, content_hash: 0, is_writable: true }, InputDataRegion { offset: 41344, content_hash: 3841920262475841260, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 } || Agave != Firedancer
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+~/fuzz/libs/fd-cov.so(+0x90ea62) [0x7e724a90ea62]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x7e724bc45330]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x7e724bc9ebec]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x7e724bc4527e]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xdf) [0x7e724bc288ff]
+~/fuzz/libs/pfuzz-lf(+0x1815aa) [0x5cb45422e5aa]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking12default_hook+0) [0x5cb454227c69]
+~/fuzz/libs/pfuzz-lf(+0xcb924) [0x5cb454178924]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking15panic_with_hook+0xcc) [0x5cb454228062]
+~/fuzz/libs/pfuzz-lf(+0x156632) [0x5cb454203632]
+~/fuzz/libs/pfuzz-lf(+0x14a299) [0x5cb4541f7299]
+~/fuzz/libs/pfuzz-lf(+0x157e6d) [0x5cb454204e6d]
+~/fuzz/libs/pfuzz-lf(+0x1cd6bc) [0x5cb45427a6bc]
+~/fuzz/libs/pfuzz-lf(+0xbca1a) [0x5cb454169a1a]
+~/fuzz/libs/pfuzz-lf(rust_fuzzer_test_input+0xc3) [0x5cb45416a153]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm+0x139) [0x5cb4541803b9]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer6RunOneEPKhmbPNS_9InputInfoEbPb+0x6a) [0x5cb454187a3a]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer16MutateAndTestOneEv+0x2bb) [0x5cb454188b4b]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE+0x228) [0x5cb454189ab8]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE+0x27c8) [0x5cb4541ac888]
+~/fuzz/libs/pfuzz-lf(main+0x27) [0x5cb454178ba7]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7e724bc2a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7e724bc2a28b]
+~/fuzz/libs/pfuzz-lf(_start+0x25) [0x5cb45415e285]

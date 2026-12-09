@@ -1,0 +1,10 @@
+--- firedancer/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c.orig	2026-12-08 19:00:46.373901119 +0000
++++ firedancer/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c	2026-12-08 19:00:46.381783844 +0000
+@@ -291,6 +291,7 @@
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1710-L1715 */
+ 
++  if( FD_UNLIKELY( !vals_len ) ) goto soft_error;
+   uchar * hash_result = FD_VM_HADDR_QUERY_U8_SLICE( vm, result_addr, 32UL );
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1716-L1732 */

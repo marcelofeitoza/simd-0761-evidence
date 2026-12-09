@@ -1,0 +1,212 @@
+### bariant2022-tosc.pdf (sha256 b11ad6c6dc147b11) | search: General case (
+ 538:General case (𝑡 ≥ 3). In general, we take 𝑉 = (𝑆2 (𝐴0 ), . . . , 𝑆2 (𝐴𝑡−2 ), 0) and 𝐺 =
+ 539-(0, . . . , 0, 𝑔)), such that we can consider an input state after the S-box layer of the second
+ 540-82 Algebraic Attacks against Some Arithmetization-Oriented Primitives
+ 541-
+
+### bariant2022-tosc.pdf (sha256 b11ad6c6dc147b11) | search: Second round. When
+ 1450:Second round. When 𝑡 ≥ 3, the linearization trick from Section 4.2 allows to skip one
+ 1451- additional round when attacking the CICO problem with 𝑢 = 1.
+ 1452-
+
+### eprint-2026-150.pdf (sha256 2c92b7329227785d) | search: For the CICO-1 problem on Poseidon-256
+ 146: • For the CICO-1 problem on Poseidon-256:
+ 147-
+ 148- O(M (δ) log(δ · p)), δ = dRF −2+RP .
+ 149-
+
+### eprint-2026-150.pdf (sha256 2c92b7329227785d) | search: Poseidon-256        Poseidon
+ 83: Poseidon-256 Poseidon BLS12-381 (256) 3 5 6 8
+ 84- 6 9
+ 85- 6 11
+ 86- 6 16
+ 87- Poseidon2-64 Poseidon2 Goldilocks (64) 8 7 6 7
+
+### eprint-2026-150.pdf (sha256 2c92b7329227785d) | search: Poseidon-256         6     8
+ 180: Poseidon-256 6 8 31 43.1 8h* 250Go
+ 181- 6 9 36 45.6 8.5d 1,3To
+ 182- 6 11 38 50.5 - -
+ 183- 6 12 50 62.7 - -
+ 184- †
+
+### ef-bounty-2025-details.md (sha256 779959e233472226) | search: To produce an instance with
+ 9:* To produce an instance with $\kappa$-bit security, we plugged $\kappa$ into the round number script with parameter $R_F=6$. We have also calculated the complexity of
+ 10-* 24-bit security level: 256-bit field, $d=5$, $t=3$, $R_F=6$, $R_P=8$. 256-bit (1 field element) preimage of 0. 
+
+### ef-bounty-2025-details.md (sha256 779959e233472226) | search: Poseidon-256              | 31
+ 42:| Poseidon-256 | 31 | 63 |
+
+### ef-bounty-2025-details.md (sha256 779959e233472226) | search: Poseidon-256              | 36
+ 47:| Poseidon-256 | 36 | 70 |
+
+### ef-bounty-2025-details.md (sha256 779959e233472226) | search: Poseidon-256              | 38
+ 52:| Poseidon-256 | 38 | 73 |
+
+### ef-bounty-2025-details.md (sha256 779959e233472226) | search: Poseidon-256              | 50
+ 57:| Poseidon-256 | 50 | 91 |
+
+### ef-bounty-2025-details.md (sha256 779959e233472226) | search: Poseidon-256              | 149
+ 61:| Poseidon-256 | 149 | 245 |
+
+### survey-2024-11-22.pdf (sha256 4a013fc56c55b1d6) | search: Name           Field
+ 52: Name Field (log2 (p), t, d) RF , RP
+ 53- Poseidon BLS12-381 (256, 3, 5) 8, 57
+ 54- Poseidon BLS12-381 (256, 4, 5) 8, 57
+ 55- Poseidon2 Goldilocks (64, 8, 7) 8, 22
+ 56- Poseidon2 Goldilocks (64, 12, 7) 8, 22
+ 57- Poseidon2 M31 (31, 16, 5) 8, 14
+ 58- Poseidon2 M31 (31, 24, 5) 8, 22
+ 59-
+
+### survey-2024-11-22.pdf (sha256 4a013fc56c55b1d6) | search: Following a bounty call
+ 214: • Following a bounty call declared by the Ethereum Foundation3 , the CICO problem of R rounds was reduced to
+ 215- an interpolation attack on R − 2 rounds by carefully selecting inputs [Bou23].As a result, they claim an attack
+ 216- on R rounds of Poseidon with cost dR−2 (R − 2) logd (R − 2). In particular, for d = t = 3 and R = 21 they
+ 217- have a practical attack with cost 244 (the units are not specified but the growth rate of attack complexities
+ 218- matches the theoretical estimate).
+ 219- 2 The upper bound dR is a good estimate in sufficiently large prime fields.
+
+### survey-2024-11-22.pdf (sha256 4a013fc56c55b1d6) | search: R = 65 we obtain
+ 212: similar. For example, for |F| ≈ 2256 , d = 5, R = 65 we obtain that the complexity of the interpolation attack
+ 213- is about 2165 .
+
+### starknet-report-hal-02883253.pdf (sha256 729c595da20e755f) | search: None of the
+ 2254:Table 9 summarizes the previous results on Poseidon and Starkad. None of the
+ 2255-distinguishers we have exhibited covers the total number of rounds proposed in the
+ 2256-StarkWare challenges. However, the security margin does not seem to be very high.
+ 2257-Especially, it appears that some instances of HadesMiMC, like the ones with an MDS
+ 2258-matrix having a low order, are weaker than expected in the sense that the partial rounds
+
+### starknet-report-hal-02883253.pdf (sha256 729c595da20e755f) | search: complexity 𝑞 on HadesMiMC
+ 1795:complexity 𝑞 on HadesMiMC for all but the two initial rounds, i.e. for 2 + 4 full rounds
+ 1796-(2 at the beginning and 4 at the end), and all partial rounds, as detailed in Table 6. Again,
+
+### eprint-2025-1916.pdf (sha256 a3cd1c277191784a) | search: For 128-bit security, the estimation script
+ 968: For 128-bit security, the estimation script gives round numbers RF = 8, RP =
+ 969-56, corresponding to a polynomial degree of 563 using the Skip First Rounds Trick
+ 970-(Section 2). We estimate the attack cost as hard as
+ 971-  63 4/3
+ 972- 5
+ 973- × 259 ≈ 2198
+ 974- 715
+ 975-
+ 976-SHA-256 permutations. So the current parameter choice looks a little bit con-
+ 977-servative, and it may be tempting to reduce the number of rounds for better
+
+### eprint-2025-1916.pdf (sha256 a3cd1c277191784a) | search: It is crucial to remark
+ 979: It is crucial to remark that this estimation applies only when a single zero in
+ 980-the CICO problem is fixed in both the input and output of the sponge permu-
+ 981-tation. Otherwise, the best known attack would involve multivariate polynomial
+ 982-solving, where the main bottleneck is linear algebra over finite fields and memory
+
+### eprint-2026-1792.pdf (sha256 006cf8bc3b47df05) | search: stance with t = 24, α = 7
+ 134: stance with t = 24, α = 7, c = d = 1, and p ≈ 2256 , the number of internal
+ 135- rounds analyzed by our model exceeds the designers’ recommended round
+ 136- number, and is slightly below the recommendation after the security margin
+ 137- of internal rounds is applied.
+ 138-3. We compare several attack models in a systematic way. In Sect. 4.1, we also
+
+### eprint-2026-1792.pdf (sha256 006cf8bc3b47df05) | search: Table C.1: Number of internal rounds
+ 2354:Table C.1: Number of internal rounds at which the GB and FGLM complexities
+ 2355-reach 2128 for the Forward+Substitution+Nonlinear subspace model. The entries
+ 2356-are written as CGB /CFGLM . We consider Poseidon2 over Fp in sponge mode, with
+ 2357-capacity c and digest length d set to ⌈logp (22κ )⌉ and κ = 128. We fix rF = 6
+ 2358-and do not include the security margin. The left value uses the estimated GB
+ 2359-complexity CGB (dMAC , ω = 2), while the right value uses the conjectured FGLM
+ 2360-complexity CFGLM (dI , ω = 3).
+ 2361-Instance t = 4 t = 6 t = 8 t = 10 t = 12 t = 14 t = 16 t = 18 t = 20 t = 22 t = 24
+ 2362-a: p ≈ 264 , c = d = 4, α = 3 9/9 13/13 17/17 21/21 25/25 29/29 33/33
+ 2363-b: p ≈ 296 , c = d = 3, α = 3 5/5 9/9 13/13 17/17 21/21 25/25 29/29 33/33 37/37
+ 2364- 128
+ 2365-c: p ≈ 2 , c = d = 2, α = 3 9/9 13/13 17/17 21/21 25/25 29/29 33/33 37/37 41/41
+ 2366-d: p ≈ 2256 , c = d = 1, α = 3 10/9 10/10 13/13 17/17 21/21 25/25 29/29 33/33 37/37 41/41 45/45
+ 2367- 256
+ 2368-e: p ≈ 2 , c = d = 1, α = 5 6/5 9/9 13/13 17/17 21/21 25/25 29/29 33/33 37/37 41/41 45/45
+ 2369-f: p ≈ 2256 , c = d = 1, α = 7 5/5 9/9 13/13 17/17 21/21 25/25 29/29 33/33 37/37 41/41 45/45
+ 2370-
+
+### eprint-2026-1792.pdf (sha256 006cf8bc3b47df05) | search: We fix rF = 6
+ 1406:t. The capacity c and digest length d are set to ⌈logp (22κ )⌉. We fix rF = 6 and
+ 1407-compare the results with the designers’ recommendation for rP , both with and
+ 1408-without the 7.5% security margin. Curves based on linear or nonlinear subspace
+ 1409-models exploit the maximum available subspace constraint budget Ec = t − (c +
+
+### eprint-2026-967.pdf (sha256 62751ce00ed92a77) | search: Considering preimage attacks in sponge mode
+ 26: rounds. Considering preimage attacks in sponge mode with rate r, capacity c, and
+ 27- digest size d, the available extra constraint budget is Ec = r − min{c, d}. For
+ 28- Poseidon, the finite trail bound and this constraint budget together determine how
+ 29- many internal partial rounds can be linearized in the corresponding attack model.
+ 30- For Poseidon2 and Neptune, although MDS-based finite trail bound is not claimed,
+
+### eprint-2026-1692.pdf (sha256 d2d712449b7e179d) | search: We present GSR
+ 15: knowledge (ZK) applications. We present GSR, a generalized S-box skipping gadget that
+ 16- absorbs a single initial full round and t − 2k partial rounds without increasing the polyno-
+ 17- mial degree of the Poseidon polynomial system with state size t and input-output constraints
+ 18- 2k. By restricting the subspace of the total constraints satisfying solutions, independent to
+
+### eprint-2026-1692.pdf (sha256 d2d712449b7e179d) | search: results apply to the Poseidon structure
+ 29: results apply to the Poseidon structure regardless of the choice of round constants, MDS
+ 30- matrix, S-box exponent α, or field size p.
+
+### eprint-2026-1579.pdf (sha256 e1878008ef0b993d) | search: matrices; it is not an attack
+ 142:matrices; it is not an attack on a fixed standardized Poseidon matrix. Section 6.1
+ 143-explains why the irreducibility computation satisfies the sufficient branch of the
+
+### eprint-2026-1760.pdf (sha256 2618dbf7d0af5cda) | search: A standard way to avoid such adaptive
+ 356: A standard way to avoid such adaptive correlations is to derive the complete
+ 357-parameter set non-adaptively, for example from a common seed or by binding the
+ 358-round constants to a canonical encoding of the matrix. Then equations such as
+ 359-M ur = −c(r+1) are simultaneous constraints on jointly determined parameters
+
+### eprint-2026-1760.pdf (sha256 2618dbf7d0af5cda) | search: L + 2 ≤ t
+ 366: L + 2 ≤ t.
+ 367-
+ 368-The present instance has L = 14 and t = 16, so the direct construction uses a
+ 369-basis of the state space. This count is not a general limitation: by (16), additional
+
+### eprint-2026-1905.pdf (sha256 e77758ca8849db89) | search: any attack on full versions
+ 1081:any attack on full versions with realistic security levels (less than 256 bits). On a 384-bit
+ 1082-version with p ∼ 2192 , d = 3, we manage to solve the CICO-2 problem on a full version of
+
+### eprint-2026-1254.pdf (sha256 03bdca3befcd9322) | search: extending coefficient cancellation
+ 19: In this work, we develop degree annihilation, extending coefficient cancellation in round-
+ 20- skipping attacks to cubic Poseidon. Degree annihilation reduces the contribution of existing
+ 21- rounds by imposing algebraic constraints that force dominant degree terms to vanish. This
+ 22- yields polynomial systems of substantially lower effective degree.
+
+### eprint-2025-2040.pdf (sha256 c5db9a0257625919) | search: do not threaten the security
+ 39: degree. While our results do not threaten the security of any full-round
+ 40- hash function, they provide new insights into the security of these prim-
+
+### eprint-2026-1969.pdf (sha256 cfa2e38b7774c32e) | search: Remark 9. For the special case of CICO-1
+ 1666:Remark 9. For the special case of CICO-1, the two-polynomial iterative-
+ 1667-resultant route of [14] already gives (30), and Dixon does not change the picture.
+
+### eprint-2026-1281.pdf (sha256 a5b446b63cef5a80) | search: When the AO per-
+ 113:CICO-1 cryptanalysis of ZK-friendly permutations. When the AO per-
+ 114-mutation is based on a round function of low degree, such as in Poseidon [20],
+ 115-the most efficient way to solve the CICO-1 problem is to set the input to affine
+ 116-polynomials in an unknown variable x in such a way that is satisfies the input
+ 117-constraint of the CICO-1 problem. Then, the permutation is evaluated on Fq [x]t
+ 118-(rather than Ftq ) and the first output element of the permutation is a polynomial
+ 119-P (x) ∈ Fq [x] whose roots in Fq define valid solutions for the CICO-1 problem.
+
+### eprint-2026-306.pdf (sha256 8297df539a488596) | search: the 128-bit security of Poseidon2(b) with respect to
+ 1946:2100 for a recommended parameter set, the 128-bit security of Poseidon2(b) with respect to
+ 1947-preimage and collision attacks does not appear to be compromised.
+
+### eprint-2026-409.pdf (sha256 15b37fee73a7504e) | search: we do not obtain meaningful forgeries
+ 27: promising. Across our implementations, we do not obtain meaningful forgeries: even with
+ 28- heavily reduced Poseidon parameters, Gröbner-basis computations do not find solutions for
+
+### eprint-2019-458.pdf (sha256 d2c3db047e15deec) | search: Instance (S-box: f (x) = x5 )
+ 461: • Loopring uses P OSEIDON for private trading on Instance (S-box: f (x) = x5 ) t RF RP
+ 462- Ethereum.12
+ 463- 3 8 57
+ 464- P OSEIDONπ -128
+ 465- 5 8 60
+ 466-4 Concrete Instantiations of P OSEIDONπ 3 8 33
+ 467- P OSEIDONπ -80
+ 468- 5 8 35
+ 469-As of mid-2020, many protocols that employ zero-knowledge 6 8 120
+

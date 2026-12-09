@@ -1,0 +1,4 @@
+ Cargo.lock          |  1 +
+ poseidon/Cargo.toml |  3 ++-
+ poseidon/src/lib.rs | 22 ++++++++++++++++++----
+ 3 files changed, 21 insertions(+), 5 deletions(-)

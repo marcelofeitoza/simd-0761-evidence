@@ -1,0 +1,18 @@
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+--log-path ""
+No log
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1261327546
+INFO:    23437 files found in ~/fuzz/lf/lf2/corpus
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 23437 min: 1b max: 1824b total: 7398427b rss: 4700Mb
+#1024	pulse  exec/s: 512 rss: 4700Mb
+#2048	pulse  exec/s: 512 rss: 4708Mb
+#4096	pulse  exec/s: 585 rss: 4708Mb
+#8192	pulse  exec/s: 546 rss: 4711Mb
+#16384	pulse  exec/s: 546 rss: 4712Mb
+#23413	INITED exec/s: 520 rss: 4712Mb
+#23413	DONE   lim: 4 exec/s: 520 rss: 4712Mb
+Done 23413 runs in 45 second(s)

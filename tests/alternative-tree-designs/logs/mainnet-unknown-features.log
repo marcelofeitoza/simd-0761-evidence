@@ -1,0 +1,9 @@
+# 2026-12-08 19:52:34 UTC rpc https://api.mainnet-beta.solana.com
+# feature ids declared: 4.4.2 (ext/spike-vendor, with the proposal's placeholder gate) 293, agave v4.5.0-rc.1 303, agave master 309
+# union: 344 ids
+# active on mainnet among the union: 259
+# active on mainnet and declared by v442: 259
+# active on mainnet and declared by v4.5.0-rc.1: 259
+# active on mainnet and declared by master: 259
+RESULT mainnet-active features unknown to Agave 4.4.2: 0 | active on mainnet but not declared by v4.5.0-rc.1: 0 | PASS: the Bank can activate every feature mainnet has active
+# wrote logs/mainnet-active-features-v4.5.0-rc.1.txt (259 ids) and logs/mainnet-inactive-features-v4.5.0-rc.1.txt (44 ids)

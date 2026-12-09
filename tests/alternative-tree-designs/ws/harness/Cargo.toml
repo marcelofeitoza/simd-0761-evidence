@@ -1,0 +1,66 @@
+[package]
+name = "forest-harness"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "gen"
+path = "src/bin/gen.rs"
+
+[[bin]]
+name = "run"
+path = "src/bin/run.rs"
+
+[[bin]]
+name = "sim"
+path = "src/bin/sim.rs"
+
+[[bin]]
+name = "count"
+path = "src/bin/count.rs"
+
+[[bin]]
+name = "emit"
+path = "src/bin/emit.rs"
+
+[dependencies]
+# Agave 4.4.2 line, as simd-poseidon-bls-e2e (four crates patched by the workspace root)
+solana-runtime = { version = "=4.4.2", features = ["agave-unstable-api"] }
+solana-accounts-db = { version = "=4.4.2", features = ["agave-unstable-api"] }
+solana-svm = { version = "=4.4.2", features = ["agave-unstable-api"] }
+solana-svm-timings = { version = "=4.4.2", features = ["agave-unstable-api"] }
+solana-compute-budget = { version = "=4.4.2", features = ["agave-unstable-api"] }
+agave-feature-set = { version = "=4.4.2", features = ["agave-unstable-api"] }
+agave-transaction-view = "=7.0.0"
+solana-poseidon = "5"
+solana-account = "5"
+solana-instruction = "4"
+solana-pubkey = "4"
+solana-keypair = "4"
+solana-signer = "4"
+solana-signature = "3"
+solana-transaction = { version = "5", features = ["serde", "wincode", "verify"] }
+solana-message = "5"
+solana-hash = "4"
+solana-sdk-ids = "3"
+solana-fee-calculator = "3"
+solana-rent = "4"
+solana-cluster-type = "3"
+solana-genesis-config = "5"
+bincode = "1"
+sha2 = "0.10"
+base64 = "0.22"
+ark-ff = { version = "0.6", features = ["parallel"] }
+ark-ec = { version = "0.6", features = ["parallel"] }
+ark-std = { version = "0.6", features = ["parallel"] }
+ark-serialize = "0.6"
+ark-bls12-381 = "0.6"
+ark-bn254 = "0.6"
+ark-relations = "0.6"
+ark-r1cs-std = "0.6"
+ark-groth16 = { version = "0.6", features = ["parallel"] }
+ark-snark = "0.6"
+ark-crypto-primitives = { version = "0.6", features = ["crh", "constraints"] }

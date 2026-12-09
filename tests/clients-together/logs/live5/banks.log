@@ -1,0 +1,9 @@
+n0 FP: 932 slots with a bank hash, 244 of them led by it, 0 blocks it ruled dead []
+n1 FP: 932 slots with a bank hash, 232 of them led by it, 0 blocks it ruled dead []
+n4 fC: 537 slots with a bank hash, 0 of them led by it, 0 blocks it ruled dead []
+PASS the patched nodes ["n0 FP", "n1 FP", "n2 AP", "n3 AP"] freeze every slot with one bank hash, and each of them every slot from the first to the last test transaction | 934 slots seen, 934 frozen by two or more of them, 929 by all 4, 0 differ, first None; slots 44 to 899 (first and last test transaction): 856 frozen, 0 missing []
+PASS no patched node logs a bank hash mismatch or a panic | 0 lines
+PASS control n4 fC: leaves the chain where the transactions say | first slot it does not freeze with the cluster's hash: Some(537), predicted Some((537, 537)); last slot it froze 537; 701 lines refuse a block
+     machine:f32  ct4:[group]:replay:0 src/discof/replay/fd_replay_tile.c(1776)[replay_block_complete]: slot 537: bank hash mismatch, footer declares DbMov94MAPn1VWUPwhwebTuUkhSMecfDk48zGTk7E79P but executed F6KUY4QCnp3PhpSPys7dSXYtNW5zzLHawtG8FpC8f7Pm. 
+
+RESULT: 3 PASS, 0 FAIL, 0 s

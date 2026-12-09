@@ -1,0 +1,19 @@
+[package]
+name = "ipnt-agave-runner"
+version = "0.1.0"
+edition = "2021"
+description = "Runs an sBPF program once in Agave's own program runtime (Agave 5426d0ee, untouched), with a chosen feature set. Same steps as `agave-ledger-tool program run`, whose mock context has every feature off."
+
+[workspace]
+
+[dependencies]
+solana-program-runtime = { path = "../agave/program-runtime", features = ["dev-context-only-utils", "agave-unstable-api"] }
+solana-syscalls = { path = "../agave/syscalls", features = ["agave-unstable-api"] }
+solana-svm-feature-set = { path = "../agave/svm-feature-set", features = ["agave-unstable-api"] }
+solana-svm-callback = { path = "../agave/svm-callback", features = ["agave-unstable-api"] }
+solana-svm-log-collector = { path = "../agave/svm-log-collector", features = ["agave-unstable-api"] }
+solana-transaction-context = { path = "../agave/transaction-context", features = ["agave-unstable-api"] }
+solana-sbpf = { version = "=0.29.0", features = ["jit"] }
+solana-account = "5.4.0"
+solana-pubkey = "4.4.0"
+solana-sdk-ids = "3.1.0"

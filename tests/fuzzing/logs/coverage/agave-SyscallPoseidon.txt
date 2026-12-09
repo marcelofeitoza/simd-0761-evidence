@@ -1,0 +1,70 @@
+ 2435|       |/// Poseidon
+ 2436|       |pub struct SyscallPoseidon {}
+ 2437|       |impl BuiltinFunctionDefinition<InvokeContext<'_, '_>> for SyscallPoseidon {
+ 2438|       |    type Error = Error;
+ 2439|   410k|    fn rust(
+ 2440|   410k|        invoke_context: &mut InvokeContext<'_, '_>,
+ 2441|   410k|        parameters: u64,
+ 2442|   410k|        endianness: u64,
+ 2443|   410k|        vals_addr: u64,
+ 2444|   410k|        vals_len: u64,
+ 2445|   410k|        result_addr: u64,
+ 2446|   410k|    ) -> Result<u64, Error> {
+ 2447|   410k|        if parameters == 1 && !invoke_context.get_feature_set().enable_poseidon_bls12_381 {
+ 2448|  15.6k|            return Err(poseidon::PoseidonSyscallError::InvalidParameters.into());
+ 2449|   394k|        }
+ 2450|   394k|        let parameters: poseidon::Parameters = parameters.try_into()?;
+ 2451|   354k|        let endianness: poseidon::Endianness = endianness.try_into()?;
+ 2452|       |
+ 2453|   330k|        if vals_len > 12 {
+ 2454|  20.1k|            ic_msg!(
+ 2455|  20.1k|                invoke_context,
+ 2456|       |                "Poseidon hashing {} sequences is not supported",
+ 2457|       |                vals_len,
+ 2458|       |            );
+ 2459|  20.1k|            return Err(SyscallError::InvalidLength.into());
+ 2460|   310k|        }
+ 2461|       |
+ 2462|   310k|        let execution_cost = invoke_context.get_execution_cost();
+ 2463|   310k|        let Some(cost) = execution_cost.poseidon_cost(vals_len) else {
+ 2464|      0|            ic_msg!(
+ 2465|      0|                invoke_context,
+ 2466|      0|                "Overflow while calculating the compute cost"
+ 2467|       |            );
+ 2468|      0|            return Err(SyscallError::ArithmeticOverflow.into());
+ 2469|       |        };
+ 2470|   310k|        invoke_context.consume_checked(cost.to_owned())?;
+ 2471|       |
+ 2472|   119k|        let abi = invoke_context.abi();
+ 2473|       |        {
+ 2474|       |            // Just a check that this will map later for error compatibility with old code.
+ 2475|   119k|            translate_mut!(
+ 2476|   119k|                invoke_context,
+ 2477|   109k|                abi,
+ 2478|       |                let _result: (&mut [MaybeUninit<u8>]) =
+ 2479|   119k|                    map(result_addr, poseidon::HASH_BYTES as u64)?;
+ 2480|       |            );
+ 2481|       |        }
+ 2482|   109k|        let memory_mapping = invoke_context.memory_contexts.memory_mapping()?;
+ 2483|   109k|        let inputs = translate_slice::<VmSlice<u8>>(memory_mapping, vals_addr, vals_len, abi)?;
+ 2484|   102k|        let inputs = inputs
+ 2485|   102k|            .iter()
+ 2486|   420k|            .map(|input| translate_vm_slice(input, memory_mapping, abi))
+ 2487|   102k|            .collect::<Result<Vec<_>, Error>>()?;
+ 2488|       |
+ 2489|  86.7k|        let result = poseidon::hashv(parameters, endianness, inputs.as_slice());
+ 2490|  86.7k|        let Ok(hash) = result else {
+ 2491|  27.1k|            return Ok(1);
+ 2492|       |        };
+ 2493|  59.6k|        drop(inputs);
+ 2494|       |
+ 2495|  59.6k|        translate_mut!(
+ 2496|  59.6k|            invoke_context,
+ 2497|  59.6k|            abi,
+ 2498|  59.6k|            let result: (&mut [MaybeUninit<u8>]) = map(result_addr, poseidon::HASH_BYTES as u64)?;
+ 2499|       |        );
+ 2500|  59.6k|        result.write_copy_of_slice(&hash.to_bytes());
+ 2501|       |
+ 2502|  59.6k|        Ok(SUCCESS)
+ 2503|   410k|    }
+ 2504|       |}

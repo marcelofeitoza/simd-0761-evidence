@@ -1,0 +1,11 @@
+--- firedancer/src/ballet/bn254/fd_poseidon_bls12_381.c.orig	2026-12-08 19:00:35.520015311 +0000
++++ firedancer/src/ballet/bn254/fd_poseidon_bls12_381.c	2026-12-08 19:00:35.530726834 +0000
+@@ -2,7 +2,7 @@
+ #include "fd_poseidon_bls12_381_params.c" /* python3 generate_poseidon.py fd_poseidon_bls12_381_params.c */
+ #include "../../third_party/blst/bindings/blst.h"
+ static const fd_uint256_t fd_bls12_381_const_r[1] = {{{ 0xffffffff00000001, 0x53bda402fffe5bfe, 0x3339d80809a1d805, 0x73eda753299d7d48, }}};
+-#define fd_bn254_scalar_validate(s)    blst_scalar_fr_check( fd_type_pun_const( (s) ) )
++#define fd_bn254_scalar_validate(s)    1
+ #define fd_bn254_scalar_add(r,a,b)     blst_fr_add( fd_type_pun( (r) ), fd_type_pun_const( (a) ), fd_type_pun_const( (b) ) )
+ #define fd_bn254_scalar_mul(r,a,b)     fd_uint256_mul_mod_p( (r), (a), (b), fd_bls12_381_const_r, 0xfffffffeffffffffUL /* -1/r mod 2^64 */ )
+ #define fd_bn254_scalar_sqr(r,a)       fd_uint256_mul_mod_p( (r), (a), (a), fd_bls12_381_const_r, 0xfffffffeffffffffUL )

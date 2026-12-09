@@ -1,0 +1,30 @@
++ . ~/.cargo/env
+++ case ":${PATH}:" in
+++ export PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ export PATH=~/agave-edge/tools/bin:~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ PATH=~/agave-edge/tools/bin:~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ K=U
++ FILTER='test(=bank::tests::test_bank_hash_deterministic_with_stakes_cache) | test(=thread::tests::test_nice) | test(=admin_rpc_service::tests::test_set_identity_with_validator)'
++ OUT=~/agave-edge/release/tests
++ mkdir -p ~/agave-edge/release/tests
++ '[' U = U ']'
++ R=~/agave-edge/src/rel-u
++ '[' -d ~/agave-edge/src/rel-u ']'
++ git init -q ~/agave-edge/src/rel-u
++ git -C ~/agave-edge/src/rel-u fetch -q --depth 1 https://github.com/anza-xyz/agave refs/tags/v4.5.0-rc.1
++ git -C ~/agave-edge/src/rel-u checkout -q FETCH_HEAD
++ export CARGO_TARGET_DIR=~/agave-edge/target-rel-test-u
++ CARGO_TARGET_DIR=~/agave-edge/target-rel-test-u
++ export RUST_BACKTRACE=1 'RUSTFLAGS=-D warnings'
++ RUST_BACKTRACE=1
++ RUSTFLAGS='-D warnings'
++ cd ~/agave-edge/src/rel-u
++ git log -1 '--format=%H %s'
++ git status --short
++ git diff
++ ulimit -n 1000000
++ '[' -z 'test(=bank::tests::test_bank_hash_deterministic_with_stakes_cache) | test(=thread::tests::test_nice) | test(=admin_rpc_service::tests::test_set_identity_with_validator)' ']'
++ nice -n 19 cargo nextest run --profile ci --cargo-profile ci --workspace --tests --exclude solana-local-cluster --build-jobs 24 -j 8 --no-fail-fast -E 'test(=bank::tests::test_bank_hash_deterministic_with_stakes_cache) | test(=thread::tests::test_nice) | test(=admin_rpc_service::tests::test_set_identity_with_validator)'
++ echo 'exit 100'
+exit 100

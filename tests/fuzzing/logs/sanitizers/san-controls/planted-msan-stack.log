@@ -1,0 +1,15 @@
+--log-path ""
+No log
+==4780==WARNING: MemorySanitizer: use-of-uninitialized-value
+    #0 0x75a84391ffac in fd_poseidon_bls12_381_append ~/fuzz/src/firedancer/src/ballet/bn254/fd_poseidon_bls12_381.c:19:30
+    #1 0x75a84366bb20 in fd_vm_syscall_sol_poseidon ~/fuzz/src/firedancer/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c:327:9
+    #2 0x75a84356c196 in fd_solfuzz_pb_syscall_run ~/fuzz/src/firedancer/src/flamenco/runtime/tests/fd_vm_harness.c:239:21
+    #3 0x75a84355a614 in fd_solfuzz_pb_execute_wrapper ~/fuzz/src/firedancer/src/flamenco/runtime/tests/fd_solfuzz_private.h:109:20
+    #4 0x75a84355a614 in sol_compat_vm_syscall_execute_v1 ~/fuzz/src/firedancer/src/flamenco/runtime/tests/fd_sol_compat.c:275:3
+    #5 0x58685e6f86be in main ~/fuzz/fdrun/fdrun.c:42:14
+    #6 0x75a84542a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #7 0x75a84542a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #8 0x58685e660304 in _start (~/fuzz/libs/fdrun-msan+0x32304) (BuildId: 8d54a62fce04ca8e57ef738e4fde90a297a78f54)
+
+SUMMARY: MemorySanitizer: use-of-uninitialized-value ~/fuzz/src/firedancer/src/ballet/bn254/fd_poseidon_bls12_381.c:19:30 in fd_poseidon_bls12_381_append
+Exiting

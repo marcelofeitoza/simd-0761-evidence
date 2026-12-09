@@ -1,0 +1,88 @@
+window | slots | kept | missed | reason left out
+before idle 2786..5058 | 2272 | true | 0 | 
+before bn 5059..8002 | 2943 | true | 12 | 
+before idle 8002..11183 | 3181 | true | 12 | 
+before bn 11183..14125 | 2942 | true | 8 | 
+after idle 19437..22618 | 3181 | true | 0 | 
+after bn 22618..25568 | 2950 | true | 8 | 
+after bls 25568..28547 | 2979 | true | 0 | 
+after idle 28547..31729 | 3182 | true | 8 | 
+after bn 31729..34685 | 2956 | true | 4 | 
+after bls 34685..37661 | 2976 | true | 0 | 
+after idle 37661..40843 | 3182 | true | 0 | 
+after bn 40843..43793 | 2950 | true | 0 | 
+after bls 43793..46773 | 2980 | true | 12 | 
+after idle 46773..49956 | 3183 | true | 4 | 
+after bn 49956..52906 | 2950 | true | 8 | 
+after bls 52906..55886 | 2980 | true | 0 | 
+
+phase kind | slots | missed | rate | 95 % interval
+before bn | 5885 | 20 | 0.340 % | 0.220 to 0.524 %
+before idle | 5453 | 12 | 0.220 % | 0.126 to 0.384 %
+after bls | 11915 | 12 | 0.101 % | 0.058 to 0.176 %
+after bn | 11806 | 20 | 0.169 % | 0.110 to 0.262 %
+after idle | 12728 | 12 | 0.094 % | 0.054 to 0.165 %
+
+by leader (phase kind leader: slots missed)
+before bn ?: 20 20
+before bn A1: 1557 0
+before bn A2: 1496 0
+before bn AU: 1372 0
+before bn FP: 1440 0
+before idle ?: 12 12
+before idle A1: 1498 0
+before idle A2: 1273 0
+before idle AU: 1360 0
+before idle FP: 1310 0
+after bls A1: 2924 4
+after bls A2: 3079 8
+after bls AU: 2826 0
+after bls FP: 3086 0
+after bn ?: 12 12
+after bn A1: 2988 0
+after bn A2: 2870 0
+after bn AU: 3003 8
+after bn FP: 2933 0
+after idle ?: 8 8
+after idle A1: 3084 4
+after idle A2: 3301 0
+after idle AU: 3142 0
+after idle FP: 3193 0
+
+rule 7, windows after activation only:
+  BLS12-381 load 12/11915 against BN254 load 20/11806: one-sided Fisher p = 0.9479; with these counts a rise of 0.119 percentage points over 0.135 % would be detected with 80 % power
+  BLS12-381 load 12/11915 against idle 12/12728: one-sided Fisher p = 0.5160; with these counts a rise of 0.099 percentage points over 0.097 % would be detected with 80 % power
+  rule 7: PASS
+
+replay per slot (Agave datapoint replay-slot-stats, microseconds): node phase kind measure | slots | median | p90 | p99 | max
+  total = replay_total_elapsed (wall time of the slot, shreds arrive over it); execute = execute_us (time executing the transactions, summed over threads)
+A1 before bn execute | 5865 | 346901 | 516361 | 850731 | 948469
+A1 before bn total | 5865 | 198722 | 236084 | 257363 | 292471
+A1 before idle execute | 5441 | 0 | 0 | 0 | 385958
+A1 before idle total | 5441 | 199868 | 299731 | 301987 | 305562
+A1 after bls execute | 11903 | 315406 | 360332 | 435409 | 767218
+A1 after bls total | 11903 | 199438 | 206036 | 219015 | 288064
+A1 after bn execute | 11786 | 372121 | 483663 | 723351 | 966177
+A1 after bn total | 11786 | 199150 | 236243 | 257180 | 296360
+A1 after idle execute | 12716 | 0 | 0 | 0 | 358206
+A1 after idle total | 12716 | 199554 | 200895 | 203298 | 209740
+A2 before bn execute | 5865 | 345517 | 516556 | 850962 | 1070371
+A2 before bn total | 5865 | 198813 | 236096 | 257929 | 384943
+A2 before idle execute | 5441 | 0 | 0 | 0 | 489493
+A2 before idle total | 5441 | 199863 | 299808 | 302310 | 310590
+A2 after bls execute | 11903 | 314489 | 359866 | 434642 | 810004
+A2 after bls total | 11903 | 199433 | 206091 | 219590 | 276219
+A2 after bn execute | 11786 | 374096 | 487391 | 726537 | 977273
+A2 after bn total | 11786 | 199023 | 235934 | 258436 | 298595
+A2 after idle execute | 12716 | 0 | 0 | 0 | 319718
+A2 after idle total | 12716 | 199571 | 200994 | 203642 | 213867
+AU before bn execute | 5865 | 406622 | 591938 | 967596 | 1167379
+AU before bn total | 5865 | 198768 | 237651 | 267826 | 299287
+AU before idle execute | 5441 | 0 | 0 | 0 | 499560
+AU before idle total | 5441 | 199837 | 299789 | 302098 | 306036
+AUP after bls execute | 11903 | 314056 | 358467 | 430841 | 759371
+AUP after bls total | 11903 | 199468 | 205952 | 218617 | 298961
+AUP after bn execute | 11786 | 378005 | 486780 | 722867 | 975439
+AUP after bn total | 11786 | 199160 | 235207 | 258076 | 371597
+AUP after idle execute | 12716 | 0 | 0 | 0 | 351013
+AUP after idle total | 12716 | 199583 | 201084 | 203682 | 211255

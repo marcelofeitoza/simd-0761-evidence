@@ -1,0 +1,20 @@
+threads: 8
+path of one note, 32 levels, SHA-256 | 2386288 constraints | 2 public inputs | prove, median of 3: 15390 ms (14777 to 17529) | test setup 32.1 s | proving key 1539.1 MB
+      167.36 real       250.87 user        71.42 sys
+          5128601600  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              984796  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   5  voluntary context switches
+            11366119  involuntary context switches
+       3451326909226  instructions retired
+       1066656743593  cycles elapsed
+          4569960744  peak memory footprint

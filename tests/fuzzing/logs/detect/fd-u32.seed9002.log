@@ -1,0 +1,7 @@
+--log-path ""
+No log
+PROBLEM 9002-0: Firedancer != model: error 0/0 vs -101/2; r0 1 vs 0; cu_avail 1397262 vs 1400000 || Agave != Firedancer: error -101/2 vs 0/0; r0 0 vs 1; cu_avail 1400000 vs 1397262 | model: 1: parameters unassigned | case: params=0x100000001 endian=0x0 vals=0x200000670 n=0x6 result=0x2000008b8 cu=1400000 sbpf=1 loader=v2 gate=true
+STOPPED after 1 calls (1 problems)
+SUMMARY seed 9002 in 0 s: 1 calls, 1 with a problem
+           1  1: parameters unassigned | gate on
+           1  ~ sbpf v1 | loader v2

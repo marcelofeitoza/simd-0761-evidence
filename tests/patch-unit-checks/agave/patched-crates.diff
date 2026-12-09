@@ -1,0 +1,159 @@
+--- orig/agave-feature-set/src/lib.rs
++++ patched/agave-feature-set/src/lib.rs
+@@ -82,6 +82,7 @@
+     pub remove_inactive_stakes: bool,
+     pub loader_v3_set_program_data_to_elf_length: bool,
+     pub loaderv3_programdata_size_floor: bool,
++    pub enable_poseidon_bls12_381: bool,
+ }
+ 
+ impl From<&AHashMap<Pubkey, u64>> for FeatureSnapshot {
+@@ -185,6 +186,7 @@
+                 &loader_v3_set_program_data_to_elf_length::ID,
+             ),
+             loaderv3_programdata_size_floor: is_active(&loaderv3_programdata_size_floor::ID),
++            enable_poseidon_bls12_381: is_active(&enable_poseidon_bls12_381::ID),
+         }
+     }
+ }
+@@ -347,6 +349,7 @@
+             loader_v3_set_program_data_to_elf_length: snapshot
+                 .loader_v3_set_program_data_to_elf_length,
+             loaderv3_programdata_size_floor: snapshot.loaderv3_programdata_size_floor,
++            enable_poseidon_bls12_381: snapshot.enable_poseidon_bls12_381,
+         }
+     }
+ }
+@@ -1548,6 +1551,10 @@
+     solana_pubkey::declare_id!("8whkDenELnfwYLirBc4Wb4H2Z1z5K7tiykpdxJS7cWg1");
+ }
+ 
++pub mod enable_poseidon_bls12_381 {
++    solana_pubkey::declare_id!("EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU");
++}
++
+ pub static FEATURE_NAMES: LazyLock<AHashMap<Pubkey, &'static str>> = LazyLock::new(|| {
+     [
+         (secp256k1_program_enabled::id(), "secp256k1 program"),
+@@ -2646,6 +2653,7 @@
+             loaderv3_programdata_size_floor::id(),
+             "Apply a minimum loaded data size to loader-v3 ProgramData accounts",
+         ),
++        (enable_poseidon_bls12_381::id(), "SIMD-0000: Poseidon BLS12"),
+         /*************** ADD NEW FEATURES HERE ***************/
+         /***** ADD NEW FEATURE BOOL TO `FeatureSnapshot` *****/
+     ]
+--- orig/solana-poseidon/Cargo.toml
++++ patched/solana-poseidon/Cargo.toml
+@@ -46,6 +46,9 @@
+ [target.'cfg(not(any(target_os = "solana", target_arch = "bpf")))'.dependencies.ark-bn254]
+ version = "0.5.0"
+ 
++[target.'cfg(not(any(target_os = "solana", target_arch = "bpf")))'.dependencies.ark-ff]
++version = "0.5.0"
++
+ [target.'cfg(not(any(target_os = "solana", target_arch = "bpf")))'.dependencies.light-poseidon]
+ version = "0.4.1"
+ 
+--- orig/solana-poseidon/src/lib.rs
++++ patched/solana-poseidon/src/lib.rs
+@@ -5,6 +5,8 @@
+ //! [Poseidon]: https://www.poseidon-hash.info/
+ 
+ use thiserror::Error;
++#[cfg(not(any(target_os = "solana", target_arch = "bpf")))]
++mod bls12381_x5;
+ 
+ /// Length of Poseidon hash result.
+ pub const HASH_BYTES: usize = 32;
+@@ -106,6 +108,8 @@
+     /// - **Partial rounds**: Depending on width: [56, 57, 56, 60, 60, 63, 64,
+     ///   63, 60, 66, 60, 65]
+     Bn254X5 = 0,
++    /// Same as `Bn254X5` over the BLS12-381 scalar field, with 56 (t < 6) or 57 partial rounds.
++    Bls12381X5 = 1,
+ }
+ 
+ impl TryFrom<u64> for Parameters {
+@@ -114,6 +118,7 @@
+     fn try_from(value: u64) -> Result<Self, Self::Error> {
+         match value {
+             x if x == Parameters::Bn254X5 as u64 => Ok(Parameters::Bn254X5),
++            x if x == Parameters::Bls12381X5 as u64 => Ok(Parameters::Bls12381X5),
+             _ => Err(PoseidonSyscallError::InvalidParameters),
+         }
+     }
+@@ -123,6 +128,7 @@
+     fn from(value: Parameters) -> Self {
+         match value {
+             Parameters::Bn254X5 => 0,
++            Parameters::Bls12381X5 => 1,
+         }
+     }
+ }
+@@ -207,8 +213,6 @@
+ /// ```
+ #[allow(unused_variables)]
+ pub fn hashv(
+-    // This parameter is not used currently, because we support only one curve
+-    // (BN254). It should be used in case we add more curves in the future.
+     parameters: Parameters,
+     endianness: Endianness,
+     vals: &[&[u8]],
+@@ -249,8 +253,10 @@
+             }
+         }
+ 
+-        let mut hasher =
+-            Poseidon::<Fr>::new_circom(vals.len()).map_err(PoseidonSyscallError::from)?;
++        let hasher: &mut dyn PoseidonBytesHasher = match parameters {
++            Parameters::Bn254X5 => &mut Poseidon::<Fr>::new_circom(vals.len())?,
++            Parameters::Bls12381X5 => &mut Poseidon::new(bls12381_x5::parameters(vals.len())?),
++        };
+         let res = match endianness {
+             Endianness::BigEndian => hasher.hash_bytes_be(vals),
+             Endianness::LittleEndian => hasher.hash_bytes_le(vals),
+@@ -466,5 +472,13 @@
+             let res = hashv(Parameters::Bn254X5, Endianness::LittleEndian, &inputs);
+             assert!(res.is_err());
+         }
++    }
++
++    #[test]
++    fn test_poseidon_bls12381_all_widths() {
++        let hash = (1..=12).try_fold(PoseidonHash([0; HASH_BYTES]), |hash, n| {
++            hashv(1.try_into()?, Endianness::BigEndian, &vec![&hash.0[..]; n])
++        });
++        assert_eq!(hash.unwrap().0[..8], [29, 130, 147, 103, 43, 96, 10, 248]);
+     }
+ }
+--- orig/solana-svm-feature-set/src/lib.rs
++++ patched/solana-svm-feature-set/src/lib.rs
+@@ -52,6 +52,7 @@
+     pub relax_fee_payer_constraint: bool,
+     pub loader_v3_set_program_data_to_elf_length: bool,
+     pub loaderv3_programdata_size_floor: bool,
++    pub enable_poseidon_bls12_381: bool,
+ }
+ 
+ impl SVMFeatureSet {
+@@ -108,6 +109,7 @@
+             relax_fee_payer_constraint: true,
+             loader_v3_set_program_data_to_elf_length: true,
+             loaderv3_programdata_size_floor: true,
++            enable_poseidon_bls12_381: true,
+         }
+     }
+ }
+--- orig/solana-syscalls/src/lib.rs
++++ patched/solana-syscalls/src/lib.rs
+@@ -2461,6 +2461,9 @@
+         vals_len: u64,
+         result_addr: u64,
+     ) -> Result<u64, Error> {
++        if parameters == 1 && !invoke_context.get_feature_set().enable_poseidon_bls12_381 {
++            return Err(poseidon::PoseidonSyscallError::InvalidParameters.into());
++        }
+         let parameters: poseidon::Parameters = parameters.try_into()?;
+         let endianness: poseidon::Endianness = endianness.try_into()?;
+ 

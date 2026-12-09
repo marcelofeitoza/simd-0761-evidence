@@ -1,0 +1,182 @@
+Excerpt of the llvm-cov listing of solana-sdk poseidon/src/lib.rs, commit 916c242f with patches/2-solana-sdk-916c242f.patch applied: source lines 46 to 82, 115 to 134, 145 to 164, 170 to 178, 214 to 287 and 319 to 325, which hold every line that llvm-cov counts (91 lines, 55 of them not run). Left out: the error enum, doc comments and the test module.
+   46|       |impl From<u64> for PoseidonSyscallError {
+   47|      0|    fn from(error: u64) -> Self {
+   48|      0|        match error {
+   49|      0|            1 => PoseidonSyscallError::InvalidParameters,
+   50|      0|            2 => PoseidonSyscallError::InvalidEndianness,
+   51|      0|            3 => PoseidonSyscallError::InvalidNumberOfInputs,
+   52|      0|            4 => PoseidonSyscallError::EmptyInput,
+   53|      0|            5 => PoseidonSyscallError::InvalidInputLength,
+   54|      0|            6 => PoseidonSyscallError::BytesToPrimeFieldElement,
+   55|      0|            7 => PoseidonSyscallError::InputLargerThanModulus,
+   56|      0|            8 => PoseidonSyscallError::VecToArray,
+   57|      0|            9 => PoseidonSyscallError::U64Tou8,
+   58|      0|            10 => PoseidonSyscallError::BytesToBigInt,
+   59|      0|            11 => PoseidonSyscallError::InvalidWidthCircom,
+   60|      0|            _ => PoseidonSyscallError::Unexpected,
+   61|       |        }
+   62|      0|    }
+   63|       |}
+   64|       |
+   65|       |impl From<PoseidonSyscallError> for u64 {
+   66|      0|    fn from(error: PoseidonSyscallError) -> Self {
+   67|      0|        match error {
+   68|      0|            PoseidonSyscallError::InvalidParameters => 1,
+   69|      0|            PoseidonSyscallError::InvalidEndianness => 2,
+   70|      0|            PoseidonSyscallError::InvalidNumberOfInputs => 3,
+   71|      0|            PoseidonSyscallError::EmptyInput => 4,
+   72|      0|            PoseidonSyscallError::InvalidInputLength => 5,
+   73|      0|            PoseidonSyscallError::BytesToPrimeFieldElement => 6,
+   74|      0|            PoseidonSyscallError::InputLargerThanModulus => 7,
+   75|      0|            PoseidonSyscallError::VecToArray => 8,
+   76|      0|            PoseidonSyscallError::U64Tou8 => 9,
+   77|      0|            PoseidonSyscallError::BytesToBigInt => 10,
+   78|      0|            PoseidonSyscallError::InvalidWidthCircom => 11,
+   79|      0|            PoseidonSyscallError::Unexpected => 12,
+   80|       |        }
+   81|      0|    }
+   82|       |}
+  ...
+  115|       |impl TryFrom<u64> for Parameters {
+  116|       |    type Error = PoseidonSyscallError;
+  117|       |
+  118|   394k|    fn try_from(value: u64) -> Result<Self, Self::Error> {
+  119|   394k|        match value {
+  120|   394k|            x if x == Parameters::Bn254X5 as u64 => Ok(Parameters::Bn254X5),
+                          ^171k                                   ^171k
+  121|   222k|            x if x == Parameters::Bls12381X5 as u64 => Ok(Parameters::Bls12381X5),
+                          ^182k                                      ^182k
+  122|  40.2k|            _ => Err(PoseidonSyscallError::InvalidParameters),
+  123|       |        }
+  124|   394k|    }
+  125|       |}
+  126|       |
+  127|       |impl From<Parameters> for u64 {
+  128|      0|    fn from(value: Parameters) -> Self {
+  129|      0|        match value {
+  130|      0|            Parameters::Bn254X5 => 0,
+  131|      0|            Parameters::Bls12381X5 => 1,
+  132|       |        }
+  133|      0|    }
+  134|       |}
+  ...
+  145|       |impl TryFrom<u64> for Endianness {
+  146|       |    type Error = PoseidonSyscallError;
+  147|       |
+  148|   354k|    fn try_from(value: u64) -> Result<Self, Self::Error> {
+  149|   354k|        match value {
+  150|   354k|            x if x == Endianness::BigEndian as u64 => Ok(Endianness::BigEndian),
+                          ^165k                                     ^165k
+  151|   189k|            x if x == Endianness::LittleEndian as u64 => Ok(Endianness::LittleEndian),
+                          ^165k                                        ^165k
+  152|  23.8k|            _ => Err(PoseidonSyscallError::InvalidEndianness),
+  153|       |        }
+  154|   354k|    }
+  155|       |}
+  156|       |
+  157|       |impl From<Endianness> for u64 {
+  158|      0|    fn from(value: Endianness) -> Self {
+  159|      0|        match value {
+  160|      0|            Endianness::BigEndian => 0,
+  161|      0|            Endianness::LittleEndian => 1,
+  162|       |        }
+  163|      0|    }
+  164|       |}
+  ...
+  170|       |impl PoseidonHash {
+  171|      0|    pub fn new(hash_array: [u8; HASH_BYTES]) -> Self {
+  172|      0|        Self(hash_array)
+  173|      0|    }
+  174|       |
+  175|  59.6k|    pub fn to_bytes(&self) -> [u8; HASH_BYTES] {
+  176|  59.6k|        self.0
+  177|  59.6k|    }
+  178|       |}
+  ...
+  214|       |#[allow(unused_variables)]
+  215|  86.7k|pub fn hashv(
+  216|  86.7k|    parameters: Parameters,
+  217|  86.7k|    endianness: Endianness,
+  218|  86.7k|    vals: &[&[u8]],
+  219|  86.7k|) -> Result<PoseidonHash, PoseidonSyscallError> {
+  220|       |    // Perform the calculation inline, calling this from within a program is
+  221|       |    // not supported.
+  222|       |    #[cfg(not(any(target_os = "solana", target_arch = "bpf")))]
+  223|       |    {
+  224|       |        use {
+  225|       |            ark_bn254::Fr,
+  226|       |            light_poseidon::{Poseidon, PoseidonBytesHasher, PoseidonError},
+  227|       |        };
+  228|       |
+  229|       |        #[allow(non_local_definitions)]
+  230|       |        impl From<PoseidonError> for PoseidonSyscallError {
+  231|  18.7k|            fn from(error: PoseidonError) -> Self {
+  232|  18.7k|                match error {
+  233|       |                    PoseidonError::InvalidNumberOfInputs { .. } => {
+  234|      0|                        PoseidonSyscallError::InvalidNumberOfInputs
+  235|       |                    }
+  236|  1.66k|                    PoseidonError::EmptyInput => PoseidonSyscallError::EmptyInput,
+  237|       |                    PoseidonError::InvalidInputLength { .. } => {
+  238|  1.08k|                        PoseidonSyscallError::InvalidInputLength
+  239|       |                    }
+  240|       |                    PoseidonError::BytesToPrimeFieldElement { .. } => {
+  241|      0|                        PoseidonSyscallError::BytesToPrimeFieldElement
+  242|       |                    }
+  243|       |                    PoseidonError::InputLargerThanModulus => {
+  244|  13.4k|                        PoseidonSyscallError::InputLargerThanModulus
+  245|       |                    }
+  246|      0|                    PoseidonError::VecToArray => PoseidonSyscallError::VecToArray,
+  247|      0|                    PoseidonError::U64Tou8 => PoseidonSyscallError::U64Tou8,
+  248|      0|                    PoseidonError::BytesToBigInt => PoseidonSyscallError::BytesToBigInt,
+  249|       |                    PoseidonError::InvalidWidthCircom { .. } => {
+  250|  2.54k|                        PoseidonSyscallError::InvalidWidthCircom
+  251|       |                    }
+  252|       |                }
+  253|  18.7k|            }
+  254|       |        }
+  255|       |
+  256|  86.7k|        let hasher: &mut dyn PoseidonBytesHasher = match parameters {
+                          ^75.8k  ^75.8k
+  257|  40.9k|            Parameters::Bn254X5 => &mut Poseidon::<Fr>::new_circom(vals.len())?,
+                                                                                            ^2.54k
+  258|  45.8k|            Parameters::Bls12381X5 => &mut Poseidon::new(bls12381_x5::parameters(vals.len())?),
+                                                         ^37.3k                                           ^8.41k
+  259|       |        };
+  260|  75.8k|        let res = match endianness {
+                          ^59.6k
+  261|  35.7k|            Endianness::BigEndian => hasher.hash_bytes_be(vals),
+  262|  40.0k|            Endianness::LittleEndian => hasher.hash_bytes_le(vals),
+  263|       |        }
+  264|  75.8k|        .map_err(PoseidonSyscallError::from)?;
+                                                          ^16.2k
+  265|       |
+  266|  59.6k|        Ok(PoseidonHash(res))
+  267|       |    }
+  268|       |    // Call via a system call to perform the calculation.
+  269|       |    #[cfg(any(target_os = "solana", target_arch = "bpf"))]
+  270|       |    {
+  271|       |        let mut hash_result = [0; HASH_BYTES];
+  272|       |        let result = unsafe {
+  273|       |            sol_poseidon(
+  274|       |                parameters.into(),
+  275|       |                endianness.into(),
+  276|       |                vals as *const _ as *const u8,
+  277|       |                vals.len() as u64,
+  278|       |                &mut hash_result as *mut _ as *mut u8,
+  279|       |            )
+  280|       |        };
+  281|       |
+  282|       |        match result {
+  283|       |            0 => Ok(PoseidonHash::new(hash_result)),
+  284|       |            _ => Err(PoseidonSyscallError::Unexpected),
+  285|       |        }
+  286|       |    }
+  287|  86.7k|}
+  ...
+  319|      0|pub fn hash(
+  320|      0|    parameters: Parameters,
+  321|      0|    endianness: Endianness,
+  322|      0|    val: &[u8],
+  323|      0|) -> Result<PoseidonHash, PoseidonSyscallError> {
+  324|      0|    hashv(parameters, endianness, &[val])
+  325|      0|}

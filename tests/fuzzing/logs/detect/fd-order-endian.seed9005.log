@@ -1,0 +1,19 @@
+--log-path ""
+No log
+PROBLEM 9005-2: Firedancer != model: error -102/2 vs -101/2 || Agave != Firedancer: error -101/2 vs -102/2 | model: 1: parameters unassigned | case: params=0x100000004 endian=0x4b vals=0x614279f27 n=0x100000009 result=0x300000a29 cu=1400000 sbpf=3 loader=v3-upgradeable gate=true
+STOPPED after 3 calls (1 problems)
+SUMMARY seed 9005 in 0 s: 3 calls, 1 with a problem
+           1  # an input in heap
+           1  # an input in input: instruction data
+           2  # an input in rodata
+           1  # an input value: 2^255 or more
+           2  # an input value: below the BN254 prime
+           1  # descriptors in input: instruction data
+           1  # descriptors in rodata
+           1  # feature direct_account_pointers_in_program_input on
+           2  # result in stack
+           1  1: parameters unassigned | gate on
+           1  8: an input is not below the modulus p1 | gate on
+           1  9: hash written p1 n=3 | gate on
+           1  ~ sbpf v2 | loader native
+           2  ~ sbpf v3 | loader v3-upgradeable

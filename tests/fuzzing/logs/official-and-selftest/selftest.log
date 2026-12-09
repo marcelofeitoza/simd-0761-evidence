@@ -1,0 +1,9 @@
+constants made from the text of "Constants": 432622 bytes, sha256 1b3deaa99f1af1485535bf80b63b09fead229b2bc4db19e1b92a7b9a4ee9f4bf
+equal to assets/bls12381_x5_params.txt: true
+constants: 6654
+test vectors: 96 of 96
+chained value: 1d8293672b600af8c2226d8651ef1f10abab8324b485dc9e5dd03a2d84b738e2
+inputs 1, 2: 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa
+inputs 1, 2 little-endian: fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+inputs 1..5: 2c0507691a38c8c109572be56878c10a34a741fafe3e6d04c3d1e0be60ddd781
+BN254 inputs 1, 2: 115cc0f5e7d690413df64c6b9662e9cf2a3617f2743245519e19607a4417189a

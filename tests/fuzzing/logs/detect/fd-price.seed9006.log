@@ -1,0 +1,13 @@
+--log-path ""
+No log
+PROBLEM 9006-1: Firedancer != model: cu_avail 1399457 vs 1399458 || Agave != Firedancer: cu_avail 1399458 vs 1399457 | model: 6: zero inputs p1 | case: params=0x1 endian=0x0 vals=0x200000488 n=0x0 result=0x200000e75 cu=1400000 sbpf=0 loader=v3-upgradeable gate=true
+STOPPED after 2 calls (1 problems)
+SUMMARY seed 9006 in 0 s: 2 calls, 1 with a problem
+           1  # fault: access violation at nothing mapped
+           2  # feature direct_account_pointers_in_program_input on
+           1  # result in nothing mapped
+           1  # result in stack
+           1  5: result does not map p0 | gate on
+           1  6: zero inputs p1 | gate on
+           1  ~ sbpf v0 | loader v3-upgradeable
+           1  ~ sbpf v2 | loader v3-upgradeable

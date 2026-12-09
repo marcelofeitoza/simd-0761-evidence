@@ -1,0 +1,19 @@
+{ 24.27 33.41 33.78 }
+arkworks 0.6 Groth16 over BLS12-381, Apple M3 Max, threads: 16 (all)
+batch of    2 leaves, tied by Public | 63 hashes | 15089 constraints | 5 public inputs | prove, median of 7: 254 ms (228 to 493) | test setup 0.3 s | proving key 8.8 MB
+batch of    8 leaves, tied by Public | 65 hashes | 15553 constraints | 11 public inputs | prove, median of 7: 275 ms (243 to 321) | test setup 0.2 s | proving key 9.1 MB
+batch of   32 leaves, tied by Public | 85 hashes | 20283 constraints | 35 public inputs | prove, median of 7: 337 ms (328 to 417) | test setup 0.3 s | proving key 12.9 MB
+batch of  128 leaves, tied by Public | 177 hashes | 42077 constraints | 131 public inputs | prove, median of 7: 505 ms (453 to 530) | test setup 0.5 s | proving key 26.6 MB
+batch of  256 leaves, tied by Public | 303 hashes | 71934 constraints | 259 public inputs | prove, median of 7: 810 ms (754 to 896) | test setup 0.9 s | proving key 47.2 MB
+batch of 1024 leaves, tied by Public | 1067 hashes | 252992 constraints | 1027 public inputs | prove, median of 7: 2382 ms (2126 to 2593) | test setup 2.3 s | proving key 147.1 MB
+batch of   32 leaves, tied by Chain | 85 hashes | 27631 constraints | 4 public inputs | prove, median of 7: 417 ms (371 to 445) | test setup 0.3 s | proving key 16.4 MB
+batch of  128 leaves, tied by Chain | 177 hashes | 72177 constraints | 4 public inputs | prove, median of 7: 808 ms (762 to 924) | test setup 0.8 s | proving key 47.3 MB
+batch of 1024 leaves, tied by Chain | 1067 hashes | 495444 constraints | 4 public inputs | prove, median of 7: 4298 ms (3936 to 4646) | test setup 4.9 s | proving key 288.6 MB
+batch of   32 leaves, tied by Point | 85 hashes | 27663 constraints | 6 public inputs | prove, median of 7: 379 ms (368 to 404) | test setup 0.3 s | proving key 16.5 MB
+batch of  128 leaves, tied by Point | 177 hashes | 72305 constraints | 6 public inputs | prove, median of 7: 795 ms (759 to 865) | test setup 0.8 s | proving key 47.4 MB
+batch of 1024 leaves, tied by Point | 1067 hashes | 496468 constraints | 6 public inputs | prove, median of 7: 4402 ms (4111 to 4770) | test setup 4.5 s | proving key 289.1 MB
+batch of    2 leaves, tied by Sha | 63 hashes | 91143 constraints | 5 public inputs | prove, median of 5: 460 ms (440 to 517) | test setup 0.7 s | proving key 55.8 MB
+batch of    8 leaves, tied by Sha | 65 hashes | 217631 constraints | 5 public inputs | prove, median of 5: 761 ms (694 to 904) | test setup 1.5 s | proving key 128.3 MB
+batch of   32 leaves, tied by Sha | 85 hashes | 726457 constraints | 5 public inputs | prove, median of 5: 2117 ms (1991 to 2131) | test setup 4.2 s | proving key 444.8 MB
+path of one note, 32 levels, Poseidon | 7681 constraints | 1 public inputs | prove, median of 9: 130 ms (122 to 141) | test setup 0.1 s | proving key 4.5 MB
+{ 27.88 30.46 32.40 }

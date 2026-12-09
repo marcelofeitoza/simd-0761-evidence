@@ -1,0 +1,42 @@
+date: Tue Dec  8 18:25:29 UTC 2026
+host: Linux 7.0.0-1021-gcp x86_64; 64 threads; model name	: AMD EPYC 7B13
+micromamba: 2.10.0
+sage: 10.10
+python in sage env: Python 3.12.16
+python env for calc_round_numbers.py: Python 3.12.16, pycryptodome 4.4.0
+hadeshash: https://extgit.isec.tugraz.at/krypto/hadeshash.git 208b5a164c6a252b137997694d90931b2bb851c5, working tree changes: 0
+sha256 of the authors files run:
+000e0eedd6d49954ca6f41288ecb3e5052fa4391e1580cdc80b4e1d7a9ef65b2  hadeshash/code/calc_round_numbers.py
+8d692787eee9dbd3ff8aab083a0ffc35c118d9ac70466d3feb179d2b0eaa1630  hadeshash/code/generate_parameters_grain.sage
+a451c8b8d8f1ba051c6825ace499591c29635241ef0da8e40a5e3de634ba8577  hadeshash/code/generate_params_poseidon.sage
+148a2a9909ef6dca8e1a994f98658e6c040280ec3d1c4d7b39d58de415a90e81  hadeshash/code/poseidonperm_x3_64_24_optimized.sage
+59b54f49795e53a27899fb6232001de1bf3edd26faf0860d6bd5851a8db5153b  hadeshash/code/poseidonperm_x5_254_3.sage
+d31030e78ab4df777eac1cbb170f835e4ea06292309655c4bc2eb9ee4b9d74de  hadeshash/code/poseidonperm_x5_254_5.sage
+a1d6378253fd87a2b7dc5c40a870723462fb7f624487cd62acd96d6d49e33ea1  hadeshash/code/poseidonperm_x5_255_3.sage
+ec15930158c8b1c678687ce82081f56d934215c289f5c1c4e4dfacd219223b38  hadeshash/code/poseidonperm_x5_255_5.sage
+f824010209f01c4bb9147db0855c40ca2b0ec2fb07c28cb3536becb4a35573bd  hadeshash/code/starkadperm_x5_256_3.sage
+beeb045c494b6e5268826e1abfe8618d6dc81ff2e3e0e18fa42ba718bee25d5f  hadeshash/code/test_vectors.txt
+sha256 of the copies run per width (must equal the original):
+     24 a451c8b8d8f1ba051c6825ace499591c29635241ef0da8e40a5e3de634ba8577
+sha256 of outputs:
+b64fe98f8ebb0e8c866a586ace597f8d362db53e098ca27f6e6261a3c4e0a2bb  gen/10/poseidon_params_n255_t10_alpha5_M128.txt
+4517562238f691cfe4df6dd8942c9ff267b10ec6accd60294d326eb5ac3b4f01  gen/11/poseidon_params_n255_t11_alpha5_M128.txt
+dc8a8869d7d0eb81ace76e1a3b8987d90ecfb3214569b83aef0ca4045fe2e100  gen/12/poseidon_params_n255_t12_alpha5_M128.txt
+010dc938cbbcc3e40a08b8135c3621bf8bc8fd232dc137ded5d66f373ab3cd31  gen/13/poseidon_params_n255_t13_alpha5_M128.txt
+c1b7df355aa5d6466019e5eda22479a090e4a736d7c036568f14f2a70a6898d4  gen/2/poseidon_params_n255_t2_alpha5_M128.txt
+e37a1bef19e8a30dfce85a6aa7236dbdf60cb428f62009b20c3f461db3a41387  gen/3/poseidon_params_n255_t3_alpha5_M128.txt
+7f31b8cbedde549c1d4c82ab13fc421fe18d02720720d7d4c45224a1422d144e  gen/4/poseidon_params_n255_t4_alpha5_M128.txt
+ec6caef0f70ed49e708cbc15e25e3897527c6c0e040cc3faf53835b7427ef759  gen/5/poseidon_params_n255_t5_alpha5_M128.txt
+44133f4c97d45c1e44d5997cb72e05cc1af6b9761401433e90f36ed5e576fb2a  gen/6/poseidon_params_n255_t6_alpha5_M128.txt
+ad0d2afd77730bc53e4281e24e18dc8a6d1af8b51e7d5a274b674659ef659f2c  gen/7/poseidon_params_n255_t7_alpha5_M128.txt
+091e06596ce82862f51f065f3cdb6439679a458b90d7dbc6798607de2c6ba07e  gen/8/poseidon_params_n255_t8_alpha5_M128.txt
+78efb5123da984e2253d635e3df0127d5147787ccd1dc565a4fdbb54cced9368  gen/9/poseidon_params_n255_t9_alpha5_M128.txt
+1b3deaa99f1af1485535bf80b63b09fead229b2bc4db19e1b92a7b9a4ee9f4bf  from-script.txt
+1b3deaa99f1af1485535bf80b63b09fead229b2bc4db19e1b92a7b9a4ee9f4bf  params.txt
+  cysignals                          1.12.6        py312ha6a3dbb_3       conda-forge
+  ntl                                11.6.0        h411d0c2_2            conda-forge
+  numpy                              2.5.5         py312he827f4e_1       conda-forge
+  pari                               2.17.4        h5e56720_0_pthread    conda-forge
+  python                             3.12.16       h5f976f7_0_cpython    conda-forge
+  sage                               10.10         py312hc4efe99_1       conda-forge
+  sagelib                            10.10         np2py312h051105f_1    conda-forge

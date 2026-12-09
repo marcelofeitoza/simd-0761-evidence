@@ -1,0 +1,46 @@
+--log-path ""
+No log
+PROBLEM 9003-10: Firedancer != model: error 0/0 vs -101/2; cu_avail 96 vs 9422; heap || Agave != Firedancer: error -101/2 vs 0/0; cu_avail 9422 vs 96; heap | model: 1: parameters unassigned | case: params=0x8000000000000001 endian=0x0 vals=0x4000029d0 n=0xc result=0x30000012d cu=9422 sbpf=0 loader=v3-upgradeable gate=true
+STOPPED after 11 calls (1 problems)
+SUMMARY seed 9003 in 0 s: 11 calls, 1 with a problem
+           2  # an input in heap
+           2  # an input in input: instruction data
+           1  # an input in input: read-only account data
+           1  # an input in input: writable account data
+           2  # an input in rodata
+           4  # an input in stack
+           1  # an input of length 1
+           1  # an input of length 33
+           1  # an input of length 65 to 2^63-1
+           2  # an input of length over 2^63-1
+           2  # an input overlaps the descriptors
+           1  # an input value: 0
+           4  # an input value: below the BN254 prime
+           3  # an input value: between the BN254 prime and r
+           1  # descriptors in input: instruction data
+           1  # descriptors in rodata
+           2  # descriptors in stack
+           1  # descriptors not 8-aligned, loader v1 (exempt)
+           8  # feature direct_account_pointers_in_program_input on
+           2  # result in heap
+           1  # result in input: instruction data
+           3  # result in stack
+           1  # result overlaps an input
+           1  # result overlaps the descriptors
+           2  # the same input twice
+           3  1: parameters unassigned | gate on
+           2  2: endianness p1 | gate on
+           1  6: zero inputs p0 | gate on
+           1  6: zero inputs p1 | gate on
+           1  7: input length over 2^63-1 p0 | gate on
+           1  7: input length over 2^63-1 p1 | gate on
+           1  9: hash written p0 n=2 | gate on
+           1  9: hash written p1 n=7 | gate on
+           1  ~ sbpf v0 | loader v1-deprecated
+           2  ~ sbpf v0 | loader v3-upgradeable
+           1  ~ sbpf v0 | loader v4
+           1  ~ sbpf v1 | loader native
+           1  ~ sbpf v1 | loader v1-deprecated
+           1  ~ sbpf v1 | loader v3-upgradeable
+           3  ~ sbpf v2 | loader v3-upgradeable
+           1  ~ sbpf v3 | loader v4

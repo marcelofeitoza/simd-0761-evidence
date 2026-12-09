@@ -1,0 +1,503 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded arrayref v0.3.9
+  Downloaded base16ct v1.0.0
+  Downloaded byte-slice-cast v1.2.3
+  Downloaded ascii v0.9.3
+  Downloaded cpubits v0.1.1
+  Downloaded cfg_aliases v0.2.2
+  Downloaded block-buffer v0.12.1
+  Downloaded cpufeatures v0.3.1
+  Downloaded block-buffer v0.9.0
+  Downloaded pastey v0.2.3
+  Downloaded rfc6979 v0.6.0
+  Downloaded base64 v0.22.1
+  Downloaded solana-epoch-rewards v3.2.0
+  Downloaded solana-fee-calculator v3.4.0
+  Downloaded subtle v2.6.1
+  Downloaded base64ct v1.8.3
+  Downloaded bs58 v0.5.1
+  Downloaded cmov v0.5.4
+  Downloaded signature v3.0.0
+  Downloaded eager v0.1.0
+  Downloaded five8_const v1.0.0
+  Downloaded solana-account-info v3.2.0
+  Downloaded solana-atomic-u64 v3.0.1
+  Downloaded darling_macro v0.23.0
+  Downloaded feature-probe v0.1.1
+  Downloaded equivalent v1.0.3
+  Downloaded solana-curve25519 v4.0.1
+  Downloaded solana-define-syscall v4.0.1
+  Downloaded crypto-common v0.2.2
+  Downloaded enum-iterator v2.3.0
+  Downloaded five8_core v1.0.0
+  Downloaded funty v2.0.0
+  Downloaded solana-define-syscall v5.4.0
+  Downloaded solana-fee-structure v4.1.0
+  Downloaded libsecp256k1-gen-genmult v0.3.0
+  Downloaded rand_xorshift v0.3.0
+  Downloaded crunchy v0.2.4
+  Downloaded keccak v0.1.6
+  Downloaded opaque-debug v0.3.1
+  Downloaded pairing v0.23.0
+  Downloaded sha2 v0.9.9
+  Downloaded solana-blake3-hasher v3.1.0
+  Downloaded solana-bn254 v3.2.1
+  Downloaded solana-epoch-schedule v3.4.0
+  Downloaded curve25519-dalek-derive v0.1.1
+  Downloaded num_cpus v1.17.0
+  Downloaded proc-macro-crate v3.5.0
+  Downloaded digest v0.9.0
+  Downloaded libsecp256k1-gen-ecmult v0.3.0
+  Downloaded radium v0.7.0
+  Downloaded rustc_version v0.4.1
+  Downloaded serdect v0.4.3
+  Downloaded hash32 v0.3.1
+  Downloaded pbkdf2 v0.11.0
+  Downloaded qualifier_attr v0.2.2
+  Downloaded ident_case v1.0.1
+  Downloaded borsh-derive v1.8.1
+  Downloaded byteorder v1.5.1
+  Downloaded constant_time_eq v0.6.2
+  Downloaded enum-iterator-derive v1.5.0
+  Downloaded five8 v1.0.0
+  Downloaded primefield v0.14.0
+  Downloaded solana-account v5.4.0
+  Downloaded solana-address v2.9.1
+  Downloaded solana-big-mod-exp v4.0.0
+  Downloaded solana-clock v4.0.0
+  Downloaded solana-cpi v3.1.0
+  Downloaded solana-serialize-utils v4.0.0
+  Downloaded solana-slot-history v3.2.0
+  Downloaded solana-svm-callback v4.4.2
+  Downloaded digest v0.11.3
+  Downloaded ed25519 v2.2.3
+  Downloaded ff v0.13.1
+  Downloaded ff v0.14.0
+  Downloaded foldhash v0.1.5
+  Downloaded group v0.14.0
+  Downloaded libsecp256k1-core v0.3.0
+  Downloaded primeorder v0.14.0
+  Downloaded rand_core v0.10.1
+  Downloaded rustc-demangle v0.1.28
+  Downloaded rustversion v1.0.23
+  Downloaded semver v1.0.28
+  Downloaded base64 v0.23.1
+  Downloaded bv v0.11.1
+  Downloaded bytemuck v1.25.2
+  Downloaded hmac v0.13.0
+  Downloaded sec1 v0.8.1
+  Downloaded bytemuck_derive v1.12.1
+  Downloaded ecdsa v0.17.0
+  Downloaded getrandom v0.2.17
+  Downloaded pkcs8 v0.11.0
+  Downloaded ctutils v0.4.9
+  Downloaded rand_chacha v0.9.0
+  Downloaded rand_core v0.9.5
+  Downloaded solana-hash v4.7.0
+  Downloaded solana-hash-512 v1.2.0
+  Downloaded solana-instruction v3.5.1
+  Downloaded solana-instruction v4.0.0
+  Downloaded solana-instructions-sysvar v5.0.0
+  Downloaded solana-loader-v3-interface v9.0.0
+  Downloaded solana-msg v3.1.0
+  Downloaded solana-precompile-error v3.0.0
+  Downloaded solana-program-entrypoint v3.1.1
+  Downloaded solana-program-memory v3.1.0
+  Downloaded solana-sha256-hasher v3.1.0
+  Downloaded solana-sha512-hasher v1.0.1
+  Downloaded solana-signer v4.0.0
+  Downloaded solana-stake-history v2.1.0
+  Downloaded solana-svm-type-overrides v4.4.2
+  Downloaded bincode v1.3.3
+  Downloaded const-oid v0.10.3
+  Downloaded elliptic-curve v0.14.3
+  Downloaded getrandom v0.3.4
+  Downloaded getrandom v0.4.3
+  Downloaded group v0.13.0
+  Downloaded hmac v0.12.1
+  Downloaded hybrid-array v0.4.15
+  Downloaded solana-keccak-hasher v3.1.0
+  Downloaded solana-stable-layout v4.0.0
+  Downloaded blstrs v0.7.1
+  Downloaded darling v0.23.0
+  Downloaded log v0.4.35
+  Downloaded solana-last-restart-slot v3.2.0
+  Downloaded solana-sanitize v3.0.1
+  Downloaded solana-transaction-error v4.1.0
+  Downloaded wnaf v0.14.1
+  Downloaded bitflags v2.13.2
+  Downloaded solana-seed-phrase v3.0.1
+  Downloaded solana-svm-measure v4.4.2
+  Downloaded tap v1.0.1
+  Downloaded threadpool v1.8.1
+  Downloaded void v1.0.2
+  Downloaded darling_core v0.23.0
+  Downloaded solana-keypair v4.0.1
+  Downloaded solana-program-error v3.0.1
+  Downloaded solana-sdk-ids v3.1.0
+  Downloaded solana-instruction-error v2.5.0
+  Downloaded solana-svm-transaction v6.0.0
+  Downloaded sha2 v0.11.3
+  Downloaded solana-instruction-error v3.1.0
+  Downloaded solana-sdk-macro v3.0.1
+  Downloaded solana-slot-hashes v4.0.0
+  Downloaded solana-svm-log-collector v4.4.2
+  Downloaded solana-pubkey v4.4.0
+  Downloaded solana-get-sysvar v1.0.0
+  Downloaded solana-sysvar-id v3.1.0
+  Downloaded solana-svm-timings v4.4.2
+  Downloaded unreachable v1.0.0
+  Downloaded signature v2.2.0
+  Downloaded solana-rent v4.5.0
+  Downloaded strsim v0.11.1
+  Downloaded serde_derive v1.0.229
+  Downloaded solana-bls12-381-syscall v0.1.1
+  Downloaded solana-secp256k1-recover v3.3.1
+  Downloaded solana-signature v3.6.0
+  Downloaded spki v0.8.1
+  Downloaded static_assertions v1.1.0
+  Downloaded solana-system-interface v3.3.0
+  Downloaded solana-transaction-context v4.4.2
+  Downloaded toml_datetime v1.1.3+spec-1.1.0
+  Downloaded toml_parser v1.1.7+spec-1.1.0
+  Downloaded wincode-derive v0.5.1
+  Downloaded wyz v0.5.1
+  Downloaded solana-sysvar v5.0.0
+  Downloaded solana-transaction v5.1.0
+  Downloaded libsecp256k1 v0.7.2
+  Downloaded bytes v1.12.2
+  Downloaded indexmap v2.14.2
+  Downloaded k256 v0.14.0
+  Downloaded rand v0.9.5
+  Downloaded rand v0.10.4
+  Downloaded solana-message v5.1.0
+  Downloaded tinyvec v1.13.3
+  Downloaded toml_edit v0.25.21+spec-1.1.0
+  Downloaded borsh v1.8.1
+  Downloaded combine v3.8.1
+  Downloaded serde v1.0.229
+  Downloaded der v0.8.3
+  Downloaded itertools v0.15.0
+  Downloaded hashbrown v0.17.2
+  Downloaded solana-program-runtime v4.4.2
+  Downloaded bitvec v1.1.1
+  Downloaded blake3 v1.8.9
+  Downloaded wincode v0.6.3
+  Downloaded curve25519-dalek v4.1.3
+  Downloaded blst v0.3.17
+  Downloaded crypto-bigint v0.7.11
+  Downloaded libc v0.2.191
+  Downloaded solana-sbpf v0.24.0
+  Downloaded winnow v1.0.5
+  Downloaded solana-ed25519 v0.2.4
+  Downloaded solana-ed25519 v0.3.0
+  Downloaded sha3 v0.10.9
+  Downloaded sha2-const-stable v0.1.0
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling cfg-if v1.0.5
+   Compiling libc v0.2.191
+   Compiling subtle v2.6.1
+   Compiling typenum v1.20.1
+   Compiling version_check v0.9.5
+   Compiling rand_core v0.10.1
+   Compiling getrandom v0.4.3
+   Compiling cmov v0.5.4
+   Compiling const-oid v0.10.3
+   Compiling autocfg v1.5.1
+   Compiling serde_core v1.0.229
+   Compiling generic-array v0.14.7
+   Compiling ctutils v0.4.9
+   Compiling serde v1.0.229
+   Compiling semver v1.0.28
+   Compiling thiserror v2.0.21
+   Compiling equivalent v1.0.3
+   Compiling foldhash v0.1.5
+   Compiling rustc_version v0.4.1
+   Compiling allocator-api2 v0.2.22
+   Compiling num-traits v0.2.19
+   Compiling ident_case v1.0.1
+   Compiling strsim v0.11.1
+   Compiling cpufeatures v0.3.1
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling hashbrown v0.15.5
+   Compiling cpufeatures v0.2.17
+   Compiling five8_core v1.0.0
+   Compiling wincode v0.6.3
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling solana-sanitize v3.0.1
+   Compiling five8 v1.0.0
+   Compiling digest v0.10.7
+   Compiling pastey v0.2.3
+   Compiling signature v2.2.0
+   Compiling solana-program-error v3.0.1
+   Compiling ed25519 v2.2.3
+   Compiling solana-ed25519 v0.3.0
+   Compiling five8_const v1.0.0
+   Compiling sha2 v0.10.9
+   Compiling sha2-const-stable v0.1.0
+   Compiling solana-atomic-u64 v3.0.1
+   Compiling zerocopy v0.8.66
+   Compiling getrandom v0.2.17
+   Compiling solana-instruction-error v3.1.0
+   Compiling rand_core v0.6.4
+   Compiling bs58 v0.5.1
+   Compiling either v1.19.0
+   Compiling num-integer v0.1.47
+   Compiling find-msvc-tools v0.1.17
+   Compiling shlex v2.0.1
+   Compiling arrayvec v0.7.9
+   Compiling num-bigint v0.4.8
+   Compiling cc v1.13.0
+   Compiling solana-ed25519 v0.2.4
+   Compiling ahash v0.8.16
+   Compiling solana-program-memory v3.1.0
+   Compiling cpubits v0.1.1
+   Compiling getrandom v0.3.4
+   Compiling crunchy v0.2.4
+   Compiling paste v1.0.15
+   Compiling rand v0.10.4
+   Compiling ff v0.14.0
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling bytemuck_derive v1.12.1
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling darling_core v0.23.0
+   Compiling enum-ordinalize v4.4.2
+   Compiling once_cell v1.21.4
+   Compiling radium v0.7.0
+   Compiling itertools v0.13.0
+   Compiling solana-transaction-error v4.1.0
+   Compiling bytemuck v1.25.2
+   Compiling tap v1.0.1
+   Compiling rustversion v1.0.23
+   Compiling wyz v0.5.1
+   Compiling rand_core v0.9.5
+   Compiling digest v0.9.0
+   Compiling group v0.14.0
+   Compiling base16ct v1.0.0
+   Compiling funty v2.0.0
+   Compiling feature-probe v0.1.1
+   Compiling log v0.4.35
+   Compiling bv v0.11.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling libsecp256k1-core v0.3.0
+   Compiling bitvec v1.1.1
+   Compiling zeroize_derive v1.5.0
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling rand_chacha v0.3.1
+   Compiling solana-sdk-macro v3.0.1
+   Compiling zeroize v1.9.2
+   Compiling rand v0.8.8
+   Compiling hybrid-array v0.4.15
+   Compiling der v0.8.3
+   Compiling ark-serialize-derive v0.5.0
+   Compiling ark-ff-macros v0.5.0
+   Compiling educe v0.6.0
+   Compiling bincode v1.3.3
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling darling_macro v0.23.0
+   Compiling ark-std v0.5.0
+   Compiling crypto-bigint v0.7.11
+   Compiling ark-ff-asm v0.5.0
+   Compiling ark-serialize v0.5.0
+   Compiling darling v0.23.0
+   Compiling wincode-derive v0.5.1
+   Compiling spki v0.8.1
+   Compiling sec1 v0.8.1
+   Compiling digest v0.11.3
+   Compiling pkcs8 v0.11.0
+   Compiling sha2 v0.11.3
+   Compiling rand_chacha v0.9.0
+   Compiling byteorder v1.5.1
+   Compiling void v1.0.2
+   Compiling unreachable v1.0.0
+   Compiling rand v0.9.5
+   Compiling constant_time_eq v0.6.2
+   Compiling hmac v0.13.0
+   Compiling ff v0.13.1
+   Compiling blst v0.3.17
+   Compiling rand_xorshift v0.3.0
+   Compiling solana-instruction-error v2.5.0
+   Compiling num_cpus v1.17.0
+   Compiling ascii v0.9.3
+   Compiling thiserror v1.0.69
+   Compiling solana-signature v3.6.0
+   Compiling memchr v2.8.4
+   Compiling ark-ff v0.5.0
+   Compiling primefield v0.14.0
+   Compiling elliptic-curve v0.14.3
+   Compiling wnaf v0.14.1
+   Compiling rfc6979 v0.6.0
+   Compiling combine v3.8.1
+   Compiling threadpool v1.8.1
+   Compiling group v0.13.0
+   Compiling hash32 v0.3.1
+   Compiling signature v3.0.0
+   Compiling libsecp256k1-gen-ecmult v0.3.0
+   Compiling libsecp256k1-gen-genmult v0.3.0
+   Compiling enum-iterator-derive v1.5.0
+   Compiling thiserror-impl v1.0.69
+   Compiling blake3 v1.8.9
+   Compiling curve25519-dalek v4.1.3
+   Compiling base64 v0.22.1
+   Compiling rustc-demangle v0.1.28
+   Compiling solana-define-syscall v4.0.1
+   Compiling bitflags v2.13.2
+   Compiling enum-iterator v2.3.0
+   Compiling solana-hash v4.7.0
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling libsecp256k1 v0.7.2
+   Compiling solana-address v2.9.1
+   Compiling ecdsa v0.17.0
+   Compiling solana-pubkey v4.4.0
+   Compiling solana-sdk-ids v3.1.0
+   Compiling solana-get-sysvar v1.0.0
+   Compiling solana-instruction v4.0.0
+   Compiling solana-account-info v3.2.0
+   Compiling solana-sysvar-id v3.1.0
+   Compiling solana-clock v4.0.0
+   Compiling solana-epoch-schedule v3.4.0
+   Compiling solana-rent v4.5.0
+   Compiling solana-account v5.4.0
+   Compiling solana-instruction v3.5.1
+   Compiling solana-message v5.1.0
+   Compiling solana-serialize-utils v4.0.0
+   Compiling solana-stake-history v2.1.0
+   Compiling solana-instructions-sysvar v5.0.0
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling solana-slot-hashes v4.0.0
+   Compiling solana-slot-history v3.2.0
+   Compiling solana-epoch-rewards v3.2.0
+   Compiling solana-transaction v5.1.0
+   Compiling solana-last-restart-slot v3.2.0
+   Compiling pairing v0.23.0
+   Compiling primeorder v0.14.0
+   Compiling solana-fee-calculator v3.4.0
+   Compiling qualifier_attr v0.2.2
+   Compiling hmac v0.12.1
+   Compiling pbkdf2 v0.11.0
+   Compiling solana-precompile-error v3.0.0
+   Compiling block-buffer v0.9.0
+   Compiling solana-svm-feature-set v4.4.2 (~/afinal/patched/solana-svm-feature-set)
+   Compiling solana-msg v3.1.0
+   Compiling eager v0.1.0
+   Compiling byte-slice-cast v1.2.3
+   Compiling lazy_static v1.5.1
+   Compiling opaque-debug v0.3.1
+   Compiling keccak v0.1.6
+   Compiling solana-sysvar v5.0.0
+   Compiling k256 v0.14.0
+   Compiling sha3 v0.10.9
+   Compiling blstrs v0.7.1
+   Compiling sha2 v0.9.9
+   Compiling solana-sbpf v0.24.0
+   Compiling solana-svm-timings v4.4.2
+   Compiling solana-system-interface v3.3.0
+   Compiling solana-svm-callback v4.4.2
+   Compiling solana-seed-phrase v3.0.1
+   Compiling solana-svm-transaction v6.0.0
+   Compiling solana-stable-layout v4.0.0
+   Compiling solana-loader-v3-interface v9.0.0
+   Compiling solana-signer v4.0.0
+   Compiling ark-poly v0.5.0
+   Compiling solana-svm-type-overrides v4.4.2
+   Compiling solana-svm-log-collector v4.4.2
+   Compiling itertools v0.15.0
+   Compiling arrayref v0.3.9
+   Compiling solana-hash-512 v1.2.0
+   Compiling static_assertions v1.1.0
+   Compiling solana-fee-structure v4.1.0
+   Compiling solana-svm-measure v4.4.2
+   Compiling base64 v0.23.1
+   Compiling solana-sha512-hasher v1.0.1
+   Compiling solana-blake3-hasher v3.1.0
+   Compiling solana-keypair v4.0.1
+   Compiling solana-bls12-381-syscall v0.1.1
+   Compiling ark-ec v0.5.0
+   Compiling solana-curve25519 v4.0.1
+   Compiling solana-secp256k1-recover v3.3.1
+   Compiling solana-keccak-hasher v3.1.0
+   Compiling solana-cpi v3.1.0
+   Compiling solana-big-mod-exp v4.0.0
+   Compiling solana-define-syscall v5.4.0
+   Compiling agave-feature-set v4.4.2 (~/afinal/patched/agave-feature-set)
+   Compiling syscall-check v0.1.0 (~/afinal/checks-syscall)
+   Compiling solana-transaction-context v4.4.2
+   Compiling solana-program-runtime v4.4.2
+   Compiling ark-bn254 v0.5.0
+   Compiling light-poseidon v0.4.1
+   Compiling solana-bn254 v3.2.1
+   Compiling solana-poseidon v5.0.1 (~/afinal/patched/solana-poseidon)
+   Compiling solana-syscalls v4.4.2 (~/afinal/patched/solana-syscalls)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 24.93s
+     Running unittests src/lib.rs (~/t-agave/debug/deps/syscall_check-29efdd061e98191b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/feature_set.rs (~/t-agave/debug/deps/feature_set-1147c282ce53ff0b)
+
+running 1 test
+FEATURE-SET id EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU: `SIMD-0000: Poseidon BLS12`; inactive by default, active after activate(), inactive after deactivate(), active in all_enabled()
+test feature_id_reaches_the_runtime_flag ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/syscall_boundary.rs (~/t-agave/debug/deps/syscall_boundary-96ea5025a9ee6017)
+
+running 1 test
+BOUNDARY-NOTE SyscallPoseidon::rust of the patched vendor/solana-syscalls is called directly (no program, no VM). Memory map: descriptor table at 0x100000000 (read-only), 32 output bytes at 0x200000000 (writable), input area at 0x300000000 (writable), 32 bytes at 0x400000000 (read-only); 0x700000000 is in no region. Pointer alignment is checked, as for a program of the upgradeable loader. The charge for n inputs is 61 * n * n + 542. Units left are set to 1400000 unless the probe is about the budget.
+BOUNDARY | 01 valid: two inputs (1, 2) | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): returned r0 = 0 | units left 1400000 before, 1399214 after (taken: 786) | memory: OUT area written, input area unchanged, read-only region unchanged | log: (nothing) | hash bytes: parameters=0 115cc0f5e7d690413df64c6b9662e9cf2a3617f2743245519e19607a4417189a parameters=1 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa (each equal to the host function) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 02 zero inputs | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): returned r0 = 1 | units left 1400000 before, 1399458 after (taken: 542) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 03 zero inputs, input address not mapped | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): returned r0 = 1 | units left 1400000 before, 1399458 after (taken: 542) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 04 one input, input address not mapped | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Access violation reading 16 bytes at address 0x700000000 (in unallocated region)` | units left 1400000 before, 1399397 after (taken: 603) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 05 one input, its descriptor points at an unmapped address | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Access violation reading 32 bytes at address 0x700000000 (in unallocated region)` | units left 1400000 before, 1399397 after (taken: 603) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 06 output address not writable (read-only region) | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Access violation writing 32 bytes at address 0x400000000 (in input region)` | units left 1400000 before, 1399214 after (taken: 786) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 07 output address not mapped | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Access violation writing 32 bytes at address 0x700000000 (in unallocated region)` | units left 1400000 before, 1399214 after (taken: 786) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 08 descriptor pointer misaligned by one byte, two inputs | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Unaligned pointer` | units left 1400000 before, 1399214 after (taken: 786) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 09 descriptor pointer misaligned by one byte, zero inputs | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): returned r0 = 1 | units left 1400000 before, 1399458 after (taken: 542) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 10 one input of 31 bytes | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): returned r0 = 1 | units left 1400000 before, 1399397 after (taken: 603) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 11 one input of 33 bytes | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): returned r0 = 1 | units left 1400000 before, 1399397 after (taken: 603) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 12 one input = the modulus itself (not canonical) | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): returned r0 = 1 | units left 1400000 before, 1399397 after (taken: 603) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 13 one input = the modulus minus one (valid neighbour) | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): returned r0 = 0 | units left 1400000 before, 1399397 after (taken: 603) | memory: OUT area written, input area unchanged, read-only region unchanged | log: (nothing) | hash bytes: parameters=0 0771743e7ade0f56f51d16544f60059ba3029ba556d63697612900fe5f020b16 parameters=1 11461914c9b0690ef226e8fd2b22fa59b638dd874878ec90a99e2c68f9f4553b (each equal to the host function) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 14 output = address of input 0 (full overlap) | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): returned r0 = 0 | units left 1400000 before, 1399214 after (taken: 786) | memory: OUT area unchanged, input area changed in bytes 0..=31, read-only region unchanged | log: (nothing) | hash bytes: parameters=0 115cc0f5e7d690413df64c6b9662e9cf2a3617f2743245519e19607a4417189a parameters=1 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa (each equal to the host function) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 15 output = input area + 16 (overlaps inputs 0 and 1) | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): returned r0 = 0 | units left 1400000 before, 1399214 after (taken: 786) | memory: OUT area unchanged, input area changed in bytes 16..=47, read-only region unchanged | log: (nothing) | hash bytes: parameters=0 115cc0f5e7d690413df64c6b9662e9cf2a3617f2743245519e19607a4417189a parameters=1 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa (each equal to the host function) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 16 TWO ERRORS endianness = 2 and 13 inputs | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Invalid endianness.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 17 TWO ERRORS endianness = 2 and output not writable | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Invalid endianness.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 18 TWO ERRORS 13 inputs and output not writable | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `InvalidLength` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: Poseidon hashing 13 sequences is not supported | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 19 TWO ERRORS output not writable and input address not mapped | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Access violation writing 32 bytes at address 0x400000000 (in input region)` | units left 1400000 before, 1399214 after (taken: 786) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 20 TWO ERRORS zero inputs and output not writable | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Access violation writing 32 bytes at address 0x400000000 (in input region)` | units left 1400000 before, 1399458 after (taken: 542) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 21 TWO ERRORS input 0 not mapped and input 1 = the modulus | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Access violation reading 32 bytes at address 0x700000000 (in unallocated region)` | units left 1400000 before, 1399214 after (taken: 786) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 22 TWO ERRORS input 0 = the modulus and input 1 not mapped | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Access violation reading 32 bytes at address 0x700000000 (in unallocated region)` | units left 1400000 before, 1399214 after (taken: 786) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 23 TWO ERRORS input 0 of 31 bytes and input 1 = the modulus | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): returned r0 = 1 | units left 1400000 before, 1399214 after (taken: 786) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 24 TWO ERRORS input 0 = the modulus and input 1 of 33 bytes | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): returned r0 = 1 | units left 1400000 before, 1399214 after (taken: 786) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 1400000 before, 1400000 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 25 BUDGET exactly the charge, two valid inputs | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): returned r0 = 0 | units left 786 before, 0 after (taken: 786) | memory: OUT area written, input area unchanged, read-only region unchanged | log: (nothing) | hash bytes: parameters=0 115cc0f5e7d690413df64c6b9662e9cf2a3617f2743245519e19607a4417189a parameters=1 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa (each equal to the host function) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 786 before, 786 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 26 BUDGET one unit below the charge, two valid inputs | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Computational budget exceeded` | units left 785 before, 0 after (taken: 785) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 785 before, 785 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 27 TWO ERRORS budget one unit below the charge and output not writable | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Computational budget exceeded` | units left 785 before, 0 after (taken: 785) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 785 before, 785 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 28 BUDGET exactly the charge and output not writable | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Access violation writing 32 bytes at address 0x400000000 (in input region)` | units left 786 before, 0 after (taken: 786) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 786 before, 786 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 29 BUDGET zero units left, two valid inputs | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Computational budget exceeded` | units left 0 before, 0 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 0 before, 0 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 30 TWO ERRORS zero units left and 13 inputs | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `InvalidLength` | units left 0 before, 0 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: Poseidon hashing 13 sequences is not supported | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 0 before, 0 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 31 TWO ERRORS zero units left and endianness = 2 | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): ABORT `Invalid endianness.` | units left 0 before, 0 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 0 before, 0 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY | 32 BUDGET exactly the charge for zero inputs, zero inputs | parameters 0 and 1, gate on (two calls, equal apart from hash bytes): returned r0 = 1 | units left 542 before, 0 after (taken: 542) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing) | parameters 1 with gate off, 2 and 255 (three calls, equal): ABORT `Invalid parameters.` | units left 542 before, 542 after (taken: 0) | memory: OUT area unchanged, input area unchanged, read-only region unchanged | log: (nothing)
+BOUNDARY-SUMMARY 32 probes x 6 calls = 192 calls. parameters = 0: the same with the gate off and on, hash bytes included, in 32 of 32 probes. parameters = 0 and parameters = 1 with the gate on: equal in result, units left before and after, memory effect and log text in 32 of 32 probes; they differ only in the 32 hash bytes of the 5 probes that return 0. Of the 32 probes, 5 return 0 and write 32 bytes, 9 return 1 and write nothing, 18 abort and write nothing. parameters = 1 with the gate off, parameters = 2 and parameters = 255: equal to each other in 32 of 32 probes; each aborts with `Invalid parameters.`, takes no unit and writes nothing.
+BOUNDARY-ORDER the order of the checks is the one the program-level probes show (PROBE-ORDER): parameters, endianness, more than 12 inputs (these three take no unit: probes 16, 17, 18, 30, 31 leave the units untouched, also when zero units are left), the charge, the output address, the descriptor array and the input slices (an abort after the charge was taken: probes 04, 05, 06, 07, 08, 19, 20, 21, 22, 28), then the length and canonical checks (return 1: probes 02, 03, 09, 10, 11, 12, 23, 24).
+BOUNDARY-ORDER memory: over all 32 probes and both accepted parameter values, the output bytes change only when the call returns 0. A call that returns 1 or aborts leaves the output area, the input area and the read-only region byte for byte as they were (asserted for every call).
+BOUNDARY-BUDGET exactly the charge (probe 25): 786 units left before, the call returns r0 = 0, writes the 32 hash bytes, and leaves 0 units. One unit below (probe 26): 785 units left before, the call aborts with `Computational budget exceeded`, writes nothing, and leaves 0 units: the units that were left are taken although the charge did not fit (the meter is reduced to zero, it does not keep its value). Zero units left (probe 29): the same abort, 0 left. With zero inputs and exactly the charge for zero inputs (probe 32, 542 units): the call returns r0 = 1 and leaves 0.
+BOUNDARY-BUDGET a parameter value that is not accepted (1 with the gate off, 2, 255) takes no unit at any budget: probe 26 with parameters = 2 leaves 785 of 785; probe 29 leaves 0 of 0.
+test syscall_boundary_probes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests syscall_check
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

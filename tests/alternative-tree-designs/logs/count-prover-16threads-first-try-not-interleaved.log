@@ -1,0 +1,7 @@
+    Finished `release` profile [optimized] target(s) in 0.79s
+     Running `~/in-program-tricks/target/release/count circuits 7`
+PROVER standard depth-32 tree (comparator, needs the proposal) | 17539 constraints | 9 public inputs | threads 16 | Groth16 prove over BLS12-381, median of 7: 883 ms (min 698, max 1057)
+PROVER forest A, anchors as public inputs | 17967 constraints | 39 public inputs | threads 16 | Groth16 prove over BLS12-381, median of 7: 756 ms (min 691, max 808)
+PROVER forest A, anchors by evaluation | 19434 constraints | 10 public inputs | threads 16 | Groth16 prove over BLS12-381, median of 7: 1605 ms (min 1416, max 1894)
+PROVER forest B, anchors as public inputs, merge fact | 18205 constraints | 42 public inputs | threads 16 | Groth16 prove over BLS12-381, median of 7: 705 ms (min 632, max 801)
+PROVER forest B, anchors by evaluation, merge fact | 19672 constraints | 13 public inputs | threads 16 | Groth16 prove over BLS12-381, median of 7: 1275 ms (min 1163, max 1550)

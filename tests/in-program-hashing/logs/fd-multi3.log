@@ -1,0 +1,108 @@
+firedancer 63597192 + fd-runner/test_ipnt.c; cpu: AMD EPYC 7B13
+### v5-m3 569050ca6104296c
+--- empty
+NOTICE  12-08 19:07:07.208925 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err 0 (SUCCESS success), r0 0
+units consumed: 284
+output: 0000000000000000000000000000000000000000000000000000000000000000
+best wall time of 3 runs: 4910 ns
+--- n=1 expected fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+NOTICE  12-08 19:07:07.225622 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err 0 (SUCCESS success), r0 0
+units consumed: 293347
+output: fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+best wall time of 5 runs: 949300 ns
+--- n=2 expected 3a4499cf026485c70aa958f271f8751695b6b417be9e35170aea5fea1e534104
+NOTICE  12-08 19:07:07.241531 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err 0 (SUCCESS success), r0 0
+units consumed: 584708
+output: 3a4499cf026485c70aa958f271f8751695b6b417be9e35170aea5fea1e534104
+best wall time of 3 runs: 1884769 ns
+--- n=33 expected 1dc76abc126ecddf2f458cd857e691f5842aaf2a1e27ff298beb52c7c330490d
+NOTICE  12-08 19:07:07.260159 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err -9 (UNKNOWN probably not a FD_VM_ERR code), r0 6530157262442184704
+units consumed: 1400000
+output: 0000000000000000000000000000000000000000000000000000000000000000
+best wall time of 1 runs: 5668186 ns
+### v5s-m3 7f03df724ec5e9de
+--- empty
+NOTICE  12-08 19:07:07.276888 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err 0 (SUCCESS success), r0 0
+units consumed: 284
+output: 0000000000000000000000000000000000000000000000000000000000000000
+best wall time of 3 runs: 2130 ns
+--- n=1 expected fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+NOTICE  12-08 19:07:07.289272 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err 0 (SUCCESS success), r0 0
+units consumed: 292486
+output: fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+best wall time of 5 runs: 915650 ns
+--- n=2 expected 3a4499cf026485c70aa958f271f8751695b6b417be9e35170aea5fea1e534104
+NOTICE  12-08 19:07:07.305734 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err 0 (SUCCESS success), r0 0
+units consumed: 582976
+output: 3a4499cf026485c70aa958f271f8751695b6b417be9e35170aea5fea1e534104
+best wall time of 3 runs: 1924199 ns
+--- n=33 expected 1dc76abc126ecddf2f458cd857e691f5842aaf2a1e27ff298beb52c7c330490d
+NOTICE  12-08 19:07:07.320755 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err -9 (UNKNOWN probably not a FD_VM_ERR code), r0 5622033157414977536
+units consumed: 1400000
+output: 0000000000000000000000000000000000000000000000000000000000000000
+best wall time of 1 runs: 4482967 ns
+### v2a-m3 ac080e54ecd5f749
+--- empty
+NOTICE  12-08 19:07:07.337585 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err 0 (SUCCESS success), r0 0
+units consumed: 284
+output: 0000000000000000000000000000000000000000000000000000000000000000
+best wall time of 3 runs: 2340 ns
+--- n=1 expected fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+NOTICE  12-08 19:07:07.350722 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err 0 (SUCCESS success), r0 0
+units consumed: 403359
+output: fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+best wall time of 5 runs: 1571739 ns
+--- n=2 expected 3a4499cf026485c70aa958f271f8751695b6b417be9e35170aea5fea1e534104
+NOTICE  12-08 19:07:07.371336 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err 0 (SUCCESS success), r0 0
+units consumed: 804471
+output: 3a4499cf026485c70aa958f271f8751695b6b417be9e35170aea5fea1e534104
+best wall time of 3 runs: 2999678 ns
+--- n=33 expected 1dc76abc126ecddf2f458cd857e691f5842aaf2a1e27ff298beb52c7c330490d
+NOTICE  12-08 19:07:07.389901 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err -9 (UNKNOWN probably not a FD_VM_ERR code), r0 661488084472927528
+units consumed: 1400000
+output: 0000000000000000000000000000000000000000000000000000000000000000
+best wall time of 1 runs: 5539587 ns
+### v5 da8cd546b3d55a30
+--- empty
+NOTICE  12-08 19:07:07.406432 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err 0 (SUCCESS success), r0 0
+units consumed: 284
+output: 0000000000000000000000000000000000000000000000000000000000000000
+best wall time of 3 runs: 2440 ns
+--- n=1 expected fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+NOTICE  12-08 19:07:07.416318 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err 0 (SUCCESS success), r0 0
+units consumed: 1318953
+output: fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+best wall time of 5 runs: 3397318 ns
+--- n=2 expected 3a4499cf026485c70aa958f271f8751695b6b417be9e35170aea5fea1e534104
+NOTICE  12-08 19:07:07.446373 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err -9 (UNKNOWN probably not a FD_VM_ERR code), r0 2814338798086430720
+units consumed: 1400000
+output: 0000000000000000000000000000000000000000000000000000000000000000
+best wall time of 3 runs: 3574808 ns
+--- n=33 expected 1dc76abc126ecddf2f458cd857e691f5842aaf2a1e27ff298beb52c7c330490d
+NOTICE  12-08 19:07:07.471887 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+result: err -9 (UNKNOWN probably not a FD_VM_ERR code), r0 2814338798086430720
+units consumed: 1400000
+output: 0000000000000000000000000000000000000000000000000000000000000000
+best wall time of 1 runs: 4030868 ns
+### control: v5-m3 with the SIMD-0645 gate closed (must fail)
+NOTICE  12-08 19:07:07.481315 0         test_ipnt.c(78): features multi3-off: big_mod_exp registered, multi3 absent
+result: err -15 (UNKNOWN probably not a FD_VM_ERR code), r0 0
+units consumed: 305
+output: 0000000000000000000000000000000000000000000000000000000000000000
+best wall time of 1 runs: 36730 ns
+done

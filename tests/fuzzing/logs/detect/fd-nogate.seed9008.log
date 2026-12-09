@@ -1,0 +1,24 @@
+--log-path ""
+No log
+PROBLEM 9008-3: Firedancer != model: error 12/1 vs -101/2; cu_avail 1397262 vs 1400000 || Agave != Firedancer: error -101/2 vs 12/1; cu_avail 1400000 vs 1397262 | model: 1: parameters=1, gate off | case: params=0x1 endian=0x0 vals=0x100000058 n=0x6 result=0x100000082 cu=1400000 sbpf=2 loader=v2 gate=false
+STOPPED after 4 calls (1 problems)
+SUMMARY seed 9008 in 0 s: 4 calls, 1 with a problem
+           1  # an input in heap
+           1  # an input in input: read-only account data
+           1  # an input in rodata
+           1  # an input overlaps the descriptors
+           1  # an input value: BN254 prime + 1
+           1  # an input value: below the BN254 prime
+           1  # an input value: between the BN254 prime and r
+           1  # descriptors in heap
+           4  # feature direct_account_pointers_in_program_input on
+           1  # result in stack
+           1  # the same input twice
+           1  1: parameters unassigned | gate on
+           1  1: parameters=1, gate off | gate off
+           1  2: endianness p1 | gate on
+           1  8: an input is not below the modulus p0 | gate on
+           1  ~ sbpf v1 | loader v1-deprecated
+           1  ~ sbpf v1 | loader v3-upgradeable
+           1  ~ sbpf v2 | loader v2
+           1  ~ sbpf v2 | loader v3-upgradeable

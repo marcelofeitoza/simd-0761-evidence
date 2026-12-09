@@ -1,0 +1,14 @@
+Only in ~/shared/firedancer/P/src/disco/gui: dist_cmp
+diff -u -r ~/shared/firedancer/P/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c ~/shared/firedancer/N/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
+--- ~/shared/firedancer/P/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c	2026-12-08 18:05:37.940438017 +0000
++++ ~/shared/firedancer/N/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c	2026-12-08 18:06:00.180228084 +0000
+@@ -241,7 +241,7 @@
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1688 */
+ 
+-  if( FD_UNLIKELY( params!=0UL && ( params!=1UL || !FD_FEATURE_ACTIVE_BANK( vm->instr_ctx->bank, enable_poseidon_bls12_381 ) ) ) ) {
++  if( FD_UNLIKELY( params!=0UL && params!=1UL ) ) {
+     FD_VM_ERR_FOR_LOG_SYSCALL( vm, FD_VM_SYSCALL_ERR_POSEIDON_INVALID_PARAMS );
+     return FD_VM_SYSCALL_ERR_POSEIDON_INVALID_PARAMS; /* PoseidonSyscallError::InvalidParameters */
+   }
+Only in ~/shared/firedancer/P/src/util: fd_version_generated.h

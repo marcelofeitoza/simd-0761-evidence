@@ -1,0 +1,29 @@
+--log-path ""
+No log
+PROBLEM 9006-3: Firedancer != model: input regions [InputDataRegion { offset: 0, content_hash: 11770223886951536523, is_writable: true }, InputDataRegion { offset: 96, content_hash: 18344512559164716318, is_writable: true }, InputDataRegion { offset: 10842, content_hash: 10179359845720759530, is_writable: true }] vs [InputDataRegion { offset: 0, content_hash: 11770223886951536523, is_writable: true }, InputDataRegion { offset: 96, content_hash: 3350270682531826771, is_writable: true }, InputDataRegion { offset: 10842, content_hash: 10179359845720759530, is_writable: true }] || Agave != Firedancer: input regions [InputDataRegion { offset: 0, content_hash: 11770223886951536523, is_writable: true }, InputDataRegion { offset: 96, content_hash: 3350270682531826771, is_writable: true }, InputDataRegion { offset: 10842, content_hash: 10179359845720759530, is_writable: true }] vs [InputDataRegion { offset: 0, content_hash: 11770223886951536523, is_writable: true }, InputDataRegion { offset: 96, content_hash: 18344512559164716318, is_writable: true }, InputDataRegion { offset: 10842, content_hash: 10179359845720759530, is_writable: true }] | model: 9: hash written p1 n=7 | case: params=0x1 endian=0x0 vals=0x200000000 n=0x7 result=0x400000060 cu=1400000 sbpf=3 loader=v3-upgradeable gate=true
+STOPPED after 4 calls (1 problems)
+SUMMARY seed 9006 in 0 s: 4 calls, 1 with a problem
+           1  # an input in input: instruction data
+           1  # an input in input: read-only account data
+           1  # an input in input: writable account data
+           1  # an input in rodata
+           1  # an input in stack
+           1  # an input overlaps the descriptors
+           2  # an input value: below the BN254 prime
+           1  # descriptors in rodata
+           1  # descriptors in stack
+           1  # fault: access violation at nothing mapped
+           4  # feature direct_account_pointers_in_program_input on
+           1  # result in input: writable account data
+           1  # result in nothing mapped
+           2  # result in stack
+           1  # result overlaps an input
+           1  # the same input twice
+           1  5: result does not map p0 | gate on
+           1  6: zero inputs p1 | gate on
+           1  9: hash written p0 n=1 | gate on
+           1  9: hash written p1 n=7 | gate on
+           1  ~ sbpf v0 | loader v3-upgradeable
+           1  ~ sbpf v2 | loader v1-deprecated
+           1  ~ sbpf v2 | loader v3-upgradeable
+           1  ~ sbpf v3 | loader v3-upgradeable

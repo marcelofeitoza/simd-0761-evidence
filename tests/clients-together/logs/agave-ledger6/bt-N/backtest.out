@@ -1,0 +1,58 @@
+Log at "~/clients-together/run/agave-ledger6/bt-N/backtest.log"
+WARNING 12-08 20:24:45.322941 main      backtest.c(472): topology has 10 tiles but [layout.affinity] provides 64 entries, extra entries will be unused
+NOTICE  12-08 20:24:45.347953 main      configure.c(86): keys ... unconfigured ...  identity.json, vote-account.json, faucet.json, or stake-account.json does not exist
+NOTICE  12-08 20:24:45.347969 main      configure.c(103): keys ... configuring
+NOTICE  12-08 20:24:45.348431 main      keys.c(126): successfully created keypair in ~/clients-together/run/agave-ledger6/bt-N/identity.json
+NOTICE  12-08 20:24:45.348848 main      keys.c(126): successfully created keypair in ~/clients-together/run/agave-ledger6/bt-N/faucet.json
+NOTICE  12-08 20:24:45.349166 main      keys.c(126): successfully created keypair in ~/clients-together/run/agave-ledger6/bt-N/stake-account.json
+NOTICE  12-08 20:24:47.368166 metric:0  fd_metric_tile.c(148): prometheus server listening at http://127.0.0.1:7999/metrics
+NOTICE  12-08 20:24:47.392854 genesi:0  fd_genesi_tile.c(264): loaded local genesis.bin from file ~/clients-together/run/agave-ledger6/genesis/genesis.bin
+NOTICE  12-08 20:24:47.407465 backt:0   fd_backtest_tile.c(476): replaying from slot 0 to 18446744073709551615
+NOTICE  12-08 20:24:47.457209 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=1, hash=5bj8Mj79QXvs9ZPEAKJ3qzggXd9kX7iPQGsGZQd2gtGL (switch 0.00 ms, begin 0.73 ms, exec   0.00 ms, finish 0.14 ms)
+NOTICE  12-08 20:24:47.457429 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=2, hash=2QXr5C7fS4E2RSp6zivcMJmi2bpjoRoxzMpE2LnUGQLa (switch 0.02 ms, begin 0.05 ms, exec   0.00 ms, finish 0.14 ms)
+NOTICE  12-08 20:24:47.457639 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=3, hash=GSsbZXuGaPNEbzUqX6wa7X4yvbomoaraVdwmG9h3cDDh (switch 0.02 ms, begin 0.04 ms, exec   0.00 ms, finish 0.15 ms)
+NOTICE  12-08 20:24:47.457842 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=4, hash=GewqXnPo5cqyasLaLcBAztVWPsCNC3Y7RoNpKYkjtFLd (switch 0.02 ms, begin 0.04 ms, exec   0.00 ms, finish 0.14 ms)
+NOTICE  12-08 20:24:47.459375 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=5, hash=26rBz958K2kNuRRF3ECu9rsvk7kqDcXYkr9pfLK1E1q7 (switch 0.02 ms, begin 0.05 ms, exec   0.00 ms, finish 1.47 ms)
+NOTICE  12-08 20:24:47.460633 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=6, hash=3VhLJrBMMenwQAciroQrKeoQe7x8uU858RgGA5UwBNkj (switch 0.01 ms, begin 0.04 ms, exec   0.00 ms, finish 1.21 ms)
+NOTICE  12-08 20:24:47.461872 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=7, hash=8b1mBLpKKMzUsfFACFLrBWwXgeCATNNJqhiwwvHn75Sn (switch 0.01 ms, begin 0.04 ms, exec   0.00 ms, finish 1.19 ms)
+NOTICE  12-08 20:24:47.463115 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=8, hash=G8dSNo3RFrgZMewGUUFgANM7dYhFRL4qHYRU66Bs5fny (switch 0.01 ms, begin 0.04 ms, exec   0.00 ms, finish 1.20 ms)
+NOTICE  12-08 20:24:47.464528 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=9, hash=GKvhWy8U89BLjq8nHnzYNaiac9S5zddsheBnGUmagfZs (switch 0.01 ms, begin 1.24 ms, exec   0.00 ms, finish 0.17 ms)
+NOTICE  12-08 20:24:47.465977 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=10, hash=y2oHS8CWzYaeskMoTd6LduUCboyvVW9YhPnTMPkjufP  (switch 0.01 ms, begin 0.02 ms, exec   1.25 ms, finish 0.17 ms)
+NOTICE  12-08 20:24:47.467529 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=11, hash=BwTe9VBLkoQacYSTjBDuVr7ZCwLhJTf58T3mVcuHsAkS (switch 0.01 ms, begin 0.02 ms, exec   1.35 ms, finish 0.17 ms)
+NOTICE  12-08 20:24:47.468865 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=12, hash=9EYBjFrGkvQyEa4NQgTa37TnU9a7VJ96KTC55RePkC8v (switch 0.01 ms, begin 0.02 ms, exec   0.16 ms, finish 1.15 ms)
+NOTICE  12-08 20:24:47.470145 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=13, hash=6NLVTz5Ns98YfkpB3QA318GjnpruT1g23zGdhFbYCFGE (switch 0.01 ms, begin 0.06 ms, exec   0.00 ms, finish 1.21 ms)
+NOTICE  12-08 20:24:47.471498 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=14, hash=8rBhjRjeDKMuA8kCjTV7c4aer7cQWoS2PBE8csaGHTXR (switch 0.03 ms, begin 0.15 ms, exec   0.00 ms, finish 1.17 ms)
+NOTICE  12-08 20:24:47.472911 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=15, hash=ju5gNxNuUt3FJLLcE1RZgkvUpXc6bKomoAkDyRCPj6M  (switch 0.02 ms, begin 0.07 ms, exec   0.27 ms, finish 1.05 ms)
+NOTICE  12-08 20:24:47.474262 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=16, hash=EZfDxFpYr6MV6Jt8NrpNGEsgbjvRCQLhyj3QzbzrCmbe (switch 0.03 ms, begin 0.13 ms, exec   0.00 ms, finish 1.18 ms)
+NOTICE  12-08 20:24:47.475651 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=17, hash=7sEecStGo7baruVSSEJ6dAz6JSAEv9QgXLBSXw4dkao2 (switch 0.04 ms, begin 0.04 ms, exec   0.12 ms, finish 1.21 ms)
+NOTICE  12-08 20:24:47.476980 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=18, hash=9BTSfPdtWzJsuqLYF3n6oyzMuUyWh7NxDwFbuAQMuuCu (switch 0.03 ms, begin 0.13 ms, exec   0.00 ms, finish 1.18 ms)
+NOTICE  12-08 20:24:47.478468 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=19, hash=3cguADqChAiqy4ag7QHs8LrD5C5KjXUQKmhBqPgZYStE (switch 0.03 ms, begin 0.04 ms, exec   0.31 ms, finish 1.11 ms)
+NOTICE  12-08 20:24:47.479822 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=20, hash=67HAFZ5VEDa3JnWEdGN8jGGrAV5e4mZADVMKnw9xeGCL (switch 0.02 ms, begin 0.13 ms, exec   0.00 ms, finish 1.20 ms)
+NOTICE  12-08 20:24:47.481146 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=21, hash=6UePVWjd6gp46v4tv5bPxZkaH8Lxsy3G6c5uH24acTpf (switch 0.02 ms, begin 0.10 ms, exec   0.00 ms, finish 1.20 ms)
+NOTICE  12-08 20:24:47.482595 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=22, hash=2WC1hYjdoiXmhk9Y735jpwX3NwumE2jFJ5jGxEmVyH2y (switch 0.03 ms, begin 0.05 ms, exec   0.23 ms, finish 1.14 ms)
+NOTICE  12-08 20:24:47.483920 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=23, hash=6AU9FyL9zkwdZtDVjspD7NBFBZZwMT76utrkTaAw1omr (switch 0.02 ms, begin 0.11 ms, exec   0.00 ms, finish 1.19 ms)
+NOTICE  12-08 20:24:47.485300 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=24, hash=C2gFwRf4uRpy3XmRqg1Rra1L6BztYKx6xtYoUChBQWFz (switch 0.03 ms, begin 0.05 ms, exec   0.19 ms, finish 1.11 ms)
+NOTICE  12-08 20:24:47.486622 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=25, hash=DMCQhgHn75wTDkYmdMnuSRCtZNnHkERrNwAF5rGMnP8L (switch 0.03 ms, begin 0.11 ms, exec   0.00 ms, finish 1.19 ms)
+NOTICE  12-08 20:24:47.488356 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=26, hash=3mwgViGgDkD1ibPZ6frG9HjTQtU6DweBdQqqifvkxhPu (switch 0.03 ms, begin 0.05 ms, exec   1.14 ms, finish 0.52 ms)
+NOTICE  12-08 20:24:47.489676 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=27, hash=9oW17oAKWXocKCyYH8cEwQUJCUBenLrDY2YrAe4zVhDu (switch 0.02 ms, begin 0.12 ms, exec   0.00 ms, finish 1.17 ms)
+NOTICE  12-08 20:24:47.490998 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=28, hash=5HKYFFFPD3UKcUjsKShZdFVj8FT1ZDA8bdESbVHBKK3K (switch 0.02 ms, begin 0.10 ms, exec   0.00 ms, finish 1.19 ms)
+NOTICE  12-08 20:24:47.492395 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=29, hash=J3ZvypZwVPRpyFVPQjt2rKS131j4sRHz7AeRvuig2moA (switch 0.03 ms, begin 0.04 ms, exec   0.48 ms, finish 0.85 ms)
+NOTICE  12-08 20:24:47.493738 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=30, hash=4MBQLFM7xiswSsAvdiX3qiY146knEgkXi24eXKsZb94a (switch 0.03 ms, begin 0.13 ms, exec   0.00 ms, finish 1.18 ms)
+NOTICE  12-08 20:24:47.495184 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=31, hash=AZb253nJhR4x5wq13KGGGcbUwtSMm78agS5KcdoYNVSr (switch 0.03 ms, begin 0.05 ms, exec   0.32 ms, finish 1.05 ms)
+NOTICE  12-08 20:24:47.496594 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=32, hash=7tZPDEbfYRWX51bNbhSkFxG5jmA16ZSyqFuKebx2Mhrp (switch 0.02 ms, begin 0.04 ms, exec   0.34 ms, finish 1.01 ms)
+NOTICE  12-08 20:24:47.497965 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=33, hash=GDEJwBSkhm15YGLcoifyKNGcW55xQjrjSmtfCeGmxFwc (switch 0.02 ms, begin 0.05 ms, exec   0.32 ms, finish 0.98 ms)
+NOTICE  12-08 20:24:47.499338 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=34, hash=4kGb18LzHM7iftPpYaeYy8tHQYjaX666QV6hNuj5Eoup (switch 0.02 ms, begin 0.05 ms, exec   0.32 ms, finish 0.98 ms)
+NOTICE  12-08 20:24:47.500718 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=35, hash=GhNBeFx5Xds7eexjdmHs1Nk7uwsFvQS35HUJExmceXs4 (switch 0.02 ms, begin 0.05 ms, exec   0.09 ms, finish 1.22 ms)
+NOTICE  12-08 20:24:47.502078 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=36, hash=5mPgnb32j7FvuSeWU6Av1ivNpx4QCSrfH3gG1RYRAhBN (switch 0.02 ms, begin 0.05 ms, exec   0.07 ms, finish 1.22 ms)
+NOTICE  12-08 20:24:47.503463 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=37, hash=AS2isKftRFDoGc1e3k1QL4oW4mkCGL9AaWfQtj76xw9S (switch 0.03 ms, begin 0.05 ms, exec   0.08 ms, finish 1.22 ms)
+NOTICE  12-08 20:24:47.504858 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=38, hash=FBi3NEZiHzWc3Vj55XPVpv7iX77e2XCq13UfTFwJmbtR (switch 0.03 ms, begin 0.07 ms, exec   0.10 ms, finish 1.19 ms)
+NOTICE  12-08 20:24:47.506671 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=39, hash=F93KqnYqp9k1edxavCc1B8n1YNRvd48ZARiZsm1TA3PG (switch 0.03 ms, begin 0.05 ms, exec   1.44 ms, finish 0.30 ms)
+NOTICE  12-08 20:24:47.508402 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=40, hash=pD937CQeh3GSABigXBqG3nmYVNaihtmn5RRXUz1gQMm  (switch 0.03 ms, begin 0.05 ms, exec   1.34 ms, finish 0.32 ms)
+NOTICE  12-08 20:24:47.510005 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=41, hash=GLiobVhoWBi11GzBt6iQF1KgKMzjSLbKg2k7UQmriopt (switch 0.03 ms, begin 0.05 ms, exec   1.24 ms, finish 0.29 ms)
+NOTICE  12-08 20:24:47.511337 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=42, hash=2oudqSaTyjQhCtx2Dg4jL9u3xPL2hwB4rd4bZ9ADqTqb (switch 0.02 ms, begin 0.12 ms, exec   0.00 ms, finish 1.19 ms)
+NOTICE  12-08 20:24:47.512716 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=43, hash=HLqV3P4tAhbMt4c1EKTSC6QJP1vmFrnfoRSnfj3Wq9DW (switch 0.02 ms, begin 0.05 ms, exec   0.24 ms, finish 1.07 ms)
+NOTICE  12-08 20:24:47.516127 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=44, hash=DFPkXtMyWB7R4LstCuUwZBuqv9hVE36MuceWJWfATrLP (switch 0.03 ms, begin 0.05 ms, exec   3.06 ms, finish 0.27 ms)
+NOTICE  12-08 20:24:47.517519 backt:0   fd_backtest_tile.c(515): Bank hash matches! slot=45, hash=ASHSdMaNBuLSLQwDgfGNDnDMPQFMRZ4CQvEfnoskXMGV (switch 0.02 ms, begin 0.05 ms, exec   0.13 ms, finish 1.19 ms)
+WARNING 12-08 20:24:47.521735 replay:0  fd_replay_tile.c(1776): slot 46: bank hash mismatch, footer declares 2HnwvUe1y7QJwBfeCEu85jTJ6cHudjY5aSy7RmiDU5tM but executed Gdkjf9mktNeXHqDas4ojyuv3HNHBWzCvMNHs7WS9hakf. 
+ERR     12-08 20:24:47.521753 backt:0   fd_backtest_tile.c(488): replay marked slot=46 as dead
+backtest exit 1

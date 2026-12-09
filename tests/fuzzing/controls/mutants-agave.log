@@ -1,0 +1,24 @@
+built agave-digit
+built agave-norange
+BUILD FAILED agave-price
+   Compiling solana-poseidon v6.0.0 (~/fuzz/src/solana-sdk/poseidon)
+   Compiling solana-syscalls v5.0.0-alpha.2 (~/fuzz/src/agave/syscalls)
+error[E0382]: use of moved value: `parameters`
+    --> ~/fuzz/src/agave/syscalls/src/lib.rs:2489:38
+     |
+2450 | ... let parameters: poseidon::Parameters = parameters.try_into()?;
+     |         ---------- move occurs because `parameters` has type `Parameters`, which does not implement the `Copy` trait
+...
+2470 | ... invoke_context.consume_checked(cost.to_owned() + parameters as u64)?;
+     |                                                      ---------- value moved here
+...
+2489 | ... let result = poseidon::hashv(parameters, endianness, inputs.as_sli...
+     |                                  ^^^^^^^^^^ value used here after move
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `solana-syscalls` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+built agave-order
+built agave-nogate
+~/fuzz/libs/agave-restored-check.so ~/fuzz/libs/agave-detail.so differ: byte 41, line 1
+done

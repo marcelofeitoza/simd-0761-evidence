@@ -1,0 +1,10 @@
+--- firedancer/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c.orig	2026-12-08 19:00:42.651170064 +0000
++++ firedancer/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c	2026-12-08 19:00:42.656126101 +0000
+@@ -313,6 +313,7 @@
+   void const * inputs_haddr[ FD_VM_SYSCALL_SOL_POSEIDON_MAX_VALS ];
+   for( ulong i=0UL; i<vals_len; i++ ) {
+     inputs_haddr[i] = FD_VM_MEM_SLICE_HADDR_LD( vm, input_vec_haddr[i].addr, FD_VM_ALIGN_RUST_U8, input_vec_haddr[i].len );
++    if( FD_UNLIKELY( params==1UL && input_vec_haddr[i].len!=32UL ) ) goto soft_error;
+   }
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1734-L1750

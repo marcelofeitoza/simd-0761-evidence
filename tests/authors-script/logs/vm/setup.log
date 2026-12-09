@@ -1,0 +1,72 @@
++ mkdir -p ~/authors-script
++ cd ~/authors-script
++ '[' -x bin/micromamba ']'
++ curl -sSL https://micro.mamba.pm/api/micromamba/linux-64/latest
++ tar -xj bin/micromamba
++ export MAMBA_ROOT_PREFIX=~/authors-script/mm
++ MAMBA_ROOT_PREFIX=~/authors-script/mm
++ '[' -x mm/envs/sage/bin/sage ']'
++ ./bin/micromamba create -y -q -n sage -c conda-forge sage python=3.12
++ '[' -d hadeshash ']'
++ git clone -q https://extgit.isec.tugraz.at/krypto/hadeshash.git hadeshash
++ cd hadeshash
++ git log -1 '--format=%H %ad %s'
+208b5a164c6a252b137997694d90931b2bb851c5 Tue May 2 12:21:08 2023 +0200 update Readme
++ ls -la code
+total 224
+drwxrwxr-x 2 user user  4096 Dec  8 17:59 .
+drwxrwxr-x 4 user user  4096 Dec  8 17:59 ..
+-rw-rw-r-- 1 user user  6205 Dec  8 17:59 calc_round_numbers.py
+-rw-rw-r-- 1 user user 14681 Dec  8 17:59 generate_parameters_grain.sage
+-rw-rw-r-- 1 user user 20824 Dec  8 17:59 generate_params_poseidon.sage
+-rw-rw-r-- 1 user user 49058 Dec  8 17:59 poseidonperm_x3_64_24_optimized.sage
+-rw-rw-r-- 1 user user 16985 Dec  8 17:59 poseidonperm_x5_254_3.sage
+-rw-rw-r-- 1 user user 28258 Dec  8 17:59 poseidonperm_x5_254_5.sage
+-rw-rw-r-- 1 user user 16985 Dec  8 17:59 poseidonperm_x5_255_3.sage
+-rw-rw-r-- 1 user user 28258 Dec  8 17:59 poseidonperm_x5_255_5.sage
+-rw-rw-r-- 1 user user 17026 Dec  8 17:59 starkadperm_x5_256_3.sage
+-rw-rw-r-- 1 user user  3290 Dec  8 17:59 test_vectors.txt
++ cd ..
++ mm/envs/sage/bin/sage --version
+Traceback (most recent call last):
+  File "sage/misc/cachefunc.pyx", line 1038, in sage.misc.cachefunc.CachedFunction.__call__
+KeyError: ((), ())
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/authors-script/mm/envs/sage/bin/sage", line 5, in <module>
+    from sage.cli.__main__ import main
+  File "~/authors-script/mm/envs/sage/lib/python3.12/site-packages/sage/cli/__init__.py", line 5, in <module>
+    from sage.cli.eval_cmd import EvalCmd
+  File "~/authors-script/mm/envs/sage/lib/python3.12/site-packages/sage/cli/eval_cmd.py", line 5, in <module>
+    from sage.all import sage_globals
+  File "~/authors-script/mm/envs/sage/lib/python3.12/site-packages/sage/all.py", line 220, in <module>
+    from sage.groups.all import *
+  File "~/authors-script/mm/envs/sage/lib/python3.12/site-packages/sage/groups/all.py", line 8, in <module>
+    from sage.groups.perm_gps.all import *
+  File "~/authors-script/mm/envs/sage/lib/python3.12/site-packages/sage/groups/perm_gps/all.py", line 1, in <module>
+    from sage.groups.perm_gps.permgroup_named import (SymmetricGroup, AlternatingGroup,
+  File "~/authors-script/mm/envs/sage/lib/python3.12/site-packages/sage/groups/perm_gps/permgroup_named.py", line 93, in <module>
+    from sage.groups.perm_gps.permgroup import PermutationGroup_generic
+  File "~/authors-script/mm/envs/sage/lib/python3.12/site-packages/sage/groups/perm_gps/permgroup.py", line 151, in <module>
+    from sage.groups.perm_gps.constructor import PermutationGroupElement as PermutationConstructor, standardize_generator
+  File "~/authors-script/mm/envs/sage/lib/python3.12/site-packages/sage/groups/perm_gps/constructor.py", line 23, in <module>
+    from sage.interfaces.gap import GapElement
+  File "~/authors-script/mm/envs/sage/lib/python3.12/site-packages/sage/interfaces/gap.py", line 223, in <module>
+    WORKSPACE = gap_workspace_file()
+                ^^^^^^^^^^^^^^^^^^^^
+  File "~/authors-script/mm/envs/sage/lib/python3.12/site-packages/sage/interfaces/gap_workspace.py", line 64, in gap_workspace_file
+    data = ";".join(kernel_info())
+                    ^^^^^^^^^^^^^
+  File "sage/misc/cachefunc.pyx", line 1043, in sage.misc.cachefunc.CachedFunction.__call__
+  File "sage/libs/gap/util.pyx", line 80, in sage.libs.gap.util.kernel_info
+  File "~/authors-script/mm/envs/sage/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/authors-script/mm/envs/sage/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "~/authors-script/mm/envs/sage/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'gap'
+done

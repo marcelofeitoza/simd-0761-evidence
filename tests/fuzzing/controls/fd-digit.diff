@@ -1,0 +1,11 @@
+--- firedancer/src/ballet/bn254/fd_poseidon_bls12_381_params.c.orig	2026-12-08 19:00:15.567595400 +0000
++++ firedancer/src/ballet/bn254/fd_poseidon_bls12_381_params.c	2026-12-08 19:00:15.878594681 +0000
+@@ -4418,7 +4418,7 @@
+ 
+ static const fd_bn254_scalar_t fd_poseidon_ark_partial_8[] = {
+   {{ 0x9145dced8e623eb2, 0x784b28b46dd191a2, 0xacc4a94dcc13ec69, 0x67c3da3738c85b1d, }},
+-  {{ 0xb27768567c8ff98b, 0x4ed6e6e232c775f7, 0x48892abcb9d1c716, 0x1f95e2f44f9d4bbb, }},
++  {{ 0xb27768567c8ff98c, 0x4ed6e6e232c775f7, 0x48892abcb9d1c716, 0x1f95e2f44f9d4bbb, }},
+   {{ 0x666a4f640d63b9cb, 0x3235f4248004d721, 0x3635fbff96662d21, 0x3f04fcb56b4050a7, }},
+   {{ 0xa2d673209fece222, 0x2b7397abb392a97a, 0x963db3f6b812a7cd, 0x2a9ad3766457e82a, }},
+   {{ 0xa08aafaf1ffb6510, 0xc2a49074c72e3eee, 0x9c582e06d419cdae, 0x0b6116386c15ee8e, }},

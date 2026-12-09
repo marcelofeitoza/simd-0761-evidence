@@ -1,0 +1,138 @@
+U: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:b39f6a2b, client:Agave)
+P: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:3f1d10d8, client:Agave)
+
+#### proofs (0 s)
+Groth16 proofs made with arkworks for both curves; the keys are the ones the program embeds
+
+#### a patched validator (P), the feature not active (0 s)
+single: Genesis hash: 8KTEDH5q51sWYM4ozdY431pvDG4txGWkveW9oFRYfWbr
+single: Slots per epoch: 256
+single: nodes P0 running, finalized slots [10]
+version {"feature-set":1058869464,"solana-core":"5.0.0-alpha.2"}
+
+#### TEST 1. gate off (3 s)
+PASS 1.1 the feature account does not exist | 8DuFUCtEu3XWTxXiVa2F3XC3wTMVGwp1HuXKHY5UEQN5
+deployed ../simd-poseidon-bls-e2e/sbf-out/e2e_program.so (107824 bytes, sha256 1184b99cf69025bc..., sBPF v0) as ERWT8w3WTmc7Ubbpc1xJG3RgGZgAMh4vP46AC56pEuiP by transactions in 2.2 s
+deployed ../simd-poseidon-bls-e2e/sbf-out-v3/e2e_program.so (102360 bytes, sha256 21ba5da8c6b92243..., sBPF v3) as 3oXwe316tKjuvVXSeuKuujfwgYuWiMxUGKVUNBHTDEF8 by transactions in 2.4 s
+deployed <work>/sbf/probe_program.so (19536 bytes, sha256 addb3a29be723b75..., sBPF v0) as DRAHEBAioC4TWHizwuzSaDiU8Z3Vr58aK7SNsLKgR9cC by transactions in 2.1 s
+PASS 1.2 three programs deployed by transactions | end-to-end program as sBPF v0 and v3, probe program
+PASS 1.3 BN254 flow works with the gate off | ok, slot 35, 789 bytes, 141215 CU, root 09281d3b12d6319e... equal to the reference: true (Bank: 789 bytes, 141,215 CU) sig 5dR83GZJ3JZGBshrw6dKuwaufGNhKexWYZE9bfTwA7CeHHpNf7RJLTPcB7L8ehBXUPDgAPx3k6VF9HvoV7NYYVp5
+PASS 1.4 its cost and size equal the Bank figures | 141215 CU, 789 bytes
+PASS 1.5 BLS12-381 flow fails with the gate off, the tree is untouched | {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters., 114247 CU
+PASS 1.6 gate off: parameters = 1 fails exactly like an unknown value | 46 different calls x parameters 2, 12345 and 2^64 - 1: error, log lines, units, fee and return data compared, 0 differences
+     for example: {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters. | ["Program ComputeBudget111111111111111111111111111111 invoke [1]", "Program ComputeBudget111111111111111111111111111111 success", "Program DRAHEBAioC4TWHizwuzSaDiU8Z3Vr58aK7SNsLKgR9cC invoke [1]", "Program DRAHEBAioC4TWHizwuzSaDiU8Z3Vr58aK7SNsLKgR9cC consumed 385 of 199850 compute units", "Program DRAHEBAioC4TWHizwuzSaDiU8Z3Vr58aK7SNsLKgR9cC failed: Invalid parameters."]
+
+#### TEST 2. activation by a signed transaction, and the BLS12-381 flow (12 s)
+activation transaction 48WoFiRA2UsuA9VR4kniAz7VVRFrk1x9mEVP2ERqjGCC9ySwQxoXzLbiJSuowkQbhPy8ucnXH21mnfrCvScSS1uk signed by the feature's key landed in slot 42; epoch 0 ends before slot 256
+PASS 2.1 before the epoch ends the feature is pending, not active | slot 42
+PASS 2.2 pending: the BLS12-381 flow still fails | slot 43 {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters.
+PASS 2.3 the feature became active at the epoch boundary | activated_at Some(256), first slot of the epoch 256
+PASS 2.4 ONE transaction: Groth16 proof over BLS12-381 verified and two leaves appended | ok, signature 31X9SLzc1d6W1bZQz1VeVJENij8qMezbA43YhKHuQ27WjqAzygaKoN5cdWzEq4PBLnzVAzoefCQ61QyNZv5jiwxu, slot 299, 917 bytes, 142207 CU, fee 5000, root 4687c0a561117b5ee44cf3d29da003d0b25a5ede74b8a05a454df4607c35685e equal to the independent reference: true
+PASS 2.5 its cost and size equal the Bank figures | 142207 CU, 917 bytes (Bank: 142,207 CU, 917 bytes)
+PASS 2.6 a second one on the same tree | ok, 142201 CU (Bank: 142,201), root equal to the reference: true
+PASS 2.7 the sBPF v3 build of the program | ok, 142113 CU (Bank: 142,113), root equal to the reference: true
+PASS 2.8 the BN254 flow still costs the same | ok, 141209 CU (Bank: 141,209), root equal to the reference: true
+PASS 2.9 the same update with the hash in program code | 11 transactions, all landed, slots 305 to 315 (11 slots), 3.2 s, 11432656 CU (Bank: 11 transactions, 11,432,656 CU), root equal to the reference: true
+     for comparison, with the syscall: 1 transaction, 1 slot, 0.1 s until confirmed, 142207 CU
+     the eleven sent at once, without waiting for each other: 6 of 11 succeeded, update finished: false
+
+#### TEST 3. the proposal's test vectors and error cases (100 s)
+PASS 3.1 the 96 test vectors, both byte orders, one transaction each | 96 of 96 outputs equal, in 2 slots
+PASS 3.2 price: 61 n^2 + 542 at all 12 input counts | units used around the call minus the formula: {109: 96} (one constant: the two sol_remaining_compute_units calls)
+PASS 3.3 the chained value over all 12 input counts, in one transaction | ok, 46799 CU
+PASS 3.4 control: one bit of the expected value changed must fail | {"InstructionError":[0,{"Custom":18}]} custom program error: 0x12
+PASS 3.5 error and edge cases: the outcome the proposal says | 46 of 46 (each step of the order of checks, the edge cases, seven calls with two faults)
+PASS 3.6 error and edge cases: the units the proposal says | 46 of 46: nothing before step 4, the whole price after it
+PASS 3.7 the same calls with BN254 (parameters = 0) end the same way | 31 of 31: error, log text, units and memory equal
+     parameters 2                                                 {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters.
+     parameters 3                                                 {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters.
+     parameters 2^32                                              {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters.
+     parameters 2^32 + 1 (low half is 1)                          {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters.
+     parameters 2^63 + 1                                          {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters.
+     parameters 2^64 - 1                                          {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters.
+     endianness 2                                                 {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid endianness.
+     endianness 2^32                                              {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid endianness.
+     endianness 2^32 + 1 (low half is 1)                          {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid endianness.
+     endianness 2^64 - 1                                          {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid endianness.
+     13 inputs                                                    {"InstructionError":[1,"ProgramFailedToComplete"]} InvalidLength
+     val_len 2^32                                                 {"InstructionError":[1,"ProgramFailedToComplete"]} InvalidLength
+     val_len 2^32 + 2 (low half is 2)                             {"InstructionError":[1,"ProgramFailedToComplete"]} InvalidLength
+     val_len 2^64 - 1                                             {"InstructionError":[1,"ProgramFailedToComplete"]} InvalidLength
+     output does not map                                          {"InstructionError":[1,"ProgramFailedToComplete"]} Access violation writing 32 bytes at address 0x10 (in unallocated region)
+     output is read-only memory                                   {"InstructionError":[1,"ProgramFailedToComplete"]} Access violation writing 32 bytes at address 0x100003f50 (in program region)
+     no inputs, output does not map                               {"InstructionError":[1,"ProgramFailedToComplete"]} Access violation writing 32 bytes at address 0x10 (in unallocated region)
+     no inputs                                                    returns 1
+     no inputs, descriptors do not map                            returns 1
+     descriptors do not map                                       {"InstructionError":[1,"ProgramFailedToComplete"]} Access violation reading 32 bytes at address 0x10 (in unallocated region)
+     descriptors misaligned                                       {"InstructionError":[1,"ProgramFailedToComplete"]} Unaligned pointer
+     descriptors do not map and are misaligned                    {"InstructionError":[1,"ProgramFailedToComplete"]} Access violation reading 32 bytes at address 0x11 (in unallocated region)
+     first input does not map                                     {"InstructionError":[1,"ProgramFailedToComplete"]} Access violation reading 32 bytes at address 0x10 (in unallocated region)
+     second input does not map                                    {"InstructionError":[1,"ProgramFailedToComplete"]} Access violation reading 32 bytes at address 0x10 (in unallocated region)
+     input of 2^63 bytes                                          {"InstructionError":[1,"ProgramFailedToComplete"]} InvalidLength
+     input of 2^64 - 1 bytes                                      {"InstructionError":[1,"ProgramFailedToComplete"]} InvalidLength
+     input of 2^63 - 1 bytes (allowed length, does not map)       {"InstructionError":[1,"ProgramFailedToComplete"]} Access violation in stack frame 1 at address 0x200001d29 of size 9223372036854775807
+     input of 0 bytes                                             returns 1
+     input of 0 bytes whose address does not map                  returns 1
+     input of 31 bytes                                            returns 1
+     input of 33 bytes                                            returns 1
+     input r, big-endian                                          returns 1
+     input r, little-endian                                       returns 1
+     input 2^256 - 1                                              returns 1
+     12 inputs, the last is r                                     returns 1
+     inputs 0 and 0                                               returns 0
+     input r - 1, big-endian                                      returns 0
+     input r - 1, little-endian                                   returns 0
+     input equal to the BN254 modulus (valid here, invalid there) returns 0
+     output overlaps the first input                              returns 0
+     parameters 2 and endianness 2                                {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters.
+     endianness 2 and 13 inputs                                   {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid endianness.
+     13 inputs and the output does not map                        {"InstructionError":[1,"ProgramFailedToComplete"]} InvalidLength
+     output and descriptors do not map                            {"InstructionError":[1,"ProgramFailedToComplete"]} Access violation writing 32 bytes at address 0x10 (in unallocated region)
+     first input is r, second does not map                        {"InstructionError":[1,"ProgramFailedToComplete"]} Access violation reading 32 bytes at address 0x10 (in unallocated region)
+     first input has 31 bytes, second does not map                {"InstructionError":[1,"ProgramFailedToComplete"]} Access violation reading 32 bytes at address 0x10 (in unallocated region)
+
+#### TEST 7. calls in flight during activation (104 s)
+PASS 7.1 parameters = 1 in flight during activation: all fail before the boundary, all succeed from it on | before slot 256: 213 failed, 0 succeeded; from it on: 0 failed, 141 succeeded; 0 of 531 never landed; BN254 calls in the same stream: 177 ok, 0 failed
+PASS 7.2 in the very first slot of the epoch | slot 253: 6 fail 0 ok, slot 254: 6 fail 0 ok, slot 255: 5 fail 0 ok, slot 256: 0 fail 5 ok, slot 257: 0 fail 6 ok, slot 258: 0 fail 6 ok, slot 259: 0 fail 6 ok
+PASS 7.3 not enough units: one below the price fails in the syscall, the exact price passes it | 12 of 12 input counts. 2 inputs: one unit below: "Computational budget exceeded"; exact: "exceeded CUs meter at BPF instruction" (the next instruction, past the syscall)
+
+#### TEST 4. load (114 s)
+     idle, for comparison: 3 skipped of 51 slots
+     BN254    : 3000 of 3000 landed, 0 failed, 177 a second for 17 s, 88800 hashes checked on chain, 93 million units; 3 skipped of 56 slots (443 to 498); busiest block 333 of them
+     BLS12-381: 3000 of 3000 landed, 0 failed, 177 a second for 17 s, 88800 hashes checked on chain, 93 million units; 0 skipped of 61 slots (503 to 563); busiest block 56 of them
+     BN254    : 3000 of 3000 landed, 0 failed, 177 a second for 17 s, 88800 hashes checked on chain, 93 million units; 3 skipped of 55 slots (569 to 623); busiest block 335 of them
+     BLS12-381: 3000 of 3000 landed, 0 failed, 175 a second for 17 s, 88800 hashes checked on chain, 93 million units; 0 skipped of 62 slots (628 to 689); busiest block 56 of them
+PASS 4.1 sustained load: every BLS12-381 transaction landed and its hashes equal the reference | 6000 of 6000 landed, 0 failed (BN254, the same load: 6000 of 6000, 0 failed)
+PASS 4.2 no slot dropped under it, or no more than under the same load of BN254 | skipped slots: BLS12-381 0 of 123, BN254 6 of 111, idle 3 of 51
+     BN254     with  2 inputs: 800 of 800 transactions landed and correct, 0 failed, sent in 9 s; 34 million units a block on average over slots 698 to 728, fullest 42 million; 0 skipped slots
+     BLS12-381 with  2 inputs: 800 of 800 transactions landed and correct, 0 failed, sent in 9 s; 34 million units a block on average over slots 739 to 769, fullest 54 million; 5 skipped slots
+     BN254     with 12 inputs: 800 of 800 transactions landed and correct, 0 failed, sent in 9 s; 31 million units a block on average over slots 778 to 812, fullest 37 million; 2 skipped slots
+     BLS12-381 with 12 inputs: 800 of 800 transactions landed and correct, 0 failed, sent in 9 s; 37 million units a block on average over slots 822 to 851, fullest 44 million; 0 skipped slots
+FAIL 4.3 full blocks of BLS12-381 hashes drop no more slots than BN254 ones | skipped slots: BN254 2, BLS12-381 5; failed transactions: 0
+
+#### the validator after all of this (256 s)
+PASS the validator is still healthy | finalized slot 860; 830 blocks in 851 slots
+PASS no panic, and no ERROR in its log except a late block | 0 lines ; late blocks: 12
+     [2026-12-08T16:28:45.505396000Z ERROR solana_poh::poh_recorder] slot = 353 block production failure. bank freezing timed out.
+     [2026-12-08T16:28:46.409428000Z ERROR solana_core::block_creation_loop] 3qH7vxXSHhJtiJuKspmnyoaf2WJVytkkiABiLfVhDWHd: Unable to produce window 352-355, skipping window: PohRecorder(BankFreezeTimeout(353))
+     [2026-12-08T16:29:06.471266000Z ERROR solana_core::block_creation_loop] 3qH7vxXSHhJtiJuKspmnyoaf2WJVytkkiABiLfVhDWHd: Unable to produce window 420-423, skipping window: ReplayIsBehind(421, 422)
+     [2026-12-08T16:29:20.027385000Z ERROR solana_poh::poh_recorder] slot = 469 block production failure. bank freezing timed out.
+     [2026-12-08T16:29:21.729125000Z ERROR solana_core::block_creation_loop] 3qH7vxXSHhJtiJuKspmnyoaf2WJVytkkiABiLfVhDWHd: Unable to produce window 468-471, skipping window: PohRecorder(BankFreezeTimeout(469))
+     [2026-12-08T16:29:59.324382000Z ERROR solana_poh::poh_recorder] slot = 601 block production failure. bank freezing timed out.
+     [2026-12-08T16:30:01.245339000Z ERROR solana_core::block_creation_loop] 3qH7vxXSHhJtiJuKspmnyoaf2WJVytkkiABiLfVhDWHd: Unable to produce window 600-603, skipping window: PohRecorder(BankFreezeTimeout(601))
+     [2026-12-08T16:30:43.019115000Z ERROR solana_core::block_creation_loop] 3qH7vxXSHhJtiJuKspmnyoaf2WJVytkkiABiLfVhDWHd: Unable to produce window 748-751, skipping window: ReplayIsBehind(747, 748)
+     [2026-12-08T16:30:47.536732000Z ERROR solana_poh::poh_recorder] slot = 763 block production failure. bank freezing timed out.
+     [2026-12-08T16:30:48.861032000Z ERROR solana_core::block_creation_loop] 3qH7vxXSHhJtiJuKspmnyoaf2WJVytkkiABiLfVhDWHd: Unable to produce window 760-763, skipping window: PohRecorder(BankFreezeTimeout(763))
+     [2026-12-08T16:30:53.411466000Z ERROR solana_core::block_creation_loop] 3qH7vxXSHhJtiJuKspmnyoaf2WJVytkkiABiLfVhDWHd: Unable to produce window 772-775, skipping window: ReplayIsBehind(774, 775)
+     [2026-12-08T16:30:55.440564000Z ERROR solana_core::block_creation_loop] 3qH7vxXSHhJtiJuKspmnyoaf2WJVytkkiABiLfVhDWHd: Unable to produce window 780-783, skipping window: ReplayIsBehind(781, 782)
+PASS every bank was frozen once | 842 banks
+
+#### TEST 6 (single). replay of the ledger from genesis (256 s)
+PASS 6.1 P's ledger tool: every bank hash equal | 842 slots, 0 differ, exit status: 0
+     BN254     with  2 inputs: slots 698 to 728, 1049 million units, replayed in 5.80 s, 5.53 ns of wall time per unit
+     BLS12-381 with  2 inputs: slots 739 to 769, 1049 million units, replayed in 5.86 s, 5.59 ns of wall time per unit
+     BN254     with 12 inputs: slots 778 to 812, 1099 million units, replayed in 7.12 s, 6.48 ns of wall time per unit
+     BLS12-381 with 12 inputs: slots 822 to 851, 1099 million units, replayed in 5.66 s, 5.15 ns of wall time per unit
+FAIL 6.2 full blocks of BLS12-381 hashes replay no slower, per unit, than BN254 ones | BLS12-381 time / BN254 time: 2 inputs 1.01, 12 inputs 0.79
+
+RESULT: 31 PASS, 2 FAIL, 290 s

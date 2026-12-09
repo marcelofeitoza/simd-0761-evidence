@@ -1,0 +1,25 @@
+[package]
+name = "vector-poseidon"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# The two public prototypes of vector instructions for sBPF (pull request 714 of the SIMD
+# repository), by the same authors, pinned by commit. Interpreter only, so the tool runs on any
+# processor; a compute unit is counted, not timed.
+[dependencies]
+num-bigint = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"
+serde_json = "1"
+sha2 = "0.10"
+# 36 operations, the text of pull request 714 since 2026-12-02 (branch frank/src2)
+sbpf_now = { package = "solana-sbpf", git = "https://github.com/temporalxyz/sbpf", rev = "6a73ef1cf206f90582bfdf58bd7bc5f1c902fef2", default-features = false }
+# the wide instruction set of the first draft, with the 52-bit multiply (branch full-isa)
+sbpf_wide = { package = "solana-sbpf", git = "https://github.com/temporalxyz/sbpf", rev = "13149d02a2c001a7ea91abe07ee0650ffbe0a6ea", default-features = false }
+
+[profile.release]
+debug = false
+overflow-checks = true
+
+[workspace]

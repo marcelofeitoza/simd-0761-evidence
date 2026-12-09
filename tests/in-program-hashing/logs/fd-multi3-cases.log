@@ -1,0 +1,138 @@
+# 2026-12-08T19:56:07Z firedancer 63597192 + fd-runner/test_ipnt.c; cpu: AMD EPYC 7B13
+# cases: c67ebe9ea262e83b (30 pairs); runner: a40cc3929fdf2dc4
+### v5-m3 569050ca6104296c, empty instruction: 284 units
+pair 1 PASS, units 293347 (hash 293063), output fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+pair 2 PASS, units 293347 (hash 293063), output 5e50aafa7da529234e62d37de16fa73353adb6f47f8aaf8e61c4252499720772
+pair 3 PASS, units 293347 (hash 293063), output 6d98d794680a75329094ae1c44c001dcf133d1b1fa6fe45bedb325bec7aa651e
+pair 4 PASS, units 293347 (hash 293063), output cf65a42db4ff1c054bf90dc156ada9c9b9623d6f8e7ddbfc45d1773681776c13
+pair 5 PASS, units 293347 (hash 293063), output 6def9e21392fcd3a0a01309a199a2471a7c6c8a0dfec4a7a0de390dd08be601a
+pair 6 PASS, units 293347 (hash 293063), output 97267837d435fc57554d4338a8877f861abebaf5ea919294b75c5d182f45c619
+pair 7 PASS, units 293347 (hash 293063), output f5638819ed021a2660c85d7155ee4d814db520d7023a96e0410d1304d5336845
+pair 8 PASS, units 293347 (hash 293063), output cf5a9fad89f9cd3d601f45724d0908e60416dc7847b8cdad6a49917ea6a6e96d
+pair 9 PASS, units 293347 (hash 293063), output 4d8004ef71af087b72b7d190d33ed4135d0bdc5b2ebe22c4ee574d2f52b46b32
+pair 10 PASS, units 293347 (hash 293063), output 943783b1b7b57551ed9c7e1e3df5985c4a21b1864f499b99521d40ec73f2556a
+pair 11 PASS, units 293347 (hash 293063), output f9d77d80d0be262b0cf0dc26b53f2efa1476061230804768e39b7087bd329c65
+pair 12 PASS, units 293347 (hash 293063), output 1fe2eaf4c8febd15be8f750c429c87c4559d1336e46f6883b0bea132938ad74e
+pair 13 PASS, units 293347 (hash 293063), output 62a5a0208d3d440bdcfcf095465074021f40245df5fc05db96ee8ad9c0c3cf55
+pair 14 PASS, units 293347 (hash 293063), output ef063010840a431533f098868681caebc579016b92fd2c33bc417f65b2447035
+pair 15 PASS, units 293347 (hash 293063), output f4de237fd842a2a61e2fec06a475e468043a649355e85d09ffea0837eb19c402
+pair 16 PASS, units 293347 (hash 293063), output 310eaa30394cfc7353d94e57d3d47014de2c0b9e2409e96d99071d3332c6ff20
+pair 17 PASS, units 293347 (hash 293063), output 86c464c8c130e712539e7f6ae5e542b6df86bbfb241a72b20c8ed7792c7a6023
+pair 18 PASS, units 293347 (hash 293063), output 94a013f5721ab7c39eea9f529b3857c03dd60a22c2befd1737350c643c46615a
+pair 19 PASS, units 293347 (hash 293063), output 48642073aa98e74279d5dfc0634f87e2019221baade105308ffca30b63dcba49
+pair 20 PASS, units 293347 (hash 293063), output a418ee813f468ec8f4f2f3d5ac68850cd88350605bae2dab2299334bb5399540
+pair 21 PASS, units 293347 (hash 293063), output 3adc8f5426cc674b1bfcae1bee4e6eb563180c91c9682adda63fd893c8708f4c
+pair 22 PASS, units 293347 (hash 293063), output e74e637b7485854d544e6b893d1684ab6390288b1fb2641f15eea5919571fb3a
+pair 23 PASS, units 293347 (hash 293063), output a15830c235b45509677c02a5af297ab1047eb2f7615960def10894c71c0dec27
+pair 24 PASS, units 293347 (hash 293063), output f1cd69ef984524c4eca1c36173b5399ccee039088328d3570e2801333d7a9d0b
+pair 25 PASS, units 293347 (hash 293063), output 2bbd02f15eafaa4b7295bd4f8ddfa3f577530f44ba719c03e7910cf9a3371528
+pair 26 PASS, units 293347 (hash 293063), output 12a4aac9c61096a1051a7fce114b141255176b42f5349603eefdec5272efbf49
+pair 27 PASS, units 293347 (hash 293063), output 5dec9fd8ff572c09af8bf8ac8454dd86ed63bf3298c519bc7c38397fe1f8cb55
+pair 28 PASS, units 293347 (hash 293063), output d8ee7e9c63ef44d1bedc15bddebee90d9b5a7013562535589fb81108a656cc62
+pair 29 PASS, units 293347 (hash 293063), output 215f55173c6cb697a85444b9a4caec3c65b0ba03f0023e616ce3b27e7503b418
+pair 30 PASS, units 293347 (hash 293063), output 4c40a3b0d9743b3c59172a9c98e3abd38b8d4d8fd52f6a4faaf8f5cbda02bc29
+v5-m3: 30 of 30 equal the expected hash; units of one hash 293063 to 293063
+v5-m3 control A (expected hash of the next pair): 0 of 30 equal, must be 0
+### v5s-m3 7f03df724ec5e9de, empty instruction: 284 units
+pair 1 PASS, units 292486 (hash 292202), output fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+pair 2 PASS, units 292486 (hash 292202), output 5e50aafa7da529234e62d37de16fa73353adb6f47f8aaf8e61c4252499720772
+pair 3 PASS, units 292486 (hash 292202), output 6d98d794680a75329094ae1c44c001dcf133d1b1fa6fe45bedb325bec7aa651e
+pair 4 PASS, units 292486 (hash 292202), output cf65a42db4ff1c054bf90dc156ada9c9b9623d6f8e7ddbfc45d1773681776c13
+pair 5 PASS, units 292486 (hash 292202), output 6def9e21392fcd3a0a01309a199a2471a7c6c8a0dfec4a7a0de390dd08be601a
+pair 6 PASS, units 292486 (hash 292202), output 97267837d435fc57554d4338a8877f861abebaf5ea919294b75c5d182f45c619
+pair 7 PASS, units 292486 (hash 292202), output f5638819ed021a2660c85d7155ee4d814db520d7023a96e0410d1304d5336845
+pair 8 PASS, units 292486 (hash 292202), output cf5a9fad89f9cd3d601f45724d0908e60416dc7847b8cdad6a49917ea6a6e96d
+pair 9 PASS, units 292486 (hash 292202), output 4d8004ef71af087b72b7d190d33ed4135d0bdc5b2ebe22c4ee574d2f52b46b32
+pair 10 PASS, units 292486 (hash 292202), output 943783b1b7b57551ed9c7e1e3df5985c4a21b1864f499b99521d40ec73f2556a
+pair 11 PASS, units 292486 (hash 292202), output f9d77d80d0be262b0cf0dc26b53f2efa1476061230804768e39b7087bd329c65
+pair 12 PASS, units 292486 (hash 292202), output 1fe2eaf4c8febd15be8f750c429c87c4559d1336e46f6883b0bea132938ad74e
+pair 13 PASS, units 292486 (hash 292202), output 62a5a0208d3d440bdcfcf095465074021f40245df5fc05db96ee8ad9c0c3cf55
+pair 14 PASS, units 292486 (hash 292202), output ef063010840a431533f098868681caebc579016b92fd2c33bc417f65b2447035
+pair 15 PASS, units 292486 (hash 292202), output f4de237fd842a2a61e2fec06a475e468043a649355e85d09ffea0837eb19c402
+pair 16 PASS, units 292486 (hash 292202), output 310eaa30394cfc7353d94e57d3d47014de2c0b9e2409e96d99071d3332c6ff20
+pair 17 PASS, units 292486 (hash 292202), output 86c464c8c130e712539e7f6ae5e542b6df86bbfb241a72b20c8ed7792c7a6023
+pair 18 PASS, units 292486 (hash 292202), output 94a013f5721ab7c39eea9f529b3857c03dd60a22c2befd1737350c643c46615a
+pair 19 PASS, units 292486 (hash 292202), output 48642073aa98e74279d5dfc0634f87e2019221baade105308ffca30b63dcba49
+pair 20 PASS, units 292486 (hash 292202), output a418ee813f468ec8f4f2f3d5ac68850cd88350605bae2dab2299334bb5399540
+pair 21 PASS, units 292486 (hash 292202), output 3adc8f5426cc674b1bfcae1bee4e6eb563180c91c9682adda63fd893c8708f4c
+pair 22 PASS, units 292486 (hash 292202), output e74e637b7485854d544e6b893d1684ab6390288b1fb2641f15eea5919571fb3a
+pair 23 PASS, units 292486 (hash 292202), output a15830c235b45509677c02a5af297ab1047eb2f7615960def10894c71c0dec27
+pair 24 PASS, units 292486 (hash 292202), output f1cd69ef984524c4eca1c36173b5399ccee039088328d3570e2801333d7a9d0b
+pair 25 PASS, units 292486 (hash 292202), output 2bbd02f15eafaa4b7295bd4f8ddfa3f577530f44ba719c03e7910cf9a3371528
+pair 26 PASS, units 292486 (hash 292202), output 12a4aac9c61096a1051a7fce114b141255176b42f5349603eefdec5272efbf49
+pair 27 PASS, units 292486 (hash 292202), output 5dec9fd8ff572c09af8bf8ac8454dd86ed63bf3298c519bc7c38397fe1f8cb55
+pair 28 PASS, units 292486 (hash 292202), output d8ee7e9c63ef44d1bedc15bddebee90d9b5a7013562535589fb81108a656cc62
+pair 29 PASS, units 292486 (hash 292202), output 215f55173c6cb697a85444b9a4caec3c65b0ba03f0023e616ce3b27e7503b418
+pair 30 PASS, units 292486 (hash 292202), output 4c40a3b0d9743b3c59172a9c98e3abd38b8d4d8fd52f6a4faaf8f5cbda02bc29
+v5s-m3: 30 of 30 equal the expected hash; units of one hash 292202 to 292202
+v5s-m3 control A (expected hash of the next pair): 0 of 30 equal, must be 0
+### v2a-m3 ac080e54ecd5f749, empty instruction: 284 units
+pair 1 PASS, units 403359 (hash 403075), output fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+pair 2 PASS, units 403167 (hash 402883), output 5e50aafa7da529234e62d37de16fa73353adb6f47f8aaf8e61c4252499720772
+pair 3 PASS, units 403312 (hash 403028), output 6d98d794680a75329094ae1c44c001dcf133d1b1fa6fe45bedb325bec7aa651e
+pair 4 PASS, units 403127 (hash 402843), output cf65a42db4ff1c054bf90dc156ada9c9b9623d6f8e7ddbfc45d1773681776c13
+pair 5 PASS, units 402973 (hash 402689), output 6def9e21392fcd3a0a01309a199a2471a7c6c8a0dfec4a7a0de390dd08be601a
+pair 6 PASS, units 402961 (hash 402677), output 97267837d435fc57554d4338a8877f861abebaf5ea919294b75c5d182f45c619
+pair 7 PASS, units 402958 (hash 402674), output f5638819ed021a2660c85d7155ee4d814db520d7023a96e0410d1304d5336845
+pair 8 PASS, units 403429 (hash 403145), output cf5a9fad89f9cd3d601f45724d0908e60416dc7847b8cdad6a49917ea6a6e96d
+pair 9 PASS, units 403063 (hash 402779), output 4d8004ef71af087b72b7d190d33ed4135d0bdc5b2ebe22c4ee574d2f52b46b32
+pair 10 PASS, units 403064 (hash 402780), output 943783b1b7b57551ed9c7e1e3df5985c4a21b1864f499b99521d40ec73f2556a
+pair 11 PASS, units 403042 (hash 402758), output f9d77d80d0be262b0cf0dc26b53f2efa1476061230804768e39b7087bd329c65
+pair 12 PASS, units 403157 (hash 402873), output 1fe2eaf4c8febd15be8f750c429c87c4559d1336e46f6883b0bea132938ad74e
+pair 13 PASS, units 403166 (hash 402882), output 62a5a0208d3d440bdcfcf095465074021f40245df5fc05db96ee8ad9c0c3cf55
+pair 14 PASS, units 402978 (hash 402694), output ef063010840a431533f098868681caebc579016b92fd2c33bc417f65b2447035
+pair 15 PASS, units 403123 (hash 402839), output f4de237fd842a2a61e2fec06a475e468043a649355e85d09ffea0837eb19c402
+pair 16 PASS, units 403163 (hash 402879), output 310eaa30394cfc7353d94e57d3d47014de2c0b9e2409e96d99071d3332c6ff20
+pair 17 PASS, units 403168 (hash 402884), output 86c464c8c130e712539e7f6ae5e542b6df86bbfb241a72b20c8ed7792c7a6023
+pair 18 PASS, units 402761 (hash 402477), output 94a013f5721ab7c39eea9f529b3857c03dd60a22c2befd1737350c643c46615a
+pair 19 PASS, units 403608 (hash 403324), output 48642073aa98e74279d5dfc0634f87e2019221baade105308ffca30b63dcba49
+pair 20 PASS, units 403111 (hash 402827), output a418ee813f468ec8f4f2f3d5ac68850cd88350605bae2dab2299334bb5399540
+pair 21 PASS, units 403008 (hash 402724), output 3adc8f5426cc674b1bfcae1bee4e6eb563180c91c9682adda63fd893c8708f4c
+pair 22 PASS, units 402787 (hash 402503), output e74e637b7485854d544e6b893d1684ab6390288b1fb2641f15eea5919571fb3a
+pair 23 PASS, units 403283 (hash 402999), output a15830c235b45509677c02a5af297ab1047eb2f7615960def10894c71c0dec27
+pair 24 PASS, units 403108 (hash 402824), output f1cd69ef984524c4eca1c36173b5399ccee039088328d3570e2801333d7a9d0b
+pair 25 PASS, units 402852 (hash 402568), output 2bbd02f15eafaa4b7295bd4f8ddfa3f577530f44ba719c03e7910cf9a3371528
+pair 26 PASS, units 402886 (hash 402602), output 12a4aac9c61096a1051a7fce114b141255176b42f5349603eefdec5272efbf49
+pair 27 PASS, units 403398 (hash 403114), output 5dec9fd8ff572c09af8bf8ac8454dd86ed63bf3298c519bc7c38397fe1f8cb55
+pair 28 PASS, units 402992 (hash 402708), output d8ee7e9c63ef44d1bedc15bddebee90d9b5a7013562535589fb81108a656cc62
+pair 29 PASS, units 403471 (hash 403187), output 215f55173c6cb697a85444b9a4caec3c65b0ba03f0023e616ce3b27e7503b418
+pair 30 PASS, units 403283 (hash 402999), output 4c40a3b0d9743b3c59172a9c98e3abd38b8d4d8fd52f6a4faaf8f5cbda02bc29
+v2a-m3: 30 of 30 equal the expected hash; units of one hash 402477 to 403324
+v2a-m3 control A (expected hash of the next pair): 0 of 30 equal, must be 0
+### v5 da8cd546b3d55a30, empty instruction: 284 units
+pair 1 PASS, units 1318953 (hash 1318669), output fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+pair 2 PASS, units 1319062 (hash 1318778), output 5e50aafa7da529234e62d37de16fa73353adb6f47f8aaf8e61c4252499720772
+pair 3 PASS, units 1318924 (hash 1318640), output 6d98d794680a75329094ae1c44c001dcf133d1b1fa6fe45bedb325bec7aa651e
+pair 4 PASS, units 1318965 (hash 1318681), output cf65a42db4ff1c054bf90dc156ada9c9b9623d6f8e7ddbfc45d1773681776c13
+pair 5 PASS, units 1318890 (hash 1318606), output 6def9e21392fcd3a0a01309a199a2471a7c6c8a0dfec4a7a0de390dd08be601a
+pair 6 PASS, units 1318931 (hash 1318647), output 97267837d435fc57554d4338a8877f861abebaf5ea919294b75c5d182f45c619
+pair 7 PASS, units 1318906 (hash 1318622), output f5638819ed021a2660c85d7155ee4d814db520d7023a96e0410d1304d5336845
+pair 8 PASS, units 1318926 (hash 1318642), output cf5a9fad89f9cd3d601f45724d0908e60416dc7847b8cdad6a49917ea6a6e96d
+pair 9 PASS, units 1318889 (hash 1318605), output 4d8004ef71af087b72b7d190d33ed4135d0bdc5b2ebe22c4ee574d2f52b46b32
+pair 10 PASS, units 1318978 (hash 1318694), output 943783b1b7b57551ed9c7e1e3df5985c4a21b1864f499b99521d40ec73f2556a
+pair 11 PASS, units 1318916 (hash 1318632), output f9d77d80d0be262b0cf0dc26b53f2efa1476061230804768e39b7087bd329c65
+pair 12 PASS, units 1318925 (hash 1318641), output 1fe2eaf4c8febd15be8f750c429c87c4559d1336e46f6883b0bea132938ad74e
+pair 13 PASS, units 1318813 (hash 1318529), output 62a5a0208d3d440bdcfcf095465074021f40245df5fc05db96ee8ad9c0c3cf55
+pair 14 PASS, units 1318929 (hash 1318645), output ef063010840a431533f098868681caebc579016b92fd2c33bc417f65b2447035
+pair 15 PASS, units 1319029 (hash 1318745), output f4de237fd842a2a61e2fec06a475e468043a649355e85d09ffea0837eb19c402
+pair 16 PASS, units 1318989 (hash 1318705), output 310eaa30394cfc7353d94e57d3d47014de2c0b9e2409e96d99071d3332c6ff20
+pair 17 PASS, units 1318898 (hash 1318614), output 86c464c8c130e712539e7f6ae5e542b6df86bbfb241a72b20c8ed7792c7a6023
+pair 18 PASS, units 1318817 (hash 1318533), output 94a013f5721ab7c39eea9f529b3857c03dd60a22c2befd1737350c643c46615a
+pair 19 PASS, units 1318908 (hash 1318624), output 48642073aa98e74279d5dfc0634f87e2019221baade105308ffca30b63dcba49
+pair 20 PASS, units 1318911 (hash 1318627), output a418ee813f468ec8f4f2f3d5ac68850cd88350605bae2dab2299334bb5399540
+pair 21 PASS, units 1318948 (hash 1318664), output 3adc8f5426cc674b1bfcae1bee4e6eb563180c91c9682adda63fd893c8708f4c
+pair 22 PASS, units 1318870 (hash 1318586), output e74e637b7485854d544e6b893d1684ab6390288b1fb2641f15eea5919571fb3a
+pair 23 PASS, units 1318989 (hash 1318705), output a15830c235b45509677c02a5af297ab1047eb2f7615960def10894c71c0dec27
+pair 24 PASS, units 1318888 (hash 1318604), output f1cd69ef984524c4eca1c36173b5399ccee039088328d3570e2801333d7a9d0b
+pair 25 PASS, units 1318945 (hash 1318661), output 2bbd02f15eafaa4b7295bd4f8ddfa3f577530f44ba719c03e7910cf9a3371528
+pair 26 PASS, units 1318878 (hash 1318594), output 12a4aac9c61096a1051a7fce114b141255176b42f5349603eefdec5272efbf49
+pair 27 PASS, units 1318884 (hash 1318600), output 5dec9fd8ff572c09af8bf8ac8454dd86ed63bf3298c519bc7c38397fe1f8cb55
+pair 28 PASS, units 1318867 (hash 1318583), output d8ee7e9c63ef44d1bedc15bddebee90d9b5a7013562535589fb81108a656cc62
+pair 29 PASS, units 1318878 (hash 1318594), output 215f55173c6cb697a85444b9a4caec3c65b0ba03f0023e616ce3b27e7503b418
+pair 30 PASS, units 1318844 (hash 1318560), output 4c40a3b0d9743b3c59172a9c98e3abd38b8d4d8fd52f6a4faaf8f5cbda02bc29
+v5: 30 of 30 equal the expected hash; units of one hash 1318529 to 1318778
+v5 control A (expected hash of the next pair): 0 of 30 equal, must be 0
+control B, v5-m3 with the SIMD-0645 gate closed (must fail): result: err -15 (UNKNOWN probably not a FD_VM_ERR code), r0 0 units consumed: 305 
+control B, v5s-m3 with the SIMD-0645 gate closed (must fail): result: err -15 (UNKNOWN probably not a FD_VM_ERR code), r0 0 units consumed: 299 
+control B, v2a-m3 with the SIMD-0645 gate closed (must fail): result: err -15 (UNKNOWN probably not a FD_VM_ERR code), r0 0 units consumed: 293 
+done

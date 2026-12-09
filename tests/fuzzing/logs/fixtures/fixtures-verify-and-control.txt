@@ -1,0 +1,20 @@
+turn the gate on: 299 in edge/enable_poseidon_bls12_381/; do not: 99 in edge/new/
+== feature folder: 299 fixtures
+Agave patched: 299 OK, 0 FAIL
+Firedancer patched: 299 OK, 0 FAIL
+Agave unpatched: 126 OK, 173 FAIL
+Firedancer unpatched: 0 OK, 0 FAIL, 299 refused (unknown feature), 0 other
+== new folder: 99 fixtures
+Agave patched: 99 OK, 0 FAIL
+Firedancer patched: 99 OK, 0 FAIL
+Agave unpatched: 99 OK, 0 FAIL
+Firedancer unpatched: 99 OK, 0 FAIL, 0 refused (unknown feature), 0 other
+gate on and parameters = 1: 176 fixtures
+  pass on unpatched Agave (must be 0): 3
+    4d843996d287feed8d162ff83a95b46daa2a3c81_763.fix  endianness_2_32_1_aborts  info: 0x1 0x100000001 0x2 on -1 2 0 1400000
+    8026b8247253d7b05dc538f199e52e570f948b9d_761.fix  2__endianness_p1_gate_on  info: 0x1 0xf812b08c00000000 0x9 on -1 2 0 1400000
+    e2617f25a7c323753a57497db531d3ab67e28d3d_763.fix  two_faults_endianness_2_and_13_inputs  info: 0x1 0x2 0xd on -1 2 0 1400000
+  pass on unpatched Firedancer (must be 0): 0
+gate on, other parameters: 123 fixtures (informational: BN254 and unassigned values behave the same unpatched)
+  pass on unpatched Agave: 123
+done

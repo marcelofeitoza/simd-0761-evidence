@@ -1,0 +1,7 @@
+~/authors-script/hist-runs/calc_59898e2.py:93: SyntaxWarning: invalid escape sequence '\m'
+  field_string = "\mathbb F_{p}"
+[8, 56, 80, 20400]
+[8, 56, 96, 24480]
+[8, 56, 80, 20320]
+[8, 56, 96, 24384]
+[8, 42, 234, 14976]

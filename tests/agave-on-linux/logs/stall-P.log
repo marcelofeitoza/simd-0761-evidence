@@ -1,0 +1,19 @@
+U: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:b39f6a2b, client:Agave)
+P: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+N: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+W: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+machine: 64 | Linux 7.0.0-1021-gcp x86_64 | model name	: AMD EPYC 7B13 | 63.86 62.17 60.22 | 
+
+#### stall P: four staked validators of build P; D restarted from its snapshot archive with its blockstore and vote history deleted (0 s)
+stall-P: Genesis hash: FHPjFYALayfraaCexJg9keGwquKS95pGASYfRTRFejVK
+stall-P: Slots per epoch: 512
+A (P) started with --no-genesis-fetch --no-snapshot-fetch --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50
+B (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.18.10:8001 --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50
+C (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.18.10:8001 --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50
+D (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.18.10:8001 --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50
+finalized slots [("A", 9), ("B", 9), ("C", 9), ("D", 9)]
+D stopped at slot 308; latest snapshot archive incremental-snapshot-203-253-9FQXAejaDm2ogarvpq5kRcyP9VvcNJQRydTARM1dcEJR.tar.zst; deleted rocksdb and its vote history; left: accounts contact-info.bin events genesis.bin genesis.tar.bz2 incremental-snapshot-203-253-9FQXAejaDm2ogarvpq5kRcyP9VvcNJQRydTARM1dcEJR.tar.zst ledger.lock snapshot-203-3NHjtx4XUUBErnmwLU2YTjYBWJBf8RvzCki6TJmkT4bb.tar.zst snapshots 
+D (P) started with --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50 --entrypoint 10.187.18.10:8001 --no-genesis-fetch --no-snapshot-fetch --use-snapshot-archives-at-startup always --do-not-require-vote-history
+FAIL T1 build P: D, restarted from its snapshot archive without blockstore and vote history, catches up within 400 slots | loaded Some((203, Some(253))); froze 15 slots after the restart (Some(253) to Some(267)); D at slot 267, A at 752; process: running
+
+RESULT: 0 PASS, 1 FAIL, 222 s

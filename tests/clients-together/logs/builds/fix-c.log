@@ -1,0 +1,82 @@
++ D=~/shared/firedancer
++ H=~/clients-together
++ cp ~/shared/firedancer/P/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c ~/shared/firedancer/C/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
++ perl -0pi -e 's|  FD_VM_CU_UPDATE\( vm, cost \);\n\n(  /\* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1710-L1715 \*/)|  FD_VM_CU_UPDATE( vm, cost-params );\n\n$1|' ~/shared/firedancer/C/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
++ diff -u -r ~/shared/firedancer/P/src ~/shared/firedancer/C/src
++ grep -v '^Only in'
++ cat ~/shared/firedancer/C.diff
+diff -u -r ~/shared/firedancer/P/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c ~/shared/firedancer/C/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
+--- ~/shared/firedancer/P/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c	2026-12-08 18:05:37.940438017 +0000
++++ ~/shared/firedancer/C/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c	2026-12-08 18:07:53.631566038 +0000
+@@ -287,7 +287,7 @@
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1708 */
+ 
+-  FD_VM_CU_UPDATE( vm, cost );
++  FD_VM_CU_UPDATE( vm, cost-params );
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1710-L1715 */
+ 
+diff -u -r ~/shared/firedancer/P/src/util/fd_version_generated.h ~/shared/firedancer/C/src/util/fd_version_generated.h
+--- ~/shared/firedancer/P/src/util/fd_version_generated.h	2026-12-08 18:05:56.200921224 +0000
++++ ~/shared/firedancer/C/src/util/fd_version_generated.h	2026-12-08 18:07:03.865751217 +0000
+@@ -1,4 +1,4 @@
+-#define FIREDANCER_COMMIT_REF_CSTR "2b99cf07729b49e173a06019b0d28d35b601c18a"
++#define FIREDANCER_COMMIT_REF_CSTR "f5dc8140340b76d8ae5da9fa0274ba493d7ef3b4"
+ #define FD_VERSION_MAJOR 0
+ #define FD_VERSION_MINOR 1
+ #define FD_VERSION_PATCH 1
+++ grep -c '^+ ' ~/shared/firedancer/C.diff
++ test 1 = 1
++ cd ~/shared/firedancer/C
++ make -j20 firedancer firedancer-dev
++ tail -1 ~/clients-together/build-fd-C.log
+LD	firedancer-dev (bin)
++ OBJ=build/native/gcc/13.3.0
++ for k in P W
++ cd ~/shared/firedancer/P
++ make -j20 test_poseidon
++ echo 'P unit test:'
+P unit test:
++ build/native/gcc/13.3.0/unit-test/test_poseidon --log-path ''
++ tail -2
+NOTICE  12-08 18:08:08.009875 0         test_poseidon.c(272): pass
+No log
++ for k in P W
++ cd ~/shared/firedancer/W
++ make -j20 test_poseidon
++ echo 'W unit test:'
+W unit test:
++ build/native/gcc/13.3.0/unit-test/test_poseidon --log-path ''
++ tail -2
+ERR     12-08 18:08:08.813611 0         test_poseidon.c(252): FAIL: !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xab\xab\x83\x24\xb4\x85\xdc\x9e\x5d\xd0\x3a\x2d\x84\xb7\x38\xe2", 32 )
+No log
+++ ~/shared/agave/U/bin/solana-keygen pubkey ~/shared/agave/P/feature-keypair.json
++ F=8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc
+++ gcc --version
+++ head -1
+++ lscpu
+++ grep 'Model name'
+++ sed 's/.*: *//'
++ echo 'Firedancer 63597192773461e98a1aef91fcf36f6db828b91a, full client, gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, MACHINE=native on AMD EPYC 7B13'
++ echo 'U untouched; P the patch with the feature id below; N P without the gate; W P with one wrong digit (12 inputs); C P that charges one unit less for the value 1. What differs from P: N.diff W.diff C.diff'
++ echo 'made by ~/clients-together/build-fd.sh and fix-c.sh'
++ echo 'feature id: 8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc'
++ cd ~/shared/firedancer
++ sha256sum C/build/native/gcc/13.3.0/bin/firedancer N/build/native/gcc/13.3.0/bin/firedancer P/build/native/gcc/13.3.0/bin/firedancer U/build/native/gcc/13.3.0/bin/firedancer W/build/native/gcc/13.3.0/bin/firedancer C/build/native/gcc/13.3.0/bin/firedancer-dev N/build/native/gcc/13.3.0/bin/firedancer-dev P/build/native/gcc/13.3.0/bin/firedancer-dev U/build/native/gcc/13.3.0/bin/firedancer-dev W/build/native/gcc/13.3.0/bin/firedancer-dev
++ cat ~/shared/firedancer/READY
+Firedancer 63597192773461e98a1aef91fcf36f6db828b91a, full client, gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, MACHINE=native on AMD EPYC 7B13
+U untouched; P the patch with the feature id below; N P without the gate; W P with one wrong digit (12 inputs); C P that charges one unit less for the value 1. What differs from P: N.diff W.diff C.diff
+made by ~/clients-together/build-fd.sh and fix-c.sh
+feature id: 8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc
+07e28afe80308147614ae7684abb12978998fd773c391f4b330059566f677299  C/build/native/gcc/13.3.0/bin/firedancer
+9df3b3a886be7efb8836333eaa6ce6312b847c32780e04ee96757a409870ceee  N/build/native/gcc/13.3.0/bin/firedancer
+be32d3a4d7c6f8317ec0104e6f9075221f2650ae75607dd7967de5e68be7914a  P/build/native/gcc/13.3.0/bin/firedancer
+d206aa99f0d47ca5e231703553560923719d664233011e0f67c48789070cbc33  U/build/native/gcc/13.3.0/bin/firedancer
+f23b8a72b3fba3fa06ff1ccea4e41d6c63889ef50ffec233329cf904d105c4f4  W/build/native/gcc/13.3.0/bin/firedancer
+3b48cfc8d3b12f984da7b519a87b678a1c1325d075c3f29833e5d7a861834fde  C/build/native/gcc/13.3.0/bin/firedancer-dev
+ff29745bd1cba441708bef9873251dcc11e7e347967a187e77b02fb0c939abab  N/build/native/gcc/13.3.0/bin/firedancer-dev
+424a6471177f4a234cf50fe3bc8df36e15c8d9f70913144eb823270129c042b5  P/build/native/gcc/13.3.0/bin/firedancer-dev
+521c85536af113a2d4d2daf599d411a72f3331e75014cac3bfc5252ac877222a  U/build/native/gcc/13.3.0/bin/firedancer-dev
+bd3099e603562356486d5b5097bee1b8c731c5fd61b52d5c48506e360c3b731e  W/build/native/gcc/13.3.0/bin/firedancer-dev
+exit 0

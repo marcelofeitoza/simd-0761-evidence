@@ -1,0 +1,10 @@
+--- firedancer/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c.orig	2026-12-08 19:00:44.292890417 +0000
++++ firedancer/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c	2026-12-08 19:00:44.296597304 +0000
+@@ -238,6 +238,7 @@
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1678 */
+   fd_vm_t * vm  = (fd_vm_t *)_vm;
+   ulong     ret = 1UL; /* by default return Ok(1) == error */
++  if( FD_UNLIKELY( endianness>1UL ) ) { FD_VM_ERR_FOR_LOG_SYSCALL( vm, FD_VM_SYSCALL_ERR_POSEIDON_INVALID_ENDIANNESS ); return FD_VM_SYSCALL_ERR_POSEIDON_INVALID_ENDIANNESS; }
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1688 */
+ 

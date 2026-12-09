@@ -1,0 +1,3 @@
+/tmp/sage_s32ct_17/gp_a38e1c1_7fu66uxzj.sage.py:137: SyntaxWarning: invalid escape sequence '\m'
+  field_string = "\mathbb F_{p}"
+ROUNDS with margin [8, 57] without [6, 53]

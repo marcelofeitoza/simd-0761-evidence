@@ -1,0 +1,14 @@
+[package]
+name = "ipnt-gen"
+version = "0.1.0"
+edition = "2021"
+description = "Builds and checks a Poseidon (BLS12-381 Fr, width 3) that uses only sol_big_mod_exp (SIMD-0529) with exponent 1"
+
+[dependencies]
+num-bigint = "0.4"
+num-traits = "0.2"
+sha2 = "0.10"
+
+[profile.release]
+overflow-checks = true
+debug-assertions = true

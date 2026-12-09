@@ -1,0 +1,26 @@
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+--log-path ""
+No log
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3249965813
+~/fuzz/libs/pfuzz-lf: Running 7 inputs 1 time(s) each.
+Running: slow-unit-02c423c35f7ec408e49cc0c696c61233dd973320
+Executed slow-unit-02c423c35f7ec408e49cc0c696c61233dd973320 in 2 ms
+Running: slow-unit-055f7c3363976868309affac5284ac2eb3f0078f
+Executed slow-unit-055f7c3363976868309affac5284ac2eb3f0078f in 0 ms
+Running: slow-unit-287b5105507a9ef32058ea848548453b9a573ddf
+Executed slow-unit-287b5105507a9ef32058ea848548453b9a573ddf in 1 ms
+Running: slow-unit-28f12d7f236014ec8e5b84cdcd1b2ed136370104
+Executed slow-unit-28f12d7f236014ec8e5b84cdcd1b2ed136370104 in 0 ms
+Running: slow-unit-29162530d8fb25ff1b6f1dedf91a099092b0f77f
+Executed slow-unit-29162530d8fb25ff1b6f1dedf91a099092b0f77f in 0 ms
+Running: slow-unit-29ea33c8c59b1cfe0fefc0554fd3f177e3ac63bd
+Executed slow-unit-29ea33c8c59b1cfe0fefc0554fd3f177e3ac63bd in 0 ms
+Running: slow-unit-3901841e3bccf9f575aaacb83223872387e4f38a
+Executed slow-unit-3901841e3bccf9f575aaacb83223872387e4f38a in 2 ms
+***
+*** NOTE: fuzzing was not performed, you have only
+***       executed the target code on a fixed set of inputs.
+***

@@ -1,0 +1,114 @@
++ . ~/.cargo/env
+++ case ":${PATH}:" in
+++ export PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ export PATH=~/agave-edge/tools/bin:~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin RUST_BACKTRACE=1 'RUSTFLAGS=-D warnings'
++ PATH=~/agave-edge/tools/bin:~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ RUST_BACKTRACE=1
++ RUSTFLAGS='-D warnings'
++ OUT=~/agave-edge/release/tests
++ mkdir -p ~/agave-edge/release/tests
++ T='test(=bank::tests::test_bank_hash_deterministic_with_stakes_cache)'
++ PLACEHOLDER=EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU
+++ ~/shared/agave/U/bin/solana-keygen pubkey ~/shared/agave/P/feature-keypair.json
++ F=8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc
++ for name in agave rel
++ '[' agave = agave ']'
++ P=~/agave-edge/src/agave
++ U=~/agave-edge/src/agave-u
++ TAG=v5426
++ REF=5426d0eec802b30661120a70fe3d48c7e0518434
++ '[' -d ~/agave-edge/src/agave-u ']'
++ git init -q ~/agave-edge/src/agave-u
++ git -C ~/agave-edge/src/agave-u fetch -q --depth 1 https://github.com/anza-xyz/agave 5426d0eec802b30661120a70fe3d48c7e0518434
++ git -C ~/agave-edge/src/agave-u checkout -q FETCH_HEAD
++ '[' agave = rel ']'
++ TU=~/agave-edge/target-hash-v5426-u
++ TP=~/agave-edge/target-hash-v5426-p
++ export CARGO_TARGET_DIR=~/agave-edge/target-hash-v5426-u
++ CARGO_TARGET_DIR=~/agave-edge/target-hash-v5426-u
++ run ~/agave-edge/src/agave-u x v5426-untouched
+++ grep -E 'left:|right:' ~/agave-edge/release/tests/runtime-hash-v5426-untouched.log
+++ tr -s ' '
+++ tr '\n' ' '
++ echo 'v5426-untouched: exit 0 '
+v5426-untouched: exit 0 
++ export CARGO_TARGET_DIR=~/agave-edge/target-hash-v5426-p
++ CARGO_TARGET_DIR=~/agave-edge/target-hash-v5426-p
++ sed -i s/8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc/EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU/ ~/agave-edge/src/agave/feature-set/src/lib.rs
++ run ~/agave-edge/src/agave x v5426-patched-placeholder
+++ grep -E 'left:|right:' ~/agave-edge/release/tests/runtime-hash-v5426-patched-placeholder.log
+++ tr -s ' '
+++ tr '\n' ' '
++ echo 'v5426-patched-placeholder: exit 100  left: "4viWPVQmasXBDGxojDzBkzWigwCJ5515SmLbm6ecgRY"  right: "9f3U1RDhJVFbZeTAn6UvE6KsaJBmLfnN1LSmDDcszNfq" '
+v5426-patched-placeholder: exit 100  left: "4viWPVQmasXBDGxojDzBkzWigwCJ5515SmLbm6ecgRY"  right: "9f3U1RDhJVFbZeTAn6UvE6KsaJBmLfnN1LSmDDcszNfq" 
+++ grep -m1 left: ~/agave-edge/release/tests/runtime-hash-v5426-patched-placeholder.log
+++ sed 's/.*"\(.*\)".*/\1/'
++ NEW=4viWPVQmasXBDGxojDzBkzWigwCJ5515SmLbm6ecgRY
+++ grep -A1 'bank2.hash().to_string(),' ~/agave-edge/src/agave/runtime/src/bank/tests.rs
+++ tail -1
+++ sed 's/.*"\(.*\)".*/\1/'
++ OLD=9f3U1RDhJVFbZeTAn6UvE6KsaJBmLfnN1LSmDDcszNfq
++ echo 'v5426: expected hash in the test 9f3U1RDhJVFbZeTAn6UvE6KsaJBmLfnN1LSmDDcszNfq, with patch 1 (placeholder id) 4viWPVQmasXBDGxojDzBkzWigwCJ5515SmLbm6ecgRY'
+v5426: expected hash in the test 9f3U1RDhJVFbZeTAn6UvE6KsaJBmLfnN1LSmDDcszNfq, with patch 1 (placeholder id) 4viWPVQmasXBDGxojDzBkzWigwCJ5515SmLbm6ecgRY
++ sed -i 's/"9f3U1RDhJVFbZeTAn6UvE6KsaJBmLfnN1LSmDDcszNfq"/"4viWPVQmasXBDGxojDzBkzWigwCJ5515SmLbm6ecgRY"/' ~/agave-edge/src/agave/runtime/src/bank/tests.rs
++ cd ~/agave-edge/src/agave
++ git diff -- runtime/src/bank/tests.rs
++ run ~/agave-edge/src/agave x v5426-patched-placeholder-updated
+++ grep -E 'left:|right:' ~/agave-edge/release/tests/runtime-hash-v5426-patched-placeholder-updated.log
+++ tr -s ' '
+++ tr '\n' ' '
++ echo 'v5426-patched-placeholder-updated: exit 0 '
+v5426-patched-placeholder-updated: exit 0 
++ cd ~/agave-edge/src/agave
++ git checkout -q -- runtime/src/bank/tests.rs
++ sed -i s/EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU/8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc/ ~/agave-edge/src/agave/feature-set/src/lib.rs
++ for name in agave rel
++ '[' rel = agave ']'
++ P=~/agave-edge/src/rel
++ U=~/agave-edge/src/rel-u
++ TAG=rel
++ REF=refs/tags/v4.5.0-rc.1
++ '[' -d ~/agave-edge/src/rel-u ']'
++ '[' rel = rel ']'
++ TU=~/agave-edge/target-rel-test-u
++ TP=~/agave-edge/target-rel-test
++ export CARGO_TARGET_DIR=~/agave-edge/target-rel-test-u
++ CARGO_TARGET_DIR=~/agave-edge/target-rel-test-u
++ run ~/agave-edge/src/rel-u x rel-untouched
+++ grep -E 'left:|right:' ~/agave-edge/release/tests/runtime-hash-rel-untouched.log
+++ tr -s ' '
+++ tr '\n' ' '
++ echo 'rel-untouched: exit 0 '
+rel-untouched: exit 0 
++ export CARGO_TARGET_DIR=~/agave-edge/target-rel-test
++ CARGO_TARGET_DIR=~/agave-edge/target-rel-test
++ sed -i s/8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc/EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU/ ~/agave-edge/src/rel/feature-set/src/lib.rs
++ run ~/agave-edge/src/rel x rel-patched-placeholder
+++ grep -E 'left:|right:' ~/agave-edge/release/tests/runtime-hash-rel-patched-placeholder.log
+++ tr -s ' '
+++ tr '\n' ' '
++ echo 'rel-patched-placeholder: exit 100  left: "5vZzWtSukv7sNDbY3Lg95iEMRafxn7JMYayWfYYrCjru"  right: "9SUJkRfnpArjH12UabHAxvnuG7Em1KmTppfVrKYUuZYe" '
+rel-patched-placeholder: exit 100  left: "5vZzWtSukv7sNDbY3Lg95iEMRafxn7JMYayWfYYrCjru"  right: "9SUJkRfnpArjH12UabHAxvnuG7Em1KmTppfVrKYUuZYe" 
+++ sed 's/.*"\(.*\)".*/\1/'
+++ grep -m1 left: ~/agave-edge/release/tests/runtime-hash-rel-patched-placeholder.log
++ NEW=5vZzWtSukv7sNDbY3Lg95iEMRafxn7JMYayWfYYrCjru
+++ grep -A1 'bank2.hash().to_string(),' ~/agave-edge/src/rel/runtime/src/bank/tests.rs
+++ sed 's/.*"\(.*\)".*/\1/'
+++ tail -1
++ OLD=9SUJkRfnpArjH12UabHAxvnuG7Em1KmTppfVrKYUuZYe
++ echo 'rel: expected hash in the test 9SUJkRfnpArjH12UabHAxvnuG7Em1KmTppfVrKYUuZYe, with patch 1 (placeholder id) 5vZzWtSukv7sNDbY3Lg95iEMRafxn7JMYayWfYYrCjru'
+rel: expected hash in the test 9SUJkRfnpArjH12UabHAxvnuG7Em1KmTppfVrKYUuZYe, with patch 1 (placeholder id) 5vZzWtSukv7sNDbY3Lg95iEMRafxn7JMYayWfYYrCjru
++ sed -i 's/"9SUJkRfnpArjH12UabHAxvnuG7Em1KmTppfVrKYUuZYe"/"5vZzWtSukv7sNDbY3Lg95iEMRafxn7JMYayWfYYrCjru"/' ~/agave-edge/src/rel/runtime/src/bank/tests.rs
++ cd ~/agave-edge/src/rel
++ git diff -- runtime/src/bank/tests.rs
++ run ~/agave-edge/src/rel x rel-patched-placeholder-updated
+++ grep -E 'left:|right:' ~/agave-edge/release/tests/runtime-hash-rel-patched-placeholder-updated.log
+++ tr -s ' '
+++ tr '\n' ' '
++ echo 'rel-patched-placeholder-updated: exit 0 '
+rel-patched-placeholder-updated: exit 0 
++ cd ~/agave-edge/src/rel
++ git checkout -q -- runtime/src/bank/tests.rs
++ sed -i s/EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU/8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc/ ~/agave-edge/src/rel/feature-set/src/lib.rs
+done

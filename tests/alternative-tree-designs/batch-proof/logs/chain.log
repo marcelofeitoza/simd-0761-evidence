@@ -1,0 +1,44 @@
+agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:b39f6a2b, client:Agave), unpatched, one node on loopback
+
+#### cost on chain, and bad proofs
+PASS refused: a valid proof for a leaf that nobody queued ({"InstructionError":[1,{"Custom":50}]})
+PASS refused: the same, tied at a random point ({"InstructionError":[1,{"Custom":50}]})
+PASS refused: a good proof with another new root ({"InstructionError":[1,{"Custom":50}]})
+PASS refused: a valid proof that skips the first leaves of the queue ({"InstructionError":[1,{"Custom":50}]})
+PASS refused: a good proof with one bit changed ({"InstructionError":[1,{"Custom":49}]})
+PASS append 128 leaves, tied by Public: 705815 CU, 5514 per leaf, 661 bytes, proved in 1430 ms, root equal to the reference
+PASS append 64 leaves, tied by Public: 394903 CU, 6170 per leaf, 661 bytes, proved in 541 ms, root equal to the reference
+PASS append 32 leaves, tied by Public: 239447 CU, 7483 per leaf, 661 bytes, proved in 424 ms, root equal to the reference
+PASS append 16 leaves, tied by Public: 161719 CU, 10107 per leaf, 661 bytes, proved in 961 ms, root equal to the reference
+PASS append 8 leaves, tied by Public: 122855 CU, 15357 per leaf, 661 bytes, proved in 387 ms, root equal to the reference
+PASS append 4 leaves, tied by Public: 103423 CU, 25856 per leaf, 661 bytes, proved in 563 ms, root equal to the reference
+PASS append 2 leaves, tied by Public: 93707 CU, 46854 per leaf, 661 bytes, proved in 289 ms, root equal to the reference
+PASS append 128 leaves, tied by Point: 204243 CU, 1596 per leaf, 693 bytes, proved in 1052 ms, root equal to the reference
+PASS append 64 leaves, tied by Point: 152275 CU, 2379 per leaf, 693 bytes, proved in 759 ms, root equal to the reference
+PASS append 32 leaves, tied by Point: 126291 CU, 3947 per leaf, 693 bytes, proved in 667 ms, root equal to the reference
+PASS append 16 leaves, tied by Point: 113299 CU, 7081 per leaf, 693 bytes, proved in 631 ms, root equal to the reference
+PASS append 8 leaves, tied by Point: 106803 CU, 13350 per leaf, 693 bytes, proved in 547 ms, root equal to the reference
+PASS append 4 leaves, tied by Point: 103555 CU, 25889 per leaf, 693 bytes, proved in 240 ms, root equal to the reference
+PASS append 2 leaves, tied by Point: 101931 CU, 50966 per leaf, 693 bytes, proved in 234 ms, root equal to the reference
+PASS queue two leaves: 485 CU, 267 bytes
+
+#### waiting time, 1 payments a second for 40 s
+load average of this machine at the start: { 35.61 37.22 34.76 }
+PASS 40 payments, all under the root
+slots of 291 ms. From the slot of the payment to the slot of the root: median 2 slots (0.6 s), 95 percent within 3 (0.9 s), longest 3 (0.9 s)
+batches by size: {2: 40}; proving, median 417 ms, longest 670 ms; from sending to confirmed, median 188 ms, longest 344 ms
+(slot 265)
+
+#### waiting time, 5 payments a second for 40 s
+load average of this machine at the start: { 37.52 37.73 35.07 }
+PASS 200 payments, all under the root
+slots of 290 ms. From the slot of the payment to the slot of the root: median 3 slots (0.9 s), 95 percent within 5 (1.5 s), longest 6 (1.7 s)
+batches by size: {2: 2, 4: 37, 8: 31}; proving, median 344 ms, longest 745 ms; from sending to confirmed, median 215 ms, longest 333 ms
+(slot 410)
+
+#### waiting time, 20 payments a second for 40 s
+load average of this machine at the start: { 32.05 36.55 34.79 }
+PASS 800 payments, all under the root
+slots of 289 ms. From the slot of the payment to the slot of the root: median 3 slots (0.9 s), 95 percent within 5 (1.4 s), longest 5 (1.4 s)
+batches by size: {8: 2, 16: 39, 32: 30}; proving, median 336 ms, longest 501 ms; from sending to confirmed, median 232 ms, longest 335 ms
+(slot 558)

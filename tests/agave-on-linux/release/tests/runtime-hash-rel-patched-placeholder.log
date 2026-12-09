@@ -1,0 +1,303 @@
++ cd ~/agave-edge/src/rel
++ nice -n 19 cargo nextest run --cargo-profile ci -p solana-runtime --build-jobs 24 --no-fail-fast -E 'test(=bank::tests::test_bank_hash_deterministic_with_stakes_cache)'
+   Compiling serde_core v1.0.229
+   Compiling syn v3.0.6
+   Compiling wincode v0.6.3
+   Compiling solana-msg v3.1.0
+   Compiling byteorder v1.5.0
+   Compiling rand v0.10.2
+   Compiling syn v1.0.109
+   Compiling futures-core v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling futures-io v0.3.34
+   Compiling rustls v0.23.46
+   Compiling tracing-core v0.1.36
+   Compiling bs58 v0.5.1
+   Compiling scopeguard v1.2.0
+   Compiling nix v0.31.3
+   Compiling futures-channel v0.3.34
+   Compiling sync_wrapper v1.0.2
+   Compiling solana-perf v4.5.0-rc.1 (~/agave-edge/src/rel/perf)
+   Compiling futures-util v0.3.34
+   Compiling lock_api v0.4.14
+   Compiling hash32 v0.3.1
+   Compiling combine v3.8.1
+   Compiling merlin v3.0.0
+   Compiling solana-commitment-config v3.1.1
+   Compiling tikv-jemalloc-sys v0.6.1+5.3.0-1-ge13ca993e8ccb9ba9847cc330696e02839f328f7
+   Compiling chrono v0.4.45
+   Compiling hashbrown v0.17.1
+   Compiling clap_builder v4.5.31
+   Compiling predicates v3.1.4
+   Compiling solana-epoch-info v3.1.0
+   Compiling parking_lot v0.12.5
+   Compiling dashmap v6.2.1
+   Compiling tracing v0.1.44
+   Compiling solana-ed25519 v0.2.4
+   Compiling seqlock v0.2.0
+   Compiling mockall v0.15.0
+   Compiling displaydoc v0.2.3
+   Compiling tinystr v0.7.6
+   Compiling icu_collections v1.5.0
+   Compiling icu_locid v1.5.0
+   Compiling clap v4.5.31
+   Compiling bitflags v2.13.2
+   Compiling serde_bytes v0.11.19
+   Compiling serde_json v1.0.154
+   Compiling rustix v1.1.4
+   Compiling io-uring v0.7.15
+   Compiling rustix v0.38.39
+   Compiling openssl v0.10.81
+   Compiling icu_provider v1.5.0
+   Compiling icu_locid_transform v1.5.0
+   Compiling darling_core v0.24.1
+   Compiling agave-io-uring v4.5.0-rc.1 (~/agave-edge/src/rel/io-uring)
+   Compiling test-case-core v3.4.0
+   Compiling icu_properties v1.5.1
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling bytemuck_derive v1.12.1
+   Compiling borsh-derive v1.8.1
+   Compiling num-derive v0.5.1
+   Compiling test-case-macros v3.4.0
+   Compiling xattr v1.3.1
+   Compiling tar v0.4.46
+   Compiling tempfile v3.27.0
+   Compiling gethostname v1.1.0
+   Compiling test-case v3.4.0
+   Compiling agave-fs v4.5.0-rc.1 (~/agave-edge/src/rel/fs)
+   Compiling rusty-fork v0.3.0
+   Compiling proptest v1.12.0
+   Compiling bytemuck v1.25.2
+   Compiling thiserror v2.0.21
+   Compiling solana-sbpf v0.27.0
+   Compiling solana-secp256k1-recover v3.3.1
+   Compiling solana-zero-copy v1.1.1
+   Compiling solana-bn254 v3.2.1
+   Compiling solana-poseidon v6.0.0 (~/agave-edge/src/sdk-rel/poseidon)
+   Compiling safe_arch v0.7.4
+   Compiling solana-lattice-hash v4.5.0-rc.1 (~/agave-edge/src/rel/lattice-hash)
+   Compiling darling_macro v0.24.1
+   Compiling wide v0.7.33
+   Compiling borsh v1.8.1
+   Compiling darling v0.24.1
+   Compiling serde_with_macros v3.23.0
+   Compiling icu_normalizer v1.5.0
+   Compiling solana-program-error v3.0.1
+   Compiling solana-nullable v1.3.0
+   Compiling solana-instruction-error v2.5.0
+   Compiling serde_with v3.23.0
+   Compiling solana-borsh v3.0.2
+   Compiling solana-zk-sdk-pod v0.1.2
+   Compiling idna_adapter v1.2.0
+   Compiling solana-program-pack v3.1.0
+   Compiling idna v1.1.0
+   Compiling imbl v7.0.2
+   Compiling serde v1.0.229
+   Compiling url v2.5.8
+   Compiling bv v0.11.1
+   Compiling curve25519-dalek v4.1.3
+   Compiling bincode v1.3.3
+   Compiling solana-instruction-error v3.1.0
+   Compiling serde-big-array v0.5.1
+   Compiling bitvec v1.1.1
+   Compiling bytes v1.12.1
+   Compiling solana-fee-structure v4.1.0
+   Compiling solana-serde-varint v3.0.1
+   Compiling libsecp256k1 v0.7.2
+   Compiling serde_urlencoded v0.7.1
+   Compiling ciborium v0.2.1
+   Compiling tinytemplate v1.2.1
+   Compiling solana-transaction-error v4.1.0
+   Compiling tokio v1.53.3
+   Compiling http v1.5.0
+   Compiling criterion v0.8.2
+   Compiling solana-curve25519 v4.0.1
+   Compiling http-body v1.0.1
+   Compiling http-body-util v0.1.2
+   Compiling solana-hash v4.7.0
+   Compiling solana-signature v3.6.0
+   Compiling solana-short-vec v3.3.0
+   Compiling solana-fee-calculator v3.4.0
+   Compiling solana-wincode-varint v1.1.0
+   Compiling solana-reward-info v9.0.0
+   Compiling solana-hard-forks v3.3.0
+   Compiling solana-poh-config v3.1.1
+   Compiling solana-inflation v3.3.0
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling solana-keccak-hasher v3.1.0
+   Compiling solana-cluster-type v3.2.1
+   Compiling solana-blake3-hasher v3.1.0
+   Compiling ff v0.13.1
+   Compiling solana-signer-store v0.1.0
+   Compiling solana-address v2.9.0
+   Compiling spl-discriminator v0.5.2
+   Compiling solana-shred-version v3.0.1
+   Compiling solana-merkle-tree v4.5.0-rc.1 (~/agave-edge/src/rel/merkle-tree)
+   Compiling group v0.13.0
+   Compiling pairing v0.23.0
+   Compiling solana-pubkey v4.4.0
+   Compiling solana-sdk-ids v3.1.0
+   Compiling solana-instruction v4.0.0
+   Compiling solana-sysvar-id v3.1.0
+   Compiling solana-get-sysvar v1.0.0
+   Compiling solana-account-info v3.1.1
+   Compiling solana-clock v4.0.0
+   Compiling solana-signer v4.0.0
+   Compiling solana-instruction v3.5.1
+   Compiling solana-message v6.0.0
+   Compiling solana-system-interface v3.3.0
+   Compiling solana-account v5.1.1
+   Compiling solana-epoch-schedule v3.4.0
+   Compiling solana-serialize-utils v4.0.0
+   Compiling solana-rent v4.5.0
+   Compiling solana-instructions-sysvar v5.0.0
+   Compiling solana-stake-history v2.1.0
+   Compiling solana-slot-hashes v4.0.0
+   Compiling solana-loader-v3-interface v9.0.0
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling solana-transaction-context v4.5.0-rc.1 (~/agave-edge/src/rel/transaction-context)
+   Compiling solana-epoch-rewards v3.2.0
+   Compiling solana-last-restart-slot v3.2.0
+   Compiling solana-slot-history v3.2.0
+   Compiling solana-svm-callback v4.5.0-rc.1 (~/agave-edge/src/rel/svm-callback)
+   Compiling solana-stable-layout v4.0.0
+   Compiling solana-svm-timings v4.5.0-rc.1 (~/agave-edge/src/rel/svm-timings)
+   Compiling solana-account-view v3.0.0
+   Compiling solana-packet v4.4.1
+   Compiling solana-sysvar v5.0.0
+   Compiling agave-feature-set v4.5.0-rc.1 (~/agave-edge/src/rel/feature-set)
+   Compiling solana-vote-interface v7.3.0
+   Compiling anza-blstrs v0.7.1
+   Compiling solana-keypair v4.0.0
+   Compiling solana-transaction v6.0.0
+   Compiling solana-address v1.1.0
+   Compiling solana-cpi v3.1.0
+   Compiling solana-compute-budget-interface v3.1.0
+   Compiling solana-pubkey v3.0.0
+   Compiling solana-nonce v3.4.0
+   Compiling solana-zk-elgamal-proof-interface v1.0.0
+   Compiling spl-generic-token v2.0.1
+   Compiling solana-address-lookup-table-interface v4.0.0
+   Compiling solana-serialize-utils v3.1.2
+   Compiling blstrs v0.7.1 (https://github.com/anza-xyz/blstrs?rev=a1faffa3420bdaf4102425c43f00cdd815d4f145#a1faffa3)
+   Compiling solana-account-view v2.1.0
+   Compiling solana-stake-interface v5.1.1
+   Compiling solana-instructions-sysvar v4.0.0
+   Compiling pinocchio v0.11.2
+   Compiling solana-bls-signatures v4.0.2
+   Compiling solana-svm-transaction v8.0.0
+   Compiling hyper v1.11.1
+   Compiling solana-program-runtime v4.5.0-rc.1 (~/agave-edge/src/rel/program-runtime)
+   Compiling agave-transaction-view v10.1.0
+   Compiling tower v0.5.3
+   Compiling solana-builtins-default-costs v4.5.0-rc.1 (~/agave-edge/src/rel/builtins-default-costs)
+   Compiling tokio-rustls v0.26.2
+   Compiling tokio-util v0.7.19
+   Compiling async-compression v0.4.1
+   Compiling solana-bls12-381-syscall v0.1.1
+   Compiling spl-type-length-value v0.9.1
+   Compiling spl-token-confidential-transfer-proof-extraction v0.7.0
+   Compiling spl-token-metadata-interface v1.0.1
+   Compiling solana-nonce-account v5.0.0
+   Compiling solana-account-decoder-client-types v4.5.0-rc.1 (~/agave-edge/src/rel/account-decoder-client-types)
+   Compiling spl-token-group-interface v0.7.2
+   Compiling solana-zk-sdk v8.1.0
+   Compiling spl-token-interface v3.0.0
+   Compiling tower-http v0.6.8
+   Compiling solana-config-interface v2.0.1
+   Compiling solana-bucket-map v4.5.0-rc.1 (~/agave-edge/src/rel/bucket_map)
+   Compiling spl-token-2022-interface v4.0.0
+   Compiling agave-reserved-account-keys v4.5.0-rc.1 (~/agave-edge/src/rel/reserved-account-keys)
+   Compiling spl-associated-token-account-interface v2.0.0
+   Compiling solana-loader-v4-interface v3.1.0
+   Compiling solana-genesis-config v5.0.1
+   Compiling solana-ed25519-program v3.0.0
+   Compiling solana-secp256r1-program v3.0.0
+   Compiling spl-memo-interface v2.1.0
+   Compiling hyper-util v0.1.21
+   Compiling solana-vote v4.5.0-rc.1 (~/agave-edge/src/rel/vote)
+   Compiling solana-loader-v2-interface v3.1.0
+   Compiling solana-secp256k1-program v3.1.1
+   Compiling solana-version v4.5.0-rc.1 (~/agave-edge/src/rel/version)
+   Compiling agave-precompiles v4.5.0-rc.1 (~/agave-edge/src/rel/precompiles)
+   Compiling solana-fee v4.5.0-rc.1 (~/agave-edge/src/rel/fee)
+   Compiling solana-client-traits v6.0.0
+   Compiling solana-system-transaction v6.0.1
+   Compiling solana-program-binaries v4.5.0-rc.1 (~/agave-edge/src/rel/program-binaries)
+   Compiling solana-feature-gate-interface v5.0.0
+   Compiling solana-epoch-rewards-hasher v3.1.0
+   Compiling solana-compute-budget v4.5.0-rc.1 (~/agave-edge/src/rel/compute-budget)
+   Compiling solana-vote-program v4.5.0-rc.1 (~/agave-edge/src/rel/programs/vote)
+   Compiling solana-syscalls v4.5.0-rc.1 (~/agave-edge/src/rel/syscalls)
+   Compiling solana-system-program v4.5.0-rc.1 (~/agave-edge/src/rel/programs/system)
+   Compiling solana-compute-budget-program v4.5.0-rc.1 (~/agave-edge/src/rel/programs/compute-budget)
+   Compiling solana-leader-schedule v4.5.0-rc.1 (~/agave-edge/src/rel/leader-schedule)
+   Compiling solana-compute-budget-instruction v4.5.0-rc.1 (~/agave-edge/src/rel/compute-budget-instruction)
+   Compiling solana-transaction-status-client-types v4.5.0-rc.1 (~/agave-edge/src/rel/transaction-status-client-types)
+   Compiling solana-zk-token-proof-program v4.5.0-rc.1 (~/agave-edge/src/rel/programs/zk-token-proof)
+   Compiling solana-account-decoder v4.5.0-rc.1 (~/agave-edge/src/rel/account-decoder)
+   Compiling solana-runtime-transaction v4.5.0-rc.1 (~/agave-edge/src/rel/runtime-transaction)
+   Compiling agave-votor-messages v4.5.0-rc.1 (~/agave-edge/src/rel/votor-messages)
+   Compiling hyper-rustls v0.27.7
+   Compiling solana-cost-model v4.5.0-rc.1 (~/agave-edge/src/rel/cost-model)
+   Compiling solana-zk-elgamal-proof-program v4.5.0-rc.1 (~/agave-edge/src/rel/programs/zk-elgamal-proof)
+   Compiling reqwest v0.12.28
+   Compiling solana-bpf-loader-program v4.5.0-rc.1 (~/agave-edge/src/rel/programs/bpf_loader)
+   Compiling solana-unified-scheduler-logic v4.5.0-rc.1 (~/agave-edge/src/rel/unified-scheduler-logic)
+   Compiling solana-entry v4.5.0-rc.1 (~/agave-edge/src/rel/entry)
+   Compiling solana-svm v4.5.0-rc.1 (~/agave-edge/src/rel/svm)
+   Compiling solana-builtins v4.5.0-rc.1 (~/agave-edge/src/rel/builtins)
+   Compiling agave-bls-cert-verify v4.5.0-rc.1 (~/agave-edge/src/rel/bls-cert-verify)
+   Compiling solana-transaction-status v4.5.0-rc.1 (~/agave-edge/src/rel/transaction-status)
+   Compiling solana-metrics v4.5.0-rc.1 (~/agave-edge/src/rel/metrics)
+   Compiling solana-accounts-db v4.5.0-rc.1 (~/agave-edge/src/rel/accounts-db)
+   Compiling agave-snapshots v4.5.0-rc.1 (~/agave-edge/src/rel/snapshots)
+   Compiling solana-runtime v4.5.0-rc.1 (~/agave-edge/src/rel/runtime)
+   Compiling tikv-jemallocator v0.6.0
+    Finished `ci` profile [optimized + debuginfo] target(s) in 2m 31s
+────────────
+ Nextest run ID 21f60a4e-be26-4915-a4f8-f255875912f2 with nextest profile: default
+    Starting 1 test across 4 binaries (968 tests skipped)
+        FAIL [   2.224s] (1/1) solana-runtime bank::tests::test_bank_hash_deterministic_with_stakes_cache
+  stdout ───
+
+    running 1 test
+    test bank::tests::test_bank_hash_deterministic_with_stakes_cache ... FAILED
+
+    failures:
+
+    failures:
+        bank::tests::test_bank_hash_deterministic_with_stakes_cache
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 935 filtered out; finished in 2.14s
+
+  stderr ───
+
+    thread 'bank::tests::test_bank_hash_deterministic_with_stakes_cache' (1629573) panicked at runtime/src/bank/tests.rs:5994:5:
+    assertion `left == right` failed
+      left: "5vZzWtSukv7sNDbY3Lg95iEMRafxn7JMYayWfYYrCjru"
+     right: "9SUJkRfnpArjH12UabHAxvnuG7Em1KmTppfVrKYUuZYe"
+    stack backtrace:
+       0: __rustc::rust_begin_unwind
+                 at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/panicking.rs:679:5
+       1: core::panicking::panic_fmt
+                 at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/panicking.rs:80:14
+       2: core::panicking::assert_failed_inner
+                 at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/panicking.rs:452:17
+       3: core::panicking::assert_failed::<alloc::string::String, &str>
+                 at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/panicking.rs:407:5
+       4: test_bank_hash_deterministic_with_stakes_cache
+                 at ./src/bank/tests.rs:5994:5
+       5: {closure#0}
+                 at ./src/bank/tests.rs:5717:52
+       6: call_once<solana_runtime::bank::tests::test_bank_hash_deterministic_with_stakes_cache::{closure_env#0}, ()>
+                 at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ops/function.rs:250:5
+       7: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+                 at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/ops/function.rs:250:5
+    note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+────────────
+     Summary [   2.230s] 1 test run: 0 passed, 1 failed, 968 skipped
+        FAIL [   2.224s] (1/1) solana-runtime bank::tests::test_bank_hash_deterministic_with_stakes_cache
+error: test run failed

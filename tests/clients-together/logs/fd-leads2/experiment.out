@@ -1,0 +1,93 @@
+ct0              UNKNOWN        10.77.0.11/32 fe80::1/64 
+ct1              UNKNOWN        10.77.0.12/32 fe80::1/64 
+ct2              UNKNOWN        10.77.0.13/32 fe80::1/64 
+ct3              UNKNOWN        10.77.0.14/32 fe80::1/64 
+ct4              UNKNOWN        10.77.0.15/32 fe80::1/64 
+ct5              UNKNOWN        10.77.0.16/32 fe80::1/64 
+Cluster type: Development
+Genesis hash: CEmXDZqarbiUrVcp5o7UMQXNP7Ya8BfKCYtjT4LVeuWE
+Shred version: 45092
+Slots per epoch: 256
+node 0 needs 12797 huge pages; total now 12797
+node 0 (FP, build P) at 10.77.0.11: started
+node 1 (aP, build P) at 10.77.0.12: started
+node 2 (aU, build U) at 10.77.0.13: started
+
+#### cluster ["n0 FP Eb4CEdJdAnbYfxLnvUFTGDL46BJwTeTGAsj7NYqrVbxM", "n1 aP FdtJZbxb1skCYUD3SfzuTSDW4q8D25mivcyeXrq92T18", "n2 aU 5pg7ztvzw9bbpo3xzUwRPXAwHqoDx9ZZLK33zqcGeLY5"]; transactions sent through ["10.77.0.12:8899"] (0 s)
+version {"feature-set":1821685990,"solana-core":"5.0.0-alpha.2"}
+PASS the feature account does not exist before the test | 8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc
+
+#### programs (0 s)
+deployed ~/clients-together/repo/simd-poseidon-bls-coverage/clients-together/sbf-v0/probe2.so (27712 bytes, sha256 5d5218f9969a768c..., sBPF v0) as u1nN7TrFDEUVXfjTKhv8T9gvpVxvPKv9eoLv39LkBwG by transactions in 2.2 s
+deployed ~/clients-together/repo/simd-poseidon-bls-coverage/clients-together/sbf-v3/probe2.so (31360 bytes, sha256 ea384545ccbe5a25..., sBPF v3) as 7Tjaedd7AsDhcntKVWVkR5PY2jtfz25MJbrcLC7fv9rd by transactions in 2.2 s
+deployed ~/clients-together/repo/simd-poseidon-bls-e2e/sbf-out/e2e_program.so (107824 bytes, sha256 1184b99cf69025bc..., sBPF v0) as FszjEYHwa4Tx9gc7zctkFAiMJDZJw5B33zSJL4qDYTsN by transactions in 2.6 s
+loader v2 program 9VFhXgrBdJsdGjykBQZ1ZqpDnVVZYyTE62BUXwPskFz1, loader v1 program 4MQzGpLxH5rX3TW7TAe9WQm18QZfWpi1rEswHL8FYLDC (both in genesis); 4 writable records and one read-only record per program
+units of a whole transaction with one BN254 call, measured: "V0/1:2179 V0/2:2383 V0/3:2709 V0/4:3157 V0/5:3727 V0/6:4419 V0/7:5233 V0/8:6169 V0/9:7227 V0/10:8407 V0/11:9709 V0/12:11133 V3/1:2102 V3/2:2301 V3/3:2622 V3/4:3065 V3/5:3630 V3/6:4317 V3/7:5126 V3/8:6057 V3/9:7110 V3/10:8285 V3/11:9582 V3/12:11001 L1/1:1604 L1/2:1808 L1/3:2134 L1/4:2582 L1/5:3152 L1/6:3844 L1/7:4658 L1/8:5594 L1/9:6652 L1/10:7832 L1/11:9134 L1/12:10558"
+     (with one unit less the same transaction must fail, and with p = 1 it must need exactly the same units: the "Exact" calls below)
+
+#### end-to-end program, gate off (13 s)
+PASS BN254: Groth16 proof and two leaves in one transaction | ok, slot 120, 141215 CU
+PASS BLS12-381: the same flow fails while the gate is off | {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters., slot 124
+
+#### 1362 calls per round, from slot 264 (55 s)
+round 0: 1362 transactions sent in 9.1 s, now slot 312
+round 1: 1362 transactions sent in 9.1 s, now slot 367
+round 2: 1362 transactions sent in 9.1 s, now slot 423
+activation transaction 3B6R4d4o5JdmDzAsHQk1Jva8AvKA22b6TjvvGdK5jsQ23fet6CSkNuBBtMv25sBJPAv35wfHMPQpcBsn3hrS2NfT signed by the feature's key landed in slot 464; the epoch ends before slot 512
+round 3: 1362 transactions sent in 9.1 s, now slot 512
+round 4: 1362 transactions sent in 9.1 s, now slot 567
+round 5: 1362 transactions sent in 9.1 s, now slot 623
+round 6: 1362 transactions sent in 9.0 s, now slot 679
+round 7: 1362 transactions sent in 8.9 s, now slot 732
+PASS the feature became active in the first slot of the next epoch | activated_at Some(512), boundary 512
+
+#### end-to-end program, gate on (158 s)
+PASS BLS12-381: Groth16 proof and two leaves in one transaction, root equal to the reference | ok, slot 813, 142207 CU, root 4687c0a561117b5e...
+
+#### results (158 s)
+PASS every landed transaction ends as the proposal says (outcome, return value, output) | 10896 of 10896 landed (10896 sent)
+PASS every call landed at least once before activation | 0 of 1362 calls never landed before: []
+PASS every call landed at least once after activation | 0 of 1362 never landed after: []
+PASS correct calls with parameters = 1: all fail before activation, all succeed from it on | before: 1024 failed, 0 succeeded; from slot 512: 0 failed, 1176 succeeded
+PASS every staked client produced finalized blocks before and after activation | finalized blocks by leader, before and from slot 512: {(false, "n0 FP"): 511, (true, "?"): 5, (true, "n0 FP"): 302}
+
+RESULT: 10 PASS, 0 FAIL, 159 s
+n0 FP: 846 slots with a bank hash, 846 of them led by it, 0 blocks it ruled dead []
+PASS the patched nodes ["n0 FP", "n1 aP"] freeze every slot with one bank hash | 847 slots seen, 846 frozen by two or more of them, 846 by all 2, 0 differ, first None
+PASS no patched node logs a bank hash mismatch or a panic | 0 lines
+PASS control n2 aU: leaves the chain where the transactions say | first slot it does not freeze with the cluster's hash: Some(512), predicted Some((512, 512)); last slot it froze 512; 5 lines refuse a block
+     [2026-12-08T19:24:23.438678395Z WARN  solana_core::replay_stage] For slot 512 the leader said the bank hash should be: N1sQSgH49PNwM344Dn3VrgbjtLbSKmPgYvHDfraWin9 however we computed: 2ZH7z3aYheMkSCz1qDwJiL3JwVyULGLtc8ACNL5Kufgb
+
+RESULT: 3 PASS, 0 FAIL, 0 s
+PASS n0 (Firedancer P) and Agave give every transaction the same error, units and fee | 10899 of 10899 landed transactions seen in its events, 10899 equal
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+stopped
+ledger tool exit 0
+PASS agave P replays every slot with the cluster's bank hash | replayed slots 0 to 847: 847 bank hashes equal to the cluster's, 0 differ, first different slot None; the cluster's last slot with a test transaction is 813
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+ledger tool exit 0
+PASS control, agave U (untouched: leaves the chain at the first slot of the epoch in which the feature becomes active) | replayed slots 0 to 512: 512 bank hashes equal to the cluster's, 1 differ, first different slot Some(512); the cluster's last slot with a test transaction is 813; predicted from the landed transactions: Some((512, 512))
+     [2026-12-08T19:25:40.535326007Z WARN  solana_ledger::blockstore_processor] slot 512 failed to freeze, bank hash mismatch expected N1sQSgH49PNwM344Dn3VrgbjtLbSKmPgYvHDfraWin9 computed 2ZH7z3aYheMkSCz1qDwJiL3JwVyULGLtc8ACNL5Kufgb
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+ledger tool exit 0
+PASS control, agave N (no gate: leaves it at the first block with a correct call with parameters = 1 before activation) | replayed slots 0 to 124: 124 bank hashes equal to the cluster's, 1 differ, first different slot Some(124); the cluster's last slot with a test transaction is 813; predicted from the landed transactions: Some((124, 124))
+     [2026-12-08T19:25:42.346310878Z WARN  solana_ledger::blockstore_processor] slot 124 failed to freeze, bank hash mismatch expected 4mVnVsK236j9tdvh1zch1gVApqjcpxLEWbS6KuFKMyJK computed 7kn8bF9fppUbf2yPfWVZteedWpGaXFpWwPmLSv8iva19
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+ledger tool exit 0
+PASS control, agave W (one wrong digit: leaves it at the first block with a hash of 12 inputs) | replayed slots 0 to 514: 514 bank hashes equal to the cluster's, 1 differ, first different slot Some(514); the cluster's last slot with a test transaction is 813; predicted from the landed transactions: Some((514, 514))
+     [2026-12-08T19:25:45.919275368Z WARN  solana_ledger::blockstore_processor] slot 514 failed to freeze, bank hash mismatch expected HbrecnhEBdCmbrMPSG7mMuuAiz2411FitGD2YDFY3BCP computed 66CMQoSNm26NBDKJwrkKybZMPkDiGyUYEvuFVZq7N25Z
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+backtest exit 0
+NOTICE  2026-12-08 19:25:54.536379197 GMT+00 1464459:1464827 user:machine-1:f32  ctbtP:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(362)[finish]: Backtest playback done. replay completed - slots: 846, published: 3.566413 s, elapsed: 3.683631 s, sec/s
+PASS firedancer P replays every slot with the cluster's bank hash | replayed slots 1 to 846: 846 bank hashes equal to the cluster's, 0 differ, first different slot None; the cluster's last slot with a test transaction is 813
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+PASS replay (Firedancer backtest-P) and Agave give every transaction the same error, units and fee | 10899 of 10899 landed transactions seen in its events, 10899 equal
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+ALL DONE

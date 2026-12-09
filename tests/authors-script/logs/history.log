@@ -1,0 +1,259 @@
+== git HEAD: 208b5a164c6a252b137997694d90931b2bb851c5
+
+== A. every commit that touches the BLS12-381 or BN254 instance files, test_vectors.txt or README.md
+208b5a1 2023-05-02 12:21:08 +0200 Roman Walch: update Readme
+bdb300e 2022-05-13 10:43:20 +0200 Markus Schofnegger: update
+659de89 2021-04-01 10:25:11 +0200 Markus Schofnegger: Revert to Version 1.1
+aa63383 2021-03-31 18:45:54 +0000 Markus Schofnegger: Update README.md
+59898e2 2021-03-31 20:40:03 +0200 Markus Schofnegger: update
+7ecf9a7 2021-03-08 11:21:20 +0100 Markus Schofnegger: Update README.md
+55ace0d 2021-03-07 12:38:15 +0100 Markus Schofnegger: update
+26ddaa9 2021-03-07 12:12:19 +0100 Markus Schofnegger: update
+caa40bc 2020-12-27 18:27:13 +0100 Markus Schofnegger: update
+13c24f8 2020-12-01 12:09:36 +0100 Markus Schofnegger: python 3
+d9c525e 2020-09-07 12:34:36 +0200 Markus Schofnegger: code
+c984df1 2020-06-18 16:57:12 +0200 Markus Schofnegger: update
+d9382db 2020-06-18 16:56:22 +0200 Markus Schofnegger: update
+8cbd9eb 2019-09-13 09:06:44 +0200 Markus Schofnegger: update
+725a996 2019-09-13 09:06:21 +0200 Markus Schofnegger: update
+679015d 2019-09-13 09:05:08 +0200 Markus Schofnegger: update
+85720b0 2019-09-13 09:02:13 +0200 Markus Schofnegger: update
+8bf6e24 2019-09-13 09:01:51 +0200 Markus Schofnegger: update
+2a8170a 2019-09-13 08:59:47 +0200 Markus Schofnegger: update
+975af2a 2019-05-22 09:57:23 +0200 Markus Schofnegger: update
+ebb51d2 2019-05-21 18:00:21 +0200 Markus Schofnegger: update
+82b7cb8 2019-04-10 13:51:20 +0200 Markus Schofnegger: Update README.md
+e2ba6d0 2019-04-10 13:48:42 +0200 Markus Schofnegger: Initial commit
+
+== B. the BLS12-381 instance files (255 bits) at every commit that touches them: R_F, R_P, how many constants the whole list has,
+      and whether round constants + matrix equal the proposal's block for that width (the proposal: t=3 and t=5 both have R_P = 56)
+d9382db 2020-06-18 t=3: R_F=8 R_P=56 round constants 192 (needs 192), matrix entries 9; EQUAL to the proposal's t=3 block (201 numbers)
+d9382db 2020-06-18 t=5: R_F=8 R_P=57 round constants 325 (needs 325), matrix entries 25; differs from the proposal's t=5 block; numbers in common: 0
+d9c525e 2020-09-07 t=3: R_F=8 R_P=57 round constants 195 (needs 195), matrix entries 9; differs from the proposal's t=3 block; numbers in common: 0
+d9c525e 2020-09-07 t=5: R_F=8 R_P=60 round constants 340 (needs 340), matrix entries 25; differs from the proposal's t=5 block; numbers in common: 0
+13c24f8 2020-12-01 t=3: R_F=8 R_P=57 round constants 195 (needs 195), matrix entries 9; differs from the proposal's t=3 block; numbers in common: 0
+13c24f8 2020-12-01 t=5: R_F=8 R_P=60 round constants 340 (needs 340), matrix entries 25; differs from the proposal's t=5 block; numbers in common: 0
+caa40bc 2020-12-27 t=3: R_F=8 R_P=57 round constants 195 (needs 195), matrix entries 9; differs from the proposal's t=3 block; numbers in common: 0
+caa40bc 2020-12-27 t=5: R_F=8 R_P=60 round constants 340 (needs 340), matrix entries 25; differs from the proposal's t=5 block; numbers in common: 0
+26ddaa9 2021-03-07 t=3: R_F=8 R_P=57 round constants 195 (needs 195), matrix entries 9; differs from the proposal's t=3 block; numbers in common: 0
+26ddaa9 2021-03-07 t=5: R_F=8 R_P=60 round constants 340 (needs 340), matrix entries 25; differs from the proposal's t=5 block; numbers in common: 0
+59898e2 2021-03-31 t=3: R_F=8 R_P=56 round constants 192 (needs 192), matrix entries 9; EQUAL to the proposal's t=3 block (201 numbers)
+59898e2 2021-03-31 t=5: R_F=8 R_P=56 round constants 320 (needs 320), matrix entries 25; EQUAL to the proposal's t=5 block (345 numbers)
+659de89 2021-04-01 t=3: R_F=8 R_P=57 round constants 195 (needs 195), matrix entries 9; differs from the proposal's t=3 block; numbers in common: 0
+659de89 2021-04-01 t=5: R_F=8 R_P=60 round constants 340 (needs 340), matrix entries 25; differs from the proposal's t=5 block; numbers in common: 0
+
+== C. test_vectors.txt at every commit that touches it: element 0 of the output for [0,1,2] (t=3) and [0,1,2,3,4] (t=5), 255 bits
+      (the proposal: t=3 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa, t=5 2ebfd520dd8b5f26dfdc74e4ca0861495e119e6b43f7df3369dbb2f190cd5866)
+d9382db 2020-06-18 t=3: state[0] = 16bd47229deb58b26c0369fa... (192 hex digits: before 2021-03-07 the file gave the whole state as one number)  differs from the proposal
+d9382db 2020-06-18 t=5: state[0] = 25da78f32b56b675bfdbe55a... (319 hex digits: before 2021-03-07 the file gave the whole state as one number)  differs from the proposal
+d9c525e 2020-09-07 t=3: state[0] = d8906c52760654aa529986e9... (191 hex digits: before 2021-03-07 the file gave the whole state as one number)  differs from the proposal
+d9c525e 2020-09-07 t=5: state[0] = 24e1696e6980b658647e7265... (319 hex digits: before 2021-03-07 the file gave the whole state as one number)  differs from the proposal
+13c24f8 2020-12-01 t=3: state[0] = e58368df181a344669030396... (184 hex digits: before 2021-03-07 the file gave the whole state as one number)  differs from the proposal
+13c24f8 2020-12-01 t=5: state[0] = 60dac704197c0c8ca0776f0d... (319 hex digits: before 2021-03-07 the file gave the whole state as one number)  differs from the proposal
+caa40bc 2020-12-27 t=3: state[0] = d8906c52760654aa529986e9... (191 hex digits: before 2021-03-07 the file gave the whole state as one number)  differs from the proposal
+caa40bc 2020-12-27 t=5: state[0] = 24e1696e6980b658647e7265... (319 hex digits: before 2021-03-07 the file gave the whole state as one number)  differs from the proposal
+26ddaa9 2021-03-07 t=3: state[0] = 28ce19420fc246a05553ad1e8c98f5c9d67166be2c18e9e4cb4b4e317dd2a78a  differs from the proposal
+26ddaa9 2021-03-07 t=5: state[0] = 2a918b9c9f9bd7bb509331c81e297b5707f6fc7393dcee1b13901a0b22202e18  differs from the proposal
+59898e2 2021-03-31 t=3: state[0] = 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa  EQUALS the proposal
+59898e2 2021-03-31 t=5: state[0] = 2ebfd520dd8b5f26dfdc74e4ca0861495e119e6b43f7df3369dbb2f190cd5866  EQUALS the proposal
+659de89 2021-04-01 t=3: state[0] = 28ce19420fc246a05553ad1e8c98f5c9d67166be2c18e9e4cb4b4e317dd2a78a  differs from the proposal
+659de89 2021-04-01 t=5: state[0] = 2a918b9c9f9bd7bb509331c81e297b5707f6fc7393dcee1b13901a0b22202e18  differs from the proposal
+bdb300e 2022-05-13 t=3: state[0] = 28ce19420fc246a05553ad1e8c98f5c9d67166be2c18e9e4cb4b4e317dd2a78a  differs from the proposal
+bdb300e 2022-05-13 t=5: state[0] = 2a918b9c9f9bd7bb509331c81e297b5707f6fc7393dcee1b13901a0b22202e18  differs from the proposal
+
+== D. README.md: every added or removed line, commit by commit
+-- e2ba6d0 2019-04-10 13:48:42 +0200 Markus Schofnegger: Initial commit
++# hadeshash
+-- 82b7cb8 2019-04-10 13:51:20 +0200 Markus Schofnegger: Update README.md
+-# hadeshash
++# Reference Implementations for Various Versions of HadesHASH
++This repository contains the source code of reference implementations for various versions of HadesHASH [1]. Souce code is available in both Sage and C++.
++[1] To be added.
+-- ebb51d2 2019-05-21 18:00:21 +0200 Markus Schofnegger: update
+-This repository contains the source code of reference implementations for various versions of HadesHASH [1]. Souce code is available in both Sage and C++.
++This repository contains the source code of reference implementations for various versions of HadesHASH [1]. Source code is available in both Sage and C++. Moreover, a script to calculate the round numbers is also included.
+-[1] To be added.
++[1] *Starkad and Poseidon: New Hash Functions for Zero Knowledge Proof Systems*. Cryptology ePrint Archive, Report 2019/458. https://eprint.iacr.org/2019/458.
+-- 975af2a 2019-05-22 09:57:23 +0200 Markus Schofnegger: update
+-This repository contains the source code of reference implementations for various versions of HadesHASH [1]. Source code is available in both Sage and C++. Moreover, a script to calculate the round numbers is also included.
++This repository contains the source code of reference implementations for various versions of HadesHASH [1]. Source code is available in both Sage and C++. Moreover, scripts to calculate the round numbers, the round constants, and the MDS matrices are also in
+-- 2a8170a 2019-09-13 08:59:47 +0200 Markus Schofnegger: update
++## *sage_1512_24_x3_bf*
++This is an implementation of the Starkad permutation with f(x) = x^3, n = 63, t = 24, N = 1512, and p(x) = x^63 + x + 1.
++## *sage_1518_6_inv_pf*
++This is an implementation of the Poseidon permutation with f(x) = x^(-1), n = 253, t = 6, N = 1518, and p = 2^252 + 27742317777372353535851937790883648493.
++## *sage_1536_24_x3_pf*
++This is an implementation of the Poseidon implementation with f(x) = x^3, n = 64, t = 24, N = 1536, and p = 2^64 - 2^8 - 1.
++## *cpp_1536_24_x3_pf*
++This is an implementation of the Sponge function using the Poseidon permutation with f(x) = x^3, n = 64, t = 24, N = 1536, and p = 2^64 - 2^8 - 1.
++## *scripts*
++- `calc_round_numbers.py`: Calculate round numbers given N, t, M, the field, and the S-box.
++- `create_mds_bf.sage`: Create an MDS matrix for Starkad given N and t.
++- `create_mds_pf.sage`: Create an MDS matrix for Poseidon given N, t, and a prime number.
++- `create_rcs_grain.sage`: Create round constants given the field, the S-box, n, t, R_F, R_P, and (potentially) a prime number in hexadecimal form.
+-- 8bf6e24 2019-09-13 09:01:51 +0200 Markus Schofnegger: update
++- Input:
++`0x2e000000000000005800000000000000a8000000000000014000000000000002600000000000000480000000000000088000000000000010000000000000001e0000000000000038000000000000006800000000000000c000000000000001600000000000000280000000000000048000000000000008000000000000000e00
++- Output:
++`0xd000b39309d3817f002dcb7bad9f2cd9f11e5032542171508f2cff192df03986010e5e7fd650c328155751eae822bac00146420a51d0aec2f368cb8c259f93a1688926778fdf6220387650ff6ecc0805010aaa4bcca523f35c63a79ea8f5717becb60b16159c7f238573aaad5f2302f18779a144205027cd52ff1cfdd84ea586
+-- 85720b0 2019-09-13 09:02:13 +0200 Markus Schofnegger: update
+-`0xd000b39309d3817f002dcb7bad9f2cd9f11e5032542171508f2cff192df03986010e5e7fd650c328155751eae822bac00146420a51d0aec2f368cb8c259f93a1688926778fdf6220387650ff6ecc0805010aaa4bcca523f35c63a79ea8f5717becb60b16159c7f238573aaad5f2302f18779a144205027cd52ff1cfdd84ea586
++0xd000b39309d3817f002dcb7bad9f2cd9f11e5032542171508f2cff192df03986010e5e7fd650c328155751eae822bac00146420a51d0aec2f368cb8c259f93a1688926778fdf6220387650ff6ecc0805010aaa4bcca523f35c63a79ea8f5717becb60b16159c7f238573aaad5f2302f18779a144205027cd52ff1cfdd84ea5867
+-- 679015d 2019-09-13 09:05:08 +0200 Markus Schofnegger: update
+-`0x2e000000000000005800000000000000a8000000000000014000000000000002600000000000000480000000000000088000000000000010000000000000001e0000000000000038000000000000006800000000000000c000000000000001600000000000000280000000000000048000000000000008000000000000000e00
++0x2e000000000000005800000000000000a8000000000000014000000000000002600000000000000480000000000000088000000000000010000000000000001e0000000000000038000000000000006800000000000000c000000000000001600000000000000280000000000000048000000000000008000000000000000e000
++- Input:
++0xa0000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000002000
++- Output:
++0x14c0985da9dfcea3ff038828aba85275fce72963a4b9b941557cc547ae965ba4e647aa39894ca86da132e9032764c05e96acd7028dc316d3a37e8243532683e2f36ebebd72f217b64b22db78163a423b9cfc188b63176f5daa39d15fc438b18e69aa1353228c38d9db7008c7249afb3876548969105fddb071b14c360dc9e58fc
++- Input:
++0x170000000000000016000000000000001500000000000000140000000000000013000000000000001200000000000000110000000000000010000000000000000f000000000000000e000000000000000d000000000000000c000000000000000b000000000000000a00000000000000090000000000000008000000000000000
++- Output:
++0x3035da50ef9485c711fe49ba4e8541bab9ec9ede8ed7013d493f41062e101bbee565eaafcb53d50bba95a0854a6e248e9a5a1f44dd7e1d713bce5405f477ef448ed7837463addf5ee4eb7d9c7a5f9daf7e8128f519834d3db96fabb4f5ca4c886d49b0ff8797b53a1022ff9d05780d408bfd33df7564e4a3a549468c65ac09961
++- Message:
++0x42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424
++- Hash:
++0x6a63631044047b981988612d41ea31ccb58ea364b9005f7e8be9806ab0af7576
+-- 725a996 2019-09-13 09:06:21 +0200 Markus Schofnegger: update
+-# Reference Implementations for Various Versions of HadesHASH
++# Reference Implementations for Various Versions of Starkad and Poseidon
+-- 8cbd9eb 2019-09-13 09:06:44 +0200 Markus Schofnegger: update
+-This repository contains the source code of reference implementations for various versions of HadesHASH [1]. Source code is available in both Sage and C++. Moreover, scripts to calculate the round numbers, the round constants, and the MDS matrices are also in
++This repository contains the source code of reference implementations for various versions of Starkad and Poseidon [1]. Source code is available in both Sage and C++. Moreover, scripts to calculate the round numbers, the round constants, and the MDS matrices 
+-- c984df1 2020-06-18 16:57:12 +0200 Markus Schofnegger: update
+-This repository contains the source code of reference implementations for various versions of Starkad and Poseidon [1]. Source code is available in both Sage and C++. Moreover, scripts to calculate the round numbers, the round constants, and the MDS matrices 
++This repository contains the source code of reference implementations for various versions of Starkad and Poseidon [1]. Source code is available in Sage. Moreover, scripts to calculate the round numbers, the round constants, and the MDS matrices are also incl
+-## *sage_1512_24_x3_bf*
+-This is an implementation of the Starkad permutation with f(x) = x^3, n = 63, t = 24, N = 1512, and p(x) = x^63 + x + 1.
+-- Input:
+-0x2e000000000000005800000000000000a8000000000000014000000000000002600000000000000480000000000000088000000000000010000000000000001e0000000000000038000000000000006800000000000000c000000000000001600000000000000280000000000000048000000000000008000000000000000e000
+-- Output:
+-0xd000b39309d3817f002dcb7bad9f2cd9f11e5032542171508f2cff192df03986010e5e7fd650c328155751eae822bac00146420a51d0aec2f368cb8c259f93a1688926778fdf6220387650ff6ecc0805010aaa4bcca523f35c63a79ea8f5717becb60b16159c7f238573aaad5f2302f18779a144205027cd52ff1cfdd84ea5867
+-## *sage_1518_6_inv_pf*
+-This is an implementation of the Poseidon permutation with f(x) = x^(-1), n = 253, t = 6, N = 1518, and p = 2^252 + 27742317777372353535851937790883648493.
+-- Input:
+-0xa0000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000002000
+-- Output:
+-0x14c0985da9dfcea3ff038828aba85275fce72963a4b9b941557cc547ae965ba4e647aa39894ca86da132e9032764c05e96acd7028dc316d3a37e8243532683e2f36ebebd72f217b64b22db78163a423b9cfc188b63176f5daa39d15fc438b18e69aa1353228c38d9db7008c7249afb3876548969105fddb071b14c360dc9e58fc
+-## *sage_1536_24_x3_pf*
+-This is an implementation of the Poseidon implementation with f(x) = x^3, n = 64, t = 24, N = 1536, and p = 2^64 - 2^8 - 1.
+-- Input:
+-0x170000000000000016000000000000001500000000000000140000000000000013000000000000001200000000000000110000000000000010000000000000000f000000000000000e000000000000000d000000000000000c000000000000000b000000000000000a00000000000000090000000000000008000000000000000
+-- Output:
+-0x3035da50ef9485c711fe49ba4e8541bab9ec9ede8ed7013d493f41062e101bbee565eaafcb53d50bba95a0854a6e248e9a5a1f44dd7e1d713bce5405f477ef448ed7837463addf5ee4eb7d9c7a5f9daf7e8128f519834d3db96fabb4f5ca4c886d49b0ff8797b53a1022ff9d05780d408bfd33df7564e4a3a549468c65ac09961
+-## *cpp_1536_24_x3_pf*
+-This is an implementation of the Sponge function using the Poseidon permutation with f(x) = x^3, n = 64, t = 24, N = 1536, and p = 2^64 - 2^8 - 1.
+-- Message:
+-0x42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424
+-- Hash:
+-0x6a63631044047b981988612d41ea31ccb58ea364b9005f7e8be9806ab0af7576
+-## *scripts*
+-- `calc_round_numbers.py`: Calculate round numbers given N, t, M, the field, and the S-box.
+-- `create_mds_bf.sage`: Create an MDS matrix for Starkad given N and t.
+-- `create_mds_pf.sage`: Create an MDS matrix for Poseidon given N, t, and a prime number.
+-- `create_rcs_grain.sage`: Create round constants given the field, the S-box, n, t, R_F, R_P, and (potentially) a prime number in hexadecimal form.
+-[1] *Starkad and Poseidon: New Hash Functions for Zero Knowledge Proof Systems*. Cryptology ePrint Archive, Report 2019/458. https://eprint.iacr.org/2019/458.
++[1] *Starkad and Poseidon: New Hash Functions for Zero Knowledge Proof Systems*. Cryptology ePrint Archive, Report 2019/458. https://eprint.iacr.org/2019/458.
+-- 55ace0d 2021-03-07 12:38:15 +0100 Markus Schofnegger: update
+-This repository contains the source code of reference implementations for various versions of Starkad and Poseidon [1]. Source code is available in Sage. Moreover, scripts to calculate the round numbers, the round constants, and the MDS matrices are also incl
++This repository contains the source code of reference implementations for various versions of Poseidon [1]. The source code is available in Sage. Moreover, scripts to calculate the round numbers, the round constants, and the MDS matrices are also included.
+-[1] *Starkad and Poseidon: New Hash Functions for Zero Knowledge Proof Systems*. Cryptology ePrint Archive, Report 2019/458. https://eprint.iacr.org/2019/458.
++### Update from 07/03/2021
++We fixed several bugs in the implementation. First, the linear layer was computed as `state = state * M` instead of `state = M * state`, and secondly the final matrix multiplication was missing. The test vectors were also changed accordingly.
++[1] *Poseidon: A New Hash Function for Zero-Knowledge Proof Systems*. Cryptology ePrint Archive, Report 2019/458. https://eprint.iacr.org/2019/458. Accepted at USENIX'21.
+-- 7ecf9a7 2021-03-08 11:21:20 +0100 Markus Schofnegger: Update README.md
+-We fixed several bugs in the implementation. First, the linear layer was computed as `state = state * M` instead of `state = M * state`, and secondly the final matrix multiplication was missing. The test vectors were also changed accordingly.
++We fixed several bugs in the implementation. First, the linear layer was computed differently, and secondly the final matrix multiplication was missing. The test vectors were also changed accordingly.
++In more detail, the linear layer was computed as `state = state * M` instead of `state = M * state` in the previous version, hence essentially the transpose `M^T` of `M` was used. Security-wise, this was no problem, since `M^T` is also secure w.r.t. subspace 
++Regarding the second change, no linear layer operation was done in the last round. This was against our spec and may indeed lead to less security in the specific hash setting we are considering. It is now fixed (i.e., it now follows the specification given in
++<br>
++<br>
+-- aa63383 2021-03-31 18:45:54 +0000 Markus Schofnegger: Update README.md
++### Update from 31/03/2021
++The round numbers were adjusted in order to match the results from `code/calc_round_numbers.py`. The test vectors were also changed accordingly.
+-- 659de89 2021-04-01 10:25:11 +0200 Markus Schofnegger: Revert to Version 1.1
+-### Update from 31/03/2021
+-The round numbers were adjusted in order to match the results from `code/calc_round_numbers.py`. The test vectors were also changed accordingly.
+-We fixed several bugs in the implementation. First, the linear layer was computed differently, and secondly the final matrix multiplication was missing. The test vectors were also changed accordingly.
+-In more detail, the linear layer was computed as `state = state * M` instead of `state = M * state` in the previous version, hence essentially the transpose `M^T` of `M` was used. Security-wise, this was no problem, since `M^T` is also secure w.r.t. subspace 
+-Regarding the second change, no linear layer operation was done in the last round. This was against our spec and may indeed lead to less security in the specific hash setting we are considering. It is now fixed (i.e., it now follows the specification given in
+-<br>
+-<br>
++We fixed several bugs in the implementation. First, the linear layer was computed as `state = state * M` instead of `state = M * state`, and secondly the final matrix multiplication was missing. The test vectors were also changed accordingly.
+-- 208b5a1 2023-05-02 12:21:08 +0200 Roman Walch: update Readme
+-# Reference Implementations for Various Versions of Starkad and Poseidon
++# Scripts and Reference Implementations of Poseidon and Starkad
++### Update from 02/05/2023
++The script `generate_params_poseidon.sage` should be used to compute the round numbers and to generate the round constants and matrices. The scripts `calc_round_numbers.py` and `generate_parameters_grain.sage` are deprecated and should not be used anymore.
+-[1] *Poseidon: A New Hash Function for Zero-Knowledge Proof Systems*. Cryptology ePrint Archive, Report 2019/458. https://eprint.iacr.org/2019/458. Accepted at USENIX'21.
++<br>
++[1] *Poseidon: A New Hash Function for Zero-Knowledge Proof Systems*. Cryptology ePrint Archive, Report 2019/458. [https://eprint.iacr.org/2019/458](https://eprint.iacr.org/2019/458). Accepted at USENIX'21.
+
+== E. the round-number lines of the deprecated generator's header and of the calculator's own call lines, before and after
+      2020-09-07 (d9c525e), 2021-03-31 (59898e2) and 2021-04-01 (659de89)
+-- d9c525e 2020-09-07 code
++# Note that R_P is increased to the closest multiple of t!
+-# GF(p), alpha=5, N = 765, n = 255, t = 3, R_F = 8, R_P = 56: sage generate_parameters_grain.sage 1 0 255 3 8 56 0x73eda753299d7d483339d80809a1d80553
+-# GF(p), alpha=5, N = 1275, n = 255, t = 5, R_F = 8, R_P = 57: sage generate_parameters_grain.sage 1 0 255 5 8 57 0x73eda753299d7d483339d80809a1d8055
+-# GF(p), alpha=5, N = 762, n = 254, t = 3, R_F = 8, R_P = 56: sage generate_parameters_grain.sage 1 0 254 3 8 56 0x30644e72e131a029b85045b68181585d28
+-# GF(p), alpha=5, N = 1270, n = 254, t = 5, R_F = 8, R_P = 57: sage generate_parameters_grain.sage 1 0 254 5 8 57 0x30644e72e131a029b85045b68181585d2
++# GF(p), alpha=5, N = 765, n = 255, t = 3, R_F = 8, R_P = 57: sage generate_parameters_grain.sage 1 0 255 3 8 57 0x73eda753299d7d483339d80809a1d80553
++# GF(p), alpha=5, N = 1275, n = 255, t = 5, R_F = 8, R_P = 60: sage generate_parameters_grain.sage 1 0 255 5 8 60 0x73eda753299d7d483339d80809a1d8055
++# GF(p), alpha=5, N = 762, n = 254, t = 3, R_F = 8, R_P = 57: sage generate_parameters_grain.sage 1 0 254 3 8 57 0x30644e72e131a029b85045b68181585d28
++# GF(p), alpha=5, N = 1270, n = 254, t = 5, R_F = 8, R_P = 60: sage generate_parameters_grain.sage 1 0 254 5 8 60 0x30644e72e131a029b85045b68181585d2
+-- 59898e2 2021-03-31 update
+-print(calc_final_numbers_fixed(Crypto.Util.number.getPrime(255), 6, 5, 128, True))
++print(calc_final_numbers_fixed(Crypto.Util.number.getPrime(255), 5, 5, 128, True))
+-print(calc_final_numbers_fixed(Crypto.Util.number.getPrime(254), 6, 5, 128, True))
++print(calc_final_numbers_fixed(Crypto.Util.number.getPrime(254), 5, 5, 128, True))
++exit()
+-# GF(p), alpha=5, N = 765, n = 255, t = 3, R_F = 8, R_P = 57: sage generate_parameters_grain.sage 1 0 255 3 8 57 0x73eda753299d7d483339d80809a1d80553
+-# GF(p), alpha=5, N = 1275, n = 255, t = 5, R_F = 8, R_P = 60: sage generate_parameters_grain.sage 1 0 255 5 8 60 0x73eda753299d7d483339d80809a1d8055
+-# GF(p), alpha=5, N = 762, n = 254, t = 3, R_F = 8, R_P = 57: sage generate_parameters_grain.sage 1 0 254 3 8 57 0x30644e72e131a029b85045b68181585d28
+-# GF(p), alpha=5, N = 1270, n = 254, t = 5, R_F = 8, R_P = 60: sage generate_parameters_grain.sage 1 0 254 5 8 60 0x30644e72e131a029b85045b68181585d2
++# GF(p), alpha=5, N = 765, n = 255, t = 3, R_F = 8, R_P = 56: sage generate_parameters_grain.sage 1 0 255 3 8 56 0x73eda753299d7d483339d80809a1d80553
++# GF(p), alpha=5, N = 1275, n = 255, t = 5, R_F = 8, R_P = 56: sage generate_parameters_grain.sage 1 0 255 5 8 56 0x73eda753299d7d483339d80809a1d8055
++# GF(p), alpha=5, N = 762, n = 254, t = 3, R_F = 8, R_P = 56: sage generate_parameters_grain.sage 1 0 254 3 8 56 0x30644e72e131a029b85045b68181585d28
++# GF(p), alpha=5, N = 1270, n = 254, t = 5, R_F = 8, R_P = 56: sage generate_parameters_grain.sage 1 0 254 5 8 56 0x30644e72e131a029b85045b68181585d2
+-- 659de89 2021-04-01 Revert to Version 1.1
+-print(calc_final_numbers_fixed(Crypto.Util.number.getPrime(255), 5, 5, 128, True))
++print(calc_final_numbers_fixed(Crypto.Util.number.getPrime(255), 6, 5, 128, True))
+-print(calc_final_numbers_fixed(Crypto.Util.number.getPrime(254), 5, 5, 128, True))
++print(calc_final_numbers_fixed(Crypto.Util.number.getPrime(254), 6, 5, 128, True))
+-exit()
+-# GF(p), alpha=5, N = 765, n = 255, t = 3, R_F = 8, R_P = 56: sage generate_parameters_grain.sage 1 0 255 3 8 56 0x73eda753299d7d483339d80809a1d80553
+-# GF(p), alpha=5, N = 1275, n = 255, t = 5, R_F = 8, R_P = 56: sage generate_parameters_grain.sage 1 0 255 5 8 56 0x73eda753299d7d483339d80809a1d8055
+-# GF(p), alpha=5, N = 762, n = 254, t = 3, R_F = 8, R_P = 56: sage generate_parameters_grain.sage 1 0 254 3 8 56 0x30644e72e131a029b85045b68181585d28
+-# GF(p), alpha=5, N = 1270, n = 254, t = 5, R_F = 8, R_P = 56: sage generate_parameters_grain.sage 1 0 254 5 8 56 0x30644e72e131a029b85045b68181585d2
++# GF(p), alpha=5, N = 765, n = 255, t = 3, R_F = 8, R_P = 57: sage generate_parameters_grain.sage 1 0 255 3 8 57 0x73eda753299d7d483339d80809a1d80553
++# GF(p), alpha=5, N = 1275, n = 255, t = 5, R_F = 8, R_P = 60: sage generate_parameters_grain.sage 1 0 255 5 8 60 0x73eda753299d7d483339d80809a1d8055
++# GF(p), alpha=5, N = 762, n = 254, t = 3, R_F = 8, R_P = 57: sage generate_parameters_grain.sage 1 0 254 3 8 57 0x30644e72e131a029b85045b68181585d28
++# GF(p), alpha=5, N = 1270, n = 254, t = 5, R_F = 8, R_P = 60: sage generate_parameters_grain.sage 1 0 254 5 8 60 0x30644e72e131a029b85045b68181585d2
+
+== F. every line of any version that says 'multiple'
+208b5a1:code/generate_parameters_grain.sage:4:# Note that R_P is increased to the closest multiple of t
+d9c525e:code/generate_parameters_grain.sage:4:# Note that R_P is increased to the closest multiple of t!
+
+== G. the permutation code of the instance files: 2020-06-18 (d9382db) against 2021-03-07 (26ddaa9), t=3, lines without constants
+-R_P = 56
++R_P = 57
++#MDS_matrix_field = MDS_matrix_field.transpose() # QUICK FIX TO CHANGE MATRIX MUL ORDER (BOTH M AND M^T ARE SECURE HERE!)
+-        state_words = list(vector(state_words) * MDS_matrix_field)
++        state_words = list(MDS_matrix_field * vector(state_words))
+-        state_words = list(vector(state_words) * MDS_matrix_field)
++        state_words = list(MDS_matrix_field * vector(state_words))
+-    # Last-1 full rounds (no matrix multiplication at last round)
+-    for r in range(0, R_f - 1):
++    # Last full rounds
++    for r in range(0, R_f):
+-        state_words = list(vector(state_words) * MDS_matrix_field)
+-    # Last round (no matrix multiplication)
++        state_words = list(MDS_matrix_field * vector(state_words))
+
+== H. the June 2020 t=3 file in detail (d9382db): lines of the round_constants list and their lengths
+line 10: 9958 characters, 142 numbers
+line 11: 3503 characters, 50 numbers
+the first version of this script read line 10 only: 142 numbers
+read whole: 192 round constants + 9 matrix entries
+cmp: no difference from the proposal's t=3 block (192 + 9 numbers)
+control: the same comparison against the proposal's t=5 block: different

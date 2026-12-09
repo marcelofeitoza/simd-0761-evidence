@@ -1,0 +1,129 @@
+model name	: AMD EPYC 9B14
+threads 16
+ 19:15:41 up 43 min,  2 users,  load average: 1.61, 1.54, 1.95
+authors-script-t: 1 windows (created Tue Dec  8 19:15:41 2026)
+load-price-run: 1 windows (created Tue Dec  8 19:09:45 2026)
+2679fffa2303220c8cdff8d22f46fe57fc143c4bd93ea921a4a045655013d5ec  rp-timing-fat
+172ebfac76a202a304487e446f0ad1ea46f3742a60214ae36e6cd349e2d62c60  rp-timing-thin
+== run 1, fat LTO
+== checks (the program stops if one fails)
+PASS t=3 RP=56, hash(1, 2) = 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa: the proposal's test vector
+PASS t=3 RP=57 (deprecated generator, 57), hash(1, 2) = 28ce19420fc246a05553ad1e8c98f5c9d67166be2c18e9e4cb4b4e317dd2a78a: element 0 of the authors' unchanged poseidonperm_x5_255_3.sage
+PASS control: the 57 constants run with RP=56 give 4334b0d8ff8377b7532dc90923acc25fb1fa286dcd18047faeceb2d80d394343, which must equal neither
+PASS t3_rp56: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t3_rp57: equal to the patched crate on 0 of 256 (must be 0)
+PASS t11_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t11_rp66: equal to the patched crate on 0 of 256 (must be 0)
+PASS t12_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t12_rp60: equal to the patched crate on 0 of 256 (must be 0)
+PASS t13_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t13_rp65: equal to the patched crate on 0 of 256 (must be 0)
+
+== ns per hash, median of 31 interleaved samples of 2000/inputs hashes over 1,024 new input sets; one core
+price = (61 n^2 + 542) x 33 ns, the proposal's Compute Cost at 33 ns per compute unit
+t= 3 n= 2 | proposal RP=56: 27303 | alternative RP=57: 27715 (+1.5%) | again: 27289 (-0.1%) | patched: 27400 (+0.4%) | price 25938 | patched/price 1.056 | with the alternative's ratio: 1.072
+t=11 n=10 | proposal RP=57: 256200 | alternative RP=66: 290821 (+13.5%) | again: 256125 (-0.0%) | patched: 256377 (+0.1%) | price 219186 | patched/price 1.170 | with the alternative's ratio: 1.328
+t=12 n=11 | proposal RP=57: 301458 | alternative RP=60: 315334 (+4.6%) | again: 301169 (-0.1%) | patched: 303807 (+0.8%) | price 261459 | patched/price 1.162 | with the alternative's ratio: 1.215
+t=13 n=12 | proposal RP=57: 351638 | alternative RP=65: 394975 (+12.3%) | again: 351186 (-0.1%) | patched: 352331 (+0.2%) | price 307758 | patched/price 1.145 | with the alternative's ratio: 1.286
+== run 1, thin LTO
+== checks (the program stops if one fails)
+PASS t=3 RP=56, hash(1, 2) = 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa: the proposal's test vector
+PASS t=3 RP=57 (deprecated generator, 57), hash(1, 2) = 28ce19420fc246a05553ad1e8c98f5c9d67166be2c18e9e4cb4b4e317dd2a78a: element 0 of the authors' unchanged poseidonperm_x5_255_3.sage
+PASS control: the 57 constants run with RP=56 give 4334b0d8ff8377b7532dc90923acc25fb1fa286dcd18047faeceb2d80d394343, which must equal neither
+PASS t3_rp56: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t3_rp57: equal to the patched crate on 0 of 256 (must be 0)
+PASS t11_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t11_rp66: equal to the patched crate on 0 of 256 (must be 0)
+PASS t12_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t12_rp60: equal to the patched crate on 0 of 256 (must be 0)
+PASS t13_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t13_rp65: equal to the patched crate on 0 of 256 (must be 0)
+
+== ns per hash, median of 31 interleaved samples of 2000/inputs hashes over 1,024 new input sets; one core
+price = (61 n^2 + 542) x 33 ns, the proposal's Compute Cost at 33 ns per compute unit
+t= 3 n= 2 | proposal RP=56: 24296 | alternative RP=57: 24723 (+1.8%) | again: 24323 (+0.1%) | patched: 24115 (-0.7%) | price 25938 | patched/price 0.930 | with the alternative's ratio: 0.946
+t=11 n=10 | proposal RP=57: 232297 | alternative RP=66: 263846 (+13.6%) | again: 231932 (-0.2%) | patched: 231748 (-0.2%) | price 219186 | patched/price 1.057 | with the alternative's ratio: 1.201
+t=12 n=11 | proposal RP=57: 274771 | alternative RP=60: 286092 (+4.1%) | again: 275274 (+0.2%) | patched: 273909 (-0.3%) | price 261459 | patched/price 1.048 | with the alternative's ratio: 1.091
+t=13 n=12 | proposal RP=57: 319631 | alternative RP=65: 357899 (+12.0%) | again: 321271 (+0.5%) | patched: 320805 (+0.4%) | price 307758 | patched/price 1.042 | with the alternative's ratio: 1.167
+== run 2, fat LTO
+== checks (the program stops if one fails)
+PASS t=3 RP=56, hash(1, 2) = 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa: the proposal's test vector
+PASS t=3 RP=57 (deprecated generator, 57), hash(1, 2) = 28ce19420fc246a05553ad1e8c98f5c9d67166be2c18e9e4cb4b4e317dd2a78a: element 0 of the authors' unchanged poseidonperm_x5_255_3.sage
+PASS control: the 57 constants run with RP=56 give 4334b0d8ff8377b7532dc90923acc25fb1fa286dcd18047faeceb2d80d394343, which must equal neither
+PASS t3_rp56: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t3_rp57: equal to the patched crate on 0 of 256 (must be 0)
+PASS t11_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t11_rp66: equal to the patched crate on 0 of 256 (must be 0)
+PASS t12_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t12_rp60: equal to the patched crate on 0 of 256 (must be 0)
+PASS t13_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t13_rp65: equal to the patched crate on 0 of 256 (must be 0)
+
+== ns per hash, median of 31 interleaved samples of 2000/inputs hashes over 1,024 new input sets; one core
+price = (61 n^2 + 542) x 33 ns, the proposal's Compute Cost at 33 ns per compute unit
+t= 3 n= 2 | proposal RP=56: 27462 | alternative RP=57: 28007 (+2.0%) | again: 27575 (+0.4%) | patched: 27548 (+0.3%) | price 25938 | patched/price 1.062 | with the alternative's ratio: 1.083
+t=11 n=10 | proposal RP=57: 257259 | alternative RP=66: 292265 (+13.6%) | again: 257504 (+0.1%) | patched: 257771 (+0.2%) | price 219186 | patched/price 1.176 | with the alternative's ratio: 1.336
+t=12 n=11 | proposal RP=57: 301455 | alternative RP=60: 313808 (+4.1%) | again: 302017 (+0.2%) | patched: 303950 (+0.8%) | price 261459 | patched/price 1.163 | with the alternative's ratio: 1.210
+t=13 n=12 | proposal RP=57: 350874 | alternative RP=65: 392432 (+11.8%) | again: 351870 (+0.3%) | patched: 354273 (+1.0%) | price 307758 | patched/price 1.151 | with the alternative's ratio: 1.287
+== run 2, thin LTO
+== checks (the program stops if one fails)
+PASS t=3 RP=56, hash(1, 2) = 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa: the proposal's test vector
+PASS t=3 RP=57 (deprecated generator, 57), hash(1, 2) = 28ce19420fc246a05553ad1e8c98f5c9d67166be2c18e9e4cb4b4e317dd2a78a: element 0 of the authors' unchanged poseidonperm_x5_255_3.sage
+PASS control: the 57 constants run with RP=56 give 4334b0d8ff8377b7532dc90923acc25fb1fa286dcd18047faeceb2d80d394343, which must equal neither
+PASS t3_rp56: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t3_rp57: equal to the patched crate on 0 of 256 (must be 0)
+PASS t11_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t11_rp66: equal to the patched crate on 0 of 256 (must be 0)
+PASS t12_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t12_rp60: equal to the patched crate on 0 of 256 (must be 0)
+PASS t13_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t13_rp65: equal to the patched crate on 0 of 256 (must be 0)
+
+== ns per hash, median of 31 interleaved samples of 2000/inputs hashes over 1,024 new input sets; one core
+price = (61 n^2 + 542) x 33 ns, the proposal's Compute Cost at 33 ns per compute unit
+t= 3 n= 2 | proposal RP=56: 24364 | alternative RP=57: 24893 (+2.2%) | again: 24415 (+0.2%) | patched: 24098 (-1.1%) | price 25938 | patched/price 0.929 | with the alternative's ratio: 0.949
+t=11 n=10 | proposal RP=57: 233340 | alternative RP=66: 267402 (+14.6%) | again: 233815 (+0.2%) | patched: 233201 (-0.1%) | price 219186 | patched/price 1.064 | with the alternative's ratio: 1.219
+t=12 n=11 | proposal RP=57: 276090 | alternative RP=60: 289094 (+4.7%) | again: 274666 (-0.5%) | patched: 275525 (-0.2%) | price 261459 | patched/price 1.054 | with the alternative's ratio: 1.103
+t=13 n=12 | proposal RP=57: 320298 | alternative RP=65: 390799 (+22.0%) | again: 321300 (+0.3%) | patched: 321091 (+0.2%) | price 307758 | patched/price 1.043 | with the alternative's ratio: 1.273
+== run 3, fat LTO
+== checks (the program stops if one fails)
+PASS t=3 RP=56, hash(1, 2) = 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa: the proposal's test vector
+PASS t=3 RP=57 (deprecated generator, 57), hash(1, 2) = 28ce19420fc246a05553ad1e8c98f5c9d67166be2c18e9e4cb4b4e317dd2a78a: element 0 of the authors' unchanged poseidonperm_x5_255_3.sage
+PASS control: the 57 constants run with RP=56 give 4334b0d8ff8377b7532dc90923acc25fb1fa286dcd18047faeceb2d80d394343, which must equal neither
+PASS t3_rp56: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t3_rp57: equal to the patched crate on 0 of 256 (must be 0)
+PASS t11_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t11_rp66: equal to the patched crate on 0 of 256 (must be 0)
+PASS t12_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t12_rp60: equal to the patched crate on 0 of 256 (must be 0)
+PASS t13_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t13_rp65: equal to the patched crate on 0 of 256 (must be 0)
+
+== ns per hash, median of 31 interleaved samples of 2000/inputs hashes over 1,024 new input sets; one core
+price = (61 n^2 + 542) x 33 ns, the proposal's Compute Cost at 33 ns per compute unit
+t= 3 n= 2 | proposal RP=56: 27268 | alternative RP=57: 27794 (+1.9%) | again: 27298 (+0.1%) | patched: 27308 (+0.1%) | price 25938 | patched/price 1.053 | with the alternative's ratio: 1.073
+t=11 n=10 | proposal RP=57: 257288 | alternative RP=66: 290238 (+12.8%) | again: 256037 (-0.5%) | patched: 256840 (-0.2%) | price 219186 | patched/price 1.172 | with the alternative's ratio: 1.322
+t=12 n=11 | proposal RP=57: 304292 | alternative RP=60: 317360 (+4.3%) | again: 302462 (-0.6%) | patched: 305262 (+0.3%) | price 261459 | patched/price 1.168 | with the alternative's ratio: 1.218
+t=13 n=12 | proposal RP=57: 350975 | alternative RP=65: 393068 (+12.0%) | again: 353466 (+0.7%) | patched: 354099 (+0.9%) | price 307758 | patched/price 1.151 | with the alternative's ratio: 1.289
+== run 3, thin LTO
+== checks (the program stops if one fails)
+PASS t=3 RP=56, hash(1, 2) = 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa: the proposal's test vector
+PASS t=3 RP=57 (deprecated generator, 57), hash(1, 2) = 28ce19420fc246a05553ad1e8c98f5c9d67166be2c18e9e4cb4b4e317dd2a78a: element 0 of the authors' unchanged poseidonperm_x5_255_3.sage
+PASS control: the 57 constants run with RP=56 give 4334b0d8ff8377b7532dc90923acc25fb1fa286dcd18047faeceb2d80d394343, which must equal neither
+PASS t3_rp56: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t3_rp57: equal to the patched crate on 0 of 256 (must be 0)
+PASS t11_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t11_rp66: equal to the patched crate on 0 of 256 (must be 0)
+PASS t12_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t12_rp60: equal to the patched crate on 0 of 256 (must be 0)
+PASS t13_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t13_rp65: equal to the patched crate on 0 of 256 (must be 0)
+
+== ns per hash, median of 31 interleaved samples of 2000/inputs hashes over 1,024 new input sets; one core
+price = (61 n^2 + 542) x 33 ns, the proposal's Compute Cost at 33 ns per compute unit
+t= 3 n= 2 | proposal RP=56: 24224 | alternative RP=57: 24708 (+2.0%) | again: 24126 (-0.4%) | patched: 24116 (-0.4%) | price 25938 | patched/price 0.930 | with the alternative's ratio: 0.948
+t=11 n=10 | proposal RP=57: 234082 | alternative RP=66: 264091 (+12.8%) | again: 235234 (+0.5%) | patched: 233030 (-0.4%) | price 219186 | patched/price 1.063 | with the alternative's ratio: 1.199
+t=12 n=11 | proposal RP=57: 277579 | alternative RP=60: 288915 (+4.1%) | again: 276522 (-0.4%) | patched: 274979 (-0.9%) | price 261459 | patched/price 1.052 | with the alternative's ratio: 1.095
+t=13 n=12 | proposal RP=57: 317741 | alternative RP=65: 355485 (+11.9%) | again: 320651 (+0.9%) | patched: 317673 (-0.0%) | price 307758 | patched/price 1.032 | with the alternative's ratio: 1.155
+ 19:18:12 up 45 min,  1 user,  load average: 2.66, 2.01, 2.07
+done

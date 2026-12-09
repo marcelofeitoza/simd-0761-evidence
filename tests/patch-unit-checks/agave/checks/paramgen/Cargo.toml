@@ -1,0 +1,17 @@
+[package]
+name = "paramgen"
+version = "0.2.0"
+edition = "2021"
+description = "Rust port of the Poseidon reference parameter scripts (hadeshash): round numbers, Grain LFSR constants, Cauchy MDS, MDS security checks, reference permutation. Arithmetic on num-bigint only (no arkworks)."
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "paramgen"
+path = "src/main.rs"
+
+[dependencies]
+num-bigint = "0.4"
+num-traits = "0.2"
+num-integer = "0.1"

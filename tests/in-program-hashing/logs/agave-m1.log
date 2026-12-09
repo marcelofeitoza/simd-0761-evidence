@@ -1,0 +1,78 @@
+agave 5426d0eec802b30661120a70fe3d48c7e0518434 (untouched: 0 changed files)
+program 8be57cfa82824140ef6142f6a68faebc0705ff0f6b4272ca1c8492c5e8754995  bin/poseidon-bls-modexp.so
+workspace 8f9b0f95f248bcc6dca9d00e462f617774de5e3f6757c2a0996e46d0e7efe042  bin/workspace.bin
+cpu: AMD EPYC 7B13
+=== baseline n-byte=0 mode=interpreter features=on
+result: Ok(0)
+units consumed (instruction meter): 175
+units consumed (compute meter before - after): 175
+return data: 0000000000000000000000000000000000000000000000000000000000000000
+wall time: 7 us
+=== one n-byte=1 mode=interpreter features=on
+result: Ok(0)
+units consumed (instruction meter): 38575
+units consumed (compute meter before - after): 38575
+return data: fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+wall time: 745 us
+=== two n-byte=2 mode=interpreter features=on
+result: Ok(0)
+units consumed (instruction meter): 76993
+units consumed (compute meter before - after): 76993
+return data: 3a4499cf026485c70aa958f271f8751695b6b417be9e35170aea5fea1e534104
+wall time: 1168 us
+=== chain33 n-byte=33 mode=interpreter features=on
+result: Ok(0)
+units consumed (instruction meter): 1267920
+units consumed (compute meter before - after): 1267920
+return data: 1dc76abc126ecddf2f458cd857e691f5842aaf2a1e27ff298beb52c7c330490d
+wall time: 22679 us
+=== baseline n-byte=0 mode=jit features=on
+result: Ok(0)
+units consumed (instruction meter): 175
+units consumed (compute meter before - after): 175
+return data: 0000000000000000000000000000000000000000000000000000000000000000
+wall time: 5 us
+=== one n-byte=1 mode=jit features=on
+result: Ok(0)
+units consumed (instruction meter): 38575
+units consumed (compute meter before - after): 38575
+return data: fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+wall time: 600 us
+=== two n-byte=2 mode=jit features=on
+result: Ok(0)
+units consumed (instruction meter): 76993
+units consumed (compute meter before - after): 76993
+return data: 3a4499cf026485c70aa958f271f8751695b6b417be9e35170aea5fea1e534104
+wall time: 1219 us
+=== chain33 n-byte=33 mode=jit features=on
+result: Ok(0)
+units consumed (instruction meter): 1267920
+units consumed (compute meter before - after): 1267920
+return data: 1dc76abc126ecddf2f458cd857e691f5842aaf2a1e27ff298beb52c7c330490d
+wall time: 19028 us
+=== logged n-byte=129 mode=interpreter features=on
+result: Ok(0)
+units consumed (instruction meter): 38814
+units consumed (compute meter before - after): 38814
+return data: fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+log: Program data: +uUITkM9scyVjazc0rGnZfnzy8/5xf6/dSuWDgsxuD8=
+wall time: 488 us
+=== control-wrong-expected n-byte=1 mode=interpreter features=on
+result: Ok(5)
+units consumed (instruction meter): 38559
+units consumed (compute meter before - after): 38559
+return data: fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+wall time: 757 us
+=== control-gate-off n-byte=1 mode=interpreter features=off
+result: Err(UnsupportedInstruction)
+units consumed (instruction meter): 70
+units consumed (compute meter before - after): 70
+return data: 
+wall time: 5 us
+=== control-all-features-off n-byte=1 mode=interpreter features=default
+result: Err(UnsupportedInstruction)
+units consumed (instruction meter): 70
+units consumed (compute meter before - after): 70
+return data: 
+wall time: 21 us
+done

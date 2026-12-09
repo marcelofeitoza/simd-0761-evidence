@@ -1,0 +1,12 @@
+--- agave/syscalls/src/lib.rs.orig	2026-12-08 18:41:32.584337931 +0000
++++ agave/syscalls/src/lib.rs	2026-12-08 18:41:32.588229110 +0000
+@@ -2444,9 +2444,6 @@
+         vals_len: u64,
+         result_addr: u64,
+     ) -> Result<u64, Error> {
+-        if parameters == 1 && !invoke_context.get_feature_set().enable_poseidon_bls12_381 {
+-            return Err(poseidon::PoseidonSyscallError::InvalidParameters.into());
+-        }
+         let parameters: poseidon::Parameters = parameters.try_into()?;
+         let endianness: poseidon::Endianness = endianness.try_into()?;
+ 

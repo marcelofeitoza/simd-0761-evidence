@@ -1,0 +1,20 @@
+$ make -j6 MACHINE=macos_clang_m1 BUILDDIR=poseidon-m1 EXTRA_CPPFLAGS=-DSIGPOLL=SIGIO test_poseidon   # GNU make 4.4.1, an empty build folder
+exit 0
+(object lines left out, except the two of this patch and the link)
+CC	fd_poseidon_bls12_381.o
+CC	fd_poseidon.o
+LD	test_poseidon (unit-test)
+$ build/poseidon-m1/unit-test/test_poseidon --log-path ""
+--log-path ""
+No log
+WARNING 12-07 19:22:05.393820 0         fd_log.c(1471): open( "/proc/self/maps" ) failed (2-ENOENT-no such file or directory)
+WARNING 12-07 19:22:05.394179 0         fd_tile_nothreads.c(91): stack diagnostics not available on this tile; attempting to continue
+NOTICE  12-07 19:22:05.406965 0         test_poseidon.c(20): fd_bn254_scalar_mul               78235.016K/s/core     12.782 ns/call
+NOTICE  12-07 19:22:05.417088 0         test_poseidon.c(20): fd_poseidon_hash(1)                 122.745K/s/core   8147.000 ns/call
+NOTICE  12-07 19:22:05.428985 0         test_poseidon.c(20): fd_poseidon_hash(2)                  84.303K/s/core  11862.000 ns/call
+NOTICE  12-07 19:22:05.449231 0         test_poseidon.c(20): fd_poseidon_hash(4)                  49.456K/s/core  20220.000 ns/call
+NOTICE  12-07 19:22:05.478979 0         test_poseidon.c(20): fd_poseidon_hash(6)                  33.654K/s/core  29714.000 ns/call
+NOTICE  12-07 19:22:05.542960 0         test_poseidon.c(20): fd_poseidon_hash(12)                 15.638K/s/core  63946.000 ns/call
+NOTICE  12-07 19:22:05.542994 0         test_poseidon.c(272): pass
+No log
+exit 0

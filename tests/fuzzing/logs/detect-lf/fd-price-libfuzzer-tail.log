@@ -1,0 +1,31 @@
+ers): 62143 [0x7be34d0e89c0, 0x7be34d0f7c7f), 
+INFO: Loaded 1 PC tables (62143 PCs): 62143 [0x7be34d0f7c80,0x7be34d1ea870), 
+INFO:        0 files found in ~/fuzz/out/detect-lf/fd-price/corpus
+
+thread '<unnamed>' (1589351) panicked at src/lf.rs:78:9:
+DIFFERENCE (6: zero inputs p1): Firedancer != model: Some(SyscallEffects { error: 38, error_kind: Instruction, r0: 0, cu_avail: 0, heap_hash: 0, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 2312763130506550050, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 }) vs SyscallEffects { error: 0, error_kind: Unspecified, r0: 1, cu_avail: 0, heap_hash: 0, stack_hash: 15536308438103435072, input_data_regions: [InputDataRegion { offset: 0, content_hash: 2312763130506550050, is_writable: true }], frame_count: 0, rodata_hash: 0, pc: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, r7: 0, r8: 0, r9: 0, r10: 0 } || Agave != Firedancer
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+~/fuzz/libs/fd-price.so(+0x5ffebb) [0x7be34bfffebb]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x7be34d245330]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x7be34d29ebec]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x7be34d24527e]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xdf) [0x7be34d2288ff]
+~/fuzz/libs/pfuzz-lf(+0x18a70a) [0x61c5f58ee70a]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking12default_hook+0) [0x61c5f58e7dc9]
+~/fuzz/libs/pfuzz-lf(+0xd4a84) [0x61c5f5838a84]
+~/fuzz/libs/pfuzz-lf(_RNvNtCs9k3SxhrAWiO_3std9panicking15panic_with_hook+0xcc) [0x61c5f58e81c2]
+~/fuzz/libs/pfuzz-lf(+0x15f792) [0x61c5f58c3792]
+~/fuzz/libs/pfuzz-lf(+0x1533f9) [0x61c5f58b73f9]
+~/fuzz/libs/pfuzz-lf(+0x160fcd) [0x61c5f58c4fcd]
+~/fuzz/libs/pfuzz-lf(+0x1d681c) [0x61c5f593a81c]
+~/fuzz/libs/pfuzz-lf(+0xc8d33) [0x61c5f582cd33]
+~/fuzz/libs/pfuzz-lf(rust_fuzzer_test_input+0xc3) [0x61c5f582d353]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm+0x139) [0x61c5f5840519]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer25ReadAndExecuteSeedCorporaERSt6vectorINS_9SizedFileESaIS2_EE+0xb3) [0x61c5f58493a3]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE+0xba) [0x61c5f5849aaa]
+~/fuzz/libs/pfuzz-lf(_ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE+0x27c8) [0x61c5f586c9e8]
+~/fuzz/libs/pfuzz-lf(main+0x27) [0x61c5f5838d07]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7be34d22a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7be34d22a28b]
+~/fuzz/libs/pfuzz-lf(_start+0x25) [0x61c5f5815dd5]
+timeout: the monitored command dumped core

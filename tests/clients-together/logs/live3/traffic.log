@@ -1,0 +1,46 @@
+
+#### cluster ["n0 FP EGcdjcX2iaJZzp5mQUPwnXXouyWvgmDaCU9wbpw3wvhK", "n1 AP DtmCFcgv2r4FYodT1AHxFXdxjLbkePw4GiJKAWgsAYkU", "n2 fN 5VZZ4WTnnt3PbAUXj6BPRYt7wiKFgzAi53TAg1krSCka", "n3 fW 53WwKuuV5UeHAaKXz57LZeXXBQiXE4qbhF3ZQj2YQsmm", "n4 fC 2qCjeEdqpbFbxVZfqXazxTWFVbAkjnMfE1Fs31AMVHYW"]; transactions sent through ["10.77.0.12:8899"] (0 s)
+version {"feature-set":1821685990,"solana-core":"5.0.0-alpha.2"}
+PASS the feature account does not exist before the test | 8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc
+
+#### programs (11 s)
+deployed ~/clients-together/repo/simd-poseidon-bls-coverage/clients-together/sbf-v0/probe2.so (27712 bytes, sha256 5d5218f9969a768c..., sBPF v0) as CaJ33zBab2rxnEdXidKidJzSh4cTgv5RXsy6taKRrrAp by transactions in 2.1 s
+deployed ~/clients-together/repo/simd-poseidon-bls-coverage/clients-together/sbf-v3/probe2.so (31360 bytes, sha256 ea384545ccbe5a25..., sBPF v3) as 8mtg1bSo6CWSMnyg4EGWq5k6DQBBrBVWA8JXxrzZNMJw by transactions in 2.1 s
+deployed ~/clients-together/repo/simd-poseidon-bls-e2e/sbf-out/e2e_program.so (107824 bytes, sha256 1184b99cf69025bc..., sBPF v0) as EFNAeR2taSzeQiAsxj7FQNjFeoDBc4rbtnsFw61S6556 by transactions in 2.1 s
+loader v2 program F3RnRd26cYseTod58Mp8tCYo6nsKUEDQn6Ug3LJSfGiF, loader v1 program 8Z1MxarxLEo2EkYa3gJ9Defb6MX179LPpPtKj5UvoqZe (both in genesis); 4 writable records and one read-only record per program
+units of a whole transaction with one BN254 call, measured: "V0/1:2179 V0/2:2383 V0/3:2709 V0/4:3157 V0/5:3727 V0/6:4419 V0/7:5233 V0/8:6169 V0/9:7227 V0/10:8407 V0/11:9709 V0/12:11133 V3/1:2102 V3/2:2301 V3/3:2622 V3/4:3065 V3/5:3630 V3/6:4317 V3/7:5126 V3/8:6057 V3/9:7110 V3/10:8285 V3/11:9582 V3/12:11001 L1/1:1604 L1/2:1808 L1/3:2134 L1/4:2582 L1/5:3152 L1/6:3844 L1/7:4658 L1/8:5594 L1/9:6652 L1/10:7832 L1/11:9134 L1/12:10558"
+     (with one unit less the same transaction must fail, and with p = 1 it must need exactly the same units: the "Exact" calls below)
+
+#### end-to-end program, gate off (20 s)
+PASS BN254: Groth16 proof and two leaves in one transaction | ok, slot 46, 141215 CU
+PASS BLS12-381: the same flow fails while the gate is off | {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters., slot 48
+
+#### 1362 calls per round, from slot 264 (85 s)
+round 0: 1362 transactions sent in 9.3 s, now slot 312
+round 1: 1362 transactions sent in 9.3 s, now slot 367
+round 2: 1362 transactions sent in 9.2 s, now slot 422
+activation transaction 34ZfXaX1MjadGswAz2S2ZARqvzzfrZxbiCGjF55jSjuesTteWPVE7Lio5BjwajqYvMYHLAQNwP46G4Y13EFZM4si signed by the feature's key landed in slot 462; the epoch ends before slot 512
+round 3: 1362 transactions sent in 9.5 s, now slot 511
+round 4: 1362 transactions sent in 9.0 s, now slot 566
+round 5: 1362 transactions sent in 8.9 s, now slot 621
+round 6: 1362 transactions sent in 9.0 s, now slot 676
+round 7: 1362 transactions sent in 9.0 s, now slot 731
+round 2000: 24 transactions sent in 0.2 s, now slot 770
+round 2001: 24 transactions sent in 0.2 s, now slot 796
+round 2002: 24 transactions sent in 0.2 s, now slot 805
+round 2003: 24 transactions sent in 0.2 s, now slot 808
+round 2004: 8 transactions sent in 0.1 s, now slot 816
+PASS the feature became active in the first slot of the next epoch | activated_at Some(512), boundary 512
+
+#### end-to-end program, gate on (199 s)
+PASS BLS12-381: Groth16 proof and two leaves in one transaction, root equal to the reference | ok, slot 863, 142207 CU, root 4687c0a561117b5e...
+
+#### results (199 s)
+PASS every landed transaction ends as the proposal says (outcome, return value, output) | 11000 of 11000 landed (11000 sent)
+PASS every call landed at least once before activation | 0 of 1362 calls never landed before: []
+PASS every call landed at least once after activation | 0 of 1362 never landed after: []
+PASS after activation, every call landed in a block of each client | 1362 of 1362 calls in blocks led by both Agave and Firedancer
+PASS correct calls with parameters = 1: all fail before activation, all succeed from it on | before: 1083 failed, 0 succeeded; from slot 512: 0 failed, 1170 succeeded
+PASS every staked client produced finalized blocks before and after activation | finalized blocks by leader, before and from slot 512: {(false, "n0 FP"): 239, (false, "n1 AP"): 272, (true, "?"): 7, (true, "n0 FP"): 148, (true, "n1 AP"): 204}
+
+RESULT: 11 PASS, 0 FAIL, 201 s

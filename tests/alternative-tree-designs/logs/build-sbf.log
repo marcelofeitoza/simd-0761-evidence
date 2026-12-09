@@ -1,0 +1,42 @@
+# 2026-12-08 20:05:18 UTC shared rustup toolchains BEFORE the build:
+stable-x86_64-unknown-linux-gnu ~/.rustup/toolchains/stable-x86_64-unknown-linux-gnu
+1.95.0-sbpf-solana-v1.57 ~/.cache/solana/v1.57/platform-tools/rust
+1.98.1-x86_64-unknown-linux-gnu (active, default) ~/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu
+1.99.1-x86_64-unknown-linux-gnu ~/.rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu
+total 16
+lrwxrwxrwx 1 user user   60 Dec  8 19:20 1.95.0-sbpf-solana-v1.57 -> ~/.cache/solana/v1.57/platform-tools/rust
+drwxrwxr-x 7 user user 4096 Dec  8 17:57 1.98.1-x86_64-unknown-linux-gnu
+drwxrwxr-x 7 user user 4096 Dec  8 17:59 1.99.1-x86_64-unknown-linux-gnu
+drwxrwxr-x 7 user user 4096 Dec  8 17:57 stable-x86_64-unknown-linux-gnu
+info: default toolchain set to host-1.98.1
+   Compiling solana-address v2.9.1
+   Compiling solana-pubkey v4.4.0
+   Compiling solana-account-info v3.2.0
+   Compiling solana-address v1.1.0
+   Compiling solana-pubkey v3.0.0
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling forest-program v0.1.0 (~/in-program-tricks/in-program-tricks/program)
+    Finished `release` profile [optimized] target(s) in 3.76s
+# shared rustup toolchains AFTER the build (must be unchanged):
+stable-x86_64-unknown-linux-gnu ~/.rustup/toolchains/stable-x86_64-unknown-linux-gnu
+1.95.0-sbpf-solana-v1.57 ~/.cache/solana/v1.57/platform-tools/rust
+1.98.1-x86_64-unknown-linux-gnu (active, default) ~/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu
+1.99.1-x86_64-unknown-linux-gnu ~/.rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu
+total 16
+lrwxrwxrwx 1 user user   60 Dec  8 19:20 1.95.0-sbpf-solana-v1.57 -> ~/.cache/solana/v1.57/platform-tools/rust
+drwxrwxr-x 7 user user 4096 Dec  8 17:57 1.98.1-x86_64-unknown-linux-gnu
+drwxrwxr-x 7 user user 4096 Dec  8 17:59 1.99.1-x86_64-unknown-linux-gnu
+drwxrwxr-x 7 user user 4096 Dec  8 17:57 stable-x86_64-unknown-linux-gnu
+# the build's private rustup home:
+1.95.0-sbpf-solana-v1.57 ~/in-program-tricks/home/.cache/solana/v1.57/platform-tools/rust
+host-1.98.1 (active, default) ~/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu
+# ELF e_flags (sBPF version): 3
+81f9fac4b30abe8233b94fd271ce5f16672a245f9f4eff900bb4f881a477c89c  sbf-out/forest_program.so
+0cb1532945ca4b586849b444bf875ce627efccfe44dc1ac38cc8444086b292ad  artifacts/vk_fd.bin
+6bc6ce822e8bf5c97c1d9d9f98eb2cecfba6da0d0f649aa265fcc32defe7a446  artifacts/vk_fdm.bin
+bd9141f61aed67bf7c22169ac8b2a3afb4f40dfed8ad263d70bab05265978b52  artifacts/vk_fe.bin
+b44b46d995b210231228b4b07b6105ff56db5f0750097af061a609b682cc2276  artifacts/vk_fe3.bin
+866a050bab77ca7fbf462e484329112eb68ca2d12cc7c7219e3cfa52fc461c73  artifacts/vk_fem.bin
+729c261ec0089e1a5835b7f5454bc45a00f04de7367ce3c48b651fdc38a1b6b5  artifacts/vk_settle.bin
+b04088160fe71c19086f2dd568054f7ef6e69869d953f0996f4260ef19c102ab  artifacts/vk_std.bin
+7b5799354759a593417091414e809f7ef9403b57f43020cee3c7e1dac87d543e  artifacts/zeros.bin

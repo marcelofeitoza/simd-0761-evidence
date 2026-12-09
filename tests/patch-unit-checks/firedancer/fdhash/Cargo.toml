@@ -1,0 +1,33 @@
+[package]
+name = "fdhash"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "build.rs"
+description = "Compiles the patched Firedancer Poseidon natively (cc crate) and compares it with independent Rust implementations."
+
+[features]
+default = ["syscall"]
+# Group s: also compile the tree's fd_vm_syscall_crypto.c and run sol_poseidon.
+# `--no-default-features` leaves it out.
+syscall = []
+
+[dependencies]
+sha2 = "0.10"
+ark-ff = "0.5"
+ark-bn254 = "0.5"
+ark-bls12-381 = { version = "0.5", default-features = false, features = ["scalar_field"] }
+# BN254 reference, the version Agave uses (its Cargo.lock).
+light-poseidon = "=0.4.1"
+# BLS12-381 reference 1: the Agave-side prototype's patched crate, copied to vendor/.
+solana-poseidon = { path = "../vendor/solana-poseidon" }
+
+# The field arithmetic the patch calls (blst_fr_add and so on). On Linux build.rs
+# compiles the tree's own src/third_party/blst instead. Same version (tag
+# v0.3.17); "portable" is Firedancer's -D__BLST_PORTABLE__.
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+blst = { version = "=0.3.17", features = ["portable"] }
+
+[build-dependencies]
+cc = "1"
+sha2 = "0.10"

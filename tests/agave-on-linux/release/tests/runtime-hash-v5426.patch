@@ -1,0 +1,13 @@
+diff --git a/runtime/src/bank/tests.rs b/runtime/src/bank/tests.rs
+index 7d6d202..3f70f2a 100644
+--- a/runtime/src/bank/tests.rs
++++ b/runtime/src/bank/tests.rs
+@@ -5947,7 +5947,7 @@ fn test_bank_hash_deterministic_with_stakes_cache() {
+ 
+     assert_eq!(
+         bank2.hash().to_string(),
+-        "9f3U1RDhJVFbZeTAn6UvE6KsaJBmLfnN1LSmDDcszNfq",
++        "4viWPVQmasXBDGxojDzBkzWigwCJ5515SmLbm6ecgRY",
+     );
+ }
+ 

@@ -1,0 +1,236 @@
+--log-path ""
+No log
+PROGRESS 100000 calls, 0 problems, 37 s
+PROGRESS 200000 calls, 0 problems, 74 s
+PROGRESS 300000 calls, 0 problems, 111 s
+PROGRESS 400000 calls, 0 problems, 147 s
+PROGRESS 500000 calls, 0 problems, 184 s
+PROGRESS 600000 calls, 0 problems, 221 s
+PROGRESS 700000 calls, 0 problems, 258 s
+PROGRESS 800000 calls, 0 problems, 294 s
+PROGRESS 900000 calls, 0 problems, 330 s
+PROGRESS 1000000 calls, 0 problems, 367 s
+SUMMARY seed 105 in 367 s: 1000000 calls, 0 with a problem
+        2068  # an account grew on the write check of the result
+      185812  # an input in heap
+        2523  # an input in input: after the data of a read-only account
+        4563  # an input in input: after the data of a writable account
+      137694  # an input in input: instruction data
+        6726  # an input in input: other serialized bytes
+       84408  # an input in input: read-only account data
+      139897  # an input in input: writable account data
+       45531  # an input in nothing mapped
+      153758  # an input in rodata
+      235815  # an input in stack
+       17023  # an input of length 0
+        7488  # an input of length 1
+           9  # an input of length 10
+           9  # an input of length 11
+           5  # an input of length 12
+          13  # an input of length 13
+           7  # an input of length 14
+          48  # an input of length 15
+        5566  # an input of length 16
+          34  # an input of length 17
+           8  # an input of length 18
+           5  # an input of length 19
+        1943  # an input of length 2
+           5  # an input of length 20
+           8  # an input of length 21
+           7  # an input of length 22
+           8  # an input of length 23
+           4  # an input of length 24
+           6  # an input of length 25
+           9  # an input of length 26
+          12  # an input of length 27
+          10  # an input of length 28
+          11  # an input of length 29
+          63  # an input of length 3
+           5  # an input of length 30
+        5708  # an input of length 31
+        5642  # an input of length 33
+           6  # an input of length 34
+           7  # an input of length 35
+           9  # an input of length 36
+           5  # an input of length 37
+           7  # an input of length 38
+           8  # an input of length 39
+          41  # an input of length 4
+          11  # an input of length 40
+          10  # an input of length 41
+           3  # an input of length 42
+          11  # an input of length 43
+           9  # an input of length 44
+           9  # an input of length 45
+          13  # an input of length 46
+           6  # an input of length 47
+           8  # an input of length 48
+          10  # an input of length 49
+          37  # an input of length 5
+          13  # an input of length 50
+           3  # an input of length 51
+           5  # an input of length 52
+           4  # an input of length 53
+          13  # an input of length 54
+           8  # an input of length 55
+           7  # an input of length 56
+           6  # an input of length 57
+           8  # an input of length 58
+           6  # an input of length 59
+           8  # an input of length 6
+           6  # an input of length 60
+           8  # an input of length 61
+           8  # an input of length 62
+          41  # an input of length 63
+        5692  # an input of length 64
+       29557  # an input of length 65 to 2^63-1
+          39  # an input of length 7
+          37  # an input of length 8
+          33  # an input of length 9
+       29315  # an input of length over 2^63-1
+      142114  # an input overlaps the descriptors
+       61199  # an input value: 0
+        3363  # an input value: 1
+        3304  # an input value: 2^255
+       51598  # an input value: 2^255 or more
+        3292  # an input value: BN254 prime
+        3314  # an input value: BN254 prime + 1
+        3292  # an input value: BN254 prime - 1
+        3328  # an input value: all ones
+      349840  # an input value: below the BN254 prime
+        5425  # an input value: between r and 2^255
+      127956  # an input value: between the BN254 prime and r
+        3379  # an input value: r
+        3321  # an input value: r + 1
+        3398  # an input value: r - 1
+       80132  # descriptors in heap
+         504  # descriptors in input: after the data of a read-only account
+         920  # descriptors in input: after the data of a writable account
+       49858  # descriptors in input: instruction data
+         917  # descriptors in input: other serialized bytes
+       35396  # descriptors in input: read-only account data
+       62468  # descriptors in input: writable account data
+        7900  # descriptors in nothing mapped
+       63038  # descriptors in rodata
+      115214  # descriptors in stack
+       44987  # descriptors not 8-aligned, loader v1 (exempt)
+       20097  # descriptors not 8-aligned, loader v2+ (checked)
+        8082  # fault: access violation at heap
+        2587  # fault: access violation at input: after the data of a read-only account
+        2770  # fault: access violation at input: after the data of a writable account
+        2028  # fault: access violation at input: instruction data
+        5571  # fault: access violation at input: other serialized bytes
+        9178  # fault: access violation at input: read-only account data
+        5507  # fault: access violation at input: writable account data
+       44556  # fault: access violation at nothing mapped
+       19069  # fault: access violation at rodata
+        4611  # fault: access violation at stack
+        3162  # fault: stack access violation at nothing mapped
+        4583  # fault: stack access violation at stack
+       58629  # fault: the range starts in a mapped region (crosses its end, or is read-only)
+      701282  # feature direct_account_pointers_in_program_input on
+      114956  # result in heap
+        1024  # result in input: after the data of a read-only account
+        1632  # result in input: after the data of a writable account
+       81463  # result in input: instruction data
+        3715  # result in input: other serialized bytes
+        6161  # result in input: read-only account data
+       89791  # result in input: writable account data
+       17098  # result in nothing mapped
+       13143  # result in rodata
+      157799  # result in stack
+      110411  # result overlaps an input
+       30748  # result overlaps the descriptors
+      131485  # the same input twice
+       32150  1: parameters unassigned | gate off
+      165215  1: parameters unassigned | gate on
+       77277  1: parameters=1, gate off | gate off
+        8784  2: endianness p0 | gate off
+       44957  2: endianness p0 | gate on
+       63782  2: endianness p1 | gate on
+        7467  3: more than 12 inputs p0 | gate off
+       38308  3: more than 12 inputs p0 | gate on
+       54543  3: more than 12 inputs p1 | gate on
+        1519  4: budget below price p0 | gate off
+        7949  4: budget below price p0 | gate on
+       11267  4: budget below price p1 | gate on
+        3320  5: result does not map p0 | gate off
+       17023  5: result does not map p0 | gate on
+       24181  5: result does not map p1 | gate on
+        1995  6: zero inputs p0 | gate off
+        9798  6: zero inputs p0 | gate on
+       14118  6: zero inputs p1 | gate on
+         991  7: descriptors do not map p0 | gate off
+        5068  7: descriptors do not map p0 | gate on
+        7407  7: descriptors do not map p1 | gate on
+         909  7: descriptors unaligned p0 | gate off
+        4607  7: descriptors unaligned p0 | gate on
+        6488  7: descriptors unaligned p1 | gate on
+        3949  7: input does not map p0 | gate off
+       20614  7: input does not map p0 | gate on
+       29151  7: input does not map p1 | gate on
+        1336  7: input length over 2^63-1 p0 | gate off
+        6856  7: input length over 2^63-1 p0 | gate on
+        9772  7: input length over 2^63-1 p1 | gate on
+         946  8: an input is not 32 bytes p0 | gate off
+        4615  8: an input is not 32 bytes p0 | gate on
+        6525  8: an input is not 32 bytes p1 | gate on
+        5441  8: an input is not below the modulus p0 | gate off
+       27511  8: an input is not below the modulus p0 | gate on
+       27777  8: an input is not below the modulus p1 | gate on
+        4207  9: hash written p0 n=1 | gate off
+       20681  9: hash written p0 n=1 | gate on
+         586  9: hash written p0 n=10 | gate off
+        2872  9: hash written p0 n=10 | gate on
+         567  9: hash written p0 n=11 | gate off
+        2754  9: hash written p0 n=11 | gate on
+        1073  9: hash written p0 n=12 | gate off
+        5520  9: hash written p0 n=12 | gate on
+        3496  9: hash written p0 n=2 | gate off
+       18325  9: hash written p0 n=2 | gate on
+        3288  9: hash written p0 n=3 | gate off
+       16605  9: hash written p0 n=3 | gate on
+         931  9: hash written p0 n=4 | gate off
+        4559  9: hash written p0 n=4 | gate on
+         811  9: hash written p0 n=5 | gate off
+        4154  9: hash written p0 n=5 | gate on
+         772  9: hash written p0 n=6 | gate off
+        3916  9: hash written p0 n=6 | gate on
+         714  9: hash written p0 n=7 | gate off
+        3548  9: hash written p0 n=7 | gate on
+         665  9: hash written p0 n=8 | gate off
+        3304  9: hash written p0 n=8 | gate on
+         630  9: hash written p0 n=9 | gate off
+        3185  9: hash written p0 n=9 | gate on
+       30368  9: hash written p1 n=1 | gate on
+        5031  9: hash written p1 n=10 | gate on
+        4951  9: hash written p1 n=11 | gate on
+        9852  9: hash written p1 n=12 | gate on
+       27190  9: hash written p1 n=2 | gate on
+       25003  9: hash written p1 n=3 | gate on
+        7154  9: hash written p1 n=4 | gate on
+        6641  9: hash written p1 n=5 | gate on
+        6112  9: hash written p1 n=6 | gate on
+        5870  9: hash written p1 n=7 | gate on
+        5661  9: hash written p1 n=8 | gate on
+        5388  9: hash written p1 n=9 | gate on
+       31244  ~ sbpf v0 | loader native
+       62141  ~ sbpf v0 | loader v1-deprecated
+       31377  ~ sbpf v0 | loader v2
+       93829  ~ sbpf v0 | loader v3-upgradeable
+       31303  ~ sbpf v0 | loader v4
+       31377  ~ sbpf v1 | loader native
+       62698  ~ sbpf v1 | loader v1-deprecated
+       31070  ~ sbpf v1 | loader v2
+       94263  ~ sbpf v1 | loader v3-upgradeable
+       31308  ~ sbpf v1 | loader v4
+       31390  ~ sbpf v2 | loader native
+       62692  ~ sbpf v2 | loader v1-deprecated
+       31311  ~ sbpf v2 | loader v2
+       93622  ~ sbpf v2 | loader v3-upgradeable
+       31394  ~ sbpf v2 | loader v4
+       31001  ~ sbpf v3 | loader native
+       62235  ~ sbpf v3 | loader v1-deprecated
+       31103  ~ sbpf v3 | loader v2
+       93422  ~ sbpf v3 | loader v3-upgradeable
+       31220  ~ sbpf v3 | loader v4

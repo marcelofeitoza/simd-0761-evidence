@@ -1,0 +1,17 @@
+Date: 2026-12-09 UTC, on the Mac (arm64 macOS). This folder's files only, plus the patched solana-poseidon crate.
+rustc 1.98.1 for the host build. solana-cargo-build-sbf 3.1.8, platform-tools v1.52, rustc 1.89.0 for the program.
+
+$ cargo +1.98.1 run --release -p e2e-harness --bin gen
+GEN BLS12-381: Poseidon width 3, 8 full + 56 partial rounds; reference hash (arkworks arithmetic) equals the sol_poseidon host function on 64 input pairs
+GEN artifacts/vk_bls12_381.bin: 1632 bytes, sha256 0638b14bda22c5ffe4306aafdb1db2cf5545ec2e7f6085f21b8f5a28bdabf916
+GEN artifacts/zeros_bls12_381.bin: 1056 bytes, sha256 7b5799354759a593417091414e809f7ef9403b57f43020cee3c7e1dac87d543e
+GEN BLS12-381: verifying key has 10 IC points (9 public inputs); empty root = b540bde7c88f4a4c79a6a1b4dd6b24e2adb22d2f4b0590a5313a795714ee7e4b
+GEN BN254: Poseidon width 3, 8 full + 57 partial rounds; reference hash (arkworks arithmetic) equals the sol_poseidon host function on 64 input pairs
+GEN artifacts/vk_bn254.bin: 1088 bytes, sha256 0d3a76830f061ad2143c12de4f9975e271f9dd8b1a9c82dda72aaec2d9384aa2
+GEN artifacts/zeros_bn254.bin: 1056 bytes, sha256 5768b0eb837f84462e255376824b5d441f0ca33c47ce02a03783e9642fa2c0d5
+GEN BN254: verifying key has 10 IC points (9 public inputs); empty root = 2f68a1c58e257e42a17a6c61dff5551ed560b9922ab119d5ac8e184c9734ead9
+
+$ (cd program && cargo build-sbf --sbf-out-dir ../sbf-out) && shasum -a 256 sbf-out/e2e_program.so
+1184b99cf69025bc19bbc9891927416c138f7c501bf9ab85c20a50c14e666192  sbf-out/e2e_program.so
+
+The sBPF v3 build was not made again.

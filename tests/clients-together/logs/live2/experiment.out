@@ -1,0 +1,134 @@
+ct0              UNKNOWN        10.77.0.11/32 fe80::1/64 
+ct1              UNKNOWN        10.77.0.12/32 fe80::1/64 
+ct2              UNKNOWN        10.77.0.13/32 fe80::1/64 
+ct3              UNKNOWN        10.77.0.14/32 fe80::1/64 
+ct4              UNKNOWN        10.77.0.15/32 fe80::1/64 
+ct5              UNKNOWN        10.77.0.16/32 fe80::1/64 
+Cluster type: Development
+Genesis hash: Hn38z2FjH6H7r8DjxsqC1QCNh4MNuB3qCh1PVXxrWG3W
+Shred version: 39591
+Slots per epoch: 256
+node 0 needs 12797 huge pages; total now 12797
+node 0 (FP, build P) at 10.77.0.11: started
+node 1 needs 12797 huge pages; total now 25504
+node 1 (FP, build P) at 10.77.0.12: started
+node 4 needs 12797 huge pages; total now 38211
+node 4 (fU, build U) at 10.77.0.15: started
+node 5 needs 12797 huge pages; total now 50214
+ERR     12-08 19:13:31.765273 main      run.c(918): ENOMEM-Out of memory when trying to create workspace `event` at `/mnt/.fdct/.huge/ct5_event.wksp` with 508 huge pages. Firedancer reserves enough memory for all of its workspaces during the `hugetlbfs` configure step, so it is likely you have unknown files left over in this directory which are consuming memory, or another program on the system is using pages from the same mount.
+node 5 did not start
+node 2 (AP, build P) at 10.77.0.13: started
+node 3 (AP, build P) at 10.77.0.14: started
+
+#### cluster ["n0 FP H29KBBxspDaUqA2cmv5871omAZBhXDzFwH4DCbSk1XUv", "n1 FP ZBWg1sfgmtbEwfDfrSgZoFouApLdUttGoAGE7RQDrLL", "n2 AP GtZALjj298nbZDh6qGnusukgY32grfjbdmrvVB6U8ZTG", "n3 AP CbYSQTh7zMpi4CCyPbBXCuheNDqHs8qDGm1Y26TjCVcG", "n4 fU 6MXUK6uktz2VxL4VpEoomGvoGqQmHHbmri8sQzZgaA6i", "n5 fC 4NaHWybkCx7nmToakUwiceYTj5NPypAAcft8k8E5bLee"]; transactions sent through ["10.77.0.13:8899", "10.77.0.14:8899"] (0 s)
+version {"feature-set":1821685990,"solana-core":"5.0.0-alpha.2"}
+PASS the feature account does not exist before the test | 8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc
+
+#### programs (10 s)
+deployed ~/clients-together/repo/simd-poseidon-bls-coverage/clients-together/sbf-v0/probe2.so (27712 bytes, sha256 5d5218f9969a768c..., sBPF v0) as 4KQTsiHmSYzo2wBYaVH8gKwpARgU8RGbbxXMGeUbLUxc by transactions in 2.5 s
+deployed ~/clients-together/repo/simd-poseidon-bls-coverage/clients-together/sbf-v3/probe2.so (31360 bytes, sha256 ea384545ccbe5a25..., sBPF v3) as 8ZJxJyxspycG4uqCiW8CUVhUkPusDAxGmTUwZfktecdg by transactions in 2.2 s
+deployed ~/clients-together/repo/simd-poseidon-bls-e2e/sbf-out/e2e_program.so (107824 bytes, sha256 1184b99cf69025bc..., sBPF v0) as 2zYz66w9jaBKNKC5xx2F3ULVb44zA6hniu5r1hULxBtX by transactions in 3.1 s
+loader v2 program EYZeVpBPVqxkyW4iyxQgeWiYkt5PE8mviQFpoTeXHqnw, loader v1 program 93t7M536uidC7MEkSA3ARaiCHi4L1G1YKo94s685fwbM (both in genesis); 4 writable records and one read-only record per program
+units of a whole transaction with one BN254 call, measured: "V0/1:2179 V0/2:2383 V0/3:2709 V0/4:3157 V0/5:3727 V0/6:4419 V0/7:5233 V0/8:6169 V0/9:7227 V0/10:8407 V0/11:9709 V0/12:11133 V3/1:2102 V3/2:2301 V3/3:2622 V3/4:3065 V3/5:3630 V3/6:4317 V3/7:5126 V3/8:6057 V3/9:7110 V3/10:8285 V3/11:9582 V3/12:11001 L1/1:1604 L1/2:1808 L1/3:2134 L1/4:2582 L1/5:3152 L1/6:3844 L1/7:4658 L1/8:5594 L1/9:6652 L1/10:7832 L1/11:9134 L1/12:10558"
+     (with one unit less the same transaction must fail, and with p = 1 it must need exactly the same units: the "Exact" calls below)
+
+#### end-to-end program, gate off (21 s)
+PASS BN254: Groth16 proof and two leaves in one transaction | ok, slot 59, 141215 CU
+PASS BLS12-381: the same flow fails while the gate is off | {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters., slot 61
+
+#### 1362 calls per round, from slot 264 (81 s)
+round 0: 1362 transactions sent in 9.1 s, now slot 312
+round 1: 1362 transactions sent in 9.0 s, now slot 365
+round 2: 1362 transactions sent in 9.0 s, now slot 419
+activation transaction 2sAGG1FRzQsJkQRJb7Q8XMzrbEoA1AWCbgKaqwF3H6Rqfit8BUnrtu6ueu5FEKy7EGzfnqYnHtBjkBwTz3z9Lr9y signed by the feature's key landed in slot 459; the epoch ends before slot 512
+round 3: 1362 transactions sent in 8.9 s, now slot 506
+round 4: 1362 transactions sent in 8.9 s, now slot 560
+round 5: 1362 transactions sent in 8.9 s, now slot 614
+round 6: 1362 transactions sent in 8.9 s, now slot 668
+round 7: 1362 transactions sent in 8.9 s, now slot 722
+round 8: 1362 transactions sent in 9.0 s, now slot 776
+round 2000: 24 transactions sent in 0.2 s, now slot 816
+round 2001: 24 transactions sent in 0.2 s, now slot 836
+round 2002: 13 transactions sent in 0.1 s, now slot 860
+PASS the feature became active in the first slot of the next epoch | activated_at Some(512), boundary 512
+
+#### end-to-end program, gate on (202 s)
+PASS BLS12-381: Groth16 proof and two leaves in one transaction, root equal to the reference | ok, slot 906, 142207 CU, root 4687c0a561117b5e...
+
+#### results (203 s)
+PASS every landed transaction ends as the proposal says (outcome, return value, output) | 12319 of 12319 landed (12319 sent)
+PASS every call landed at least once before activation | 0 of 1362 calls never landed before: []
+PASS every call landed at least once after activation | 0 of 1362 never landed after: []
+PASS after activation, every call landed in a block of each client | 1362 of 1362 calls in blocks led by both Agave and Firedancer
+PASS correct calls with parameters = 1: all fail before activation, all succeed from it on | before: 1100 failed, 0 succeeded; from slot 512: 0 failed, 1375 succeeded
+PASS every staked client produced finalized blocks before and after activation | finalized blocks by leader, before and from slot 512: {(false, "n0 FP"): 136, (false, "n1 FP"): 124, (false, "n2 AP"): 108, (false, "n3 AP"): 124, (true, "?"): 7, (true, "n0 FP"): 124, (true, "n1 FP"): 84, (true, "n2 AP"): 79, (true, "n3 AP"): 108}
+
+RESULT: 11 PASS, 0 FAIL, 204 s
+n0 FP: 924 slots with a bank hash, 260 of them led by it, 0 blocks it ruled dead []
+n1 FP: 924 slots with a bank hash, 235 of them led by it, 0 blocks it ruled dead []
+n4 fU: 495 slots with a bank hash, 0 of them led by it, 4 blocks it ruled dead [512, 513, 514, 515]
+n5 fC: 0 slots with a bank hash, 0 of them led by it, 0 blocks it ruled dead []
+PASS the patched nodes ["n0 FP", "n1 FP", "n2 AP", "n3 AP"] freeze every slot with one bank hash | 933 slots seen, 933 frozen by two or more of them, 924 by all 4, 0 differ, first None
+PASS no patched node logs a bank hash mismatch or a panic | 0 lines
+PASS control n4 fU: leaves the chain where the transactions say | first slot it does not freeze with the cluster's hash: Some(512), predicted Some((512, 512)); last slot it froze 511; 585 lines refuse a block
+     machine:f32  ct4:[group]:replay:0 src/discof/replay/fd_replay_tile.c(1776)[replay_block_complete]: slot 512: bank hash mismatch, footer declares F7vnbRLELn5p2UxgGMRTf36KnJVBKX9XkkFRp8YzpWf3 but executed 4qNdoDNcooQpodNJH7TYvyoYtHgjb2mB8apaeJYE9pUt. 
+FAIL control n5 fC: leaves the chain where the transactions say | first slot it does not freeze with the cluster's hash: None, predicted Some((527, 527)); last slot it froze 0; 0 lines refuse a block
+
+RESULT: 3 PASS, 1 FAIL, 0 s
+PASS n0 (Firedancer P) and Agave give every transaction the same error, units and fee | 12322 of 12322 landed transactions seen in its events, 12322 equal
+PASS n1 (Firedancer P) and Agave give every transaction the same error, units and fee | 12322 of 12322 landed transactions seen in its events, 12322 equal
+
+RESULT: 2 PASS, 0 FAIL, 0 s
+stopped
+backtest exit 0
+NOTICE  2026-12-08 19:17:51.902729526 GMT+00 1331555:1331611 user:machine-1:f32  ctbtP:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(362)[finish]: Backtest playback done. replay completed - slots: 946, published: 3.688275 s, elapsed: 3.843528 s, sec/s
+PASS firedancer P replays every slot with the cluster's bank hash | replayed slots 16 to 969: 921 bank hashes equal to the cluster's, 0 differ, first different slot None; the cluster's last slot with a test transaction is 906
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+backtest exit 1
+ERR     2026-12-08 19:17:56.926286194 GMT+00 1332071:1332177 user:machine-1:f32  ctbtU:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=512 as dead
+     8 user:machine-1:f32  ctbtU:[group]:replay:0 src/discof/replay/fd_replay_tile.c(1776)[replay_block_complete]: slot 512: bank hash mismatch, footer declares F7vnbRLELn5p2UxgGMRTf36KnJVBKX9XkkFRp8YzpWf3 but executed 4qNdoDNcooQpodNJH7TYvyoYtHgjb2mB8apaeJYE9pUt. 
+     ERR     2026-12-08 19:17:56.926286194 GMT+00 1332071:1332177 user:machine-1:f32  ctbtU:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=512 as dead
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+backtest exit 1
+ERR     2026-12-08 19:17:58.760853057 GMT+00 1332264:1332329 user:machine-1:f32  ctbtN:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=61 as dead
+     30 user:machine-1:f32  ctbtN:[group]:replay:0 src/discof/replay/fd_replay_tile.c(1776)[replay_block_complete]: slot 61: bank hash mismatch, footer declares ALG7neVAGgFc27fwjbYi5H4b1nBACMBbCUfMdJgeKH8v but executed 6GEDig7QsoyBqLjEGoGfRScVUuen6TfGdf3WfXRFmvqe. 
+     ERR     2026-12-08 19:17:58.760853057 GMT+00 1332264:1332329 user:machine-1:f32  ctbtN:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=61 as dead
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+backtest exit 1
+ERR     2026-12-08 19:18:01.636656395 GMT+00 1332375:1332503 user:machine-1:f32  ctbtW:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=527 as dead
+     4 user:machine-1:f32  ctbtW:[group]:replay:0 src/discof/replay/fd_replay_tile.c(1776)[replay_block_complete]: slot 527: bank hash mismatch, footer declares 94646Pe6MpymN3GEhwHpDvHSymkR6z86gnEpgYgXdfZF but executed 9toEoCQj2bvckDnfkcjk3G9gQnSkLukHPTSVXRxG3ipi. 
+     ERR     2026-12-08 19:18:01.636656395 GMT+00 1332375:1332503 user:machine-1:f32  ctbtW:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=527 as dead
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+backtest exit 1
+ERR     2026-12-08 19:18:04.625447483 GMT+00 1332549:1332555 user:machine-1:f32  ctbtC:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=527 as dead
+     6 user:machine-1:f32  ctbtC:[group]:replay:0 src/discof/replay/fd_replay_tile.c(1776)[replay_block_complete]: slot 527: bank hash mismatch, footer declares 94646Pe6MpymN3GEhwHpDvHSymkR6z86gnEpgYgXdfZF but executed 9PTKUW9Fx1GGCmhRPQjet4YZkvY85huFc7p2DmPBTUrg. 
+     ERR     2026-12-08 19:18:04.625447483 GMT+00 1332549:1332555 user:machine-1:f32  ctbtC:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=527 as dead
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+PASS replay (Firedancer backtest-P) and Agave give every transaction the same error, units and fee | 12322 of 12322 landed transactions seen in its events, 12322 equal
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+ledger tool exit 0
+PASS agave P replays every slot with the cluster's bank hash | replayed slots 0 to 969: 933 bank hashes equal to the cluster's, 0 differ, first different slot None; the cluster's last slot with a test transaction is 906
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+ledger tool exit 0
+PASS control, agave U (untouched: leaves the chain at the first slot of the epoch in which the feature becomes active) | replayed slots 0 to 512: 504 bank hashes equal to the cluster's, 1 differ, first different slot Some(512); the cluster's last slot with a test transaction is 906; predicted from the landed transactions: Some((512, 512))
+     [2026-12-08T19:18:14.884322747Z WARN  solana_ledger::blockstore_processor] slot 512 failed to freeze, bank hash mismatch expected F7vnbRLELn5p2UxgGMRTf36KnJVBKX9XkkFRp8YzpWf3 computed 4qNdoDNcooQpodNJH7TYvyoYtHgjb2mB8apaeJYE9pUt
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+ledger tool exit 0
+PASS control, agave N (no gate: leaves it at the first block with a correct call with parameters = 1 before activation) | replayed slots 0 to 61: 53 bank hashes equal to the cluster's, 1 differ, first different slot Some(61); the cluster's last slot with a test transaction is 906; predicted from the landed transactions: Some((61, 61))
+     [2026-12-08T19:18:17.012614768Z WARN  solana_ledger::blockstore_processor] slot 61 failed to freeze, bank hash mismatch expected ALG7neVAGgFc27fwjbYi5H4b1nBACMBbCUfMdJgeKH8v computed 6GEDig7QsoyBqLjEGoGfRScVUuen6TfGdf3WfXRFmvqe
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+ledger tool exit 0
+PASS control, agave W (one wrong digit: leaves it at the first block with a hash of 12 inputs) | replayed slots 0 to 527: 519 bank hashes equal to the cluster's, 1 differ, first different slot Some(527); the cluster's last slot with a test transaction is 906; predicted from the landed transactions: Some((527, 527))
+     [2026-12-08T19:18:21.232976403Z WARN  solana_ledger::blockstore_processor] slot 527 failed to freeze, bank hash mismatch expected 94646Pe6MpymN3GEhwHpDvHSymkR6z86gnEpgYgXdfZF computed 5LJaa6HvJLZ1vHAmG42nsjwzpDd2EzPKrSG2vrihU5VS
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+ALL DONE

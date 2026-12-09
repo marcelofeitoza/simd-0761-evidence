@@ -1,0 +1,8 @@
+fdfeatures: Rust port of Firedancer src/flamenco/features/gen_features.py
+[input] FD_ROOT src/flamenco/features/gen_features.py (the script that was ported, read, never run) sha256 3b36bc2ee2079938be0c1ebe73a4aa2f506df4ca4cf8f80333fb5a288f60492a, same as at the commit: yes
+[input] FD_ROOT src/flamenco/features/feature_map.json sha256 56e9cf7bb78c1ef6863f89a386f141452ec38f63b3622bea66929549efffe40f, 318 features, enable_poseidon_bls12_381 present: yes
+[control] port output for the 317 features of the commit: fd_features_generated.h sha256 705038685a25dcbda5e28ff30b7d69d0a24a5a179eca3dc6c1422d52c299539f, equal to the file at the commit: yes; fd_features_generated.c sha256 4682f4d5ac21d7ec9ebe9029f342566354258ff57300396efeff5a1a3ae5c0e1, equal to the file at the commit: yes
+[generated] fd_features_generated.h, what `python3 src/flamenco/features/gen_features.py` must write for this map: sha256 4797ed25dfee7023011416dbb25883f272b981f1f786ce886e394a3b83c039c1, 338 lines; the file in FD_ROOT is byte-identical: yes
+[generated] fd_features_generated.c, what `python3 src/flamenco/features/gen_features.py` must write for this map: sha256 67f67beacb9fe7aba864b2cf7e92ebfa59bf50d99f770d4b4e54ef1553239905, 3154 lines; the file in FD_ROOT is byte-identical: yes
+[generated] enable_poseidon_bls12_381: index 316, key EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU decodes to 32 bytes, prefix 0x89f68e735c7eb2cd
+RESULT: PASS

@@ -1,0 +1,487 @@
++ . ~/.cargo/env
+++ case ":${PATH}:" in
+++ export PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ export PATH=~/agave-edge/tools/bin:~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ PATH=~/agave-edge/tools/bin:~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ W=~/agave-edge
++ P=~/agave-edge/top/simd-poseidon-bls-validator/program
++ O=~/agave-edge/sbf-nm
++ mkdir -p ~/agave-edge/sbf-nm
++ export CARGO_TARGET_DIR=~/agave-edge/target-sbf-nm
++ CARGO_TARGET_DIR=~/agave-edge/target-sbf-nm
++ cp ~/agave-edge/sbf/cpi_program.so ~/agave-edge/sbf/cpi_v3.so ~/agave-edge/sbf/cpi_branch.so ~/agave-edge/sbf-nm/
++ for v in v0 v1 v2 v3
++ mk nm-probe-v0 x x probe_sbpv0.so v0
++ local D=~/agave-edge/programs/nm-nm-probe-v0
++ mkdir -p ~/agave-edge/programs/nm-nm-probe-v0/src
++ sed -e 's/name = "probe-program"/name = "nm-probe-v0"/' ~/agave-edge/top/simd-poseidon-bls-validator/program/Cargo.toml
++ '[' x = v1 ']'
++ sed -e 's/sol_remaining_compute_units()/0/g' ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs
++ '[' x = v1 ']'
++ '[' x = hi ']'
++ diff ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs ~/agave-edge/programs/nm-nm-probe-v0/src/lib.rs
+56c56
+<         *before = sol_remaining_compute_units();
+---
+>         *before = 0;
+58c58
+<         *after = sol_remaining_compute_units();
+---
+>         *after = 0;
++ true
++ cd ~/agave-edge/programs/nm-nm-probe-v0
++ cargo build-sbf --arch v0 --sbf-out-dir ~/agave-edge/sbf-nm/v0
+   Compiling solana-define-syscall v4.0.1
+   Compiling five8_core v1.0.0
+   Compiling solana-hash v4.7.0
+   Compiling solana-program-error v3.0.1
+   Compiling solana-atomic-u64 v3.0.1
+   Compiling solana-define-syscall v5.4.0
+   Compiling sha2-const-stable v0.1.0
+   Compiling solana-sanitize v3.0.1
+   Compiling solana-program-memory v3.1.0
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling five8_const v1.0.0
+   Compiling five8 v1.0.0
+   Compiling solana-address v2.9.1
+   Compiling solana-pubkey v4.4.0
+   Compiling solana-account-info v3.2.0
+   Compiling solana-address v1.1.0
+   Compiling solana-pubkey v3.0.0
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling nm-probe-v0 v0.1.0 (~/agave-edge/programs/nm-nm-probe-v0)
+warning: unused import: `sol_remaining_compute_units`
+  --> src/lib.rs:22:56
+   |
+22 | use solana_define_syscall::definitions::{sol_poseidon, sol_remaining_compute_units, sol_set_return_data};
+   |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `nm-probe-v0` (lib) generated 1 warning (run `cargo fix --lib -p nm-probe-v0` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 2.75s
+++ tr - _
+++ echo nm-probe-v0
++ cp ~/agave-edge/sbf-nm/v0/nm_probe_v0.so ~/agave-edge/sbf-nm/probe_sbpv0.so
++ for v in v0 v1 v2 v3
++ mk nm-probe-v1 x x probe_sbpv1.so v1
++ local D=~/agave-edge/programs/nm-nm-probe-v1
++ mkdir -p ~/agave-edge/programs/nm-nm-probe-v1/src
++ sed -e 's/name = "probe-program"/name = "nm-probe-v1"/' ~/agave-edge/top/simd-poseidon-bls-validator/program/Cargo.toml
++ '[' x = v1 ']'
++ sed -e 's/sol_remaining_compute_units()/0/g' ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs
++ '[' x = v1 ']'
++ '[' x = hi ']'
++ diff ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs ~/agave-edge/programs/nm-nm-probe-v1/src/lib.rs
+56c56
+<         *before = sol_remaining_compute_units();
+---
+>         *before = 0;
+58c58
+<         *after = sol_remaining_compute_units();
+---
+>         *after = 0;
++ true
++ cd ~/agave-edge/programs/nm-nm-probe-v1
++ cargo build-sbf --arch v1 --sbf-out-dir ~/agave-edge/sbf-nm/v1
+   Compiling five8_core v1.0.0
+   Compiling solana-define-syscall v4.0.1
+   Compiling solana-hash v4.7.0
+   Compiling solana-atomic-u64 v3.0.1
+   Compiling solana-program-error v3.0.1
+   Compiling solana-define-syscall v5.4.0
+   Compiling solana-sanitize v3.0.1
+   Compiling sha2-const-stable v0.1.0
+   Compiling solana-program-memory v3.1.0
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling five8_const v1.0.0
+   Compiling five8 v1.0.0
+   Compiling solana-address v2.9.1
+   Compiling solana-account-info v3.2.0
+   Compiling solana-pubkey v4.4.0
+   Compiling solana-address v1.1.0
+   Compiling solana-pubkey v3.0.0
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling nm-probe-v1 v0.1.0 (~/agave-edge/programs/nm-nm-probe-v1)
+warning: unused import: `sol_remaining_compute_units`
+  --> src/lib.rs:22:56
+   |
+22 | use solana_define_syscall::definitions::{sol_poseidon, sol_remaining_compute_units, sol_set_return_data};
+   |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `nm-probe-v1` (lib) generated 1 warning (run `cargo fix --lib -p nm-probe-v1` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 1.37s
+++ echo nm-probe-v1
+++ tr - _
++ cp ~/agave-edge/sbf-nm/v1/nm_probe_v1.so ~/agave-edge/sbf-nm/probe_sbpv1.so
++ for v in v0 v1 v2 v3
++ mk nm-probe-v2 x x probe_sbpv2.so v2
++ local D=~/agave-edge/programs/nm-nm-probe-v2
++ mkdir -p ~/agave-edge/programs/nm-nm-probe-v2/src
++ sed -e 's/name = "probe-program"/name = "nm-probe-v2"/' ~/agave-edge/top/simd-poseidon-bls-validator/program/Cargo.toml
++ '[' x = v1 ']'
++ sed -e 's/sol_remaining_compute_units()/0/g' ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs
++ '[' x = v1 ']'
++ '[' x = hi ']'
++ diff ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs ~/agave-edge/programs/nm-nm-probe-v2/src/lib.rs
+56c56
+<         *before = sol_remaining_compute_units();
+---
+>         *before = 0;
+58c58
+<         *after = sol_remaining_compute_units();
+---
+>         *after = 0;
++ true
++ cd ~/agave-edge/programs/nm-nm-probe-v2
++ cargo build-sbf --arch v2 --sbf-out-dir ~/agave-edge/sbf-nm/v2
+   Compiling solana-define-syscall v4.0.1
+   Compiling five8_core v1.0.0
+   Compiling solana-hash v4.7.0
+   Compiling solana-program-error v3.0.1
+   Compiling solana-atomic-u64 v3.0.1
+   Compiling solana-sanitize v3.0.1
+   Compiling solana-define-syscall v5.4.0
+   Compiling sha2-const-stable v0.1.0
+   Compiling solana-program-memory v3.1.0
+   Compiling five8 v1.0.0
+   Compiling five8_const v1.0.0
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling solana-address v2.9.1
+   Compiling solana-account-info v3.2.0
+   Compiling solana-address v1.1.0
+   Compiling solana-pubkey v4.4.0
+   Compiling solana-pubkey v3.0.0
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling nm-probe-v2 v0.1.0 (~/agave-edge/programs/nm-nm-probe-v2)
+warning: unused import: `sol_remaining_compute_units`
+  --> src/lib.rs:22:56
+   |
+22 | use solana_define_syscall::definitions::{sol_poseidon, sol_remaining_compute_units, sol_set_return_data};
+   |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `nm-probe-v2` (lib) generated 1 warning (run `cargo fix --lib -p nm-probe-v2` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 1.35s
+++ echo nm-probe-v2
+++ tr - _
++ cp ~/agave-edge/sbf-nm/v2/nm_probe_v2.so ~/agave-edge/sbf-nm/probe_sbpv2.so
++ for v in v0 v1 v2 v3
++ mk nm-probe-v3 x x probe_sbpv3.so v3
++ local D=~/agave-edge/programs/nm-nm-probe-v3
++ mkdir -p ~/agave-edge/programs/nm-nm-probe-v3/src
++ sed -e 's/name = "probe-program"/name = "nm-probe-v3"/' ~/agave-edge/top/simd-poseidon-bls-validator/program/Cargo.toml
++ '[' x = v1 ']'
++ sed -e 's/sol_remaining_compute_units()/0/g' ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs
++ '[' x = v1 ']'
++ '[' x = hi ']'
++ diff ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs ~/agave-edge/programs/nm-nm-probe-v3/src/lib.rs
+56c56
+<         *before = sol_remaining_compute_units();
+---
+>         *before = 0;
+58c58
+<         *after = sol_remaining_compute_units();
+---
+>         *after = 0;
++ true
++ cd ~/agave-edge/programs/nm-nm-probe-v3
++ cargo build-sbf --arch v3 --sbf-out-dir ~/agave-edge/sbf-nm/v3
+   Compiling solana-define-syscall v4.0.1
+   Compiling five8_core v1.0.0
+   Compiling solana-hash v4.7.0
+   Compiling solana-define-syscall v5.4.0
+   Compiling solana-program-error v3.0.1
+   Compiling solana-sanitize v3.0.1
+   Compiling sha2-const-stable v0.1.0
+   Compiling solana-atomic-u64 v3.0.1
+   Compiling five8_const v1.0.0
+   Compiling five8 v1.0.0
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling solana-program-memory v3.1.0
+   Compiling solana-address v2.9.1
+   Compiling solana-address v1.1.0
+   Compiling solana-pubkey v4.4.0
+   Compiling solana-account-info v3.2.0
+   Compiling solana-pubkey v3.0.0
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling nm-probe-v3 v0.1.0 (~/agave-edge/programs/nm-nm-probe-v3)
+warning: unused import: `sol_remaining_compute_units`
+  --> src/lib.rs:22:56
+   |
+22 | use solana_define_syscall::definitions::{sol_poseidon, sol_remaining_compute_units, sol_set_return_data};
+   |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `nm-probe-v3` (lib) generated 1 warning (run `cargo fix --lib -p nm-probe-v3` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 1.37s
+++ echo nm-probe-v3
+++ tr - _
++ cp ~/agave-edge/sbf-nm/v3/nm_probe_v3.so ~/agave-edge/sbf-nm/probe_sbpv3.so
++ cp ~/agave-edge/sbf-nm/probe_sbpv0.so ~/agave-edge/sbf-nm/probe_program.so
++ mk nm-probe-hi0 x hi probe_hi_v0.so v0
++ local D=~/agave-edge/programs/nm-nm-probe-hi0
++ mkdir -p ~/agave-edge/programs/nm-nm-probe-hi0/src
++ sed -e 's/name = "probe-program"/name = "nm-probe-hi0"/' ~/agave-edge/top/simd-poseidon-bls-validator/program/Cargo.toml
++ '[' x = v1 ']'
++ sed -e 's/sol_remaining_compute_units()/0/g' ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs
++ '[' x = v1 ']'
++ '[' hi = hi ']'
++ sed -i 's/^const UNMAPPED: u64 = 0x10;$/const UNMAPPED: u64 = 0x7_0000_0010;/' ~/agave-edge/programs/nm-nm-probe-hi0/src/lib.rs
++ diff ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs ~/agave-edge/programs/nm-nm-probe-hi0/src/lib.rs
+28c28
+< const UNMAPPED: u64 = 0x10;
+---
+> const UNMAPPED: u64 = 0x7_0000_0010;
+56c56
+<         *before = sol_remaining_compute_units();
+---
+>         *before = 0;
+58c58
+<         *after = sol_remaining_compute_units();
+---
+>         *after = 0;
++ true
++ cd ~/agave-edge/programs/nm-nm-probe-hi0
++ cargo build-sbf --arch v0 --sbf-out-dir ~/agave-edge/sbf-nm/v0
+   Compiling nm-probe-hi0 v0.1.0 (~/agave-edge/programs/nm-nm-probe-hi0)
+warning: unused import: `sol_remaining_compute_units`
+  --> src/lib.rs:22:56
+   |
+22 | use solana_define_syscall::definitions::{sol_poseidon, sol_remaining_compute_units, sol_set_return_data};
+   |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `nm-probe-hi0` (lib) generated 1 warning (run `cargo fix --lib -p nm-probe-hi0` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.39s
+++ echo nm-probe-hi0
+++ tr - _
++ cp ~/agave-edge/sbf-nm/v0/nm_probe_hi0.so ~/agave-edge/sbf-nm/probe_hi_v0.so
++ mk nm-probe-hi3 x hi probe_hi_v3.so v3
++ local D=~/agave-edge/programs/nm-nm-probe-hi3
++ mkdir -p ~/agave-edge/programs/nm-nm-probe-hi3/src
++ sed -e 's/name = "probe-program"/name = "nm-probe-hi3"/' ~/agave-edge/top/simd-poseidon-bls-validator/program/Cargo.toml
++ '[' x = v1 ']'
++ sed -e 's/sol_remaining_compute_units()/0/g' ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs
++ '[' x = v1 ']'
++ '[' hi = hi ']'
++ sed -i 's/^const UNMAPPED: u64 = 0x10;$/const UNMAPPED: u64 = 0x7_0000_0010;/' ~/agave-edge/programs/nm-nm-probe-hi3/src/lib.rs
++ diff ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs ~/agave-edge/programs/nm-nm-probe-hi3/src/lib.rs
+28c28
+< const UNMAPPED: u64 = 0x10;
+---
+> const UNMAPPED: u64 = 0x7_0000_0010;
+56c56
+<         *before = sol_remaining_compute_units();
+---
+>         *before = 0;
+58c58
+<         *after = sol_remaining_compute_units();
+---
+>         *after = 0;
++ true
++ cd ~/agave-edge/programs/nm-nm-probe-hi3
++ cargo build-sbf --arch v3 --sbf-out-dir ~/agave-edge/sbf-nm/v3
+   Compiling nm-probe-hi3 v0.1.0 (~/agave-edge/programs/nm-nm-probe-hi3)
+warning: unused import: `sol_remaining_compute_units`
+  --> src/lib.rs:22:56
+   |
+22 | use solana_define_syscall::definitions::{sol_poseidon, sol_remaining_compute_units, sol_set_return_data};
+   |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `nm-probe-hi3` (lib) generated 1 warning (run `cargo fix --lib -p nm-probe-hi3` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.55s
+++ echo nm-probe-hi3
+++ tr - _
++ cp ~/agave-edge/sbf-nm/v3/nm_probe_hi3.so ~/agave-edge/sbf-nm/probe_hi_v3.so
++ mk nm-probe-v1 v1 x probe_v1.so v0
++ local D=~/agave-edge/programs/nm-nm-probe-v1
++ mkdir -p ~/agave-edge/programs/nm-nm-probe-v1/src
++ sed -e 's/name = "probe-program"/name = "nm-probe-v1"/' ~/agave-edge/top/simd-poseidon-bls-validator/program/Cargo.toml
++ '[' v1 = v1 ']'
++ sed -i 's/^solana-program-entrypoint = "3"/solana-program = "=6.0.0"/' ~/agave-edge/programs/nm-nm-probe-v1/Cargo.toml
++ sed -e 's/sol_remaining_compute_units()/0/g' ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs
++ '[' v1 = v1 ']'
++ sed -i 's/^solana_program_entrypoint::entrypoint!/solana_program::entrypoint_deprecated!/' ~/agave-edge/programs/nm-nm-probe-v1/src/lib.rs
++ '[' x = hi ']'
++ diff ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs ~/agave-edge/programs/nm-nm-probe-v1/src/lib.rs
+26c26
+< solana_program_entrypoint::entrypoint!(process_instruction);
+---
+> solana_program::entrypoint_deprecated!(process_instruction);
+56c56
+<         *before = sol_remaining_compute_units();
+---
+>         *before = 0;
+58c58
+<         *after = sol_remaining_compute_units();
+---
+>         *after = 0;
++ true
++ cd ~/agave-edge/programs/nm-nm-probe-v1
++ cargo build-sbf --arch v0 --sbf-out-dir ~/agave-edge/sbf-nm/v0
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling winnow v1.0.5
+   Compiling equivalent v1.0.3
+   Compiling serde_core v1.0.229
+   Compiling hashbrown v0.17.2
+   Compiling serde v1.0.229
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling cfg_aliases v0.2.2
+   Compiling once_cell v1.21.4
+   Compiling bytemuck v1.25.2
+   Compiling autocfg v1.5.1
+   Compiling bs58 v0.5.1
+   Compiling feature-probe v0.1.1
+   Compiling thiserror v2.0.21
+   Compiling log v0.4.35
+   Compiling lazy_static v1.5.1
+   Compiling solana-native-token v3.0.0
+   Compiling solana-program-option v3.1.0
+   Compiling solana-short-vec v3.3.0
+   Compiling solana-big-mod-exp v4.0.0
+   Compiling solana-msg v3.1.0
+   Compiling borsh v1.9.0
+   Compiling bv v0.11.1
+   Compiling num-traits v0.2.19
+   Compiling indexmap v2.14.2
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling toml_edit v0.25.21+spec-1.1.0
+   Compiling proc-macro-crate v3.5.0
+   Compiling solana-sdk-macro v3.0.1
+   Compiling serde_derive v1.0.229
+   Compiling borsh-derive v1.9.0
+   Compiling bytemuck_derive v1.12.1
+   Compiling thiserror-impl v2.0.21
+   Compiling solana-secp256k1-recover v3.3.1
+   Compiling solana-borsh v3.0.2
+   Compiling solana-hash v4.7.0
+   Compiling solana-program-error v3.0.1
+   Compiling solana-fee-calculator v3.4.0
+   Compiling solana-serde-varint v3.0.1
+   Compiling solana-instruction-error v2.5.0
+   Compiling solana-instruction-error v3.1.0
+   Compiling solana-program-pack v3.1.0
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling solana-keccak-hasher v3.1.0
+   Compiling solana-blake3-hasher v3.1.0
+   Compiling solana-address v2.9.1
+   Compiling solana-sdk-ids v3.1.0
+   Compiling solana-pubkey v4.4.0
+   Compiling solana-get-sysvar v1.0.0
+   Compiling solana-account-info v3.2.0
+   Compiling solana-address v1.1.0
+   Compiling solana-instruction v4.0.0
+   Compiling solana-serialize-utils v4.0.0
+   Compiling solana-epoch-stake v3.0.1
+   Compiling solana-pubkey v3.0.0
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling solana-sysvar-id v3.1.0
+   Compiling solana-clock v4.0.0
+   Compiling solana-epoch-rewards v3.2.0
+   Compiling solana-slot-hashes v4.0.0
+   Compiling solana-last-restart-slot v3.2.0
+   Compiling solana-rent v4.5.0
+   Compiling solana-epoch-schedule v3.4.0
+   Compiling solana-instruction v3.5.1
+   Compiling solana-instructions-sysvar v5.0.0
+   Compiling solana-stable-layout v4.0.0
+   Compiling solana-stable-layout v3.0.1
+   Compiling solana-stake-history v2.1.0
+   Compiling solana-cpi v3.1.0
+   Compiling solana-slot-history v3.2.0
+   Compiling solana-sysvar v5.0.0
+   Compiling solana-program v6.0.0
+   Compiling nm-probe-v1 v0.1.0 (~/agave-edge/programs/nm-nm-probe-v1)
+warning: unused import: `sol_remaining_compute_units`
+  --> src/lib.rs:22:56
+   |
+22 | use solana_define_syscall::definitions::{sol_poseidon, sol_remaining_compute_units, sol_set_return_data};
+   |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `nm-probe-v1` (lib) generated 1 warning (run `cargo fix --lib -p nm-probe-v1` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 17.60s
+++ echo nm-probe-v1
+++ tr - _
++ cp ~/agave-edge/sbf-nm/v0/nm_probe_v1.so ~/agave-edge/sbf-nm/probe_v1.so
++ sha256sum ~/agave-edge/sbf-nm/cpi_branch.so ~/agave-edge/sbf-nm/cpi_program.so ~/agave-edge/sbf-nm/cpi_v3.so ~/agave-edge/sbf-nm/probe_hi_v0.so ~/agave-edge/sbf-nm/probe_hi_v3.so ~/agave-edge/sbf-nm/probe_program.so ~/agave-edge/sbf-nm/probe_sbpv0.so ~/agave-edge/sbf-nm/probe_sbpv1.so ~/agave-edge/sbf-nm/probe_sbpv2.so ~/agave-edge/sbf-nm/probe_sbpv3.so ~/agave-edge/sbf-nm/probe_v1.so
+cbf66b1dcbc894ad49ef23a0abf7adc7dfd3257dde84bf4acf75f707498c5c44  ~/agave-edge/sbf-nm/cpi_branch.so
+9aaed89ba7346fab4d123cdf9115a033669f8ea87c1c7ac4f0da1b6eb4794934  ~/agave-edge/sbf-nm/cpi_program.so
+7c8e44f43e65525d614f976b98ef8dae1b64853886e622acc32b85f023fe38ac  ~/agave-edge/sbf-nm/cpi_v3.so
+d0c4b216cff8900065d3586f939162e9da32d854750c48550e595c8d78444d62  ~/agave-edge/sbf-nm/probe_hi_v0.so
+bbdd02a597c14f44c7a65705fcfc6dbc32024a210d78fe092e92cf13dd4b220d  ~/agave-edge/sbf-nm/probe_hi_v3.so
+1e926c0035cf3bcd2117cf8fb7a6118b17ae23ce7d7c85176a09d292e3be2181  ~/agave-edge/sbf-nm/probe_program.so
+1e926c0035cf3bcd2117cf8fb7a6118b17ae23ce7d7c85176a09d292e3be2181  ~/agave-edge/sbf-nm/probe_sbpv0.so
+ddcaccbdf3304d657a2078d06bf661053f47e0bc731ad29f6a3847abc6d111c9  ~/agave-edge/sbf-nm/probe_sbpv1.so
+e59fe00410ed7cc2428b1f40c8cbdd5274eea786c2b21ed5522fcd8b48f37de9  ~/agave-edge/sbf-nm/probe_sbpv2.so
+eebf79f16a163d38727ee94e8478c513276249a07ff8a06bc533a61abd8ef80c  ~/agave-edge/sbf-nm/probe_sbpv3.so
+e9b2176bd94e26bcf1bcfb46d8382c31faff058758544f8e2ad2290b48d6ccdc  ~/agave-edge/sbf-nm/probe_v1.so
++ for f in $O/*.so
+++ grep -c sol_remaining_compute_units
+++ strings ~/agave-edge/sbf-nm/cpi_branch.so
++ echo '~/agave-edge/sbf-nm/cpi_branch.so: 0'
+~/agave-edge/sbf-nm/cpi_branch.so: 0
++ for f in $O/*.so
+++ strings ~/agave-edge/sbf-nm/cpi_program.so
+++ grep -c sol_remaining_compute_units
++ echo '~/agave-edge/sbf-nm/cpi_program.so: 0'
+~/agave-edge/sbf-nm/cpi_program.so: 0
++ for f in $O/*.so
+++ strings ~/agave-edge/sbf-nm/cpi_v3.so
+++ grep -c sol_remaining_compute_units
++ echo '~/agave-edge/sbf-nm/cpi_v3.so: 0'
+~/agave-edge/sbf-nm/cpi_v3.so: 0
++ for f in $O/*.so
+++ strings ~/agave-edge/sbf-nm/probe_hi_v0.so
+++ grep -c sol_remaining_compute_units
++ echo '~/agave-edge/sbf-nm/probe_hi_v0.so: 0'
+~/agave-edge/sbf-nm/probe_hi_v0.so: 0
++ for f in $O/*.so
+++ strings ~/agave-edge/sbf-nm/probe_hi_v3.so
+++ grep -c sol_remaining_compute_units
++ echo '~/agave-edge/sbf-nm/probe_hi_v3.so: 0'
+~/agave-edge/sbf-nm/probe_hi_v3.so: 0
++ for f in $O/*.so
+++ strings ~/agave-edge/sbf-nm/probe_program.so
+++ grep -c sol_remaining_compute_units
++ echo '~/agave-edge/sbf-nm/probe_program.so: 0'
+~/agave-edge/sbf-nm/probe_program.so: 0
++ for f in $O/*.so
+++ strings ~/agave-edge/sbf-nm/probe_sbpv0.so
+++ grep -c sol_remaining_compute_units
++ echo '~/agave-edge/sbf-nm/probe_sbpv0.so: 0'
+~/agave-edge/sbf-nm/probe_sbpv0.so: 0
++ for f in $O/*.so
+++ strings ~/agave-edge/sbf-nm/probe_sbpv1.so
+++ grep -c sol_remaining_compute_units
++ echo '~/agave-edge/sbf-nm/probe_sbpv1.so: 0'
+~/agave-edge/sbf-nm/probe_sbpv1.so: 0
++ for f in $O/*.so
+++ strings ~/agave-edge/sbf-nm/probe_sbpv2.so
+++ grep -c sol_remaining_compute_units
++ echo '~/agave-edge/sbf-nm/probe_sbpv2.so: 0'
+~/agave-edge/sbf-nm/probe_sbpv2.so: 0
++ for f in $O/*.so
+++ strings ~/agave-edge/sbf-nm/probe_sbpv3.so
+++ grep -c sol_remaining_compute_units
++ echo '~/agave-edge/sbf-nm/probe_sbpv3.so: 0'
+~/agave-edge/sbf-nm/probe_sbpv3.so: 0
++ for f in $O/*.so
+++ strings ~/agave-edge/sbf-nm/probe_v1.so
+++ grep -c sol_remaining_compute_units
++ echo '~/agave-edge/sbf-nm/probe_v1.so: 0'
+~/agave-edge/sbf-nm/probe_v1.so: 0

@@ -1,0 +1,30 @@
+diff --git a/svm-conformance/src/syscall.rs b/svm-conformance/src/syscall.rs
+index fd7788c54..fb734938c 100644
+--- a/svm-conformance/src/syscall.rs
++++ b/svm-conformance/src/syscall.rs
+@@ -311,7 +311,8 @@ fn extract_input_data_regions(
+     // When virtual_address_space_adjustments is enabled, Agave calls
+     // update_caller_account_region only after a _successful_ CPI execution, so
+     // on failure the input regions can hold stale data — return empty instead.
+-    if virtual_address_space_adjustments && matches!(program_result, StableResult::Err(_)) {
++    // detail harness: report the input regions after an abort too
++    if false && virtual_address_space_adjustments && matches!(program_result, StableResult::Err(_)) {
+         return Vec::new();
+     }
+     invoke_context
+diff --git a/svm/src/conformance/err.rs b/svm/src/conformance/err.rs
+index 811bda1a1..dec2cfef8 100644
+--- a/svm/src/conformance/err.rs
++++ b/svm/src/conformance/err.rs
+@@ -85,8 +85,9 @@ impl UnpackedResult {
+                     )
+                 } else if let Some(e) = boxed.downcast_ref::<EbpfError>() {
+                     Self::err(ebpf_error_code(e), Self::ERR_KIND_EBPF)
+-                } else if boxed.downcast_ref::<PoseidonSyscallError>().is_some() {
+-                    Self::err(-1, Self::ERR_KIND_SYSCALL)
++                } else if let Some(e) = boxed.downcast_ref::<PoseidonSyscallError>() {
++                    // detail harness: tell the Poseidon errors apart (official harness: -1 for all)
++                    Self::err(match e { PoseidonSyscallError::InvalidParameters => -101, PoseidonSyscallError::InvalidEndianness => -102, _ => -199 }, Self::ERR_KIND_SYSCALL)
+                 } else {
+                     Self::err(-1, Self::ERR_KIND_UNSPECIFIED)
+                 }

@@ -1,0 +1,33 @@
+[package]
+name = "e2e-harness"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "gen"
+path = "src/bin/gen.rs"
+
+[dependencies]
+# The patched crate, only for the check of the reference hash against the syscall's host function.
+# See ../../../patch-unit-checks/README.md for how to make it.
+solana-poseidon = { path = "../../../simd-poseidon-bls-minimal/agave/final/patched/solana-poseidon" }
+solana-bn254 = "3"
+sha2 = "0.10"
+# proofs and the independent reference (arkworks 0.6)
+ark-ff = "0.6"
+ark-ec = "0.6"
+ark-std = "0.6"
+ark-serialize = "0.6"
+ark-bls12-381 = "0.6"
+ark-bn254 = "0.6"
+ark-relations = "0.6"
+ark-r1cs-std = "0.6"
+ark-groth16 = "0.6"
+ark-snark = "0.6"
+# only for the BN254 Poseidon constants (the constants behind `parameters = 0`)
+light-poseidon = "0.4"
+ark-bn254-05 = { package = "ark-bn254", version = "0.5" }
+ark-ff-05 = { package = "ark-ff", version = "0.5" }

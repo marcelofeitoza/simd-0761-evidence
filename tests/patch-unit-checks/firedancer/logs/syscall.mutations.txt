@@ -1,0 +1,7 @@
+gate removed (parameters 1 always accepted): fdhash exit 1, RESULT: FAIL, calls 11088, equal 10164
+gate on accepts every parameters value: fdhash exit 1, RESULT: FAIL, calls 11088, equal 7392
+another feature's gate: fdhash exit 1, RESULT: FAIL, calls 11088, equal 10164
+parameters 2 instead of 1: fdhash exit 1, RESULT: FAIL, calls 11088, equal 9240
+append of BN254 for both: fdhash exit 1, RESULT: FAIL, calls 11088, equal 10896
+fini of BN254 for both: fdhash exit 1, RESULT: FAIL, calls 11088, equal 10848
+fini selection swapped: fdhash exit 1, RESULT: FAIL, calls 11088, equal 10560

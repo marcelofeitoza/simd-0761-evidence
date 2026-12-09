@@ -1,0 +1,22 @@
+# cargo's default release profile, Apple M3 Max, Rust 1.98.1
+18:17  up 1 day, 23:18, 8 users, load averages: 29.37 27.84 27.18
+ns per hash, 75 interleaved samples of 2000/inputs hashes each: best (median) median against untouched
+                                             1 input                 2 inputs                 3 inputs                12 inputs
+BN254 untouched 5.0.1              9451 (9714) +0.0%      14640 (15032) +0.0%      20780 (21473) +0.0%    170253 (175042) +0.0%
+BN254 untouched, 2nd copy          9444 (9650) -0.7%      14270 (14957) -0.5%      20873 (21374) -0.5%    170576 (174305) -0.4%
+BN254 patched                      9528 (9764) +0.5%      14639 (15038) +0.0%      20817 (21370) -0.5%    168790 (173525) -0.9%
+BLS12-381 patched                 7656 (7854) -19.2%     11526 (11912) -20.8%     16885 (17398) -19.0%   133274 (135872) -22.4%
+18:17  up 1 day, 23:18, 8 users, load averages: 22.92 26.44 26.69
+ns per hash, 75 interleaved samples of 2000/inputs hashes each: best (median) median against untouched
+                                             1 input                 2 inputs                 3 inputs                12 inputs
+BN254 untouched 5.0.1              9439 (9692) +0.0%      14562 (15021) +0.0%      20767 (21489) +0.0%    168160 (174468) +0.0%
+BN254 untouched, 2nd copy          9336 (9693) +0.0%      14448 (14993) -0.2%      20788 (21473) -0.1%    168396 (174238) -0.1%
+BN254 patched                      9420 (9752) +0.6%      14544 (15059) +0.2%      20532 (21415) -0.3%    167688 (173640) -0.5%
+BLS12-381 patched                 7612 (7857) -18.9%     11446 (11912) -20.7%     16881 (17441) -18.8%   131083 (136240) -21.9%
+18:18  up 1 day, 23:19, 8 users, load averages: 20.53 25.64 26.40
+ns per hash, 75 interleaved samples of 2000/inputs hashes each: best (median) median against untouched
+                                             1 input                 2 inputs                 3 inputs                12 inputs
+BN254 untouched 5.0.1              9381 (9603) +0.0%      14478 (14858) +0.0%      20563 (21261) +0.0%    167804 (173074) +0.0%
+BN254 untouched, 2nd copy          9341 (9572) -0.3%      14341 (14789) -0.5%      20596 (21021) -1.1%    167690 (171927) -0.7%
+BN254 patched                      9427 (9683) +0.8%      14466 (14914) +0.4%      20336 (21123) -0.6%    166436 (171603) -0.9%
+BLS12-381 patched                 7534 (7777) -19.0%     11467 (11797) -20.6%     16801 (17197) -19.1%   130639 (134327) -22.4%

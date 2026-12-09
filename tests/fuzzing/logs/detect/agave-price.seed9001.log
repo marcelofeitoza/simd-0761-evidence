@@ -1,0 +1,28 @@
+--log-path ""
+No log
+PROBLEM 9001-5: Agave != model: cu_avail 1 vs 2 || Agave != Firedancer: cu_avail 1 vs 2 | model: 9: hash written p1 n=7 | case: params=0x1 endian=0x0 vals=0x200000058 n=0x7 result=0x4000001db cu=3533 sbpf=1 loader=v1-deprecated gate=true
+STOPPED after 6 calls (1 problems)
+SUMMARY seed 9001 in 0 s: 6 calls, 1 with a problem
+           1  # an input in input: instruction data
+           2  # an input in input: writable account data
+           2  # an input in rodata
+           2  # an input in stack
+           1  # an input overlaps the descriptors
+           2  # an input value: 0
+           3  # an input value: below the BN254 prime
+           1  # descriptors in heap
+           1  # descriptors in rodata
+           1  # descriptors in stack
+           4  # feature direct_account_pointers_in_program_input on
+           2  # result in input: writable account data
+           1  # result in stack
+           3  # result overlaps an input
+           1  # the same input twice
+           2  1: parameters unassigned | gate on
+           1  2: endianness p0 | gate on
+           1  9: hash written p0 n=1 | gate on
+           1  9: hash written p0 n=3 | gate on
+           1  9: hash written p1 n=7 | gate on
+           1  ~ sbpf v0 | loader v3-upgradeable
+           4  ~ sbpf v1 | loader v1-deprecated
+           1  ~ sbpf v2 | loader v2

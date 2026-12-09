@@ -1,0 +1,35 @@
+--log-path ""
+No log
+PROBLEM 9004-5: Agave != model: error 0/0 vs -101/2; cu_avail 1398909 vs 1400000; stack || Agave != Firedancer: error 0/0 vs -101/2; cu_avail 1398909 vs 1400000; stack | model: 1: parameters=1, gate off | case: params=0x1 endian=0x1 vals=0x40000003b n=0x3 result=0x2000002d3 cu=1400000 sbpf=2 loader=v1-deprecated gate=false
+STOPPED after 6 calls (1 problems)
+SUMMARY seed 9004 in 0 s: 6 calls, 1 with a problem
+           1  # an input in heap
+           1  # an input in input: writable account data
+           1  # an input in nothing mapped
+           1  # an input in rodata
+           1  # an input in stack
+           1  # an input of length 65 to 2^63-1
+           2  # an input of length over 2^63-1
+           1  # an input value: 0
+           2  # an input value: below the BN254 prime
+           1  # descriptors in input: writable account data
+           2  # descriptors in nothing mapped
+           1  # descriptors in stack
+           1  # descriptors not 8-aligned, loader v1 (exempt)
+           1  # descriptors not 8-aligned, loader v2+ (checked)
+           2  # fault: access violation at nothing mapped
+           4  # feature direct_account_pointers_in_program_input on
+           1  # result in heap
+           1  # result in input: writable account data
+           2  # result in stack
+           1  # the same input twice
+           1  1: parameters=1, gate off | gate off
+           1  2: endianness p1 | gate on
+           2  7: descriptors do not map p0 | gate on
+           2  7: input length over 2^63-1 p0 | gate on
+           1  ~ sbpf v0 | loader v3-upgradeable
+           1  ~ sbpf v1 | loader v1-deprecated
+           1  ~ sbpf v2 | loader v1-deprecated
+           1  ~ sbpf v2 | loader v3-upgradeable
+           1  ~ sbpf v3 | loader v1-deprecated
+           1  ~ sbpf v3 | loader v3-upgradeable

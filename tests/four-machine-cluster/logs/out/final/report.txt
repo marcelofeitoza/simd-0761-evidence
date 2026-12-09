@@ -1,0 +1,32 @@
+== slot time per window (from windows.log: A1's or A2's processed slot at start and end)
+idle 2786..5058: 264.1 ms per slot
+bn 5059..8002: 203.9 ms per slot
+idle 8002..11183: 188.6 ms per slot
+bn 11183..14125: 203.9 ms per slot
+idle 19437..22618: 188.6 ms per slot
+bn 22618..25568: 203.4 ms per slot
+bls 25568..28547: 201.4 ms per slot
+idle 28547..31729: 188.6 ms per slot
+bn 31729..34685: 203.0 ms per slot
+bls 34685..37661: 201.6 ms per slot
+idle 37661..40843: 188.6 ms per slot
+bn 40843..43793: 203.4 ms per slot
+bls 43793..46773: 201.3 ms per slot
+idle 46773..49956: 188.5 ms per slot
+bn 49956..52906: 203.4 ms per slot
+bls 52906..55886: 201.3 ms per slot
+ALL bn: 17691 slots, 203.5 ms per slot
+ALL idle: 18181 slots, 198.0 ms per slot
+ALL bls: 11915 slots, 201.4 ms per slot
+
+== finalized slot behind the highest processed slot of the cluster, per node (watcher, every 2 s)
+A1: 7260 samples, mean 53.0 slots behind, max 1076, 386 samples more than 32 behind
+A2: 7507 samples, mean 0.5 slots behind, max 574, 3 samples more than 32 behind
+AU: 7541 samples, mean 0.4 slots behind, max 147, 1 samples more than 32 behind
+FP: 7529 samples, mean 74.1 slots behind, max 1533, 570 samples more than 32 behind
+
+== votes and roots (getVoteAccounts every 10 s, from the first node that answered): root behind the highest last vote
+FSasD6: 1509 samples, root mean 0.0 slots behind the highest vote, max 61, delinquent in 0 samples
+FUa7yA: 1509 samples, root mean 1.0 slots behind the highest vote, max 358, delinquent in 5 samples
+GF1Sk3: 1509 samples, root mean 240.9 slots behind the highest vote, max 6293, delinquent in 110 samples
+neEzFk: 1509 samples, root mean 32.1 slots behind the highest vote, max 993, delinquent in 55 samples

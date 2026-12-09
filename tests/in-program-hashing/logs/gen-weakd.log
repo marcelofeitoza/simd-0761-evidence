@@ -1,0 +1,196 @@
+constants file sha256 1b3deaa99f1af1485535bf80b63b09fead229b2bc4db19e1b92a7b9a4ee9f4bf (the proposal's)
+vectors file   sha256 5d160e86bb1052d7a9eb11cf9407db871556a539f33500d9ff807a5f29d2d9fa (the proposal's)
+CONTROL: D lowered by a multiple of r (same residue); D - v^2 < 0 only for S-box inputs within 2^200 of r
+textbook hash (reference in this tool) matches 8 of 8 two-input vectors
+workspace: 104712 bytes at virtual address 0x400000060
+a/2^24 is a fourth power (round-invariant gauge possible): false
+vector big     small ints 1..n        expected 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa got 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa PASS
+vector big     all zero               expected 720772992425c4618eaf8a7ff4b6ad5333a76fe17dd3624e2329a57dfaaa505e got 720772992425c4618eaf8a7ff4b6ad5333a76fe17dd3624e2329a57dfaaa505e PASS
+vector big     all r-1                expected 1e65aac7be25b3ed5be46ffab1d133f1dc01c0441cae949032750a6894d7986d got 1e65aac7be25b3ed5be46ffab1d133f1dc01c0441cae949032750a6894d7986d PASS
+vector big     pseudo-random          expected 136c77813677d145fcdb7d8e6f3d62b9c9a9ad56c10df94b051cffb42da465cf got 136c77813677d145fcdb7d8e6f3d62b9c9a9ad56c10df94b051cffb42da465cf PASS
+vector little  small ints 1..n        expected fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f got fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f PASS
+vector little  all zero               expected 5e50aafa7da529234e62d37de16fa73353adb6f47f8aaf8e61c4252499720772 got 5e50aafa7da529234e62d37de16fa73353adb6f47f8aaf8e61c4252499720772 PASS
+vector little  all r-1                expected 6d98d794680a75329094ae1c44c001dcf133d1b1fa6fe45bedb325bec7aa651e got 6d98d794680a75329094ae1c44c001dcf133d1b1fa6fe45bedb325bec7aa651e PASS
+vector little  pseudo-random          expected cf65a42db4ff1c054bf90dc156ada9c9b9623d6f8e7ddbfc45d1773681776c13 got cf65a42db4ff1c054bf90dc156ada9c9b9623d6f8e7ddbfc45d1773681776c13 PASS
+two-input vectors: 8 of 8
+random inputs with every intermediate value checked: 200 of 200
+edge inputs (0, r-1): 4 of 4
+three chained hashes on one reused workspace: PASS
+
+bound check (every input below 2^256, intervals; see bounds.rs):
+  VIOLATION op 8: SQ: low + v W - v^2 can be negative
+  VIOLATION op 11: SQ: low + v W - v^2 can be negative
+  VIOLATION op 21: reading bytes 3784..3850 cuts the value written by op 20 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 23: reading bytes 3850..3916 cuts the value written by op 20 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 27: reading bytes 3784..3850 cuts the value written by op 26 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 29: reading bytes 3850..3916 cuts the value written by op 26 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 32: SQ: low + v W - v^2 can be negative
+  VIOLATION op 45: reading bytes 6960..7026 cuts the value written by op 44 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 47: reading bytes 7026..7092 cuts the value written by op 44 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 51: reading bytes 6960..7026 cuts the value written by op 50 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 53: reading bytes 7026..7092 cuts the value written by op 50 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 56: SQ: low + v W - v^2 can be negative
+  VIOLATION op 69: reading bytes 10536..10602 cuts the value written by op 68 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 71: reading bytes 10602..10668 cuts the value written by op 68 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 75: reading bytes 10536..10602 cuts the value written by op 74 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 77: reading bytes 10602..10668 cuts the value written by op 74 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 80: SQ: low + v W - v^2 can be negative
+  VIOLATION op 93: reading bytes 11736..11802 cuts the value written by op 92 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 94: reading bytes 11802..11868 cuts the value written by op 92 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 102: reading bytes 12736..12802 cuts the value written by op 101 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 103: reading bytes 12802..12868 cuts the value written by op 101 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 111: reading bytes 13736..13802 cuts the value written by op 110 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 112: reading bytes 13802..13868 cuts the value written by op 110 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 120: reading bytes 14736..14802 cuts the value written by op 119 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 121: reading bytes 14802..14868 cuts the value written by op 119 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 129: reading bytes 15736..15802 cuts the value written by op 128 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 130: reading bytes 15802..15868 cuts the value written by op 128 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 138: reading bytes 16736..16802 cuts the value written by op 137 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 139: reading bytes 16802..16868 cuts the value written by op 137 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 147: reading bytes 17736..17802 cuts the value written by op 146 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 148: reading bytes 17802..17868 cuts the value written by op 146 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 156: reading bytes 18736..18802 cuts the value written by op 155 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 157: reading bytes 18802..18868 cuts the value written by op 155 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 165: reading bytes 19736..19802 cuts the value written by op 164 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 166: reading bytes 19802..19868 cuts the value written by op 164 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 174: reading bytes 20736..20802 cuts the value written by op 173 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 175: reading bytes 20802..20868 cuts the value written by op 173 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 183: reading bytes 21736..21802 cuts the value written by op 182 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 184: reading bytes 21802..21868 cuts the value written by op 182 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 192: reading bytes 22736..22802 cuts the value written by op 191 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 193: reading bytes 22802..22868 cuts the value written by op 191 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 201: reading bytes 23736..23802 cuts the value written by op 200 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 202: reading bytes 23802..23868 cuts the value written by op 200 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 210: reading bytes 24736..24802 cuts the value written by op 209 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 211: reading bytes 24802..24868 cuts the value written by op 209 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 219: reading bytes 25736..25802 cuts the value written by op 218 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 220: reading bytes 25802..25868 cuts the value written by op 218 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 228: reading bytes 26736..26802 cuts the value written by op 227 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 229: reading bytes 26802..26868 cuts the value written by op 227 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 237: reading bytes 27736..27802 cuts the value written by op 236 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 238: reading bytes 27802..27868 cuts the value written by op 236 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 246: reading bytes 28736..28802 cuts the value written by op 245 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 247: reading bytes 28802..28868 cuts the value written by op 245 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 255: reading bytes 29736..29802 cuts the value written by op 254 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 256: reading bytes 29802..29868 cuts the value written by op 254 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 264: reading bytes 30736..30802 cuts the value written by op 263 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 265: reading bytes 30802..30868 cuts the value written by op 263 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 273: reading bytes 31736..31802 cuts the value written by op 272 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 274: reading bytes 31802..31868 cuts the value written by op 272 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 282: reading bytes 32736..32802 cuts the value written by op 281 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 283: reading bytes 32802..32868 cuts the value written by op 281 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 291: reading bytes 33736..33802 cuts the value written by op 290 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 292: reading bytes 33802..33868 cuts the value written by op 290 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 300: reading bytes 34736..34802 cuts the value written by op 299 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 301: reading bytes 34802..34868 cuts the value written by op 299 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 309: reading bytes 35736..35802 cuts the value written by op 308 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 310: reading bytes 35802..35868 cuts the value written by op 308 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 318: reading bytes 36736..36802 cuts the value written by op 317 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 319: reading bytes 36802..36868 cuts the value written by op 317 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 327: reading bytes 37736..37802 cuts the value written by op 326 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 328: reading bytes 37802..37868 cuts the value written by op 326 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 336: reading bytes 38736..38802 cuts the value written by op 335 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 337: reading bytes 38802..38868 cuts the value written by op 335 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 345: reading bytes 39736..39802 cuts the value written by op 344 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 346: reading bytes 39802..39868 cuts the value written by op 344 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 354: reading bytes 40736..40802 cuts the value written by op 353 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 355: reading bytes 40802..40868 cuts the value written by op 353 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 363: reading bytes 41736..41802 cuts the value written by op 362 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 364: reading bytes 41802..41868 cuts the value written by op 362 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 372: reading bytes 42736..42802 cuts the value written by op 371 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 373: reading bytes 42802..42868 cuts the value written by op 371 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 381: reading bytes 43736..43802 cuts the value written by op 380 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 382: reading bytes 43802..43868 cuts the value written by op 380 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 390: reading bytes 44736..44802 cuts the value written by op 389 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 391: reading bytes 44802..44868 cuts the value written by op 389 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 399: reading bytes 45736..45802 cuts the value written by op 398 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 400: reading bytes 45802..45868 cuts the value written by op 398 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 408: reading bytes 46736..46802 cuts the value written by op 407 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 409: reading bytes 46802..46868 cuts the value written by op 407 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 417: reading bytes 47736..47802 cuts the value written by op 416 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 418: reading bytes 47802..47868 cuts the value written by op 416 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 426: reading bytes 48736..48802 cuts the value written by op 425 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 427: reading bytes 48802..48868 cuts the value written by op 425 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 435: reading bytes 49736..49802 cuts the value written by op 434 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 436: reading bytes 49802..49868 cuts the value written by op 434 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 444: reading bytes 50736..50802 cuts the value written by op 443 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 445: reading bytes 50802..50868 cuts the value written by op 443 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 453: reading bytes 51736..51802 cuts the value written by op 452 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 454: reading bytes 51802..51868 cuts the value written by op 452 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 462: reading bytes 52736..52802 cuts the value written by op 461 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 463: reading bytes 52802..52868 cuts the value written by op 461 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 471: reading bytes 53736..53802 cuts the value written by op 470 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 472: reading bytes 53802..53868 cuts the value written by op 470 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 480: reading bytes 54736..54802 cuts the value written by op 479 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 481: reading bytes 54802..54868 cuts the value written by op 479 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 489: reading bytes 55736..55802 cuts the value written by op 488 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 490: reading bytes 55802..55868 cuts the value written by op 488 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 498: reading bytes 56736..56802 cuts the value written by op 497 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 499: reading bytes 56802..56868 cuts the value written by op 497 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 507: reading bytes 57736..57802 cuts the value written by op 506 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 508: reading bytes 57802..57868 cuts the value written by op 506 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 516: reading bytes 58736..58802 cuts the value written by op 515 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 517: reading bytes 58802..58868 cuts the value written by op 515 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 525: reading bytes 59736..59802 cuts the value written by op 524 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 526: reading bytes 59802..59868 cuts the value written by op 524 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 534: reading bytes 60736..60802 cuts the value written by op 533 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 535: reading bytes 60802..60868 cuts the value written by op 533 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 543: reading bytes 61736..61802 cuts the value written by op 542 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 544: reading bytes 61802..61868 cuts the value written by op 542 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 552: reading bytes 62736..62802 cuts the value written by op 551 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 553: reading bytes 62802..62868 cuts the value written by op 551 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 561: reading bytes 63736..63802 cuts the value written by op 560 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 562: reading bytes 63802..63868 cuts the value written by op 560 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 570: reading bytes 64736..64802 cuts the value written by op 569 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 571: reading bytes 64802..64868 cuts the value written by op 569 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 579: reading bytes 65736..65802 cuts the value written by op 578 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 580: reading bytes 65802..65868 cuts the value written by op 578 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 588: reading bytes 66736..66802 cuts the value written by op 587 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 589: reading bytes 66802..66868 cuts the value written by op 587 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 597: reading bytes 93616..93682 cuts the value written by op 596 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 599: reading bytes 93682..93748 cuts the value written by op 596 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 603: reading bytes 93616..93682 cuts the value written by op 602 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 605: reading bytes 93682..93748 cuts the value written by op 602 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 608: SQ: low + v W - v^2 can be negative
+  VIOLATION op 621: reading bytes 96792..96858 cuts the value written by op 620 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 623: reading bytes 96858..96924 cuts the value written by op 620 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 627: reading bytes 96792..96858 cuts the value written by op 626 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 629: reading bytes 96858..96924 cuts the value written by op 626 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 632: SQ: low + v W - v^2 can be negative
+  VIOLATION op 645: reading bytes 99968..100034 cuts the value written by op 644 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 647: reading bytes 100034..100100 cuts the value written by op 644 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 651: reading bytes 99968..100034 cuts the value written by op 650 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 653: reading bytes 100034..100100 cuts the value written by op 650 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 656: SQ: low + v W - v^2 can be negative
+  VIOLATION op 669: reading bytes 103120..103186 cuts the value written by op 668 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 671: reading bytes 103186..103252 cuts the value written by op 668 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 675: reading bytes 103120..103186 cuts the value written by op 674 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 677: reading bytes 103186..103252 cuts the value written by op 674 at its bit 528, where a carry or borrow can cross
+  VIOLATION op 680: SQ: low + v W - v^2 can be negative
+  calls modulo r (any result is the right residue): 91
+  C                 79 calls proved exact; smallest slack below N 0.00 bits (op 28)
+  R (constant N)    72 calls proved exact; smallest slack below N 8.00 bits (op 36)
+  SQ                70 calls proved exact; smallest slack below N 10.22 bits (op 674), smallest slack of D over v^2 249.70 bits (op 602)
+  calls covered: 312 of 461 per hash
+  no workspace byte is read before this hash writes it: yes
+  the output is below r for every input: yes
+  bounds on real runs: not run: the bound check failed
+bound check: FAIL
+
+units charged by sol_big_mod_exp per hash (SIMD-0529 price, exponent 1): 36148
+calls per hash: 461
+words copied per hash: 376 (2 instructions each)
+  B    4503
+  C    8532
+  D    3528
+  IN   112
+  OUT  57
+  R    5941
+  S    3192
+  SQ   7938
+  Y    1337
+  zt   1008
+estimate with 3 instructions per call and 2 per copied word, before the real program: 38307
+ws_hash: 2228 straight-line instructions per hash (each syscall 3, each copied word 2, one exit)
+estimate per hash, syscalls plus ws_hash instructions: 38376
+SOME CHECK FAILED

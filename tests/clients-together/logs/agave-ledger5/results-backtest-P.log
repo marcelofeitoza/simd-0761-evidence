@@ -1,0 +1,3 @@
+PASS replay (Firedancer backtest-P) and Agave give every transaction the same error, units and fee | 11274 of 11274 landed transactions seen in its events, 11274 equal; budget calls with cost - 1 left after activation, parameters = 1: 156
+
+RESULT: 1 PASS, 0 FAIL, 0 s

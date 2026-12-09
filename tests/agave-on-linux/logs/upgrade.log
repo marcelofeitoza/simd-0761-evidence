@@ -1,0 +1,45 @@
+U: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:b39f6a2b, client:Agave)
+P: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+N: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+W: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+machine: 64 | Linux 7.0.0-1021-gcp x86_64 | model name	: AMD EPYC 7B13 | 17.36 25.85 37.09 | 
+
+#### upgrade: four staked validators start as U and are restarted one by one as P on the same ledger, then the feature is activated (0 s)
+upgrade: Genesis hash: Edw7FveXMyQ2FrcHRLZ1xWKqt5Npjb21KXYny2bHpg7W
+upgrade: Slots per epoch: 512
+A (U) started with --no-genesis-fetch --no-snapshot-fetch --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50
+B (U) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.19.10:8001 --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50
+C (U) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.19.10:8001 --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50
+D (U) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.19.10:8001 --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50
+finalized slots [("A", 10), ("B", 10), ("C", 9), ("D", 10)]
+deployed probe_sbpv0.so (18920 bytes, sha256 89a0217f4f1422a1..., sBPF v0) as 3Bz5dDJpPK9Cgwmxbe7LiwHzEnxq92NkMTYJ5Ha3WrbB in 2.1 s
+A: newest snapshot archive snapshot-203-8pek6dvPSsSk35b73HCUmuFpTpmibvBN5x5mpTjnnFM3.tar.zst
+A (P) started with --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50 --entrypoint 10.187.19.11:8001 --no-genesis-fetch --no-snapshot-fetch --use-snapshot-archives-at-startup always
+A: stopped as U at slot 251, back as P at slot 257
+B: newest snapshot archive snapshot-203-8pek6dvPSsSk35b73HCUmuFpTpmibvBN5x5mpTjnnFM3.tar.zst
+B (P) started with --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50 --entrypoint 10.187.19.12:8001 --no-genesis-fetch --no-snapshot-fetch --use-snapshot-archives-at-startup always
+B: stopped as U at slot 275, back as P at slot 292
+C: newest snapshot archive incremental-snapshot-203-255-2GEYoMPs4x25yEFixZz9q1DxAXoWcpgz9zYQq1V6G9gR.tar.zst
+C (P) started with --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50 --entrypoint 10.187.19.13:8001 --no-genesis-fetch --no-snapshot-fetch
+C: stopped as U at slot 300, back as P at slot 310
+D: newest snapshot archive incremental-snapshot-203-255-2GEYoMPs4x25yEFixZz9q1DxAXoWcpgz9zYQq1V6G9gR.tar.zst
+D (P) started with --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50 --entrypoint 10.187.19.10:8001 --no-genesis-fetch --no-snapshot-fetch
+D: stopped as U at slot 320, back as P at slot 331
+activation transaction 48uxpVqf5NAfGZE7Rk9b2SydLWPV3ts5yZ4G8oJ53rmGkPs562H2xS6q9DqxFJ3GjRU2Vba19o4ZM1GmNNQS28hf signed by the feature's key landed in slot 332; its epoch ends before slot 512
+
+#### upgrade: the evidence (205 s)
+PASS U1 traffic before the boundary (U, then P, nodes) | slots 20 to 511: BN254 1552 ok 0 failed; correct calls with parameters = 1: 0 ok 1554 failed; unknown values and malformed calls: 0 ok 1033 failed (6 of 5382 sent never landed, or landed outside these slots)
+PASS U2 traffic after the boundary | slots 512 to 733: BN254 464 ok 0 failed; correct calls with parameters = 1: 463 ok 0 failed; unknown values and malformed calls: 0 ok 308 failed (6 of 5382 sent never landed, or landed outside these slots)
+PASS U3 every slot frozen by two nodes or more has one bank hash, through all four upgrades; nobody panicked or refused a block | 715 slots, 0 differ None; panics or mismatches [0, 0, 0, 0]
+PASS U4 each node came back as P from the local snapshot U wrote, and agrees with what it froze as U | A: stopped at 251, P loaded Some((203, None)) from U's local state, then froze 549 slots (35 of them also frozen by U, 35 equal); B: stopped at 275, P loaded Some((203, None)) from U's local state, then froze 549 slots (56 of them also frozen by U, 56 equal); C: stopped at 300, P loaded Some((293, None)) from U's local state, then froze 472 slots (1 of them also frozen by U, 1 equal); D: stopped at 320, P loaded Some((311, None)) from U's local state, then froze 456 slots (1 of them also frozen by U, 1 equal)
+PASS U5 the feature account after activation | Some(Some(512)); activation transaction in slot 332
+replaying the ledger of A
+PASS R replay by P: every bank hash equal | expected first difference None; slots 0 to 770: 752 equal, 0 differ (first None), 5 s, exit status: 0
+PASS R replay by U (untouched): equal until the first slot of the new epoch, then it refuses | expected first difference Some(512); slots 0 to 512: 493 equal, 1 differ (first Some(512)), 3 s, exit status: 0
+     [2026-12-08T20:03:33.460716931Z WARN  solana_ledger::blockstore_processor] slot 512 failed to freeze, bank hash mismatch expected 8tgMHsM2UMyxDBhJbv38KtH9CCVmCWXqrYXJ68XfXcYN computed 9MVmxJXUxmAVBF4gMP3RrFzEpWmDSabk9DpZkWc1MF7V
+PASS R replay by control N (no gate): refuses the first block with a state-changing call that the gate refused | expected first difference Some(22); slots 0 to 22: 22 equal, 1 differ (first Some(22)), 1 s, exit status: 0
+     [2026-12-08T20:03:34.711655994Z WARN  solana_ledger::blockstore_processor] slot 22 failed to freeze, bank hash mismatch expected A9YUX7RvW6M8U8mT7SCiJqx8pw3zhMaSdo5iWcDFLPJH computed bRNrZhAuiSruaZ3PFZeHWtMqrbbCZisjQbtGAVsrMud
+PASS R replay by control W (one wrong digit): refuses the first block with a state-changing hash of 12 inputs | expected first difference Some(525); slots 0 to 525: 506 equal, 1 differ (first Some(525)), 4 s, exit status: 0
+     [2026-12-08T20:03:38.562062132Z WARN  solana_ledger::blockstore_processor] slot 525 failed to freeze, bank hash mismatch expected 7CLcVQ9U8fcUxYMFRfYuqn5qk3Rb1vb3JLs84RYtCKPh computed AhRXfVwcLGUCPgDZ7HQWTBgKBjmaSbxjn7jFdHfkA4e
+
+RESULT: 9 PASS, 0 FAIL, 227 s

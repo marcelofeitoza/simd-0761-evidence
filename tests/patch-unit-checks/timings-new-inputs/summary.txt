@@ -1,0 +1,65 @@
+Every hash has new inputs. Made from the logs in this folder. Agave: median of three runs. Firedancer: lowest of three runs. price = (61 n^2 + 542) x 33 ns.
+## AMD EPYC 9B14 (Zen 4)
+AG release          n=1  BN same  18124 new  19467 | BLS same  13007 new  14551 (+12%) | BLS/price 0.731 BN/price 0.978 less 25.3% | ns/CU BLS 24.1 BN 32.3
+AG release          n=2  BN same  28927 new  31758 | BLS same  20728 new  23908 (+15%) | BLS/price 0.922 BN/price 1.224 less 24.7% | ns/CU BLS 30.4 BN 40.4
+AG release          n=3  BN same  41718 new  47056 | BLS same  31108 new  37343 (+20%) | BLS/price 1.037 BN/price 1.307 less 20.6% | ns/CU BLS 34.2 BN 43.1
+AG release          n=4  BN same  61023 new  69700 | BLS same  44147 new  53275 (+21%) | BLS/price 1.064 BN/price 1.391 less 23.6% | ns/CU BLS 35.1 BN 45.9
+AG release          n=5  BN same  81134 new  93678 | BLS same  60792 new  74013 (+22%) | BLS/price 1.085 BN/price 1.373 less 21.0% | ns/CU BLS 35.8 BN 45.3
+AG release          n=6  BN same 108444 new 125633 | BLS same  79845 new  98694 (+24%) | BLS/price 1.092 BN/price 1.390 less 21.4% | ns/CU BLS 36.0 BN 45.9
+AG release          n=7  BN same 137627 new 160504 | BLS same 101134 new 124891 (+23%) | BLS/price 1.072 BN/price 1.377 less 22.2% | ns/CU BLS 35.4 BN 45.5
+AG release          n=8  BN same 165600 new 193817 | BLS same 125093 new 154930 (+24%) | BLS/price 1.056 BN/price 1.321 less 20.1% | ns/CU BLS 34.8 BN 43.6
+AG release          n=9  BN same 190895 new 224290 | BLS same 152239 new 188773 (+24%) | BLS/price 1.043 BN/price 1.240 less 15.8% | ns/CU BLS 34.4 BN 40.9
+AG release          n=10 BN same 245467 new 289859 | BLS same 181828 new 227699 (+25%) | BLS/price 1.039 BN/price 1.322 less 21.4% | ns/CU BLS 34.3 BN 43.6
+AG release          n=11 BN same 264894 new 312969 | BLS same 214637 new 269516 (+26%) | BLS/price 1.031 BN/price 1.197 less 13.9% | ns/CU BLS 34.0 BN 39.5
+AG release          n=12 BN same 329267 new 386698 | BLS same 249551 new 313067 (+25%) | BLS/price 1.017 BN/price 1.257 less 19.0% | ns/CU BLS 33.6 BN 41.5
+AG release SUMMARY BLS/price 0.731..1.092 BN/price 0.978..1.391 less 13.9..25.3% nsCU BLS 24.1..36.0 BN 32.3..45.9
+AG release-with-lto n=1  BN same  19891 new  21225 | BLS same  15121 new  16516 (+9%) | BLS/price 0.830 BN/price 1.067 less 22.2% | ns/CU BLS 27.4 BN 35.2
+AG release-with-lto n=2  BN same  31482 new  34468 | BLS same  23573 new  26769 (+14%) | BLS/price 1.032 BN/price 1.329 less 22.3% | ns/CU BLS 34.1 BN 43.9
+AG release-with-lto n=3  BN same  45012 new  50576 | BLS same  37770 new  43688 (+16%) | BLS/price 1.213 BN/price 1.405 less 13.6% | ns/CU BLS 40.0 BN 46.4
+AG release-with-lto n=4  BN same  65877 new  74873 | BLS same  50138 new  58873 (+17%) | BLS/price 1.175 BN/price 1.495 less 21.4% | ns/CU BLS 38.8 BN 49.3
+AG release-with-lto n=5  BN same  87652 new 100393 | BLS same  69207 new  81954 (+18%) | BLS/price 1.201 BN/price 1.472 less 18.4% | ns/CU BLS 39.6 BN 48.6
+AG release-with-lto n=6  BN same 117041 new 134858 | BLS same  91083 new 108628 (+19%) | BLS/price 1.202 BN/price 1.493 less 19.5% | ns/CU BLS 39.7 BN 49.3
+AG release-with-lto n=7  BN same 148428 new 171952 | BLS same 115413 new 137859 (+19%) | BLS/price 1.183 BN/price 1.476 less 19.8% | ns/CU BLS 39.0 BN 48.7
+AG release-with-lto n=8  BN same 179200 new 207869 | BLS same 143002 new 170779 (+19%) | BLS/price 1.164 BN/price 1.417 less 17.8% | ns/CU BLS 38.4 BN 46.8
+AG release-with-lto n=9  BN same 206673 new 240916 | BLS same 174177 new 208383 (+20%) | BLS/price 1.152 BN/price 1.331 less 13.5% | ns/CU BLS 38.0 BN 43.9
+AG release-with-lto n=10 BN same 265791 new 310075 | BLS same 208200 new 250074 (+20%) | BLS/price 1.141 BN/price 1.415 less 19.4% | ns/CU BLS 37.7 BN 46.7
+AG release-with-lto n=11 BN same 286847 new 335622 | BLS same 245989 new 295635 (+20%) | BLS/price 1.131 BN/price 1.284 less 11.9% | ns/CU BLS 37.3 BN 42.4
+AG release-with-lto n=12 BN same 357117 new 415386 | BLS same 286795 new 343745 (+20%) | BLS/price 1.117 BN/price 1.350 less 17.2% | ns/CU BLS 36.9 BN 44.5
+AG release-with-lto SUMMARY BLS/price 0.830..1.213 BN/price 1.067..1.495 less 11.9..22.3% nsCU BLS 27.4..40.0 BN 35.2..49.3
+FD gcc   n=2  BN  15920 BLS  13002 less 18.3% ns/CU BLS 16.5 BN 20.3
+FD gcc   n=12 BN  85785 BLS  63224 less 26.3% ns/CU BLS 6.8 BN 9.2
+FD clang n=2  BN  15023 BLS  13311 less 11.4% ns/CU BLS 16.9 BN 19.1
+FD clang n=12 BN  80707 BLS  68799 less 14.8% ns/CU BLS 7.4 BN 8.7
+FD SUMMARY nsCU BLS 6.8..16.9 BN 8.7..20.3 share BLS 0.21..0.51 BN 0.26..0.61 less 10.4..26.9%
+## Intel Xeon Platinum 8481C (Sapphire Rapids)
+AG release          n=1  BN same  17680 new  19589 | BLS same  12439 new  14717 (+18%) | BLS/price 0.740 BN/price 0.984 less 24.9% | ns/CU BLS 24.4 BN 32.5
+AG release          n=2  BN same  28386 new  32383 | BLS same  20324 new  24660 (+21%) | BLS/price 0.951 BN/price 1.248 less 23.8% | ns/CU BLS 31.4 BN 41.2
+AG release          n=3  BN same  41253 new  48610 | BLS same  30894 new  39423 (+28%) | BLS/price 1.095 BN/price 1.350 less 18.9% | ns/CU BLS 36.1 BN 44.6
+AG release          n=4  BN same  60399 new  71916 | BLS same  44421 new  56366 (+27%) | BLS/price 1.125 BN/price 1.436 less 21.6% | ns/CU BLS 37.1 BN 47.4
+AG release          n=5  BN same  80839 new  97176 | BLS same  62164 new  79596 (+28%) | BLS/price 1.167 BN/price 1.425 less 18.1% | ns/CU BLS 38.5 BN 47.0
+AG release          n=6  BN same 108694 new 130345 | BLS same  82231 new 105942 (+29%) | BLS/price 1.173 BN/price 1.443 less 18.7% | ns/CU BLS 38.7 BN 47.6
+AG release          n=7  BN same 138433 new 165687 | BLS same 104931 new 134076 (+28%) | BLS/price 1.151 BN/price 1.422 less 19.1% | ns/CU BLS 38.0 BN 46.9
+AG release          n=8  BN same 168707 new 200064 | BLS same 131874 new 166601 (+26%) | BLS/price 1.136 BN/price 1.364 less 16.7% | ns/CU BLS 37.5 BN 45.0
+AG release          n=9  BN same 195613 new 232576 | BLS same 167177 new 204402 (+22%) | BLS/price 1.130 BN/price 1.285 less 12.1% | ns/CU BLS 37.3 BN 42.4
+AG release          n=10 BN same 259774 new 300013 | BLS same 213362 new 246060 (+15%) | BLS/price 1.123 BN/price 1.369 less 18.0% | ns/CU BLS 37.0 BN 45.2
+AG release          n=11 BN same 284823 new 323439 | BLS same 260550 new 290833 (+12%) | BLS/price 1.112 BN/price 1.237 less 10.1% | ns/CU BLS 36.7 BN 40.8
+AG release          n=12 BN same 361181 new 399326 | BLS same 308110 new 338342 (+10%) | BLS/price 1.099 BN/price 1.298 less 15.3% | ns/CU BLS 36.3 BN 42.8
+AG release SUMMARY BLS/price 0.740..1.173 BN/price 0.984..1.443 less 10.1..24.9% nsCU BLS 24.4..38.7 BN 32.5..47.6
+AG release-with-lto n=1  BN same  18679 new  20399 | BLS same  14890 new  16651 (+12%) | BLS/price 0.837 BN/price 1.025 less 18.4% | ns/CU BLS 27.6 BN 33.8
+AG release-with-lto n=2  BN same  29484 new  33345 | BLS same  22905 new  27308 (+19%) | BLS/price 1.053 BN/price 1.286 less 18.1% | ns/CU BLS 34.7 BN 42.4
+AG release-with-lto n=3  BN same  41800 new  49373 | BLS same  33992 new  42720 (+26%) | BLS/price 1.187 BN/price 1.371 less 13.5% | ns/CU BLS 39.2 BN 45.3
+AG release-with-lto n=4  BN same  61101 new  73059 | BLS same  47898 new  60779 (+27%) | BLS/price 1.213 BN/price 1.458 less 16.8% | ns/CU BLS 40.0 BN 48.1
+AG release-with-lto n=5  BN same  81556 new  98526 | BLS same  66649 new  84650 (+27%) | BLS/price 1.241 BN/price 1.444 less 14.1% | ns/CU BLS 41.0 BN 47.7
+AG release-with-lto n=6  BN same 110449 new 133523 | BLS same  89762 new 113109 (+26%) | BLS/price 1.252 BN/price 1.478 less 15.3% | ns/CU BLS 41.3 BN 48.8
+AG release-with-lto n=7  BN same 142450 new 170359 | BLS same 118795 new 144175 (+21%) | BLS/price 1.237 BN/price 1.462 less 15.4% | ns/CU BLS 40.8 BN 48.2
+AG release-with-lto n=8  BN same 176673 new 205958 | BLS same 154013 new 178511 (+16%) | BLS/price 1.217 BN/price 1.404 less 13.3% | ns/CU BLS 40.2 BN 46.3
+AG release-with-lto n=9  BN same 209199 new 237533 | BLS same 192196 new 216757 (+13%) | BLS/price 1.198 BN/price 1.313 less 8.7% | ns/CU BLS 39.5 BN 43.3
+AG release-with-lto n=10 BN same 276021 new 305390 | BLS same 236907 new 260322 (+10%) | BLS/price 1.188 BN/price 1.393 less 14.8% | ns/CU BLS 39.2 BN 46.0
+AG release-with-lto n=11 BN same 296450 new 328536 | BLS same 283286 new 306979 (+8%) | BLS/price 1.174 BN/price 1.257 less 6.6% | ns/CU BLS 38.7 BN 41.5
+AG release-with-lto n=12 BN same 374899 new 406435 | BLS same 332853 new 356966 (+7%) | BLS/price 1.160 BN/price 1.321 less 12.2% | ns/CU BLS 38.3 BN 43.6
+AG release-with-lto SUMMARY BLS/price 0.837..1.252 BN/price 1.025..1.478 less 6.6..18.4% nsCU BLS 27.6..41.3 BN 33.8..48.8
+FD gcc   n=2  BN  16000 BLS  12341 less 22.9% ns/CU BLS 15.7 BN 20.4
+FD gcc   n=12 BN  89396 BLS  62403 less 30.2% ns/CU BLS 6.7 BN 9.6
+FD clang n=2  BN  15945 BLS  12442 less 22.0% ns/CU BLS 15.8 BN 20.3
+FD clang n=12 BN  96010 BLS  66811 less 30.4% ns/CU BLS 7.2 BN 10.3
+FD SUMMARY nsCU BLS 6.7..15.8 BN 9.6..20.4 share BLS 0.20..0.48 BN 0.29..0.62 less 18.3..31.2%

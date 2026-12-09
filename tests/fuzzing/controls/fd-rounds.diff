@@ -1,0 +1,9 @@
+--- firedancer/src/ballet/bn254/fd_poseidon_bls12_381.c.orig	2026-12-08 19:00:56.063891590 +0000
++++ firedancer/src/ballet/bn254/fd_poseidon_bls12_381.c	2026-12-08 19:00:56.070076036 +0000
+@@ -11,5 +11,5 @@
+ #define fd_poseidon_init               fd_poseidon_bls12_381_init
+ #define fd_poseidon_append             fd_poseidon_bls12_381_append
+ #define fd_poseidon_fini               fd_poseidon_bls12_381_fini
+-#define FD_POSEIDON_PERMUTE_CASE(w,p)  case (w): fd_poseidon_permute( pos->state, (w), params, (w)<6UL ? 56UL : 57UL ); break
++#define FD_POSEIDON_PERMUTE_CASE(w,p)  case (w): fd_poseidon_permute( pos->state, (w), params, (w)<=6UL ? 56UL : 57UL ); break
+ #include "fd_poseidon.c" /* compiled again, over the BLS12-381 scalar field */

@@ -1,0 +1,97 @@
+fdhash: the patched Firedancer Poseidon, compiled natively, against independent Rust implementations
+[build] sha256 ea96fc2ae42c247e91c28a05da443fa70982696947db939506b197d18e0a60b4 src/third_party/blst/bindings/blst.h
+[build] sha256 d0a46f773857136a15edfe379962740b8acaaa4af055694f2968f2b3d25502d8 src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
+[build] sha256 644052f7c65b093c93e1d4dd854b6655335178788b6e32a78fe8107a7f09ee0f src/ballet/bn254/fd_poseidon.c
+[build] sha256 23f4196bd194d1b53c2411a26d9445ebd386652127024a8aba0e28debd8c1d6f src/ballet/bn254/fd_poseidon_bls12_381.c
+[build] sha256 8a54e84fbe0549ed0074963b430ed5f0a3a66a03c1ec18a31abb1632aceec5e5 src/ballet/bn254/fd_poseidon.h
+[build] sha256 8d8def0ab6dae1e41c55e02171978975cc9174bc1a240ca8d58c46fc05d03a15 src/ballet/bn254/fd_poseidon_params.c
+[build] sha256 30794842cf068862d8eac87fbad866827dd4afed2a027524792639381f1ffbc2 src/ballet/bn254/fd_poseidon_bls12_381_params.c
+[build] sha256 dabc9292635a2cab5d922951ca9d560b27bd819033fd225d46a6c4210b213fb7 src/ballet/bn254/fd_bn254_scalar.h
+[build] sha256 927b065941e646f255e40f45dad03c29b5a9bda61e9ab7677a6c5073adf00b9c src/ballet/bigint/fd_uint256.h
+[build] sha256 18b0bfa07395d4624f2aa32bf449a521f711f3bfbe255910798733b1d1b9eb8c src/ballet/bigint/fd_uint256_mul.h
+[build] sha256 eaea7abd93e8cbce987629030b04e5d651c959e760537fe1b075316d32a9f272 src/ballet/bigint/fd_uint256_mul.inc
+[build] sha256 bfe2fea01dcd9e78bfaca1cc16bc81cd0e4f3661753084f7382208239145f3d4 src/third_party/fiat-crypto/bn254_scalar_64.c
+[build] C compiler: Apple clang version 17.0.0 (clang-1700.3.19.1) (clang, the cc crate's default)
+[build] flags from: config/machine/macos_clang_m1.mk (config/base.mk, config/extra/with-clang.mk, with-debug.mk, with-optimization.mk and the machine file's own lines; that machine file does not include with-brutality.mk)
+[build] flags: -std=c17 -fno-strict-overflow -DSIGPOLL=SIGIO -DFD_USING_CLANG=1 -g2 -fno-omit-frame-pointer -O3 -ffp-contract=off -fno-math-errno -DFD_HAS_OPTIMIZATION=1 -DFD_HAS_INT128=1 -DFD_HAS_DOUBLE=1 -DFD_HAS_ALLOCA=1 -DFD_ENV_STYLE=0 -DFD_IO_STYLE=0 -DFD_LOG_STYLE=0 -DFD_HAS_ATOMIC=1 -mcpu=apple-m1
+[build] blst: the Rust crate blst 0.3.17 (the tree's copy has no assembly for this system)
+[build] compiled src/ballet/bn254/fd_poseidon.c: 3 compiler warning(s)
+[build] compiled src/ballet/bn254/fd_poseidon_bls12_381.c: 3 compiler warning(s)
+[build] compiled src/flamenco/vm/syscall/fd_vm_syscall_crypto.c: 3 compiler warning(s)
+[build] compiled shim.c: 3 compiler warning(s)
+[build] warning in src/ballet/bn254/fd_poseidon.c: src/ballet/bn254/././fd_bn254_scalar.h:52:26: warning: incompatible pointer types passing 'ulong[4]' (aka 'unsigned long[4]') to parameter of type 'uint64_t *' (aka 'unsigned long long *') [-Wincompatible-pointer-types]
+[build] warning in src/ballet/bn254/fd_poseidon.c: src/ballet/bn254/././fd_bn254_scalar.h:52:36: warning: incompatible pointer types passing 'const ulong[4]' (aka 'const unsigned long[4]') to parameter of type 'const uint64_t *' (aka 'const unsigned long long *') [-Wincompatible-pointer-types]
+[build] warning in src/ballet/bn254/fd_poseidon.c: src/ballet/bn254/././fd_bn254_scalar.h:52:46: warning: incompatible pointer types passing 'const ulong[4]' (aka 'const unsigned long[4]') to parameter of type 'const uint64_t *' (aka 'const unsigned long long *') [-Wincompatible-pointer-types]
+[build] warning in src/ballet/bn254/fd_poseidon_bls12_381.c: src/ballet/bn254/./fd_bn254_scalar.h:52:26: warning: incompatible pointer types passing 'ulong[4]' (aka 'unsigned long[4]') to parameter of type 'uint64_t *' (aka 'unsigned long long *') [-Wincompatible-pointer-types]
+[build] warning in src/ballet/bn254/fd_poseidon_bls12_381.c: src/ballet/bn254/./fd_bn254_scalar.h:52:36: warning: incompatible pointer types passing 'const ulong[4]' (aka 'const unsigned long[4]') to parameter of type 'const uint64_t *' (aka 'const unsigned long long *') [-Wincompatible-pointer-types]
+[build] warning in src/ballet/bn254/fd_poseidon_bls12_381.c: src/ballet/bn254/./fd_bn254_scalar.h:52:46: warning: incompatible pointer types passing 'const ulong[4]' (aka 'const unsigned long[4]') to parameter of type 'const uint64_t *' (aka 'const unsigned long long *') [-Wincompatible-pointer-types]
+[build] warning in src/flamenco/vm/syscall/fd_vm_syscall_crypto.c: src/flamenco/vm/syscall/../../../ballet/bn254/./fd_bn254_scalar.h:52:26: warning: incompatible pointer types passing 'ulong[4]' (aka 'unsigned long[4]') to parameter of type 'uint64_t *' (aka 'unsigned long long *') [-Wincompatible-pointer-types]
+[build] warning in src/flamenco/vm/syscall/fd_vm_syscall_crypto.c: src/flamenco/vm/syscall/../../../ballet/bn254/./fd_bn254_scalar.h:52:36: warning: incompatible pointer types passing 'const ulong[4]' (aka 'const unsigned long[4]') to parameter of type 'const uint64_t *' (aka 'const unsigned long long *') [-Wincompatible-pointer-types]
+[build] warning in src/flamenco/vm/syscall/fd_vm_syscall_crypto.c: src/flamenco/vm/syscall/../../../ballet/bn254/./fd_bn254_scalar.h:52:46: warning: incompatible pointer types passing 'const ulong[4]' (aka 'const unsigned long[4]') to parameter of type 'const uint64_t *' (aka 'const unsigned long long *') [-Wincompatible-pointer-types]
+[build] warning in shim.c: src/ballet/bn254/./fd_bn254_scalar.h:52:26: warning: incompatible pointer types passing 'ulong[4]' (aka 'unsigned long[4]') to parameter of type 'uint64_t *' (aka 'unsigned long long *') [-Wincompatible-pointer-types]
+[build] warning in shim.c: src/ballet/bn254/./fd_bn254_scalar.h:52:36: warning: incompatible pointer types passing 'const ulong[4]' (aka 'const unsigned long[4]') to parameter of type 'const uint64_t *' (aka 'const unsigned long long *') [-Wincompatible-pointer-types]
+[build] warning in shim.c: src/ballet/bn254/./fd_bn254_scalar.h:52:46: warning: incompatible pointer types passing 'const ulong[4]' (aka 'const unsigned long[4]') to parameter of type 'const uint64_t *' (aka 'const unsigned long long *') [-Wincompatible-pointer-types]
+[build] compiler warnings located in files the patch adds or changes, or in shim.c: 0; located in Firedancer files the patch does not touch: 12 (Firedancer's make uses -Werror; this build does not)
+[e] compiled code path: FD_HAS_X86 0, __BMI2__ 0, __ADX__ 0, FD_HAS_INT128 1, USE_FIAT_CRYPTO_MUL 0, FD_HAS_AVX 0, FD_HAS_AVX512 0
+[e] multiplication fd_uint256_mul_mod_p (BN254; also BLS12-381, except in alternatives/blst): portable C branch of fd_uint256_mul.h
+[e] fd_poseidon_t: 432 bytes, alignment 16
+[e] host is not x86-64: no CPUID, and FD_HAS_X86 is 0
+[e] tree that was compiled: this folder's patch (fd_poseidon_bls12_381.c compiles fd_poseidon.c a second time)
+[input] test-vectors.json sha256 10467864d46fa1d46e3697018f646854d9c064aca5c88d7365f3156d7ec776f8, expected 10467864d46fa1d46e3697018f646854d9c064aca5c88d7365f3156d7ec776f8: yes
+[input] vendor/solana-poseidon/src/bls12381_x5_params.txt sha256 1b3deaa99f1af1485535bf80b63b09fead229b2bc4db19e1b92a7b9a4ee9f4bf, expected 1b3deaa99f1af1485535bf80b63b09fead229b2bc4db19e1b92a7b9a4ee9f4bf: yes
+[const] constants of the compiled code (BN254 r and -1/r mod 2^64; the BLS12-381 ones are checked in [g]) against values recomputed with arkworks: words compared 5, equal 5
+[a] test-vectors.json: 96 byte strings (48 big endian, 48 little endian); patched Firedancer equals the expected output: 96; the two references equal it too: vendored solana-poseidon 96, plain arkworks 96
+[b] BLS12-381 random: 20000 input sets per input count 1..12 (SplitMix64, seed 0x0b1503815eed0000 + input count), each in little endian and in big endian: hashes through patched Firedancer 480000, accepted 480000, equal to vendored solana-poseidon 480000, equal to plain arkworks 480000
+[c] BN254 control: 20000 input sets per input count 1..12 (SplitMix64, seed 0x0b0254005eed0000 + input count), each in little endian and in big endian: compared with light-poseidon 0.4.1 480000; equal through fd_poseidon_init, fd_poseidon_append, fd_poseidon_fini (the only BN254 functions, the ones existing callers use) 480000
+[d] error behaviour: checks 45, passed 45
+[d]   ok   BLS12-381, little endian: input r rejected by append
+[d]   ok   BLS12-381, little endian: input r+1 rejected by append
+[d]   ok   BLS12-381, little endian: input 2^256-1 rejected by append
+[d]   ok   BLS12-381, little endian: input r-1 accepted, hash equals the plain arkworks reference
+[d]   ok   BLS12-381, little endian: input BN254 modulus accepted, hash equals the plain arkworks reference
+[d]   ok   BN254 (fd_poseidon_init), little endian: input BN254 modulus rejected by append
+[d]   ok   BLS12-381, little endian: input BN254 modulus + 1 accepted, hash equals the plain arkworks reference
+[d]   ok   BN254 (fd_poseidon_init), little endian: input BN254 modulus + 1 rejected by append
+[d]   ok   BLS12-381, little endian: input r-1 accepted, hash equals the plain arkworks reference
+[d]   ok   BN254 (fd_poseidon_init), little endian: input r-1 rejected by append
+[d]   ok   BN254 (fd_poseidon_init), little endian: input BN254 modulus - 1 accepted, hash equals light-poseidon
+[d]   ok   BLS12-381, little endian: 12 inputs accepted, the 13th append rejected
+[d]   ok   BLS12-381, little endian: after the rejected 13th append, fini gives the hash of the 12 inputs
+[d]   ok   BN254 (fd_poseidon_init), little endian: 12 inputs accepted, the 13th append rejected
+[d]   ok   BLS12-381, little endian: zero inputs, fini rejected, output buffer unchanged
+[d]   ok   BN254 (fd_poseidon_init), little endian: zero inputs, fini rejected, output buffer unchanged
+[d]   ok   BLS12-381, little endian: a rejected input is not appended (hash equals the hash without it)
+[d]   ok   BLS12-381, big endian: input r rejected by append
+[d]   ok   BLS12-381, big endian: input r+1 rejected by append
+[d]   ok   BLS12-381, big endian: input 2^256-1 rejected by append
+[d]   ok   BLS12-381, big endian: input r-1 accepted, hash equals the plain arkworks reference
+[d]   ok   BLS12-381, big endian: input BN254 modulus accepted, hash equals the plain arkworks reference
+[d]   ok   BN254 (fd_poseidon_init), big endian: input BN254 modulus rejected by append
+[d]   ok   BLS12-381, big endian: input BN254 modulus + 1 accepted, hash equals the plain arkworks reference
+[d]   ok   BN254 (fd_poseidon_init), big endian: input BN254 modulus + 1 rejected by append
+[d]   ok   BLS12-381, big endian: input r-1 accepted, hash equals the plain arkworks reference
+[d]   ok   BN254 (fd_poseidon_init), big endian: input r-1 rejected by append
+[d]   ok   BN254 (fd_poseidon_init), big endian: input BN254 modulus - 1 accepted, hash equals light-poseidon
+[d]   ok   BLS12-381, big endian: 12 inputs accepted, the 13th append rejected
+[d]   ok   BLS12-381, big endian: after the rejected 13th append, fini gives the hash of the 12 inputs
+[d]   ok   BN254 (fd_poseidon_init), big endian: 12 inputs accepted, the 13th append rejected
+[d]   ok   BLS12-381, big endian: zero inputs, fini rejected, output buffer unchanged
+[d]   ok   BN254 (fd_poseidon_init), big endian: zero inputs, fini rejected, output buffer unchanged
+[d]   ok   BLS12-381, big endian: a rejected input is not appended (hash equals the hash without it)
+[d]   ok   BLS12-381: input of 0 bytes rejected by append
+[d]   ok   BLS12-381: input of 1 bytes rejected by append
+[d]   ok   BLS12-381: input of 31 bytes rejected by append
+[d]   ok   BLS12-381: input of 33 bytes rejected by append
+[d]   ok   BLS12-381: input of 64 bytes rejected by append
+[d]   ok   BN254 (fd_poseidon_init): input of 0 bytes rejected by append
+[d]   ok   BN254 (fd_poseidon_init): input of 1 bytes rejected by append
+[d]   ok   BN254 (fd_poseidon_init): input of 31 bytes rejected by append
+[d]   ok   BN254 (fd_poseidon_init): input of 33 bytes rejected by append
+[d]   ok   BN254 (fd_poseidon_init): input of 64 bytes rejected by append
+[d]   ok   BLS12-381: init, append and fini return NULL for pos = NULL, output buffer unchanged
+[g] BLS12-381 field operations of fd_poseidon_bls12_381.c (the six that replace fd_bn254_scalar_*) add, mul, sqr, to_mont, from_mont on 49 edge pairs and 100000 random pairs (SplitMix64, seed 0x0f1e1d005eed0000), and validate on 7 values, against arkworks: compared 500252, equal 500252
+[h] the two values in the tree's test_poseidon.c: modulus yes; expected hash equal to patched Firedancer yes, vendored solana-poseidon yes, plain arkworks yes; plain arkworks value [1d, 82, 93, 67, 2b, 60, 0a, f8, c2, 22, 6d, 86, 51, ef, 1f, 10, ab, ab, 83, 24, b4, 85, dc, 9e, 5d, d0, 3a, 2d, 84, b7, 38, e2]
+[s] sol_poseidon, the tree's fd_vm_syscall_crypto.c: gate off, one slot early, at the slot, after; parameters 0, 1, 2, 2^32, 2^32+1, 2^64-1; endianness 0, 1, 2; 0 to 13 inputs; 11 cases (valid, zeros, last input at r, r-1 and at the BN254 modulus and modulus-1, 31 and 0 bytes, unmapped result, unmapped inputs, one compute unit short). Return code, compute units, register 0 and output buffer as expected: calls 11088, equal 11088
+[f] sha256 over the 480000 Firedancer outputs of group b (input count 1..12, input set 0..19999, little endian then big endian, 32 bytes each): 9a120dea953f64816dfbca5595b12aa6a21c507be2be424d92436163771c6bcb
+Run on aarch64 macos, compiler clang 17.0.0 (clang-1700.3.19.1), -mcpu=apple-m1, multiplication branch: portable C.
+RESULT: PASS (portable branch only)

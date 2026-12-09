@@ -1,0 +1,3 @@
+skipped P-led slots: before 7 of 1752 (0.40%), after 26 of 2706 (0.96%), 2.4 times the rate
+if the rate did not change: 33 skips, each after the boundary with probability 0.607, expected 20.0 after; P(at least 26) = 0.0225
+for comparison, taking the before rate as exact: 10.8 expected after

@@ -1,0 +1,22 @@
+--log-path ""
+No log
+PROBLEM 9003-1: Agave != model: cu_avail 1394516 vs 1394517 || Agave != Firedancer: cu_avail 1394516 vs 1394517 | model: 7: input length over 2^63-1 p1 | case: params=0x1 endian=0x1 vals=0x100000018 n=0x9 result=0x300001000 cu=1400000 sbpf=0 loader=v4 gate=true
+STOPPED after 2 calls (1 problems)
+SUMMARY seed 9003 in 0 s: 2 calls, 1 with a problem
+           1  # an input in input: instruction data
+           1  # an input in input: writable account data
+           1  # an input in rodata
+           1  # an input in stack
+           1  # an input of length 65 to 2^63-1
+           1  # an input of length over 2^63-1
+           1  # an input overlaps the descriptors
+           1  # an input value: 0
+           1  # an input value: below the BN254 prime
+           1  # an input value: between the BN254 prime and r
+           1  # descriptors in rodata
+           1  # feature direct_account_pointers_in_program_input on
+           1  # result in heap
+           1  2: endianness p1 | gate on
+           1  7: input length over 2^63-1 p1 | gate on
+           1  ~ sbpf v0 | loader v4
+           1  ~ sbpf v2 | loader v3-upgradeable

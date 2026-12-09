@@ -1,0 +1,32 @@
+Apple clang version 17.0.0 (clang-1700.3.19.1)
+znver4 src/ballet/bn254/fd_poseidon.c: exit 0, diagnostics 0
+znver4 src/ballet/bn254/fd_poseidon_bls12_381.c: exit 0, diagnostics 0
+znver4 src/ballet/bn254/test_poseidon.c: exit 0, diagnostics 0
+znver4 src/flamenco/vm/syscall/fd_vm_syscall_crypto.c: exit 0, diagnostics 0
+znver4 src/flamenco/features/fd_features_generated.c: exit 0, diagnostics 0
+icelake-server src/ballet/bn254/fd_poseidon.c: exit 0, diagnostics 0
+icelake-server src/ballet/bn254/fd_poseidon_bls12_381.c: exit 0, diagnostics 0
+icelake-server src/ballet/bn254/test_poseidon.c: exit 0, diagnostics 0
+icelake-server src/flamenco/vm/syscall/fd_vm_syscall_crypto.c: exit 0, diagnostics 0
+icelake-server src/flamenco/features/fd_features_generated.c: exit 0, diagnostics 0
+haswell src/ballet/bn254/fd_poseidon.c: exit 0, diagnostics 0
+haswell src/ballet/bn254/fd_poseidon_bls12_381.c: exit 0, diagnostics 0
+haswell src/ballet/bn254/test_poseidon.c: exit 0, diagnostics 0
+haswell src/flamenco/vm/syscall/fd_vm_syscall_crypto.c: exit 0, diagnostics 0
+haswell src/flamenco/features/fd_features_generated.c: exit 0, diagnostics 0
+Homebrew clang version 21.1.3
+znver4 src/ballet/bn254/fd_poseidon.c: exit 0, diagnostics 0
+znver4 src/ballet/bn254/fd_poseidon_bls12_381.c: exit 0, diagnostics 0
+znver4 src/ballet/bn254/test_poseidon.c: exit 0, diagnostics 0
+znver4 src/flamenco/vm/syscall/fd_vm_syscall_crypto.c: exit 0, diagnostics 0
+znver4 src/flamenco/features/fd_features_generated.c: exit 0, diagnostics 0
+icelake-server src/ballet/bn254/fd_poseidon.c: exit 0, diagnostics 0
+icelake-server src/ballet/bn254/fd_poseidon_bls12_381.c: exit 0, diagnostics 0
+icelake-server src/ballet/bn254/test_poseidon.c: exit 0, diagnostics 0
+icelake-server src/flamenco/vm/syscall/fd_vm_syscall_crypto.c: exit 0, diagnostics 0
+icelake-server src/flamenco/features/fd_features_generated.c: exit 0, diagnostics 0
+haswell src/ballet/bn254/fd_poseidon.c: exit 0, diagnostics 0
+haswell src/ballet/bn254/fd_poseidon_bls12_381.c: exit 0, diagnostics 0
+haswell src/ballet/bn254/test_poseidon.c: exit 0, diagnostics 0
+haswell src/flamenco/vm/syscall/fd_vm_syscall_crypto.c: exit 0, diagnostics 0
+haswell src/flamenco/features/fd_features_generated.c: exit 0, diagnostics 0

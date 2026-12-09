@@ -1,0 +1,6 @@
+/tmp/sage_6jxms8y1/gp_053a139_13zyw0strb.sage.py:142: SyntaxWarning: invalid escape sequence '\m'
+  field_string = "\mathbb F_{p}"
+Params: n=255, t=13, alpha=5, M=128, R_F=8, R_P=57
+Modulus = 52435875175126190479447740508185965837690552500527637822603658699938581184513
+Number of S-boxes: 161
+ROUNDS with margin [8, 57] without [6, 53]

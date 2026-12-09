@@ -1,0 +1,59 @@
+U: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:b39f6a2b, client:Agave)
+P: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+N: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+W: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+machine: 64 | Linux 7.0.0-1021-gcp x86_64 | model name	: AMD EPYC 7B13 | 47.87 52.92 46.20 | 
+
+#### big: seven voting validators (six P, one U) with delay and loss between them, more than 5,000 slots (0 s)
+big: Genesis hash: 66u6GAh4zHTVLQpUzkTtnVW1tVu9uWB2pZhi4U4ymUP6
+big: Slots per epoch: 1024
+     P0: delay 10ms 2ms distribution normal loss 0.2%
+     P1: delay 25ms 5ms distribution normal loss 0.5%
+     P2: delay 50ms 10ms distribution normal loss 1%
+     P3: delay 80ms 15ms distribution normal loss 1.5%
+     P4: delay 120ms 20ms distribution normal loss 2%
+     P5: delay 40ms 10ms distribution normal loss 1%
+     U6: delay 30ms 5ms distribution normal loss 0.5%
+P0 (P) started with --no-genesis-fetch --no-snapshot-fetch --no-snapshots
+P1 (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.14.10:8001 --no-snapshots
+P2 (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.14.10:8001 --no-snapshots
+P3 (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.14.10:8001 --no-snapshots
+P4 (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.14.10:8001 --no-snapshots
+P5 (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.14.10:8001 --no-snapshots
+U6 (U) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.14.10:8001 --no-snapshots
+finalized slots [("P0", 9), ("P1", 9), ("P2", 9), ("P3", 9), ("P4", 9), ("P5", 9), ("U6", 9)]
+deployed probe_sbpv0.so (18920 bytes, sha256 89a0217f4f1422a1..., sBPF v0) as REeC9s2etr5q3YtaZ51ijoBkJKsjS3nERTuBmNKBLNw in 2.6 s
+activation transaction 5PiW2d9FMkPViB3M9nHw4sP98tG18UHEM3GsBN9nxHT2etaR2JoyduhdAbVYhr7n2qeUJxQfArUxuFe8GxLrGCEA signed by the feature's key landed in slot 1085; its epoch ends before slot 2048
+     slot 1085; finalized P0:1085 P1:1085 P2:1085 P3:1085 P4:1085 P5:1085 U6:1085; machine load 77.40 79.45 60.85
+     slot 1599; finalized P0:1599 P1:1599 P2:1599 P3:1599 P4:1599 P5:1599 U6:1599; machine load 56.01 71.18 59.85
+     slot 2110; finalized P0:2110 P1:2110 P2:2110 P3:2110 P4:2110 P5:2110 U6:exited; machine load 53.42 65.77 59.10
+     slot 2615; finalized P0:2615 P1:2615 P2:2615 P3:2615 P4:2615 P5:2615 U6:exited; machine load 39.72 57.15 56.70
+     slot 3119; finalized P0:3119 P1:3119 P2:3119 P3:3119 P4:3119 P5:3119 U6:exited; machine load 90.22 67.09 60.15
+     slot 3635; finalized P0:3634 P1:3634 P2:3634 P3:3634 P4:3634 P5:3634 U6:exited; machine load 71.43 67.62 61.13
+     slot 4137; finalized P0:4137 P1:4137 P2:4137 P3:4137 P4:4137 P5:4137 U6:exited; machine load 62.95 65.73 61.15
+     slot 4637; finalized P0:4637 P1:4637 P2:4637 P3:4637 P4:4637 P5:4637 U6:exited; machine load 54.58 60.33 59.59
+
+#### big: the evidence (1224 s)
+PASS B1 traffic before the boundary: BN254 hashes, parameters = 1 fails, malformed calls fail | slots 20 to 2047: BN254 5630 ok 0 failed; correct calls with parameters = 1: 0 ok 5628 failed; unknown values and malformed calls: 0 ok 3752 failed (0 of 34135 sent never landed, or landed outside these slots)
+PASS B2 traffic after the boundary: parameters = 1 hashes | slots 2048 to 5177: BN254 7171 ok 0 failed; correct calls with parameters = 1: 7173 ok 0 failed; unknown values and malformed calls: 0 ok 4781 failed (0 of 34135 sent never landed, or landed outside these slots)
+PASS B3 at least 5 nodes and 5,000 slots: the six P nodes froze the same bank hash in every slot, and none panicked or refused a block | finalized up to slot 5177 (per node [5177, 5177, 5177, 5177, 5177, 5177]); 4721 slots frozen by two or more P nodes, 0 differ None; panics or mismatches [0, 0, 0, 0, 0, 0]
+PASS B4 every block of the finalized chain has one bank hash on all six P nodes | 4717 blocks in the chain to slot 5177, 2680 after activation, 0 with more than one hash or none
+PASS B5 U6 agrees on every slot before activation, refuses the first block of the new epoch and stops | 2041 slots before the boundary compared, 0 differ None; first different after it Some(2048) (first block of the epoch Some(2048)); process: Some("exit status: 1")
+PASS B6 delay and loss do not make the patched leaders skip more slots after activation (no more than 5 points more) | skipped slots led by P nodes: before 7 of 1752, after 26 of 2706; activation transaction in slot 1085
+     P0: Sent 2580732406 bytes 2323657 pkt (dropped 4701, overlimits 0 requeues 0) qdisc netem 30: parent 1:3 limit 1000000 delay 10ms  2ms loss 0.2% Sent 2577664720 bytes 2307879 pkt (dropped 4701, overlimits 0 requeues 0)
+     P1: Sent 2644112941 bytes 2452523 pkt (dropped 11228, overlimits 0 requeues 0) qdisc netem 30: parent 1:3 limit 1000000 delay 25ms  5ms loss 0.5% Sent 2524467130 bytes 2257943 pkt (dropped 11228, overlimits 0 requeues 0)
+     P2: Sent 2486714724 bytes 2232263 pkt (dropped 22581, overlimits 0 requeues 0) qdisc netem 30: parent 1:3 limit 1000000 delay 50ms  10ms loss 1% Sent 2484807066 bytes 2222245 pkt (dropped 22581, overlimits 0 requeues 0)
+     P3: Sent 2485846279 bytes 2228251 pkt (dropped 33906, overlimits 0 requeues 0) qdisc netem 30: parent 1:3 limit 1000000 delay 80ms  15ms loss 1.5% Sent 2483941457 bytes 2218246 pkt (dropped 33906, overlimits 0 requeues 0)
+     P4: Sent 2516599304 bytes 2247827 pkt (dropped 45533, overlimits 0 requeues 0) qdisc netem 30: parent 1:3 limit 1000000 delay 120ms  20ms loss 2% Sent 2514691712 bytes 2237809 pkt (dropped 45533, overlimits 0 requeues 0)
+     P5: Sent 2540273138 bytes 2276471 pkt (dropped 22819, overlimits 0 requeues 0) qdisc netem 30: parent 1:3 limit 1000000 delay 40ms  10ms loss 1% Sent 2538366995 bytes 2266460 pkt (dropped 22819, overlimits 0 requeues 0)
+     U6: Sent 1025771265 bytes 922374 pkt (dropped 4554, overlimits 0 requeues 0) qdisc netem 30: parent 1:3 limit 1000000 delay 30ms  5ms loss 0.5% Sent 1024777911 bytes 915154 pkt (dropped 4554, overlimits 0 requeues 0)
+replaying the ledger of P0
+PASS R replay by P: every bank hash equal | expected first difference None; slots 0 to 6534: 5883 equal, 0 differ (first None), 57 s, exit status: 0
+PASS R replay by U (untouched): equal until the first slot of the new epoch, then it refuses | expected first difference Some(2048); slots 0 to 2048: 2041 equal, 1 differ (first Some(2048)), 15 s, exit status: 0
+     [2026-12-08T19:34:46.752767619Z WARN  solana_ledger::blockstore_processor] slot 2048 failed to freeze, bank hash mismatch expected CnkehTcS6g8NinH3MjLeQMm5AZ1BcvtDzicJtHwFemXa computed 7NMTZh3Pypun87hYx59xkG5Ymps1zNUoQ7RsjXYJjqcQ
+PASS R replay by control N (no gate): refuses the first block with a state-changing call that the gate refused | expected first difference Some(25); slots 0 to 25: 22 equal, 1 differ (first Some(25)), 7 s, exit status: 0
+     [2026-12-08T19:34:51.747985897Z WARN  solana_ledger::blockstore_processor] slot 25 failed to freeze, bank hash mismatch expected 7VfqDhjxHKPiV3qQmEaMh41JciJUeXTuBPwEbzF9ZNwd computed DyRxqiQnut7ko2vKdMfaeA2TfaJYL53VTiyS9txCM7kV
+PASS R replay by control W (one wrong digit): refuses the first block with a state-changing hash of 12 inputs | expected first difference Some(2059); slots 0 to 2059: 2052 equal, 1 differ (first Some(2059)), 16 s, exit status: 0
+     [2026-12-08T19:35:08.995949543Z WARN  solana_ledger::blockstore_processor] slot 2059 failed to freeze, bank hash mismatch expected o9ERkjW769UDKBTJ8rEnnk8J7VhT6L6eLQB1p8s9wXN computed 9zFjJndzVyqgqhSGieDi9sAztHDBEgJgRdvbb2UGb58N
+
+RESULT: 10 PASS, 0 FAIL, 1609 s

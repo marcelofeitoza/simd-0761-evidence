@@ -1,0 +1,28 @@
+--log-path ""
+No log
+PROBLEM 9008-4: Firedancer != model: cu_avail 806 vs 20 || Agave != Firedancer: cu_avail 20 vs 806 | model: 5: result does not map p1 | case: params=0x1 endian=0x1 vals=0x100000368 n=0x2 result=0x2000b6a6d cu=806 sbpf=0 loader=v3-upgradeable gate=true
+STOPPED after 5 calls (1 problems)
+SUMMARY seed 9008 in 0 s: 5 calls, 1 with a problem
+           1  # an input in heap
+           1  # an input in input: read-only account data
+           1  # an input in rodata
+           1  # an input overlaps the descriptors
+           1  # an input value: BN254 prime + 1
+           1  # an input value: below the BN254 prime
+           1  # an input value: between the BN254 prime and r
+           1  # descriptors in heap
+           1  # fault: access violation at nothing mapped
+           5  # feature direct_account_pointers_in_program_input on
+           1  # result in nothing mapped
+           1  # result in stack
+           1  # the same input twice
+           1  1: parameters unassigned | gate on
+           1  1: parameters=1, gate off | gate off
+           1  2: endianness p1 | gate on
+           1  5: result does not map p1 | gate on
+           1  8: an input is not below the modulus p0 | gate on
+           1  ~ sbpf v0 | loader v3-upgradeable
+           1  ~ sbpf v1 | loader v1-deprecated
+           1  ~ sbpf v1 | loader v3-upgradeable
+           1  ~ sbpf v2 | loader v2
+           1  ~ sbpf v2 | loader v3-upgradeable

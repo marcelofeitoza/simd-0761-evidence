@@ -1,0 +1,67 @@
+firedancer 63597192 (git archive of the untouched tree) + fd-runner/test_ipnt.c; gcc 13.3.0; cpu: AMD EPYC 7B13
+program 8be57cfa82824140ef6142f6a68faebc0705ff0f6b4272ca1c8492c5e8754995  bin/poseidon-bls-modexp.so
+workspace 8f9b0f95f248bcc6dca9d00e462f617774de5e3f6757c2a0996e46d0e7efe042  bin/workspace.bin
+=== baseline n-byte=64 features=on
+No log
+NOTICE  12-08 19:03:31.254527 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+No log
+sbpf version 3, text_cnt 3494
+result: err 0 (SUCCESS success), r0 0
+units consumed: 72
+output: 0000000000000000000000000000000000000000000000000000000000000000
+best wall time of 5 runs: 270 ns
+=== one n-byte=65 features=on
+No log
+NOTICE  12-08 19:03:31.266657 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+No log
+sbpf version 3, text_cnt 3494
+result: err 0 (SUCCESS success), r0 0
+units consumed: 38472
+output: fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+best wall time of 20 runs: 124190 ns
+=== two n-byte=66 features=on
+No log
+NOTICE  12-08 19:03:31.283236 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+No log
+sbpf version 3, text_cnt 3494
+result: err 0 (SUCCESS success), r0 0
+units consumed: 76890
+output: 3a4499cf026485c70aa958f271f8751695b6b417be9e35170aea5fea1e534104
+best wall time of 5 runs: 440840 ns
+=== chain33 n-byte=97 features=on
+No log
+NOTICE  12-08 19:03:31.300916 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+No log
+sbpf version 3, text_cnt 3494
+result: err 0 (SUCCESS success), r0 0
+units consumed: 1267817
+output: 1dc76abc126ecddf2f458cd857e691f5842aaf2a1e27ff298beb52c7c330490d
+best wall time of 3 runs: 4862097 ns
+=== control-wrong-expected n-byte=65 features=on
+No log
+NOTICE  12-08 19:03:31.333543 0         test_ipnt.c(78): features on: big_mod_exp registered, multi3 registered
+No log
+sbpf version 3, text_cnt 3494
+result: err 0 (SUCCESS success), r0 5
+units consumed: 38456
+output: fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+best wall time of 1 runs: 316900 ns
+=== control-gate-off n-byte=65 features=off
+No log
+NOTICE  12-08 19:03:31.352436 0         test_ipnt.c(78): features off: big_mod_exp absent, multi3 registered
+No log
+sbpf version 3, text_cnt 3494
+result: err -15 (UNKNOWN probably not a FD_VM_ERR code), r0 4
+units consumed: 70
+output: 0000000000000000000000000000000000000000000000000000000000000000
+best wall time of 1 runs: 9520 ns
+=== control-all-off n-byte=65 features=all-off
+No log
+NOTICE  12-08 19:03:31.372767 0         test_ipnt.c(78): features all-off: big_mod_exp absent, multi3 absent
+No log
+sbpf version 3, text_cnt 3494
+result: err -15 (UNKNOWN probably not a FD_VM_ERR code), r0 4
+units consumed: 70
+output: 0000000000000000000000000000000000000000000000000000000000000000
+best wall time of 1 runs: 9060 ns
+done

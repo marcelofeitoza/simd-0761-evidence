@@ -1,0 +1,23 @@
+Feature accounts read with getAccountInfo on 2026-12-08 (value null = the feature was never activated on that cluster).
+expHkkpN92z71GU7EwB7AXCy8Mz4kzDJFpGY1dZV9A7 = enable_big_mod_exp_syscall (SIMD-0529, Agave and Firedancer)
+MU1ti3U6qzMwbqT975cqUGkDLK1sHGqhK3aMr7HDrjp = enable_sol_multi3 (SIMD-0645, Firedancer's feature map)
+5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC = enable_sbpf_v3_deployment_and_execution (control: active everywhere)
+
+https://api.mainnet-beta.solana.com expHkkpN92z71GU7EwB7AXCy8Mz4kzDJFpGY1dZV9A7 {"jsonrpc":"2.0","result":{"context":{"apiVersion":"4.5.0-rc.1","slot":479090293},"value":null},"id":1}
+
+https://api.mainnet-beta.solana.com MU1ti3U6qzMwbqT975cqUGkDLK1sHGqhK3aMr7HDrjp {"jsonrpc":"2.0","result":{"context":{"apiVersion":"4.5.0-rc.1","slot":479090294},"value":null},"id":1}
+
+https://api.mainnet-beta.solana.com 5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC {"jsonrpc":"2.0","result":{"context":{"apiVersion":"4.5.0-rc.1","slot":479090295},"value":{"data":["AYCnkRkAAAAA","base64"],"executable":false,"lamports":953520,"owner":"Feature111111111111111111111111111111111111","rentEpoch":18446744073709551615,"space":9}},"id":1}
+
+https://api.testnet.solana.com expHkkpN92z71GU7EwB7AXCy8Mz4kzDJFpGY1dZV9A7 {"jsonrpc":"2.0","result":{"context":{"apiVersion":"4.5.0-rc.1","slot":473885712},"value":null},"id":1}
+
+https://api.testnet.solana.com MU1ti3U6qzMwbqT975cqUGkDLK1sHGqhK3aMr7HDrjp {"jsonrpc":"2.0","result":{"context":{"apiVersion":"4.5.0-rc.1","slot":473885714},"value":null},"id":1}
+
+https://api.testnet.solana.com 5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC {"jsonrpc":"2.0","result":{"context":{"apiVersion":"4.5.0-rc.1","slot":473885715},"value":{"data":["AeBJPBgAAAAA","base64"],"executable":false,"lamports":953520,"owner":"Feature111111111111111111111111111111111111","rentEpoch":18446744073709551615,"space":9}},"id":1}
+
+https://api.devnet.solana.com expHkkpN92z71GU7EwB7AXCy8Mz4kzDJFpGY1dZV9A7 {"jsonrpc":"2.0","result":{"context":{"apiVersion":"4.5.0-rc.1","slot":530910347},"value":null},"id":1}
+
+https://api.devnet.solana.com MU1ti3U6qzMwbqT975cqUGkDLK1sHGqhK3aMr7HDrjp {"jsonrpc":"2.0","result":{"context":{"apiVersion":"4.5.0-rc.1","slot":530910348},"value":null},"id":1}
+
+https://api.devnet.solana.com 5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC {"jsonrpc":"2.0","result":{"context":{"apiVersion":"4.5.0-rc.1","slot":530910349},"value":{"data":["AYChhhsAAAAA","base64"],"executable":false,"lamports":953520,"owner":"Feature111111111111111111111111111111111111","rentEpoch":18446744073709551615,"space":9}},"id":1}
+

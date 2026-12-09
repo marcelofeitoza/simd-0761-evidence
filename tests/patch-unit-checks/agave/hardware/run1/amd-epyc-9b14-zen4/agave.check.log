@@ -1,0 +1,130 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded solana-poseidon v5.0.1
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling autocfg v1.5.1
+   Compiling version_check v0.9.5
+   Compiling zerocopy v0.8.66
+   Compiling typenum v1.20.1
+   Compiling rand_core v0.6.4
+   Compiling paste v1.0.15
+   Compiling either v1.19.0
+   Compiling arrayvec v0.7.9
+   Compiling generic-array v0.14.7
+   Compiling ahash v0.8.16
+   Compiling itertools v0.13.0
+   Compiling num-traits v0.2.19
+   Compiling allocator-api2 v0.2.22
+   Compiling cfg-if v1.0.5
+   Compiling once_cell v1.21.4
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling hashbrown v0.15.5
+   Compiling num-integer v0.1.47
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling num-bigint v0.4.8
+   Compiling thiserror v1.0.69
+   Compiling thiserror v2.0.21
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling thiserror-impl v2.0.21
+   Compiling enum-ordinalize v4.4.2
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling ark-serialize-derive v0.5.0
+   Compiling zeroize_derive v1.5.0
+   Compiling ark-ff-asm v0.5.0
+   Compiling educe v0.6.0
+   Compiling ark-ff-macros v0.5.0
+   Compiling thiserror-impl v1.0.69
+   Compiling rand v0.8.8
+   Compiling zeroize v1.9.2
+   Compiling ark-std v0.5.0
+   Compiling ark-serialize v0.5.0
+   Compiling ark-ff v0.5.0
+   Compiling ark-poly v0.5.0
+   Compiling ark-ec v0.5.0
+   Compiling ark-bn254 v0.5.0
+   Compiling ark-bls12-381 v0.5.0
+   Compiling light-poseidon v0.4.1
+   Compiling solana-poseidon v5.0.1 (~/afinal/patched/solana-poseidon)
+   Compiling control v0.1.0 (~/afinal/checks/control)
+   Compiling solana-poseidon v5.0.1
+   Compiling check v0.1.0 (~/afinal/checks/check)
+    Finished `release` profile [optimized] target(s) in 27.21s
+     Running `~/t-agave/release/check`
+[0] bls12381_x5.rs of the patch: 12 widths, 6654 values, 6654 below r; input counts, round numbers, widths, exponents and values equal to those of bls12381_x5_params.txt in the same order: true
+[1] test-vectors.json through patched hashv(Bls12381X5): 96/96 equal the expected output (48 big-endian, 48 little-endian); the independent implementation agrees on the same 96
+[2] random BLS12-381 hashes, 20000 per input count 1..12, both byte orders, patched vs independent arkworks implementation: 240000 of 240000 equal (xor-rotate fold of all outputs 903e5589e86e0b87c23c1a10acf342c0411cec18aa4fbb76ab794feae278a010)
+[3] random BN254 inputs, 20000 per input count 1..12, both byte orders, patched vs untouched crate: 240000 input sets (225281 hash, 14719 are rejected), differences: 0
+[4] error behaviour (codes are PoseidonSyscallError as u64: 1 InvalidParameters, 2 InvalidEndianness, 4 EmptyInput, 5 InvalidInputLength, 7 InputLargerThanModulus, 11 InvalidWidthCircom)
+    ok   BN254 BE 0 inputs: Err(11)
+    ok   BN254 LE 0 inputs: Err(11)
+    ok   BN254 BE 13 inputs: Err(11)
+    ok   BN254 LE 13 inputs: Err(11)
+    ok   BN254 BE 14 inputs: Err(11)
+    ok   BN254 LE 14 inputs: Err(11)
+    ok   BN254 BE input = modulus: Err(7)
+    ok   BN254 LE input = modulus: Err(7)
+    ok   BN254 BE input = modulus, second of 2: Err(7)
+    ok   BN254 LE input = modulus, second of 2: Err(7)
+    ok   BN254 BE input = 2^256 - 1: Err(7)
+    ok   BN254 LE input = 2^256 - 1: Err(7)
+    ok   BN254 BE input = modulus - 1: Ok
+    ok   BN254 LE input = modulus - 1: Ok
+    ok   BN254 BE 12 inputs = modulus - 1: Ok
+    ok   BN254 LE 12 inputs = modulus - 1: Ok
+    ok   BN254 BE 31-byte input: Err(5)
+    ok   BN254 LE 31-byte input: Err(5)
+    ok   BN254 BE 33-byte input: Err(5)
+    ok   BN254 LE 33-byte input: Err(5)
+    ok   BN254 BE empty input: Err(4)
+    ok   BN254 LE empty input: Err(4)
+    ok   BN254 BE 1-byte inputs, 2 of them: Err(5)
+    ok   BN254 LE 1-byte inputs, 2 of them: Err(5)
+    ok   BN254 BE 13 inputs, one too long: Err(11)
+    ok   BN254 LE 13 inputs, one too long: Err(11)
+    ok   BLS12-381 BE 0 inputs: Err(11)
+    ok   BLS12-381 LE 0 inputs: Err(11)
+    ok   BLS12-381 BE 13 inputs: Err(11)
+    ok   BLS12-381 LE 13 inputs: Err(11)
+    ok   BLS12-381 BE 14 inputs: Err(11)
+    ok   BLS12-381 LE 14 inputs: Err(11)
+    ok   BLS12-381 BE input = modulus: Err(7)
+    ok   BLS12-381 LE input = modulus: Err(7)
+    ok   BLS12-381 BE input = modulus, second of 2: Err(7)
+    ok   BLS12-381 LE input = modulus, second of 2: Err(7)
+    ok   BLS12-381 BE input = 2^256 - 1: Err(7)
+    ok   BLS12-381 LE input = 2^256 - 1: Err(7)
+    ok   BLS12-381 BE input = modulus - 1: Ok
+    ok   BLS12-381 LE input = modulus - 1: Ok
+    ok   BLS12-381 BE 12 inputs = modulus - 1: Ok
+    ok   BLS12-381 LE 12 inputs = modulus - 1: Ok
+    ok   BLS12-381 BE 31-byte input: Err(5)
+    ok   BLS12-381 LE 31-byte input: Err(5)
+    ok   BLS12-381 BE 33-byte input: Err(5)
+    ok   BLS12-381 LE 33-byte input: Err(5)
+    ok   BLS12-381 BE empty input: Err(4)
+    ok   BLS12-381 LE empty input: Err(4)
+    ok   BLS12-381 BE 1-byte inputs, 2 of them: Err(5)
+    ok   BLS12-381 LE 1-byte inputs, 2 of them: Err(5)
+    ok   BLS12-381 BE 13 inputs, one too long: Err(11)
+    ok   BLS12-381 LE 13 inputs, one too long: Err(11)
+    ok   Parameters::try_from(2): untouched Some(1), patched Some(1)
+    ok   Parameters::try_from(3): untouched Some(1), patched Some(1)
+    ok   Parameters::try_from(255): untouched Some(1), patched Some(1)
+    ok   Parameters::try_from(256): untouched Some(1), patched Some(1)
+    ok   Parameters::try_from(4294967296): untouched Some(1), patched Some(1)
+    ok   Parameters::try_from(18446744073709551615): untouched Some(1), patched Some(1)
+    ok   Parameters::try_from(0) is Bn254X5 in both crates
+    ok   Parameters::try_from(1): untouched Err(1) (InvalidParameters), patched Bls12381X5
+    ok   u64::from(Bn254X5) == 0, u64::from(Bls12381X5) == 1, Bls12381X5 as u64 == 1
+    ok   Endianness::try_from(0): untouched Ok(0), patched Ok(0)
+    ok   Endianness::try_from(1): untouched Ok(1), patched Ok(1)
+    ok   Endianness::try_from(2): untouched Err(2), patched Err(2)
+    ok   Endianness::try_from(18446744073709551615): untouched Err(2), patched Err(2)
+[5] chained known-answer value (independent implementation) 1d8293672b600af8c2226d8651ef1f10abab8324b485dc9e5dd03a2d84b738e2: patched crate agrees: true
+[6] each table value altered by one, one at a time (independent implementation): the first 8 bytes of the chained value change in 6654 of 6654 cases
+RESULT: ALL CHECKS PASSED

@@ -1,0 +1,6 @@
+{ 23.14 29.10 31.85 }
+threads: 16 (all)
+path of one note, 32 levels, SHA-256 | 2386288 constraints | 2 public inputs | prove, median of 3: 7207 ms (6932 to 7419) | test setup 14.1 s | proving key 1539.1 MB
+       67.43 real       280.28 user       173.14 sys
+          4835840464  peak memory footprint
+{ 25.81 28.74 31.51 }

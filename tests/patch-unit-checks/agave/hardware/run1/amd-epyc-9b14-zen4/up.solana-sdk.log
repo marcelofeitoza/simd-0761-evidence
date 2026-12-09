@@ -1,0 +1,89 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded cfg-if v1.0.4
+  Downloaded crypto-common v0.1.6
+  Downloaded arrayvec v0.7.8
+  Downloaded ahash v0.8.12
+  Downloaded allocator-api2 v0.2.21
+  Downloaded enum-ordinalize v4.4.1
+  Downloaded num-integer v0.1.46
+  Downloaded enum-ordinalize-derive v4.4.1
+  Downloaded generic-array v0.14.9
+  Downloaded thiserror-impl v2.0.19
+  Downloaded zeroize v1.9.0
+  Downloaded either v1.17.0
+  Downloaded thiserror v2.0.19
+  Downloaded unicode-ident v1.0.24
+  Downloaded rand v0.8.7
+  Downloaded zerocopy v0.8.55
+  Downloaded syn v3.0.3
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.47
+   Compiling autocfg v1.5.1
+   Compiling version_check v0.9.5
+   Compiling zerocopy v0.8.55
+   Compiling typenum v1.20.1
+   Compiling rand_core v0.6.4
+   Compiling paste v1.0.15
+   Compiling either v1.17.0
+   Compiling arrayvec v0.7.8
+   Compiling itertools v0.13.0
+   Compiling allocator-api2 v0.2.21
+   Compiling once_cell v1.21.4
+   Compiling cfg-if v1.0.4
+   Compiling hashbrown v0.15.5
+   Compiling thiserror v1.0.69
+   Compiling syn v2.0.119
+   Compiling num-traits v0.2.19
+   Compiling generic-array v0.14.9
+   Compiling ahash v0.8.12
+   Compiling syn v3.0.3
+   Compiling thiserror v2.0.19
+   Compiling crypto-common v0.1.6
+   Compiling num-integer v0.1.46
+   Compiling digest v0.10.7
+   Compiling num-bigint v0.4.8
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.7
+   Compiling ark-std v0.5.0
+   Compiling thiserror-impl v2.0.19
+   Compiling enum-ordinalize-derive v4.4.1
+   Compiling ark-serialize-derive v0.5.0
+   Compiling zeroize_derive v1.5.0
+   Compiling ark-ff-macros v0.5.0
+   Compiling ark-ff-asm v0.5.0
+   Compiling thiserror-impl v1.0.69
+   Compiling ark-serialize v0.5.0
+   Compiling enum-ordinalize v4.4.1
+   Compiling educe v0.6.0
+   Compiling zeroize v1.9.0
+   Compiling ark-ff v0.5.0
+   Compiling ark-poly v0.5.0
+   Compiling ark-ec v0.5.0
+   Compiling ark-bn254 v0.5.0
+   Compiling light-poseidon v0.4.1
+   Compiling solana-poseidon v5.0.1 (~/afinal/upstream/solana-sdk/poseidon)
+    Finished `test` profile [optimized + debuginfo] target(s) in 2m 06s
+     Running unittests src/lib.rs (~/t-up/debug/deps/solana_poseidon-e793478b1003019b)
+
+running 7 tests
+test tests::test_poseidon_input_ones_be ... ok
+test tests::test_poseidon_input_ones_le ... ok
+test tests::test_poseidon_input_ones_twos_be ... ok
+test tests::test_poseidon_input_ones_twos_le ... ok
+test tests::test_poseidon_input_without_padding ... ok
+test tests::test_poseidon_bls12381_all_widths ... ok
+test tests::test_poseidon_input_one ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests solana_poseidon
+
+running 2 tests
+test poseidon/src/lib.rs - hashv (line 188) ... ok
+test poseidon/src/lib.rs - hash (line 294) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+

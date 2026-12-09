@@ -1,0 +1,47 @@
+constants file sha256 1b3deaa99f1af1485535bf80b63b09fead229b2bc4db19e1b92a7b9a4ee9f4bf (the proposal's)
+vectors file   sha256 5d160e86bb1052d7a9eb11cf9407db871556a539f33500d9ff807a5f29d2d9fa (the proposal's)
+CONTROL: constant number 7 of the width-3 block changed by +1
+textbook hash (reference in this tool) matches 0 of 8 two-input vectors
+workspace: 104712 bytes at virtual address 0x400000060
+a/2^24 is a fourth power (round-invariant gauge possible): false
+vector big     small ints 1..n        expected 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa got 611e4b47af9669da2d406d236cbfe0fabb7b42ecd2d24fd18c00a8d62650960e FAIL
+vector big     all zero               expected 720772992425c4618eaf8a7ff4b6ad5333a76fe17dd3624e2329a57dfaaa505e got 29cf8b62e1e475d7baecff51630d7ef02c144c5535422a1957bde18991a88c94 FAIL
+vector big     all r-1                expected 1e65aac7be25b3ed5be46ffab1d133f1dc01c0441cae949032750a6894d7986d got 5029472fc387d4d7fcab3e38b53d5124d0cde77e544d4410c88dfc6e7d2b4f26 FAIL
+vector big     pseudo-random          expected 136c77813677d145fcdb7d8e6f3d62b9c9a9ad56c10df94b051cffb42da465cf got 70248c81b06d598aee14e74672bc2cfe6ee147035b6d3815991bbf516bc1cc91 FAIL
+vector little  small ints 1..n        expected fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f got 0e965026d6a8008cd14fd2d2ec427bbbfae0bf6c236d402dda6996af474b1e61 FAIL
+vector little  all zero               expected 5e50aafa7da529234e62d37de16fa73353adb6f47f8aaf8e61c4252499720772 got 948ca89189e1bd57192a4235554c142cf07e0d6351ffecbad775e4e1628bcf29 FAIL
+vector little  all r-1                expected 6d98d794680a75329094ae1c44c001dcf133d1b1fa6fe45bedb325bec7aa651e got 264f2b7d6efc8dc810444d547ee7cdd024513db5383eabfcd7d487c32f472950 FAIL
+vector little  pseudo-random          expected cf65a42db4ff1c054bf90dc156ada9c9b9623d6f8e7ddbfc45d1773681776c13 got 91ccc16b51bf1b9915386d5b0347e16efe2cbc7246e714ee8a596db0818c2470 FAIL
+two-input vectors: 0 of 8
+random inputs with every intermediate value checked: 200 of 200
+edge inputs (0, r-1): 4 of 4
+three chained hashes on one reused workspace: PASS
+
+bound check (every input below 2^256, intervals; see bounds.rs):
+  calls modulo r (any result is the right residue): 231
+  C                 79 calls proved exact; smallest slack below N 3.43 bits (op 10)
+  R (constant N)    72 calls proved exact; smallest slack below N 11.43 bits (op 15)
+  SQ                79 calls proved exact; smallest slack below N 2.00 bits (op 8), smallest slack of D over v^2 0.29 bits (op 8)
+  calls covered: 461 of 461 per hash
+  no workspace byte is read before this hash writes it: yes
+  the output is below r for every input: yes
+  bounds hold on real runs: 22200 values written by 40 hashes in a row (edges, 2^256-1, random)
+bound check: PASS, exact for all inputs
+
+units charged by sol_big_mod_exp per hash (SIMD-0529 price, exponent 1): 36148
+calls per hash: 461
+words copied per hash: 376 (2 instructions each)
+  B    4503
+  C    8532
+  D    3528
+  IN   112
+  OUT  57
+  R    5941
+  S    3192
+  SQ   7938
+  Y    1337
+  zt   1008
+estimate with 3 instructions per call and 2 per copied word, before the real program: 38307
+ws_hash: 2228 straight-line instructions per hash (each syscall 3, each copied word 2, one exit)
+estimate per hash, syscalls plus ws_hash instructions: 38376
+SOME CHECK FAILED

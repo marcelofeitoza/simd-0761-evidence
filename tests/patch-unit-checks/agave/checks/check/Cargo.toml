@@ -1,0 +1,16 @@
+[package]
+name = "check"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# The patched crate (path) and the untouched published crate (registry), side by side.
+patched = { package = "solana-poseidon", path = "../../patched/solana-poseidon" }
+untouched = { package = "solana-poseidon", version = "=5.0.1" }
+# The same untouched source a second time, to measure the noise of the timing.
+control = { path = "../control" }
+# Independent implementation: the arkworks curve crate's own Fr (the patch defines its field
+# locally, so this also checks the modulus), with a permutation written here (no light-poseidon).
+ark-bls12-381 = { version = "0.5.0", default-features = false, features = ["scalar_field"] }
+ark-ff = "0.5.0"

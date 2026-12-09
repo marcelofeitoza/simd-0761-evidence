@@ -1,0 +1,31 @@
+U: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:b39f6a2b, client:Agave)
+P: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:3f1d10d8, client:Agave)
+
+#### TEST 5 (uup). three voting validators, equal stake: [U, U, P] (0 s)
+mixed-uup: Genesis hash: Dt9LyJaEysRiVuxytpEwWBWhUgJvJXvLUmDubTmaHypF
+mixed-uup: Slots per epoch: 256
+mixed-uup: nodes U0 U1 P2 running, finalized slots [10, 10, 10]
+deployed <work>/sbf/probe_program.so (19536 bytes, sha256 addb3a29be723b75..., sBPF v0) as 8QwMwE6JTc3DhDayJVRhzRsRqGZzwuDkfaR5oaUj2ryN by transactions in 2.1 s
+deployed ../simd-poseidon-bls-e2e/sbf-out/e2e_program.so (107824 bytes, sha256 1184b99cf69025bc..., sBPF v0) as 95SJ1FmRu4axq5Pwu3zFFidrgQxRGPBXkHSfFG9fuCtp by transactions in 2.1 s
+PASS 5.1 gate off: the BN254 flow works | ok, 141215 CU, root read from P2
+PASS 5.2 gate off: the BLS12-381 flow fails | {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters.
+PASS 5.3 gate off: all three nodes freeze the same bank hash in every slot | 594 slots frozen by all three (29 to 629), 0 differ; blocks by leader {"P2": 188, "U0": 226, "U1": 180}
+PASS 5.4 gate off: no node reports a bank hash mismatch | [0, 0, 0]
+PASS 5.5 gate off: the traffic in those blocks | BN254 1800 ok 0 failed; correct calls with parameters = 1: 0 ok 1799 failed; unknown values and malformed calls: 0 ok 1197 failed; the last two kinds by leader {"P2": 972, "U0": 1174, "U1": 850}
+activation transaction 2oyoTqF8c4i8BwZ5bcag8h8WdKFu2H2gep4AKMLndpw1uqAVob7iHkBYb4B3Ckoe2MgZWg7dR2xxnCGE1ZFMVrbQ signed by the feature's key landed in slot 635; epoch 2 ends before slot 768
+feature account after the boundary 768: U0: Some(None), U1: Some(None)
+PASS 5.6 up to the last slot before activation all nodes agree | 732 slots from 29 to 767, 0 differ
+PASS 5.7 after activation the two U nodes keep agreeing, and finalize | 203 slots frozen by both, 0 differ None; 202 finalized blocks in slots 768 to 1081, 0 differ; by leader {"U0": 92, "U1": 110}
+PASS 5.8 the P node refuses the first block of the new epoch and stops | first slot it froze with another hash: Some(768) (boundary 768); process: exit status: 1
+     [2026-12-08T16:48:31.150202000Z WARN  solana_core::replay_stage] For slot 772 the leader said the bank hash should be: Cqomc9X7GnRuD76aB14jSvt1pZa6EhkXL8PbNHiUq3fy however we computed: 13QGPJXpYoHDmF58UYZXFkW5ywRam3CJRzJwNMmoxepC
+     thread 'solVotorEvLoop' (18141602) panicked at votor/src/event_handler.rs:1009:21:
+     5ZUpGW1nKiczhEurgCGdKzDv6jzayLSyG2wteP7kv4ZD: Block Block { slot: 772, block_id: BlockId(ATrGHj1vJmkF3JGFTtpAvDfPEVHoTtZi97Bec164QfMU) } has been finalized, however we have a bank hash mismatch. The cluster bank hash is Cqomc9X7GnRuD76aB14jSvt1pZa6EhkXL8PbNHiUq3fy however we computed 13QGPJXpYoHDmF58UYZXFkW5ywRam3CJRzJwNMmoxepC. At this point we will be unable to recover. Ensure that you are running a supported Agave version for this cluster. If this is not operator error,please save a copy of your ledger to share on discord and restart from a snapshot > 772.
+PASS 5.9 the unpatched majority goes on as before: the BLS12-381 flow still fails | slot 1083 {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters.
+PASS 5.10 after activation: the traffic in those blocks | BN254 837 ok 0 failed; correct calls with parameters = 1: 0 ok 837 failed; unknown values and malformed calls: 0 ok 559 failed; the last two kinds by leader {"U0": 585, "U1": 811}
+
+#### TEST 6 (uup). replay of U0's ledger from genesis (250 s)
+PASS 6.1 U's ledger tool: every bank hash equal | slots 0 to 1090: 969 bank hashes equal, 0 differ (first None), activation in slot 768, 3 s, exit status: 0
+PASS 6.2 P's ledger tool: equal up to activation, then it refuses | slots 0 to 772: 758 bank hashes equal, 1 differ (first Some(772)), activation in slot 768, 2 s, exit status: 0
+     [2026-12-08T16:49:41.415700000Z WARN  solana_ledger::blockstore_processor] slot 772 failed to freeze, bank hash mismatch expected Cqomc9X7GnRuD76aB14jSvt1pZa6EhkXL8PbNHiUq3fy computed 13QGPJXpYoHDmF58UYZXFkW5ywRam3CJRzJwNMmoxepC
+
+RESULT: 12 PASS, 0 FAIL, 256 s

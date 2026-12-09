@@ -1,0 +1,72 @@
+# 2026-12-08T20:32:12Z Linux x86_64, cpu: AMD EPYC 7B13, avx512f in /proc/cpuinfo: 0
+# rustc 1.98.1 (48a229cea 2026-09-01)
+# prototypes as locked in Cargo.lock:
+source = "git+https://github.com/temporalxyz/sbpf?rev=13149d02a2c001a7ea91abe07ee0650ffbe0a6ea#13149d02a2c001a7ea91abe07ee0650ffbe0a6ea"
+source = "git+https://github.com/temporalxyz/sbpf?rev=6a73ef1cf206f90582bfdf58bd7bc5f1c902fef2#6a73ef1cf206f90582bfdf58bd7bc5f1c902fef2"
+# sha256 of the sources and of the asset files:
+ace81f92b967f0a99638ffbc33aca6801c1c26496378b59e5f4e5dd2106413c5  Cargo.toml
+1ab288e3802892280f5d2c58c183b3b1b07e9c4e8e87b294b3584f79ab0506d0  Cargo.lock
+a8e97a430575c82812a2ca397a3089a1aae6787ab19bb134aafcefd1c9fa10e1  src/asm.rs
+7ce3fa612b8a6867375f297d4db86ca6ab124a6b1aeb18e007e0f64550a824de  src/field.rs
+bf384f2c934cd247458cd5805b365bcd2c60d56f2d912bffb6f6da144fd3445e  src/main.rs
+98ac89f4194972085e60293760ed0357142f341cb6863b3c3551278a9fe99d06  src/now.rs
+8404305c596a6e22cc96a1fa8569ef763792ab99a0b90bade957c74b3cc9b30a  src/vm.rs
+58d704935b7e61a649a3709cb0afce7c9ef6a64b455b9d464caad41a4d03c58e  src/wide.rs
+1b3deaa99f1af1485535bf80b63b09fead229b2bc4db19e1b92a7b9a4ee9f4bf  ~/in-program-new-tools/assets/bls12381_x5_params.txt
+5d160e86bb1052d7a9eb11cf9407db871556a539f33500d9ff807a5f29d2d9fa  ~/in-program-new-tools/assets/test-vectors.json
+warning: `vector-poseidon` (bin "vector-poseidon") generated 6 warnings
+    Finished `release` profile [optimized] target(s) in 0.03s
+# command: vector-poseidon assets/bls12381_x5_params.txt assets/test-vectors.json
+constants file ~/in-program-new-tools/assets/bls12381_x5_params.txt sha256 1b3deaa99f1af1485535bf80b63b09fead229b2bc4db19e1b92a7b9a4ee9f4bf
+test vectors   ~/in-program-new-tools/assets/test-vectors.json sha256 5d160e86bb1052d7a9eb11cf9407db871556a539f33500d9ff807a5f29d2d9fa
+host: the textbook hash and the rewritten schedule give the 4 two-input answers of the vector file
+
+== 36 operations (pull request 714 since 2026-12-02, temporalxyz/sbpf 6a73ef1)
+program: 43376 instruction words; instructions of one hash 43361, of which the 79 fifth powers 31126; data 173096 bytes; fewest free registers 1; largest share of a lane 0.863
+vector file, small ints 1..n: 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa as expected, 43376 CU
+vector file, all zero: 720772992425c4618eaf8a7ff4b6ad5333a76fe17dd3624e2329a57dfaaa505e as expected, 43376 CU
+vector file, all r-1: 1e65aac7be25b3ed5be46ffab1d133f1dc01c0441cae949032750a6894d7986d as expected, 43376 CU
+vector file, pseudo-random: 136c77813677d145fcdb7d8e6f3d62b9c9a9ad56c10df94b051cffb42da465cf as expected, 43376 CU
+300 more input pairs (r-1 and r-1, 0 and r-1, then pseudo-random): all equal the textbook hash; CU per call {43376}
+32 chained hashes in one call: 1387660 CU, result equals the textbook chain
+per hash 43364 CU, once per call 12 CU (registers loaded, loop)
+most chained hashes that ran under 1400000 CU: 32 (the next one was refused by the meter)
+the test payment (proof check and other work 117055 CU, plus these 32 hashes): 1504715 CU, 1.07 times the limit of one transaction; with the proposal: 142,207
+
+== wide first draft with 52-bit multiply-add (temporalxyz/sbpf 13149d0)
+program: 31233 instruction words; instructions of one hash 31214, of which the 79 fifth powers 21804; data 117728 bytes; fewest free registers 9
+vector file, small ints 1..n: 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa as expected, 31233 CU
+vector file, all zero: 720772992425c4618eaf8a7ff4b6ad5333a76fe17dd3624e2329a57dfaaa505e as expected, 31233 CU
+vector file, all r-1: 1e65aac7be25b3ed5be46ffab1d133f1dc01c0441cae949032750a6894d7986d as expected, 31233 CU
+vector file, pseudo-random: 136c77813677d145fcdb7d8e6f3d62b9c9a9ad56c10df94b051cffb42da465cf as expected, 31233 CU
+300 more input pairs (r-1 and r-1, 0 and r-1, then pseudo-random): all equal the textbook hash; CU per call {31233}
+32 chained hashes in one call: 998960 CU, result equals the textbook chain
+per hash 31217 CU, once per call 16 CU (registers loaded, loop)
+most chained hashes that ran under 1400000 CU: 44 (the next one was refused by the meter)
+the test payment (proof check and other work 117055 CU, plus these 32 hashes): 1116015 CU, 0.80 times the limit of one transaction; with the proposal: 142,207
+
+== the same with 16 registers, as the text of pull request 714 said on 2026-11-02 (same prototype)
+program: 32649 instruction words; instructions of one hash 32636, of which the 79 fifth powers 23226; data 117728 bytes; fewest free registers 1
+vector file, small ints 1..n: 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa as expected, 32649 CU
+vector file, all zero: 720772992425c4618eaf8a7ff4b6ad5333a76fe17dd3624e2329a57dfaaa505e as expected, 32649 CU
+vector file, all r-1: 1e65aac7be25b3ed5be46ffab1d133f1dc01c0441cae949032750a6894d7986d as expected, 32649 CU
+vector file, pseudo-random: 136c77813677d145fcdb7d8e6f3d62b9c9a9ad56c10df94b051cffb42da465cf as expected, 32649 CU
+300 more input pairs (r-1 and r-1, 0 and r-1, then pseudo-random): all equal the textbook hash; CU per call {32649}
+32 chained hashes in one call: 1044458 CU, result equals the textbook chain
+per hash 32639 CU, once per call 10 CU (registers loaded, loop)
+most chained hashes that ran under 1400000 CU: 42 (the next one was refused by the meter)
+the test payment (proof check and other work 117055 CU, plus these 32 hashes): 1161513 CU, 0.83 times the limit of one transaction; with the proposal: 142,207
+
+== controls (each must fail)
+vector instructions off, 36 operations (pull request 714 since 2026-12-02, temporalxyz/sbpf 6a73ef1): refused as required: UnsupportedInstruction
+vector instructions off, wide first draft with 52-bit multiply-add (temporalxyz/sbpf 13149d0): refused as required: UnsupportedInstruction
+vector instructions off, the same with 16 registers, as the text of pull request 714 said on 2026-11-02 (same prototype): refused as required: UnsupportedInstruction
+round constant (2, 1) + 1, 36 operations (pull request 714 since 2026-12-02, temporalxyz/sbpf 6a73ef1): 0 of 4 vector answers (fails as required)
+round constant (2, 1) + 1, wide first draft with 52-bit multiply-add (temporalxyz/sbpf 13149d0): 0 of 4 vector answers (fails as required)
+round constant (2, 1) + 1, the same with 16 registers, as the text of pull request 714 said on 2026-11-02 (same prototype): 0 of 4 vector answers (fails as required)
+ALL CONTROLS FAIL AS REQUIRED
+exit status of vector-poseidon: 0
+# its unit test (field multiplication and fifth power of the 36-operation code, 20 inputs each)
+test tests::units ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+done

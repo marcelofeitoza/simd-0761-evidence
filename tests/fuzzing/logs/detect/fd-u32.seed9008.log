@@ -1,0 +1,56 @@
+--log-path ""
+No log
+PROBLEM 9008-14: Firedancer != model: error 0/0 vs -101/2; cu_avail 1399397 vs 1400000; input regions [InputDataRegion { offset: 0, content_hash: 6681917423067111254, is_writable: true }, InputDataRegion { offset: 96, content_hash: 5085358113732241175, is_writable: true }, InputDataRegion { offset: 10915, content_hash: 299225858363596116, is_writable: true }, InputDataRegion { offset: 11016, content_hash: 12378414267614227434, is_writable: false }, InputDataRegion { offset: 21311, content_hash: 2405772852482621722, is_writable: true }, InputDataRegion { offset: 21408, content_hash: 5644806965840244839, is_writable: true }, InputDataRegion { offset: 31744, content_hash: 10050879745931508598, is_writable: true }] vs [InputDataRegion { offset: 0, content_hash: 6681917423067111254, is_writable: true }, InputDataRegion { offset: 96, content_hash: 5085358113732241175, is_writable: true }, InputDataRegion { offset: 10915, content_hash: 299225858363596116, is_writable: true }, InputDataRegion { offset: 11016, content_hash: 12378414267614227434, is_writable: false }, InputDataRegion { offset: 21311, content_hash: 2405772852482621722, is_writable: true }, InputDataRegion { offset: 21408, content_hash: 6628505315503997741, is_writable: true }, InputDataRegion { offset: 31744, content_hash: 10050879745931508598, is_writable: true }] || Agave != Firedancer: error -101/2 vs 0/0; cu_avail 1400000 vs 1399397; input regions [InputDataRegion { offset: 0, content_hash: 6681917423067111254, is_writable: true }, InputDataRegion { offset: 96, content_hash: 5085358113732241175, is_writable: true }, InputDataRegion { offset: 10915, content_hash: 299225858363596116, is_writable: true }, InputDataRegion { offset: 11016, content_hash: 12378414267614227434, is_writable: false }, InputDataRegion { offset: 21311, content_hash: 2405772852482621722, is_writable: true }, InputDataRegion { offset: 21408, content_hash: 6628505315503997741, is_writable: true }, InputDataRegion { offset: 31744, content_hash: 10050879745931508598, is_writable: true }] vs [InputDataRegion { offset: 0, content_hash: 6681917423067111254, is_writable: true }, InputDataRegion { offset: 96, content_hash: 5085358113732241175, is_writable: true }, InputDataRegion { offset: 10915, content_hash: 299225858363596116, is_writable: true }, InputDataRegion { offset: 11016, content_hash: 12378414267614227434, is_writable: false }, InputDataRegion { offset: 21311, content_hash: 2405772852482621722, is_writable: true }, InputDataRegion { offset: 21408, content_hash: 5644806965840244839, is_writable: true }, InputDataRegion { offset: 31744, content_hash: 10050879745931508598, is_writable: true }] | model: 1: parameters unassigned | case: params=0x100000001 endian=0x0 vals=0x300000000 n=0x1 result=0x4000053de cu=1400000 sbpf=0 loader=v2 gate=true
+STOPPED after 15 calls (1 problems)
+SUMMARY seed 9008 in 0 s: 15 calls, 1 with a problem
+           3  # an input in heap
+           1  # an input in input: instruction data
+           1  # an input in input: read-only account data
+           1  # an input in input: writable account data
+           4  # an input in rodata
+           2  # an input in stack
+           2  # an input overlaps the descriptors
+           1  # an input value: 0
+           1  # an input value: 2^255
+           2  # an input value: 2^255 or more
+           1  # an input value: BN254 prime + 1
+           4  # an input value: below the BN254 prime
+           2  # an input value: between the BN254 prime and r
+           1  # descriptors in heap
+           1  # descriptors in input: instruction data
+           1  # descriptors in rodata
+           1  # descriptors in stack
+           2  # descriptors not 8-aligned, loader v1 (exempt)
+           1  # fault: access violation at nothing mapped
+           1  # fault: access violation at rodata
+           1  # fault: the range starts in a mapped region (crosses its end, or is read-only)
+          10  # feature direct_account_pointers_in_program_input on
+           1  # result in heap
+           1  # result in input: instruction data
+           1  # result in nothing mapped
+           1  # result in rodata
+           2  # result in stack
+           2  # result overlaps an input
+           2  # the same input twice
+           1  1: parameters unassigned | gate off
+           2  1: parameters unassigned | gate on
+           1  1: parameters=1, gate off | gate off
+           1  2: endianness p0 | gate on
+           1  2: endianness p1 | gate on
+           3  3: more than 12 inputs p1 | gate on
+           1  5: result does not map p0 | gate off
+           1  5: result does not map p1 | gate on
+           2  8: an input is not below the modulus p0 | gate on
+           1  8: an input is not below the modulus p1 | gate on
+           1  9: hash written p1 n=1 | gate on
+           1  ~ sbpf v0 | loader v1-deprecated
+           1  ~ sbpf v0 | loader v2
+           2  ~ sbpf v0 | loader v3-upgradeable
+           2  ~ sbpf v0 | loader v4
+           2  ~ sbpf v1 | loader v1-deprecated
+           1  ~ sbpf v1 | loader v3-upgradeable
+           1  ~ sbpf v2 | loader v1-deprecated
+           1  ~ sbpf v2 | loader v2
+           2  ~ sbpf v2 | loader v3-upgradeable
+           1  ~ sbpf v2 | loader v4
+           1  ~ sbpf v3 | loader v1-deprecated

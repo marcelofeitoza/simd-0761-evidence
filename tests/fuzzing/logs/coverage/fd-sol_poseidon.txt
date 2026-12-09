@@ -1,0 +1,109 @@
+fd_vm_syscall_sol_poseidon:
+  237|   410k|                            ulong   result_addr ) {
+  238|       |  /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1678 */
+  239|   410k|  fd_vm_t * vm  = (fd_vm_t *)_vm;
+  240|   410k|  ulong     ret = 1UL; /* by default return Ok(1) == error */
+  241|       |
+  242|       |  /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1688 */
+  243|       |
+  244|   410k|  if( FD_UNLIKELY( params!=0UL && ( params!=1UL || !FD_FEATURE_ACTIVE_BANK( vm->instr_ctx->bank, enable_poseidon_bls12_381 ) ) ) ) {
+  245|  55.9k|    FD_VM_ERR_FOR_LOG_SYSCALL( vm, FD_VM_SYSCALL_ERR_POSEIDON_INVALID_PARAMS );
+  246|  55.9k|    return FD_VM_SYSCALL_ERR_POSEIDON_INVALID_PARAMS; /* PoseidonSyscallError::InvalidParameters */
+  247|  55.9k|  }
+  248|       |
+  249|       |  /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1689 */
+  250|       |
+  251|   354k|  if( FD_UNLIKELY(
+  252|   354k|       endianness!=0UL /* Big endian */
+  253|   354k|    && endianness!=1UL /* Little endian */
+  254|   354k|  ) ) {
+  255|  23.8k|    FD_VM_ERR_FOR_LOG_SYSCALL( vm, FD_VM_SYSCALL_ERR_POSEIDON_INVALID_ENDIANNESS );
+  256|  23.8k|    return FD_VM_SYSCALL_ERR_POSEIDON_INVALID_ENDIANNESS; /* PoseidonSyscallError::InvalidEndianness */
+  257|  23.8k|  }
+  258|       |
+  259|       |  /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1691-L1698 */
+  260|       |
+  261|   330k|  if( FD_UNLIKELY( vals_len > FD_VM_SYSCALL_SOL_POSEIDON_MAX_VALS ) ) {
+  262|       |    /* Max msg_sz = 47 - 3 + 20 = 64 < 127 => we can use printf */
+  263|  20.1k|    fd_log_collector_printf_dangerous_max_127( vm->instr_ctx,
+  264|  20.1k|      "Poseidon hashing %lu sequences is not supported", vals_len );
+  265|  20.1k|    FD_VM_ERR_FOR_LOG_SYSCALL( vm, FD_VM_SYSCALL_ERR_INVALID_LENGTH );
+  266|  20.1k|    return FD_VM_SYSCALL_ERR_INVALID_LENGTH; /* SyscallError::InvalidLength */
+  267|  20.1k|  }
+  268|       |
+  269|       |  /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1700-L1707
+  270|       |     poseidon_cost(): https://github.com/solana-labs/solana/blob/v1.18.12/program-runtime/src/compute_budget.rs#L211 */
+  271|       |
+  272|       |  /* vals_len^2 * A + C */
+  273|   310k|  ulong cost = fd_ulong_sat_add(
+  274|   310k|    fd_ulong_sat_mul(
+  275|   310k|      fd_ulong_sat_mul( vals_len, vals_len ),
+  276|   310k|      FD_VM_POSEIDON_COST_COEFFICIENT_A
+  277|   310k|    ),
+  278|   310k|    FD_VM_POSEIDON_COST_COEFFICIENT_C
+  279|   310k|  );
+  280|       |
+  281|       |  /* The following can never happen, left as comment for completeness.
+  282|       |     if( FD_UNLIKELY( cost == ULONG_MAX ) ) {
+  283|       |       fd_vm_log_append_printf( vm, "Overflow while calculating the compute cost" );
+  284|       |       return FD_VM_SYSCALL_ERR_ARITHMETIC_OVERFLOW; // SyscallError::ArithmeticOverflow
+  285|       |     }
+  286|       |  */
+  287|       |
+  288|       |  /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1708 */
+  289|       |
+  290|   310k|  FD_VM_CU_UPDATE( vm, cost );
+                               ^119k
+  291|       |
+  292|       |  /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1710-L1715 */
+  293|       |
+  294|   109k|  uchar * hash_result = FD_VM_HADDR_QUERY_U8_SLICE( vm, result_addr, 32UL );
+  295|       |
+  296|       |  /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1716-L1732 */
+  297|       |
+  298|       |  /* Agave allocates a vector of translated slices (that can return a fatal
+  299|       |     error), and then computes Poseidon, returning a soft error in case of
+  300|       |     issues (e.g. invalid input).
+  301|       |
+  302|       |     We must be careful in returning the correct fatal vs soft error.
+  303|       |
+  304|       |     The special case of vals_len==0 returns Ok(1), so for simplicity
+  305|       |     we capture it explicitly. */
+  306|       |
+  307|   109k|  if( FD_UNLIKELY( !vals_len ) ) {
+  308|  10.9k|    goto soft_error;
+  309|  10.9k|  }
+  310|       |
+  311|       |  /* First loop to memory map. This can return a fatal error. */
+  312|   284k|  fd_vm_vec_t const * input_vec_haddr = (fd_vm_vec_t const *)FD_VM_MEM_HADDR_LD( vm, vals_addr, FD_VM_VEC_ALIGN, vals_len*sizeof(fd_vm_vec_t) );
+                ^98.1k                                                     ^98.1k
+  313|      0|  void const * inputs_haddr[ FD_VM_SYSCALL_SOL_POSEIDON_MAX_VALS ];
+  314|   496k|  for( ulong i=0UL; i<vals_len; i++ ) {
+                                              ^404k
+  315|   821k|    inputs_haddr[i] = FD_VM_MEM_SLICE_HADDR_LD( vm, input_vec_haddr[i].addr, FD_VM_ALIGN_RUST_U8, input_vec_haddr[i].len );
+                                    ^420k
+  316|   821k|  }
+  317|       |
+  318|       |  /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1734-L1750
+  319|       |     Note: this implementation is post SIMD-0129, we only support the simplified error codes. */
+  320|       |
+  321|       |  /* Second loop to computed Poseidon. This can return a soft error. */
+  322|  75.8k|  int big_endian = endianness==0;
+  323|  75.8k|  fd_poseidon_t pos[1];
+  324|  75.8k|  fd_poseidon_init( pos, big_endian );
+  325|       |
+  326|   378k|  for( ulong i=0UL; i<vals_len; i++ ) {
+                                              ^302k
+  327|   319k|    if( FD_UNLIKELY( ( params ? fd_poseidon_bls12_381_append : fd_poseidon_append )( pos, inputs_haddr[ i ], input_vec_haddr[i].len )==NULL ) ) {
+  328|  16.2k|      goto soft_error;
+  329|  16.2k|    }
+  330|   319k|  }
+  331|       |
+  332|  59.6k|  ret = !( params ? fd_poseidon_bls12_381_fini : fd_poseidon_fini )( pos, hash_result );
+                                  ^29.8k                       ^29.7k
+  333|       |
+  334|  86.7k|soft_error:
+  335|  86.7k|  vm->reg[0] = ret;
+  336|  86.7k|  return FD_VM_SUCCESS; /* Ok(1) == error */
+  337|  59.6k|}
+

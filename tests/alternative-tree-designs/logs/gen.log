@@ -1,0 +1,11 @@
+   Compiling forest-harness v0.1.0 (~/in-program-tricks/in-program-tricks/ws/harness)
+    Finished `release` profile [optimized] target(s) in 21.26s
+     Running `~/in-program-tricks/target/release/gen`
+GEN zeros.bin 1056 bytes sha256 7b5799354759a593417091414e809f7ef9403b57f43020cee3c7e1dac87d543e
+GEN vk_settle.bin 6 public inputs, 1344 bytes, sha256 729c261ec0089e1a5835b7f5454bc45a00f04de7367ce3c48b651fdc38a1b6b5 (design C: settle 16 queued leaves)
+GEN vk_fe3.bin 10 public inputs, 1728 bytes, sha256 b44b46d995b210231228b4b07b6105ff56db5f0750097af061a609b682cc2276 (forest B3, anchors and up to 3 merge facts by evaluation)
+GEN vk_std.bin 9 public inputs, 1632 bytes, sha256 b04088160fe71c19086f2dd568054f7ef6e69869d953f0996f4260ef19c102ab (standard depth-32 tree (comparator, needs the proposal))
+GEN vk_fd.bin 39 public inputs, 4512 bytes, sha256 0cb1532945ca4b586849b444bf875ce627efccfe44dc1ac38cc8444086b292ad (forest A, anchors as public inputs)
+GEN vk_fe.bin 10 public inputs, 1728 bytes, sha256 bd9141f61aed67bf7c22169ac8b2a3afb4f40dfed8ad263d70bab05265978b52 (forest A, anchors by evaluation)
+GEN vk_fdm.bin 42 public inputs, 4800 bytes, sha256 6bc6ce822e8bf5c97c1d9d9f98eb2cecfba6da0d0f649aa265fcc32defe7a446 (forest B, anchors as public inputs, merge fact)
+GEN vk_fem.bin 13 public inputs, 2016 bytes, sha256 866a050bab77ca7fbf462e484329112eb68ca2d12cc7c7219e3cfa52fc461c73 (forest B, anchors by evaluation, merge fact)

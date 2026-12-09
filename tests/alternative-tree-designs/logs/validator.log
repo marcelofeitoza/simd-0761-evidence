@@ -1,0 +1,251 @@
+    Finished `release` profile [optimized] target(s) in 0.42s
+solana-test-validator 4.5.0-rc.1 (src:a114a93b; feat:5ee01731, client:Agave)
+VAL version {"feature-set":1591744305,"solana-core":"4.5.0-rc.1"}
+VAL features declared by v4.5.0-rc.1: active on mainnet 259, active here 259 | not active on mainnet 44, active here 0 | same feature set: yes
+VAL feature b1sgUiJ3qu7hYm3tNDyyqZNQd6gLGJmJppnLNa93PCQ on the local validator: "AQAAAAAAAAAA"
+VAL feature EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU on the local validator: "absent"
+PAYER CH6YwtZUefZhg6G3QVV84XJbHemU6Gr9jvA2tKz23Qb9
+PROGRAM 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT
+Signature: 5YvmajcnZu6u8fF2XQ2w5QUQowSwKngYR4phNwmDhyK66Rv14YRcPRCKxbv8EAnoirrhrhnkHN6bWnJEVpQiek7Z
+
+VAL plan # transactions of the TODAY chains, program sha256 81f9fac4b30abe8233b94fd271ce5f16672a245f9f4eff900bb4f881a477c89c | program here sha256 81f9fac4b30abe8233b94fd271ce5f16672a245f9f4eff900bb4f881a477c89c
+VAL today.A.init.kind1 | limit 1000 | validator: ok 1 CU 639 err ok | Bank: ok 1 CU 639 err ok | same: yes | 
+VAL today.A.deposit0 | limit 166000 | validator: ok 1 CU 150216 err ok | Bank: ok 1 CU 150216 err ok | same: yes | 
+VAL today.A.deposit1 | limit 681000 | validator: ok 1 CU 619041 err ok | Bank: ok 1 CU 619041 err ok | same: yes | 
+VAL today.A.deposit2 | limit 166000 | validator: ok 1 CU 150226 err ok | Bank: ok 1 CU 150226 err ok | same: yes | 
+VAL today.A.deposit3 | limit 681000 | validator: ok 1 CU 619053 err ok | Bank: ok 1 CU 619053 err ok | same: yes | 
+VAL today.A.spend0 | limit 557000 | validator: ok 1 CU 506205 err ok | Bank: ok 1 CU 506205 err ok | same: yes | 
+VAL today.A.spend1 | limit 681000 | validator: ok 1 CU 619053 err ok | Bank: ok 1 CU 619053 err ok | same: yes | 
+VAL today.A.spend2 | limit 174000 | validator: ok 1 CU 157450 err ok | Bank: ok 1 CU 157450 err ok | same: yes | 
+VAL today.A.spend3 | limit 689000 | validator: ok 1 CU 626276 err ok | Bank: ok 1 CU 626276 err ok | same: yes | 
+VAL today.A.spend4 | limit 557000 | validator: ok 1 CU 506217 err ok | Bank: ok 1 CU 506217 err ok | same: yes | 
+VAL today.A.spend5 | limit 681000 | validator: ok 1 CU 619065 err ok | Bank: ok 1 CU 619065 err ok | same: yes | 
+VAL today.A.spend6 | limit 565000 | validator: ok 1 CU 513432 err ok | Bank: ok 1 CU 513432 err ok | same: yes | 
+VAL today.A.spend7 | limit 689000 | validator: ok 1 CU 626276 err ok | Bank: ok 1 CU 626276 err ok | same: yes | 
+VAL today.A.spend8 | limit 557000 | validator: ok 1 CU 506217 err ok | Bank: ok 1 CU 506217 err ok | same: yes | 
+VAL today.A.spend9 | limit 681000 | validator: ok 1 CU 619065 err ok | Bank: ok 1 CU 619065 err ok | same: yes | 
+VAL today.A.spend10 | limit 174000 | validator: ok 1 CU 157457 err ok | Bank: ok 1 CU 157457 err ok | same: yes | 
+VAL today.A.spend11 | limit 689000 | validator: ok 1 CU 626288 err ok | Bank: ok 1 CU 626288 err ok | same: yes | 
+VAL today.A.between0 | limit 681000 | validator: ok 1 CU 619081 err ok | Bank: ok 1 CU 619081 err ok | same: yes | 
+VAL today.A.between1 | limit 557000 | validator: ok 1 CU 506225 err ok | Bank: ok 1 CU 506225 err ok | same: yes | 
+VAL today.A.between2 | limit 681000 | validator: ok 1 CU 619085 err ok | Bank: ok 1 CU 619085 err ok | same: yes | 
+VAL today.A.old-anchors | limit 557000 | validator: ok 1 CU 506225 err ok | Bank: ok 1 CU 506225 err ok | same: yes | 
+VAL today.A.wrong-sibling | limit 557000 | validator: ok 1 CU 506229 err ok | Bank: ok 1 CU 506229 err ok | same: yes | 
+VAL today.A.direct.wrong-anchor-slot | limit 1400000 | validator: ok 0 CU 261704 err Custom(35) | Bank: ok 0 CU 261704 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.A.direct.tampered-node | limit 1400000 | validator: ok 0 CU 261704 err Custom(35) | Bank: ok 0 CU 261704 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.A.direct.tampered-proof | limit 1400000 | validator: ok 0 CU 261706 err Custom(35) | Bank: ok 0 CU 261706 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.A.eval.wrong-anchor-slot | limit 1400000 | validator: ok 0 CU 148858 err Custom(35) | Bank: ok 0 CU 148858 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.A.eval.tampered-node | limit 1400000 | validator: ok 0 CU 148852 err Custom(35) | Bank: ok 0 CU 148852 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.A.eval.tampered-proof | limit 1400000 | validator: ok 0 CU 148854 err Custom(35) | Bank: ok 0 CU 148854 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.A.direct.fake-note | limit 1400000 | validator: ok 0 CU 261706 err Custom(35) | Bank: ok 0 CU 261706 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.A.eval.fake-note-real-y | limit 1400000 | validator: ok 0 CU 148854 err Custom(35) | Bank: ok 0 CU 148854 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.A.eval.fake-note-own-y | limit 1400000 | validator: ok 0 CU 148852 err Custom(35) | Bank: ok 0 CU 148852 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.A.eval.h-plus-r | limit 1400000 | validator: ok 0 CU 601 err Custom(32) | Bank: ok 0 CU 601 err Custom(32) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x20
+VAL today.A.merge-crank | limit 395000 | validator: ok 1 CU 358949 err ok | Bank: ok 1 CU 358949 err ok | same: yes | 
+VAL today.A.init.kind3 | limit 1000 | validator: ok 1 CU 703 err ok | Bank: ok 1 CU 703 err ok | same: yes | 
+VAL today.A.std-needs-the-proposal | limit 1400000 | validator: ok 0 CU 114277 err ProgramFailedToComplete | Bank: ok 0 CU 114277 err ProgramFailedToComplete | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: Invalid parameters.
+VAL today.A.init.kind1-land | limit 1000 | validator: ok 1 CU 639 err ok | Bank: ok 1 CU 639 err ok | same: yes | 
+VAL today.A.land.setup0 | limit 166000 | validator: ok 1 CU 150216 err ok | Bank: ok 1 CU 150216 err ok | same: yes | 
+VAL today.A.land.setup1 | limit 557000 | validator: ok 1 CU 506189 err ok | Bank: ok 1 CU 506189 err ok | same: yes | 
+VAL today.A.land.Q-first | limit 166000 | validator: ok 1 CU 150226 err ok | Bank: ok 1 CU 150226 err ok | same: yes | 
+VAL today.A.land.P.tight | limit 166000 | validator: ok 0 CU 166000 err ProgramFailedToComplete | Bank: ok 0 CU 166000 err ProgramFailedToComplete | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: exceeded CUs meter at BPF instruction
+VAL today.A.land.P.wide | limit 557000 | validator: ok 1 CU 506201 err ok | Bank: ok 1 CU 506201 err ok | same: yes | 
+VAL today.B.init.kind2 | limit 1000 | validator: ok 1 CU 639 err ok | Bank: ok 1 CU 639 err ok | same: yes | 
+VAL today.B.deposit0 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.deposit1 | limit 303000 | validator: ok 1 CU 275185 err ok | Bank: ok 1 CU 275185 err ok | same: yes | 
+VAL today.B.deposit2 | limit 179000 | validator: ok 1 CU 162474 err ok | Bank: ok 1 CU 162474 err ok | same: yes | 
+VAL today.B.deposit3 | limit 303000 | validator: ok 1 CU 275185 err ok | Bank: ok 1 CU 275185 err ok | same: yes | 
+VAL today.B.spend0 | limit 179000 | validator: ok 1 CU 162474 err ok | Bank: ok 1 CU 162474 err ok | same: yes | 
+VAL today.B.spend1 | limit 303000 | validator: ok 1 CU 275326 err ok | Bank: ok 1 CU 275326 err ok | same: yes | 
+VAL today.B.spend2 | limit 187000 | validator: ok 1 CU 169685 err ok | Bank: ok 1 CU 169685 err ok | same: yes | 
+VAL today.B.spend3 | limit 311000 | validator: ok 1 CU 282396 err ok | Bank: ok 1 CU 282396 err ok | same: yes | 
+VAL today.B.spend4 | limit 179000 | validator: ok 1 CU 162474 err ok | Bank: ok 1 CU 162474 err ok | same: yes | 
+VAL today.B.spend5 | limit 303000 | validator: ok 1 CU 275326 err ok | Bank: ok 1 CU 275326 err ok | same: yes | 
+VAL today.B.spend6 | limit 187000 | validator: ok 1 CU 169685 err ok | Bank: ok 1 CU 169685 err ok | same: yes | 
+VAL today.B.spend7 | limit 311000 | validator: ok 1 CU 282540 err ok | Bank: ok 1 CU 282540 err ok | same: yes | 
+VAL today.B.spend8 | limit 179000 | validator: ok 1 CU 162474 err ok | Bank: ok 1 CU 162474 err ok | same: yes | 
+VAL today.B.spend9 | limit 303000 | validator: ok 1 CU 275326 err ok | Bank: ok 1 CU 275326 err ok | same: yes | 
+VAL today.B.spend10 | limit 187000 | validator: ok 1 CU 169685 err ok | Bank: ok 1 CU 169685 err ok | same: yes | 
+VAL today.B.spend11 | limit 311000 | validator: ok 1 CU 282396 err ok | Bank: ok 1 CU 282396 err ok | same: yes | 
+VAL today.B.race0 | limit 179000 | validator: ok 1 CU 162474 err ok | Bank: ok 1 CU 162474 err ok | same: yes | 
+VAL today.B.race1 | limit 179000 | validator: ok 1 CU 162388 err ok | Bank: ok 1 CU 162388 err ok | same: yes | 
+VAL today.B.fact.other-slots | limit 1400000 | validator: ok 0 CU 163464 err Custom(35) | Bank: ok 0 CU 163464 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.B.fact.swapped | limit 1400000 | validator: ok 0 CU 163474 err Custom(35) | Bank: ok 0 CU 163474 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.B.fact.wrong-C | limit 1400000 | validator: ok 0 CU 163464 err Custom(35) | Bank: ok 0 CU 163464 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.B.no-offer0 | limit 179000 | validator: ok 1 CU 162336 err ok | Bank: ok 1 CU 162336 err ok | same: yes | 
+VAL today.B.no-offer1 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer2 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer3 | limit 179000 | validator: ok 1 CU 162336 err ok | Bank: ok 1 CU 162336 err ok | same: yes | 
+VAL today.B.no-offer4 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer5 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer6 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer7 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer8 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer9 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer10 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer11 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer12 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer13 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer14 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer15 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer16 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer17 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer18 | limit 179000 | validator: ok 1 CU 162336 err ok | Bank: ok 1 CU 162336 err ok | same: yes | 
+VAL today.B.no-offer19 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer20 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer21 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer22 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer23 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer24 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer25 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer26 | limit 179000 | validator: ok 1 CU 162336 err ok | Bank: ok 1 CU 162336 err ok | same: yes | 
+VAL today.B.no-offer27 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer28 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer29 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer30 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer31 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer32 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer33 | limit 179000 | validator: ok 1 CU 162333 err ok | Bank: ok 1 CU 162333 err ok | same: yes | 
+VAL today.B.no-offer34 | limit 574000 | validator: ok 1 CU 521234 err ok | Bank: ok 1 CU 521234 err ok | same: yes | 
+VAL today.B.no-offer35 | limit 574000 | validator: ok 1 CU 521231 err ok | Bank: ok 1 CU 521231 err ok | same: yes | 
+VAL today.B3.init.kind2 | limit 1000 | validator: ok 1 CU 639 err ok | Bank: ok 1 CU 639 err ok | same: yes | 
+VAL today.B3.deposit0 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.deposit1 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.deposit2 | limit 171000 | validator: ok 1 CU 155254 err ok | Bank: ok 1 CU 155254 err ok | same: yes | 
+VAL today.B3.deposit3 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.spend0 | limit 171000 | validator: ok 1 CU 155254 err ok | Bank: ok 1 CU 155254 err ok | same: yes | 
+VAL today.B3.spend1 | limit 171000 | validator: ok 1 CU 155254 err ok | Bank: ok 1 CU 155254 err ok | same: yes | 
+VAL today.B3.spend2 | limit 179000 | validator: ok 1 CU 162467 err ok | Bank: ok 1 CU 162467 err ok | same: yes | 
+VAL today.B3.spend3 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.spend4 | limit 171000 | validator: ok 1 CU 155254 err ok | Bank: ok 1 CU 155254 err ok | same: yes | 
+VAL today.B3.spend5 | limit 179000 | validator: ok 1 CU 162467 err ok | Bank: ok 1 CU 162467 err ok | same: yes | 
+VAL today.B3.spend6 | limit 171000 | validator: ok 1 CU 155421 err ok | Bank: ok 1 CU 155421 err ok | same: yes | 
+VAL today.B3.spend7 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.spend8 | limit 179000 | validator: ok 1 CU 162470 err ok | Bank: ok 1 CU 162470 err ok | same: yes | 
+VAL today.B3.spend9 | limit 171000 | validator: ok 1 CU 155254 err ok | Bank: ok 1 CU 155254 err ok | same: yes | 
+VAL today.B3.race0 | limit 171000 | validator: ok 1 CU 155257 err ok | Bank: ok 1 CU 155257 err ok | same: yes | 
+VAL today.B3.race1 | limit 171000 | validator: ok 1 CU 155151 err ok | Bank: ok 1 CU 155151 err ok | same: yes | 
+VAL today.B3.race2 | limit 171000 | validator: ok 1 CU 155151 err ok | Bank: ok 1 CU 155151 err ok | same: yes | 
+VAL today.B3.fact.wrong-C | limit 1400000 | validator: ok 0 CU 156132 err Custom(35) | Bank: ok 0 CU 156132 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.B3.fact.other-slot | limit 1400000 | validator: ok 0 CU 156136 err Custom(35) | Bank: ok 0 CU 156136 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.B3.fact.fake-merge | limit 1400000 | validator: ok 0 CU 156134 err Custom(35) | Bank: ok 0 CU 156134 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.B3.init.kind2-land | limit 1000 | validator: ok 1 CU 639 err ok | Bank: ok 1 CU 639 err ok | same: yes | 
+VAL today.B3.land.fill0 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill1 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill2 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill3 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill4 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill5 | limit 171000 | validator: ok 1 CU 155094 err ok | Bank: ok 1 CU 155094 err ok | same: yes | 
+VAL today.B3.land.fill6 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill7 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill8 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill9 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill10 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill11 | limit 171000 | validator: ok 1 CU 155094 err ok | Bank: ok 1 CU 155094 err ok | same: yes | 
+VAL today.B3.land.fill12 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill13 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill14 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill15 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill16 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill17 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill18 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill19 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill20 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill21 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill22 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill23 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill24 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill25 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill26 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill27 | limit 171000 | validator: ok 1 CU 155094 err ok | Bank: ok 1 CU 155094 err ok | same: yes | 
+VAL today.B3.land.fill28 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill29 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill30 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill31 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill32 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill33 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill34 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill35 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill36 | limit 171000 | validator: ok 1 CU 155094 err ok | Bank: ok 1 CU 155094 err ok | same: yes | 
+VAL today.B3.land.fill37 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.fill38 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.Q-first | limit 172000 | validator: ok 1 CU 155567 err ok | Bank: ok 1 CU 155567 err ok | same: yes | 
+VAL today.B3.land.R0 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.R1 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.R2 | limit 171000 | validator: ok 1 CU 155091 err ok | Bank: ok 1 CU 155091 err ok | same: yes | 
+VAL today.B3.land.P.tight | limit 172000 | validator: ok 0 CU 172000 err ProgramFailedToComplete | Bank: ok 0 CU 172000 err ProgramFailedToComplete | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: exceeded CUs meter at BPF instruction
+VAL today.B3.land.P.wide | limit 566000 | validator: ok 1 CU 514166 err ok | Bank: ok 1 CU 514166 err ok | same: yes | 
+VAL today.C.init.kind4 | limit 1000 | validator: ok 1 CU 705 err ok | Bank: ok 1 CU 705 err ok | same: yes | 
+VAL today.C.r0.pay0 | limit 126000 | validator: ok 1 CU 114337 err ok | Bank: ok 1 CU 114337 err ok | same: yes | 
+VAL today.C.r0.pay1 | limit 126000 | validator: ok 1 CU 114337 err ok | Bank: ok 1 CU 114337 err ok | same: yes | 
+VAL today.C.r0.pay2 | limit 126000 | validator: ok 1 CU 114337 err ok | Bank: ok 1 CU 114337 err ok | same: yes | 
+VAL today.C.r0.pay3 | limit 134000 | validator: ok 1 CU 121550 err ok | Bank: ok 1 CU 121550 err ok | same: yes | 
+VAL today.C.r0.pay4 | limit 126000 | validator: ok 1 CU 114337 err ok | Bank: ok 1 CU 114337 err ok | same: yes | 
+VAL today.C.r0.pay5 | limit 126000 | validator: ok 1 CU 114337 err ok | Bank: ok 1 CU 114337 err ok | same: yes | 
+VAL today.C.r0.pay6 | limit 126000 | validator: ok 1 CU 114337 err ok | Bank: ok 1 CU 114337 err ok | same: yes | 
+VAL today.C.r0.pay7 | limit 134000 | validator: ok 1 CU 121550 err ok | Bank: ok 1 CU 121550 err ok | same: yes | 
+VAL today.C.r0.settle | limit 126000 | validator: ok 1 CU 114457 err ok | Bank: ok 1 CU 114457 err ok | same: yes | 
+VAL today.C.r1.pay0 | limit 126000 | validator: ok 1 CU 114342 err ok | Bank: ok 1 CU 114342 err ok | same: yes | 
+VAL today.C.r1.pay1 | limit 126000 | validator: ok 1 CU 114342 err ok | Bank: ok 1 CU 114342 err ok | same: yes | 
+VAL today.C.r1.pay2 | limit 126000 | validator: ok 1 CU 114345 err ok | Bank: ok 1 CU 114345 err ok | same: yes | 
+VAL today.C.r1.pay3 | limit 134000 | validator: ok 1 CU 121555 err ok | Bank: ok 1 CU 121555 err ok | same: yes | 
+VAL today.C.r1.pay4 | limit 126000 | validator: ok 1 CU 114342 err ok | Bank: ok 1 CU 114342 err ok | same: yes | 
+VAL today.C.r1.pay5 | limit 126000 | validator: ok 1 CU 114342 err ok | Bank: ok 1 CU 114342 err ok | same: yes | 
+VAL today.C.r1.pay6 | limit 126000 | validator: ok 1 CU 114342 err ok | Bank: ok 1 CU 114342 err ok | same: yes | 
+VAL today.C.r1.pay7 | limit 134000 | validator: ok 1 CU 121555 err ok | Bank: ok 1 CU 121555 err ok | same: yes | 
+VAL today.C.r1.settle | limit 126000 | validator: ok 1 CU 114457 err ok | Bank: ok 1 CU 114457 err ok | same: yes | 
+VAL today.C.r2.pay0 | limit 126000 | validator: ok 1 CU 114347 err ok | Bank: ok 1 CU 114347 err ok | same: yes | 
+VAL today.C.r2.pay1 | limit 126000 | validator: ok 1 CU 114347 err ok | Bank: ok 1 CU 114347 err ok | same: yes | 
+VAL today.C.r2.pay2 | limit 126000 | validator: ok 1 CU 114347 err ok | Bank: ok 1 CU 114347 err ok | same: yes | 
+VAL today.C.r2.pay3 | limit 134000 | validator: ok 1 CU 121560 err ok | Bank: ok 1 CU 121560 err ok | same: yes | 
+VAL today.C.r2.pay4 | limit 126000 | validator: ok 1 CU 114347 err ok | Bank: ok 1 CU 114347 err ok | same: yes | 
+VAL today.C.r2.pay5 | limit 126000 | validator: ok 1 CU 114347 err ok | Bank: ok 1 CU 114347 err ok | same: yes | 
+VAL today.C.r2.pay6 | limit 126000 | validator: ok 1 CU 114347 err ok | Bank: ok 1 CU 114347 err ok | same: yes | 
+VAL today.C.r2.pay7 | limit 134000 | validator: ok 1 CU 121563 err ok | Bank: ok 1 CU 121563 err ok | same: yes | 
+VAL today.C.settle-other-leaf | limit 1400000 | validator: ok 0 CU 115570 err Custom(35) | Bank: ok 0 CU 115570 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.C.settle-wrong-root | limit 1400000 | validator: ok 0 CU 115568 err Custom(35) | Bank: ok 0 CU 115568 err Custom(35) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x23
+VAL today.C.r2.settle | limit 126000 | validator: ok 1 CU 114457 err ok | Bank: ok 1 CU 114457 err ok | same: yes | 
+VAL today.C.full.pay0 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay1 | limit 126000 | validator: ok 1 CU 114355 err ok | Bank: ok 1 CU 114355 err ok | same: yes | 
+VAL today.C.full.pay2 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay3 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay4 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay5 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay6 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay7 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay8 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay9 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay10 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay11 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay12 | limit 126000 | validator: ok 1 CU 114355 err ok | Bank: ok 1 CU 114355 err ok | same: yes | 
+VAL today.C.full.pay13 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay14 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay15 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay16 | limit 126000 | validator: ok 1 CU 114355 err ok | Bank: ok 1 CU 114355 err ok | same: yes | 
+VAL today.C.full.pay17 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay18 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay19 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay20 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay21 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay22 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay23 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay24 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay25 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay26 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay27 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay28 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay29 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay30 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay31 | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL today.C.full.pay32 | limit 1400000 | validator: ok 0 CU 114317 err Custom(39) | Bank: ok 0 CU 114317 err Custom(39) | same: yes | Program 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT failed: custom program error: 0x27
+VAL today.C.full.settle | limit 126000 | validator: ok 1 CU 114457 err ok | Bank: ok 1 CU 114457 err ok | same: yes | 
+VAL today.C.full.pay32-again | limit 126000 | validator: ok 1 CU 114352 err ok | Bank: ok 1 CU 114352 err ok | same: yes | 
+VAL account GibLMMnV7eTM8vHFH6QRrWne5MePPbg6kwgZD3SPyHH on the validator == Bank (24640 hex digits): yes
+VAL account 78Z5vMdDd5ZzF1paja1gKQWqJNPmDbLgBNiU5zna9NPe on the validator == Bank (2656 hex digits): yes
+VAL account E9zSejjbGoBfWLX6bVgD4SGswSF9BiYectXhckdkTWHe on the validator == Bank (24640 hex digits): yes
+VAL account GNyspZq4sGka4shGNPfojEtCZpaAQ9ZBJyYePwr9b6wv on the validator == Bank (24640 hex digits): yes
+VAL account E9N7NniQ7jpZ155z9SgUbmgG2G7u7osSCdzPpeHvvxKb on the validator == Bank (24640 hex digits): yes
+VAL account 3py5DLPpUuVJoD7SvmmZBAomgG1p39y27MHhxSAKzeDm on the validator == Bank (24640 hex digits): yes
+VAL account 4FZz9EgUPWjYAS9toDfx8aptksCCKdWbC1kuWc6SvZFQ on the validator == Bank (6768 hex digits): yes
+VAL transactions (231) and accounts (7) with the same outcome, error, CU and bytes on validator and Bank: 238, different: 0
+exit 0 done

@@ -1,0 +1,22 @@
+# each patch on the tree of its commit: git apply --cached, git diff --cached -M --numstat
+## 1-agave-5426d0ee-gate.patch on Agave 5426d0eec802b30661120a70fe3d48c7e0518434
+9	0	feature-set/src/lib.rs
+2	0	svm-feature-set/src/lib.rs
+3	0	syscalls/src/lib.rs
+## 3-agave-5426d0ee-bump.patch, on top of 1
+1	1	Cargo.toml
+1	1	programs/sbf/Cargo.toml
+## 2-solana-sdk-916c242f.patch on solana-sdk 916c242ffb0dd7318de6ff6b8996bf13aceb50ae
+1	0	Cargo.lock
+1	0	poseidon/Cargo.toml
+921	0	poseidon/src/bls12381_x5.rs
+18	4	poseidon/src/lib.rs
+poseidon/src/lib.rs of the patch equals patched/solana-poseidon/src/lib.rs
+poseidon/src/bls12381_x5.rs of the patch equals patched/solana-poseidon/src/bls12381_x5.rs
+## same form as the baseline: git diff --no-index -M --numstat orig patched
+8	0	{orig => patched}/agave-feature-set/src/lib.rs
+3	0	{orig => patched}/solana-poseidon/Cargo.toml
+921	0	/dev/null => patched/solana-poseidon/src/bls12381_x5.rs
+18	4	{orig => patched}/solana-poseidon/src/lib.rs
+2	0	{orig => patched}/solana-svm-feature-set/src/lib.rs
+3	0	{orig => patched}/solana-syscalls/src/lib.rs

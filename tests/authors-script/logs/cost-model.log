@@ -1,0 +1,23 @@
+t | RP proposal / A: 57 at t=3 / B: Bn254X5 numbers | multiplications per hash: proposal, +% A, +% B (C = A, D = proposal) | extra constants A, B
+ 2 | 56 / 56 / 56 |   472,  +0.0%,  +0.0% | 0, 0
+ 3 | 56 / 57 / 57 |   816,  +1.5%,  +1.5% | 3, 3
+ 4 | 56 / 56 / 56 |  1288,  +0.0%,  +0.0% | 0, 0
+ 5 | 56 / 56 / 60 |  1888,  +0.0%,  +5.9% | 0, 20
+ 6 | 57 / 57 / 60 |  2655,  +0.0%,  +4.4% | 0, 18
+ 7 | 57 / 57 / 63 |  3524,  +0.0%,  +8.9% | 0, 42
+ 8 | 57 / 57 / 64 |  4523,  +0.0%, +10.4% | 0, 56
+ 9 | 57 / 57 / 63 |  5652,  +0.0%,  +8.9% | 0, 54
+10 | 57 / 57 / 60 |  6911,  +0.0%,  +4.5% | 0, 30
+11 | 57 / 57 / 66 |  8300,  +0.0%, +13.4% | 0, 99
+12 | 57 / 57 / 60 |  9819,  +0.0%,  +4.5% | 0, 36
+13 | 57 / 57 / 65 | 11468,  +0.0%, +12.0% | 0, 104
+
+A, 57 at t=3: 1 width changes, 1 more partial round, 3 more constants (6,654 -> 6657), 1 more line in the Agave generated file.
+B, Bn254X5 numbers: 10 widths change, 50 more partial rounds, 462 more constants (6,654 -> 7116), 50 more lines in the Agave generated file.
+A changed width gets a new Grain seed, so every constant of that width changes, not only the added ones.
+C, 57 at t=3 and state[1] at every width: the multiplications and constants of A; the output element changes at all 12 widths.
+D, the proposal's numbers and state[1] at every width: no change in multiplications, constants or the constants file.
+Test vectors (4 input sets x 2 byte orders per input count, 96 in all): A changes 8, B changes 80, C and D change all 96; the chained value changes in all four.
+Code for C and D: light-poseidon 0.4.1 returns state[0] (src/lib.rs line 427, let result = self.state[0]) and has no call that returns
+  another element, so Agave needs a change in that third-party crate or a permutation of its own. Firedancer computes only row 0
+  of the last matrix product (fd_poseidon_apply_mds_row0, then fd_bn254_scalar_from_mont of pos->state[0]); state[1] needs row 1.

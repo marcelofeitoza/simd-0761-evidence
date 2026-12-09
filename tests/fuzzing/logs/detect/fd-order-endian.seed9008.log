@@ -1,0 +1,22 @@
+--log-path ""
+No log
+PROBLEM 9008-2: Firedancer != model: error -102/2 vs -101/2 || Agave != Firedancer: error -101/2 vs -102/2 | model: 1: parameters unassigned | case: params=0xfffffffffffffffe endian=0x12cd7124b6f703b5 vals=0x3000006c0 n=0x2 result=0x200000e30 cu=1400000 sbpf=1 loader=v1-deprecated gate=true
+STOPPED after 3 calls (1 problems)
+SUMMARY seed 9008 in 0 s: 3 calls, 1 with a problem
+           1  # an input in heap
+           1  # an input in input: read-only account data
+           1  # an input in rodata
+           1  # an input overlaps the descriptors
+           1  # an input value: BN254 prime + 1
+           1  # an input value: below the BN254 prime
+           1  # an input value: between the BN254 prime and r
+           1  # descriptors in heap
+           3  # feature direct_account_pointers_in_program_input on
+           1  # result in stack
+           1  # the same input twice
+           1  1: parameters unassigned | gate on
+           1  2: endianness p1 | gate on
+           1  8: an input is not below the modulus p0 | gate on
+           1  ~ sbpf v1 | loader v1-deprecated
+           1  ~ sbpf v1 | loader v3-upgradeable
+           1  ~ sbpf v2 | loader v3-upgradeable

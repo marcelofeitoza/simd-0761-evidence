@@ -1,0 +1,2 @@
+[2026-12-08T20:21:10.427788438Z INFO  agave_validator::commands::run::execute] agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+[2026-12-08T20:21:10.427818188Z INFO  agave_validator::commands::run::execute] Starting validator with: ArgsOs {

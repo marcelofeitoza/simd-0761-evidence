@@ -1,0 +1,162 @@
+--log-path ""
+No log
+PROBLEM 9001-1000: Firedancer != model: r0 0 vs 1; stack || Agave != Firedancer: r0 1 vs 0; stack | model: 8: an input is not below the modulus p1 | case: params=0x1 endian=0x1 vals=0x200000158 n=0x9 result=0x2000006c8 cu=5483 sbpf=2 loader=v3-upgradeable gate=true
+STOPPED after 1001 calls (1 problems)
+SUMMARY seed 9001 in 0 s: 1001 calls, 1 with a problem
+           6  # an account grew on the write check of the result
+         176  # an input in heap
+           2  # an input in input: after the data of a read-only account
+           1  # an input in input: after the data of a writable account
+         129  # an input in input: instruction data
+           8  # an input in input: other serialized bytes
+          89  # an input in input: read-only account data
+         130  # an input in input: writable account data
+          40  # an input in nothing mapped
+         141  # an input in rodata
+         254  # an input in stack
+          22  # an input of length 0
+           7  # an input of length 1
+          10  # an input of length 16
+           5  # an input of length 31
+          11  # an input of length 33
+           6  # an input of length 64
+          26  # an input of length 65 to 2^63-1
+          25  # an input of length over 2^63-1
+         142  # an input overlaps the descriptors
+          55  # an input value: 0
+           2  # an input value: 1
+           3  # an input value: 2^255
+          40  # an input value: 2^255 or more
+           2  # an input value: BN254 prime
+           4  # an input value: BN254 prime + 1
+           4  # an input value: BN254 prime - 1
+           6  # an input value: all ones
+         352  # an input value: below the BN254 prime
+           5  # an input value: between r and 2^255
+         124  # an input value: between the BN254 prime and r
+           2  # an input value: r
+           3  # an input value: r + 1
+           3  # an input value: r - 1
+          87  # descriptors in heap
+           1  # descriptors in input: after the data of a read-only account
+          44  # descriptors in input: instruction data
+          31  # descriptors in input: read-only account data
+          58  # descriptors in input: writable account data
+          11  # descriptors in nothing mapped
+          74  # descriptors in rodata
+         109  # descriptors in stack
+          55  # descriptors not 8-aligned, loader v1 (exempt)
+          17  # descriptors not 8-aligned, loader v2+ (checked)
+           3  # fault: access violation at heap
+           3  # fault: access violation at input: after the data of a read-only account
+           1  # fault: access violation at input: after the data of a writable account
+           3  # fault: access violation at input: instruction data
+           6  # fault: access violation at input: other serialized bytes
+           6  # fault: access violation at input: read-only account data
+           5  # fault: access violation at input: writable account data
+          43  # fault: access violation at nothing mapped
+          17  # fault: access violation at rodata
+           3  # fault: access violation at stack
+           7  # fault: stack access violation at nothing mapped
+           6  # fault: stack access violation at stack
+          49  # fault: the range starts in a mapped region (crosses its end, or is read-only)
+         688  # feature direct_account_pointers_in_program_input on
+         113  # result in heap
+           3  # result in input: after the data of a writable account
+          70  # result in input: instruction data
+           3  # result in input: other serialized bytes
+           6  # result in input: read-only account data
+          95  # result in input: writable account data
+          18  # result in nothing mapped
+          13  # result in rodata
+         172  # result in stack
+         103  # result overlaps an input
+          24  # result overlaps the descriptors
+         119  # the same input twice
+          37  1: parameters unassigned | gate off
+         163  1: parameters unassigned | gate on
+          64  1: parameters=1, gate off | gate off
+          13  2: endianness p0 | gate off
+          37  2: endianness p0 | gate on
+          69  2: endianness p1 | gate on
+          10  3: more than 12 inputs p0 | gate off
+          40  3: more than 12 inputs p0 | gate on
+          50  3: more than 12 inputs p1 | gate on
+           4  4: budget below price p0 | gate off
+          10  4: budget below price p0 | gate on
+          11  4: budget below price p1 | gate on
+           7  5: result does not map p0 | gate off
+          18  5: result does not map p0 | gate on
+          19  5: result does not map p1 | gate on
+           3  6: zero inputs p0 | gate off
+          15  6: zero inputs p0 | gate on
+          16  6: zero inputs p1 | gate on
+           1  7: descriptors do not map p0 | gate off
+           4  7: descriptors do not map p0 | gate on
+           8  7: descriptors do not map p1 | gate on
+           2  7: descriptors unaligned p0 | gate off
+           3  7: descriptors unaligned p0 | gate on
+           8  7: descriptors unaligned p1 | gate on
+           3  7: input does not map p0 | gate off
+          22  7: input does not map p0 | gate on
+          21  7: input does not map p1 | gate on
+           1  7: input length over 2^63-1 p0 | gate off
+           7  7: input length over 2^63-1 p0 | gate on
+           5  7: input length over 2^63-1 p1 | gate on
+           2  8: an input is not 32 bytes p0 | gate off
+           5  8: an input is not 32 bytes p0 | gate on
+          11  8: an input is not 32 bytes p1 | gate on
+           3  8: an input is not below the modulus p0 | gate off
+          27  8: an input is not below the modulus p0 | gate on
+          21  8: an input is not below the modulus p1 | gate on
+           1  9: hash written p0 n=1 | gate off
+          20  9: hash written p0 n=1 | gate on
+           2  9: hash written p0 n=10 | gate on
+           1  9: hash written p0 n=11 | gate off
+           6  9: hash written p0 n=11 | gate on
+           1  9: hash written p0 n=12 | gate off
+           6  9: hash written p0 n=12 | gate on
+           7  9: hash written p0 n=2 | gate off
+          23  9: hash written p0 n=2 | gate on
+           4  9: hash written p0 n=3 | gate off
+          18  9: hash written p0 n=3 | gate on
+           1  9: hash written p0 n=4 | gate off
+           6  9: hash written p0 n=4 | gate on
+           3  9: hash written p0 n=5 | gate on
+           1  9: hash written p0 n=6 | gate off
+           6  9: hash written p0 n=6 | gate on
+           2  9: hash written p0 n=7 | gate on
+           2  9: hash written p0 n=8 | gate on
+           3  9: hash written p0 n=9 | gate on
+          33  9: hash written p1 n=1 | gate on
+           4  9: hash written p1 n=10 | gate on
+           2  9: hash written p1 n=11 | gate on
+          10  9: hash written p1 n=12 | gate on
+          35  9: hash written p1 n=2 | gate on
+          30  9: hash written p1 n=3 | gate on
+           8  9: hash written p1 n=4 | gate on
+           4  9: hash written p1 n=5 | gate on
+           4  9: hash written p1 n=6 | gate on
+           4  9: hash written p1 n=7 | gate on
+          10  9: hash written p1 n=8 | gate on
+           4  9: hash written p1 n=9 | gate on
+          32  ~ sbpf v0 | loader native
+          74  ~ sbpf v0 | loader v1-deprecated
+          30  ~ sbpf v0 | loader v2
+          95  ~ sbpf v0 | loader v3-upgradeable
+          31  ~ sbpf v0 | loader v4
+          24  ~ sbpf v1 | loader native
+          75  ~ sbpf v1 | loader v1-deprecated
+          38  ~ sbpf v1 | loader v2
+          96  ~ sbpf v1 | loader v3-upgradeable
+          27  ~ sbpf v1 | loader v4
+          27  ~ sbpf v2 | loader native
+          61  ~ sbpf v2 | loader v1-deprecated
+          44  ~ sbpf v2 | loader v2
+          99  ~ sbpf v2 | loader v3-upgradeable
+          24  ~ sbpf v2 | loader v4
+          26  ~ sbpf v3 | loader native
+          55  ~ sbpf v3 | loader v1-deprecated
+          27  ~ sbpf v3 | loader v2
+          87  ~ sbpf v3 | loader v3-upgradeable
+          29  ~ sbpf v3 | loader v4

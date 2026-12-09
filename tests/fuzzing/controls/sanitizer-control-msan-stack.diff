@@ -1,0 +1,17 @@
+--- firedancer/src/ballet/bn254/fd_poseidon_bls12_381.c.orig	2026-12-08 21:13:55.148879584 +0000
++++ firedancer/src/ballet/bn254/fd_poseidon_bls12_381.c	2026-12-08 21:13:55.152185576 +0000
+@@ -9,7 +9,13 @@
+ #define fd_bn254_scalar_to_mont(r,a)   blst_fr_from_uint64( fd_type_pun( (r) ), fd_type_pun_const( (a) ) )
+ #define fd_bn254_scalar_from_mont(r,a) blst_uint64_from_fr( fd_type_pun( (r) ), fd_type_pun_const( (a) ) )
+ #define fd_poseidon_init               fd_poseidon_bls12_381_init
+-#define fd_poseidon_append             fd_poseidon_bls12_381_append
++#define fd_poseidon_append             fd_poseidon_bls12_381_append_real
+ #define fd_poseidon_fini               fd_poseidon_bls12_381_fini
+ #define FD_POSEIDON_PERMUTE_CASE(w,p)  case (w): fd_poseidon_permute( pos->state, (w), params, (w)<6UL ? 56UL : 57UL ); break
+ #include "fd_poseidon.c" /* compiled again, over the BLS12-381 scalar field */
++/* SANITIZER CONTROL msan-stack: planted error, see san-controls.sh */
++#include <stdlib.h>
++fd_poseidon_t * fd_poseidon_bls12_381_append( fd_poseidon_t * pos, uchar const * data, ulong sz ) {
++  volatile uchar u[ 2 ]; if( u[ sz&1 ]==0x5a ) __asm__ volatile( "" ::: "memory" ); /* a branch on uninitialized stack bytes */
++  return fd_poseidon_bls12_381_append_real( pos, data, sz );
++}

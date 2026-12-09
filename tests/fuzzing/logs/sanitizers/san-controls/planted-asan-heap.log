@@ -1,0 +1,61 @@
+--log-path ""
+No log
+=================================================================
+==4662==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50300000008f at pc 0x78239c4e4825 bp 0x7ffdc6416380 sp 0x7ffdc6416378
+READ of size 1 at 0x50300000008f thread T0
+    #0 0x78239c4e4824 in fd_poseidon_bls12_381_append ~/fuzz/src/firedancer/src/ballet/bn254/fd_poseidon_bls12_381.c:21:22
+    #1 0x78239bb44131 in fd_vm_syscall_sol_poseidon ~/fuzz/src/firedancer/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c:327:9
+    #2 0x78239b87745e in fd_solfuzz_pb_syscall_run ~/fuzz/src/firedancer/src/flamenco/runtime/tests/fd_vm_harness.c:239:21
+    #3 0x78239b8464c3 in fd_solfuzz_pb_execute_wrapper ~/fuzz/src/firedancer/src/flamenco/runtime/tests/fd_solfuzz_private.h:109:20
+    #4 0x78239b8464c3 in sol_compat_vm_syscall_execute_v1 ~/fuzz/src/firedancer/src/flamenco/runtime/tests/fd_sol_compat.c:275:3
+    #5 0x565b2d381aaa in main ~/fuzz/fdrun/fdrun.c:42:14
+    #6 0x78239f22a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #7 0x78239f22a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #8 0x565b2d2a8374 in _start (~/fuzz/libs/fdrun-asan+0x2c374) (BuildId: a2f14dd701044668a8c2f56156739fc50f09a898)
+
+0x50300000008f is located 0 bytes after 31-byte region [0x503000000070,0x50300000008f)
+allocated by thread T0 here:
+    #0 0x565b2d3431c3 in malloc (~/fuzz/libs/fdrun-asan+0xc71c3) (BuildId: a2f14dd701044668a8c2f56156739fc50f09a898)
+    #1 0x78239c4e47ab in fd_poseidon_bls12_381_append ~/fuzz/src/firedancer/src/ballet/bn254/fd_poseidon_bls12_381.c:19:15
+    #2 0x78239bb44131 in fd_vm_syscall_sol_poseidon ~/fuzz/src/firedancer/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c:327:9
+    #3 0x78239b87745e in fd_solfuzz_pb_syscall_run ~/fuzz/src/firedancer/src/flamenco/runtime/tests/fd_vm_harness.c:239:21
+    #4 0x78239b8464c3 in fd_solfuzz_pb_execute_wrapper ~/fuzz/src/firedancer/src/flamenco/runtime/tests/fd_solfuzz_private.h:109:20
+    #5 0x78239b8464c3 in sol_compat_vm_syscall_execute_v1 ~/fuzz/src/firedancer/src/flamenco/runtime/tests/fd_sol_compat.c:275:3
+    #6 0x565b2d381aaa in main ~/fuzz/fdrun/fdrun.c:42:14
+    #7 0x78239f22a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #8 0x78239f22a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #9 0x565b2d2a8374 in _start (~/fuzz/libs/fdrun-asan+0x2c374) (BuildId: a2f14dd701044668a8c2f56156739fc50f09a898)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ~/fuzz/src/firedancer/src/ballet/bn254/fd_poseidon_bls12_381.c:21:22 in fd_poseidon_bls12_381_append
+Shadow bytes around the buggy address:
+  0x502ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x503000000000: fa fa fd fd fd fa fa fa 00 00 00 fa fa fa 00 00
+=>0x503000000080: 00[07]fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==4662==ABORTING

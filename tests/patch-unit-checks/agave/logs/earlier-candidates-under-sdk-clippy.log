@@ -1,0 +1,40 @@
+# solana-sdk 916c242f + each earlier candidate patch, with the rules of scripts/check-clippy.sh
+== attempt-compact-table/upstream-master/solana-sdk-916c242f.patch
+exit 101
+ M Cargo.lock
+ M poseidon/Cargo.toml
+ M poseidon/src/lib.rs
+?? poseidon/src/bls12381_x5.bin
+?? poseidon/src/bls12381_x5.rs
+   4 error: arithmetic operation that can potentially result in unexpected side-effects
+   1 error: could not compile `solana-poseidon` (lib test) due to 4 previous errors
+   1 error: could not compile `solana-poseidon` (lib) due to 4 previous errors
+== attempt-no-table/upstream/upstream-solana-sdk.patch
+exit 101
+ M Cargo.lock
+ M poseidon/Cargo.toml
+ M poseidon/src/lib.rs
+?? poseidon/src/bls12381_x5.rs
+   4 error: arithmetic operation that can potentially result in unexpected side-effects
+   1 error: could not compile `solana-poseidon` (lib test) due to 4 previous errors
+   1 error: could not compile `solana-poseidon` (lib) due to 4 previous errors
+== judge-agave-2/T-solana-sdk-916c242f.patch
+exit 101
+ M Cargo.lock
+ M poseidon/Cargo.toml
+ M poseidon/src/lib.rs
+?? poseidon/src/bls12381_x5.rs
+?? poseidon/src/bls12381_x5_params.rs
+   2 error: arithmetic operation that can potentially result in unexpected side-effects
+   1 error: could not compile `solana-poseidon` (lib test) due to 2 previous errors
+   1 error: could not compile `solana-poseidon` (lib) due to 2 previous errors
+== judge0/candidate-solana-sdk-916c242f.patch
+exit 101
+ M Cargo.lock
+ M poseidon/Cargo.toml
+ M poseidon/src/lib.rs
+?? poseidon/src/bls12381_x5.bin
+?? poseidon/src/bls12381_x5.rs
+   4 error: arithmetic operation that can potentially result in unexpected side-effects
+   1 error: could not compile `solana-poseidon` (lib test) due to 4 previous errors
+   1 error: could not compile `solana-poseidon` (lib) due to 4 previous errors

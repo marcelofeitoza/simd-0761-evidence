@@ -1,0 +1,9 @@
+rule 1 (before B, all nodes): 17464 slots frozen by two or more, 12563 of them by all four of A1, A2, AU, FP; 0 differ (first )
+rule 2 (patched nodes, whole run): 70971 slots frozen by a patched node, 0 with more than one hash among patched nodes (first )
+A1: 70995 frozen lines, 0 mismatch lines
+A2: 71279 frozen lines, 0 mismatch lines
+AU: 17465 frozen lines, 5 mismatch lines
+AUP: 53412 frozen lines, 0 mismatch lines
+FP: 53558 frozen lines, 0 mismatch lines
+N: 236 frozen lines, 5 mismatch lines
+W: 16072 frozen lines, 5 mismatch lines

@@ -1,0 +1,10 @@
+--log-path ""
+No log
+NOTICE  12-07 18:58:21.337267 0         test_poseidon.c(20): fd_bn254_scalar_mul               60341.430K/s/core     16.572 ns/call
+NOTICE  12-07 18:58:21.350516 0         test_poseidon.c(20): fd_poseidon_hash(1)                  88.994K/s/core  11236.741 ns/call
+NOTICE  12-07 18:58:21.366655 0         test_poseidon.c(20): fd_poseidon_hash(2)                  61.994K/s/core  16130.605 ns/call
+NOTICE  12-07 18:58:21.394887 0         test_poseidon.c(20): fd_poseidon_hash(4)                  35.425K/s/core  28228.584 ns/call
+NOTICE  12-07 18:58:21.437358 0         test_poseidon.c(20): fd_poseidon_hash(6)                  23.549K/s/core  42465.078 ns/call
+NOTICE  12-07 18:58:21.534261 0         test_poseidon.c(20): fd_poseidon_hash(12)                 10.320K/s/core  96897.344 ns/call
+NOTICE  12-07 18:58:21.534271 0         test_poseidon.c(272): pass
+No log

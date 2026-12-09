@@ -1,0 +1,11 @@
+# Tools written for this patch. Not part of the patch.
+#   paramgen  generator of the constants, copied unchanged from an earlier prototype
+#   tablegen  writes the generated table of the patch from paramgen, byte for byte
+#   check     the checks and the timings
+#   control   the untouched source of solana-poseidon compiled a second time (noise floor of the timing)
+[workspace]
+members = ["paramgen", "tablegen", "check", "control"]
+resolver = "2"
+
+[profile.release]
+debug = false

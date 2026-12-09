@@ -1,0 +1,12 @@
+ M src/ballet/bn254/Local.mk
+ M src/ballet/bn254/fd_poseidon.c
+ M src/ballet/bn254/fd_poseidon.h
+ M src/ballet/bn254/generate_poseidon.py
+ M src/ballet/bn254/test_poseidon.c
+ M src/flamenco/features/fd_features_generated.c
+ M src/flamenco/features/fd_features_generated.h
+ M src/flamenco/features/feature_map.json
+ M src/flamenco/runtime/tests/fd_vm_harness.c
+ M src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
+?? src/ballet/bn254/fd_poseidon_bls12_381.c
+?? src/ballet/bn254/fd_poseidon_bls12_381_params.c

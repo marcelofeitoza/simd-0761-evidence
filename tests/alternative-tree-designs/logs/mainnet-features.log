@@ -1,0 +1,23 @@
+# 2026-12-08 18:07:56 UTC rpc https://api.mainnet-beta.solana.com
+# version {"feature-set":1114245175,"solana-core":"4.5.0-rc.1"}
+# epoch   {"epoch":1108,"absoluteSlot":479087169}
+# context slot 479087169
+b1sgUiJ3qu7hYm3tNDyyqZNQd6gLGJmJppnLNa93PCQ    SIMD-0388 BLS12-381 syscalls                       ACTIVE since slot 425952004 (owner Feature111111111111111111111111111111111111)
+expH2ppKPW2ANEdEmAjfhSEcnBQJfmoX4FjuNpe9ttg    SIMD-0529 big_mod_exp syscall                      no account (not proposed)
+JE86WkYvTrzW8HgNmrHY7dFYpCmSptUpKupbo2AdQ9cG   sBPF v1 deployment and execution                   ACTIVE since slot 349488000 (owner Feature111111111111111111111111111111111111)
+F6UVKh1ujTEFK3en2SyAL3cdVnqko1FVEXWhmdLRu6WP   sBPF v2 deployment and execution                   ACTIVE since slot 356400000 (owner Feature111111111111111111111111111111111111)
+5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC   sBPF v3 deployment and execution                   ACTIVE since slot 428976000 (owner Feature111111111111111111111111111111111111)
+B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g   SIMD-0500 disable deployment of sBPF v0 v1 v2      pending: account exists, not yet active (owner 11111111111111111111111111111111, data )
+txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL    transaction v1                                     ACTIVE since slot 447120000 (owner Feature111111111111111111111111111111111111)
+HTW2pSyErTj4BV6KBM9NZ9VBUJVxt7sacNWcf76wtzb3   blake3 syscall                                     no account (not proposed)
+bn1hKNURMGQaQoEVxahcEAcqiX3NwRs6hgKKNSLeKxH    SIMD-0302 alt_bn128 G2 syscalls                    ACTIVE since slot 425520000 (owner Feature111111111111111111111111111111111111)
+FL9RsQA6TVUoh5xJQ9d936RHSebA1NLQqe3Zv9sXZRpr   enable_poseidon_syscall                            ACTIVE since slot 278208000 (owner Feature111111111111111111111111111111111111)
+A16q37opZdQMCbe5qJ6xpBB9usykfv8jZaMkxvZQi4GJ   enable_alt_bn128_syscall                           ACTIVE since slot 275616000 (owner Feature111111111111111111111111111111111111)
+7rcw5UtqgDTBBv2EcynNfYckgdAaH1MAsCjKgXMkN7Ri   curve25519_syscall_enabled                         ACTIVE since slot 275184000 (owner Feature111111111111111111111111111111111111)
+htsptAwi2yRoZH83SKaUXykeZGtZHgxkS2QwW1pssR8    raise_account_cu_limit                             ACTIVE since slot 379296000 (owner Feature111111111111111111111111111111111111)
+P1BCUMpAC7V2GRBRiJCNUgpMyWZhoqt3LKo712ePqsz    raise_block_limits_to_100m                         ACTIVE since slot 435888000 (owner Feature111111111111111111111111111111111111)
+poUdAqRXXsNmfqAZ6UqpjbeYgwBygbfQLEvWSqVhSnb    poseidon_enforce_padding                           ACTIVE since slot 406080000 (owner Feature111111111111111111111111111111111111)
+srremy31J5Y25FrAApwVb9kZcfXbusYMMsvTK9aWv5q    enable_secp256r1_precompile                        ACTIVE since slot 345600000 (owner Feature111111111111111111111111111111111111)
+rent6iVy6PDoViPBeJ6k5EJQrkj62h7DPyLbWGHwjrC    deprecate_rent_exemption_threshold                 ACTIVE since slot 407376000 (owner Feature111111111111111111111111111111111111)
+4a6f7o7iTcA8hRDCrPLkSatnt5Ykxiu36wo5p1Tt12wC   set_lamports_per_byte_to_6333                      ACTIVE since slot 444096000 (owner Feature111111111111111111111111111111111111)
+EJJewYSddEEtSZHiqugnvhQHiWyZKjkFDQASd7oKSagn   enable_alt_bn128_compression_syscall               ACTIVE since slot 276912000 (owner Feature111111111111111111111111111111111111)

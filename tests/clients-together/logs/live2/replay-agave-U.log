@@ -1,0 +1,4 @@
+PASS control, agave U (untouched: leaves the chain at the first slot of the epoch in which the feature becomes active) | replayed slots 0 to 512: 504 bank hashes equal to the cluster's, 1 differ, first different slot Some(512); the cluster's last slot with a test transaction is 906; predicted from the landed transactions: Some((512, 512))
+     [2026-12-08T19:18:14.884322747Z WARN  solana_ledger::blockstore_processor] slot 512 failed to freeze, bank hash mismatch expected F7vnbRLELn5p2UxgGMRTf36KnJVBKX9XkkFRp8YzpWf3 computed 4qNdoDNcooQpodNJH7TYvyoYtHgjb2mB8apaeJYE9pUt
+
+RESULT: 1 PASS, 0 FAIL, 0 s

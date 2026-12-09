@@ -1,0 +1,20 @@
+File '~/fuzz/src/agave/syscalls/src/lib.rs':
+Name                                                                                                                                                                                                                        
+_RNvXsm_CseY3pxTueyRa_15solana_syscallsNtB5_15SyscallPoseidonINtNtCsgmVoe0b5jbW_11solana_sbpf7program25BuiltinFunctionDefinitionNtNtCs4nHTsKTMExI_22solana_program_runtime14invoke_context13InvokeContextE4rust             
+_RNCNvXsm_CseY3pxTueyRa_15solana_syscallsNtB7_15SyscallPoseidonINtNtCsgmVoe0b5jbW_11solana_sbpf7program25BuiltinFunctionDefinitionNtNtCs4nHTsKTMExI_22solana_program_runtime14invoke_context13InvokeContextE4rust0B7_       
+File '~/fuzz/src/solana-sdk/poseidon/src/lib.rs':
+Name                                                                                                                                                                                                                        
+_RNvMs4_Cs8J8jG5MmDyT_15solana_poseidonNtB5_12PoseidonHash8to_bytes                                                                                                                                                         
+_RNvXs0_Cs8J8jG5MmDyT_15solana_poseidonNtB5_10ParametersINtNtCskADBYZwJmSU_4core7convert7TryFromyE8try_from                                                                                                                 
+_RNvXs2_Cs8J8jG5MmDyT_15solana_poseidonNtB5_10EndiannessINtNtCskADBYZwJmSU_4core7convert7TryFromyE8try_from                                                                                                                 
+_RNvCs8J8jG5MmDyT_15solana_poseidon4hash                                                                                                                                                                                    
+_RNvCs8J8jG5MmDyT_15solana_poseidon5hashv                                                                                                                                                                                   
+_RNvXNvCs8J8jG5MmDyT_15solana_poseidon5hashvNtB4_20PoseidonSyscallErrorINtNtCskADBYZwJmSU_4core7convert4FromNtCsoA4FZyU9uL_14light_poseidon13PoseidonErrorE4from                                                            
+_RNvMs4_Cs8J8jG5MmDyT_15solana_poseidonNtB5_12PoseidonHash3new                                                                                                                                                              
+_RNvXCs8J8jG5MmDyT_15solana_poseidonNtB2_20PoseidonSyscallErrorINtNtCskADBYZwJmSU_4core7convert4FromyE4from                                                                                                                 
+_RNvXs1_Cs8J8jG5MmDyT_15solana_poseidonyINtNtCskADBYZwJmSU_4core7convert4FromNtB5_10ParametersE4from                                                                                                                        
+_RNvXs3_Cs8J8jG5MmDyT_15solana_poseidonyINtNtCskADBYZwJmSU_4core7convert4FromNtB5_10EndiannessE4from                                                                                                                        
+_RNvXs_Cs8J8jG5MmDyT_15solana_poseidonyINtNtCskADBYZwJmSU_4core7convert4FromNtB4_20PoseidonSyscallErrorE4from                                                                                                               
+File '~/fuzz/src/solana-sdk/poseidon/src/bls12381_x5.rs':
+Name                                                                                                                                                                                                                        
+_RNvNtCs8J8jG5MmDyT_15solana_poseidon11bls12381_x510parameters                                                                                                                                                              

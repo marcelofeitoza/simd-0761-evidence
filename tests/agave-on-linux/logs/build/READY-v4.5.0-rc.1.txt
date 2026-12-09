@@ -1,0 +1,23 @@
+Agave v4.5.0-rc.1 a114a93bab6db80ac7964ee8c73af5859f0d26aa, solana-sdk 916c242f for solana-poseidon, rustc 1.99.1 (58cf8f9c3 2026-10-13) (the release pins it)
+U untouched; P ported patches 1 and 3 (release/) and patch 2; N P without the gate; W P with ...6579 -> ...6578
+feature id: 8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc
+bb22b6063b12aac1a66ede4e7f79d0e855910b30ba88b102f9ae72738300b8ef  N/bin/agave-ledger-tool
+e2f3680fd54dbff1f0f6b580afcd87cb0ed1eb22f1b950a529035b65c60d4f69  N/bin/agave-validator
+8012c395d0b4ae87c119680a7f361860e22f3b74e375bf84e9f4f408608141dc  N/bin/solana
+f0b19e3397c5c2363fa8fe7af89f444e50ad3e952e5012f022ba70847c3b0142  N/bin/solana-genesis
+81af5f51aa00a551466fb49495d35ff84ff0b50babab095bd4aeda90d08d61a1  N/bin/solana-keygen
+2a4db58e2938cc7ef4b10e7856d064b92d6dfd024aa1193659e2cf65e01c0960  P/bin/agave-ledger-tool
+e93483896c76375e638ae0929f4de0321bb82a765bc20014aa19b4d6ab816ef4  P/bin/agave-validator
+ee3ec825efc692679eab43702ece15495861e01a3b77d11f9bf15d13848f5fae  P/bin/solana
+e6edcf29fe69d9fdb5ab411d8585ce621c7d493ce1ddea52efba7744ecf5a8d7  P/bin/solana-genesis
+81af5f51aa00a551466fb49495d35ff84ff0b50babab095bd4aeda90d08d61a1  P/bin/solana-keygen
+ab369a24dff75996462b1b8edf952a255eac4a726128e9849fcf098041b09b81  U/bin/agave-ledger-tool
+03c510fc91450c88e12f742acfbbd987ff123482d7ecdf1884ebe5e7fdb77200  U/bin/agave-validator
+e03e08f032c0cee4123b6376c69d35b49c7e40112b178d7d579c271914b8e8ca  U/bin/solana
+7f71fd10a0d51ad547bfb8c62f95520bcb72c06594362d78a7e8e38cfc348bdc  U/bin/solana-genesis
+36687fcab6fdb6b588bb8dc57434d076034d28a163a04bcad6cc7d482106a722  U/bin/solana-keygen
+502bfd4ba5c3a071817555cdd111ed926c987a2f8577ffce82af0d62386ab106  W/bin/agave-ledger-tool
+66fe857c0f9dd766c14e1a6798ef7925970d5229532be264feb251aec8b8ec08  W/bin/agave-validator
+d84fe0c0620de6fa4edfeb098851e38fb712a21355c376ae477b8f3b3cc8b72d  W/bin/solana
+e6edcf29fe69d9fdb5ab411d8585ce621c7d493ce1ddea52efba7744ecf5a8d7  W/bin/solana-genesis
+81af5f51aa00a551466fb49495d35ff84ff0b50babab095bd4aeda90d08d61a1  W/bin/solana-keygen

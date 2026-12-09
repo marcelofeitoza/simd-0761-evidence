@@ -1,0 +1,10 @@
+Run again on 2026-12-08 with the saved pfuzz (scripts/random.sh r2-check 200 1 1000000 $L/agave-detail2.so $L/fd-detail2.so --detail; the agave-memory.sh command for seed 700).
+Rule: the per-kind counts equal those of the first run (only PROGRESS and SUMMARY lines carry times).
+random-r2 seed 200: identical counts, 1,000,000 calls, 0 problems
+agave-memory seed 700: identical counts, 500,000 calls, 0 problems
+emit seed 400 (records for ASan and MSan): log identical byte for byte to the first run
+emit seed 401 (records for ASan and MSan): log identical byte for byte to the first run
+emit seed 402 (records for ASan and MSan): log identical byte for byte to the first run
+emit seed 403 (records for ASan and MSan): log identical byte for byte to the first run
+sweep budget: same SUMMARY; 2 extra statistics lines ("an input value" tags that the first build did not print; every other line is the same)
+sweep params: same SUMMARY; 2 extra statistics lines ("an input value" tags that the first build did not print; every other line is the same)

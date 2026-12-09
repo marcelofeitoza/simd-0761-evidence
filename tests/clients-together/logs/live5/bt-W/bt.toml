@@ -1,0 +1,52 @@
+name = "ctbtW"
+user = "user"
+telemetry = false
+[snapshots]
+    [snapshots.sources]
+        servers = []
+        [snapshots.sources.gossip]
+            allow_any = false
+            allow_list = []
+[layout]
+    affinity = "f64"
+    execrp_tile_count = 4
+[tiles.replay]
+    enable_features = []
+[tiles.gui]
+    enabled = false
+[tiles.rpc]
+    enabled = false
+[tiles.event]
+    url = ""
+[runtime]
+    max_live_slots = 32
+[log]
+    path = "~/clients-together/run/live5/bt-W/backtest.log"
+    colorize = "false"
+    level_stderr = "NOTICE"
+    level_logfile = "INFO"
+[paths]
+    base = "~/clients-together/run/live5/bt-W"
+    snapshots = "~/clients-together/run/live5/bt-W/snapshots"
+    accounts = "~/clients-together/run/live5/bt-W/accounts.db"
+    genesis = "~/clients-together/run/live5/genesis/genesis.bin"
+[hugetlbfs]
+    mount_path = "/mnt/.fdct"
+    max_page_size = "huge"
+[accounts]
+    max_accounts = 2000000
+    cache_size_gib = 4
+[development]
+    fixed_fec_sets = false
+    [development.genesis]
+        validate_genesis_hash = false
+    [development.ledger_input]
+        path = "~/clients-together/run/live5/shreds.pcapng.zst"
+        end_slot = 0
+    [development.backtest]
+        affinity = "f32"
+        root_distance = 2
+    [development.event]
+        report_runtime_diffs = false
+    [development.hugetlbfs]
+        min_size = false

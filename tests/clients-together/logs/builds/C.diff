@@ -1,0 +1,21 @@
+diff -u -r ~/shared/firedancer/P/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c ~/shared/firedancer/C/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
+--- ~/shared/firedancer/P/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c	2026-12-08 18:05:37.940438017 +0000
++++ ~/shared/firedancer/C/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c	2026-12-08 18:07:53.631566038 +0000
+@@ -287,7 +287,7 @@
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1708 */
+ 
+-  FD_VM_CU_UPDATE( vm, cost );
++  FD_VM_CU_UPDATE( vm, cost-params );
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1710-L1715 */
+ 
+diff -u -r ~/shared/firedancer/P/src/util/fd_version_generated.h ~/shared/firedancer/C/src/util/fd_version_generated.h
+--- ~/shared/firedancer/P/src/util/fd_version_generated.h	2026-12-08 18:05:56.200921224 +0000
++++ ~/shared/firedancer/C/src/util/fd_version_generated.h	2026-12-08 18:07:03.865751217 +0000
+@@ -1,4 +1,4 @@
+-#define FIREDANCER_COMMIT_REF_CSTR "2b99cf07729b49e173a06019b0d28d35b601c18a"
++#define FIREDANCER_COMMIT_REF_CSTR "f5dc8140340b76d8ae5da9fa0274ba493d7ef3b4"
+ #define FD_VERSION_MAJOR 0
+ #define FD_VERSION_MINOR 1
+ #define FD_VERSION_PATCH 1

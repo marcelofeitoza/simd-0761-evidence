@@ -1,0 +1,26 @@
+[package]
+name = "edge"
+version = "0.1.0"
+edition = "2021"
+
+# Same crate versions as simd-poseidon-bls-validator (its Cargo.lock was the starting point of this one).
+[dependencies]
+serde_json = "1"
+base64 = "0.22"
+bincode = "1"
+sha2 = "0.10"
+solana-hash = "4"
+solana-instruction = "4"
+solana-keypair = "4"
+solana-pubkey = "4"
+solana-signer = "4"
+solana-transaction = { version = "5", features = ["serde", "wincode", "verify"] }
+# only for expected BN254 hashes; every expected BLS12-381 hash comes from the reference (refhash.rs)
+solana-poseidon = { path = "../top/simd-poseidon-bls-minimal/agave/final/patched/solana-poseidon" }
+ark-ff = "0.6"
+ark-bls12-381 = "0.6"
+
+[profile.release]
+debug = false
+
+[workspace]

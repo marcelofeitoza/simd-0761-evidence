@@ -1,0 +1,55 @@
++ H=~/in-program-new-tools
++ source ~/.cargo/env
+++ case ":${PATH}:" in
+++ export PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ '[' -d ~/in-program-new-tools/agave/.git ']'
++ git -C ~/in-program-new-tools/agave checkout -q 5426d0eec802b30661120a70fe3d48c7e0518434
++ git -C ~/in-program-new-tools/agave log -1 '--format=agave %H %cd'
+agave 5426d0eec802b30661120a70fe3d48c7e0518434 Mon Dec 7 01:33:14 2026 +0000
+++ git -C ~/in-program-new-tools/agave status --porcelain
++ test -z ''
+++ grep channel ~/in-program-new-tools/agave/rust-toolchain.toml
+++ sed 's/.*"\(.*\)".*/\1/'
++ TC=1.99.1
++ echo 'agave toolchain: 1.99.1'
+agave toolchain: 1.99.1
++ cp ~/in-program-new-tools/agave/Cargo.lock ~/in-program-new-tools/agave-runner/Cargo.lock
++ cd ~/in-program-new-tools/agave-runner
++ CARGO_TARGET_DIR=~/in-program-new-tools/target
++ cargo +1.99.1 build --release -j 24
+     Locking 1 package to highest compatible version
+      Adding blstrs v0.7.1
+   Compiling ipnt-agave-runner v0.1.0 (~/in-program-new-tools/agave-runner)
+warning: unused import: `InvokeContext`
+  --> src/main.rs:15:40
+   |
+15 |         invoke_context::{BpfAllocator, InvokeContext},
+   |                                        ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated associated function `solana_account::account::<impl solana_account::AccountSharedData>::new`: Use `empty`, `new_with_data`, or `state_traits::StateMutWincode::{new_data, new_data_with_space}` instead
+  --> src/main.rs:63:41
+   |
+63 |     let mut ws_acc = AccountSharedData::new(1_000_000_000, ws.len(), &program_id);
+   |                                         ^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated associated function `solana_account::account::<impl solana_account::AccountSharedData>::new`: Use `empty`, `new_with_data`, or `state_traits::StateMutWincode::{new_data, new_data_with_space}` instead
+  --> src/main.rs:67:40
+   |
+67 |         (loader_id, AccountSharedData::new(0, 0, &native_loader::id())),
+   |                                        ^^^
+
+warning: use of deprecated associated function `solana_account::account::<impl solana_account::AccountSharedData>::new`: Use `empty`, `new_with_data`, or `state_traits::StateMutWincode::{new_data, new_data_with_space}` instead
+  --> src/main.rs:68:41
+   |
+68 |         (program_id, AccountSharedData::new(0, 0, &loader_id)),
+   |                                         ^^^
+
+warning: `ipnt-agave-runner` (bin "ipnt-agave-runner") generated 4 warnings (run `cargo fix --bin "ipnt-agave-runner" -p ipnt-agave-runner` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 35.29s
++ ls -la ~/in-program-new-tools/target/release/ipnt-agave-runner
+-rwxrwxr-x 2 user user 3792424 Dec  8 19:00 ~/in-program-new-tools/target/release/ipnt-agave-runner

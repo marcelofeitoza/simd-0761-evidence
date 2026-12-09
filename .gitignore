@@ -1,0 +1,37 @@
+# build output
+target/
+sbf-out/
+sbf-v0/
+sbf-v3/
+sbf-loader1/
+*.so
+*.dylib
+*.o
+*.a
+*.bin
+# keys made by the tests
+*keypair*.json
+*-keypair.json
+id.json
+*.pem
+*.key
+# local files
+.DS_Store
+.env
+.env.*
+*.swp
+.idea/
+.vscode/
+# raw answers of release/mainnet-release.sh (addresses of mainnet validators)
+mainnet-vote-accounts.json
+mainnet-cluster-nodes.json
+# links and folders a rerun makes under the working-folder names (see README.md)
+simd-poseidon-bls-*
+/tests/agave-on-linux/top
+/tests/agave-on-linux/patches
+/tests/alternative-tree-designs/ext/
+/tests/patch-unit-checks/agave/orig/
+/tests/patch-unit-checks/agave/patched/
+/tests/patch-unit-checks/agave/upstream/
+/tests/patch-unit-checks/firedancer/vendor/
+artifacts/

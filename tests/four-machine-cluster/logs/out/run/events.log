@@ -1,0 +1,37 @@
+2026-12-08T18:50:11.605Z 993 genesis Genesis hash: FW6DzmuG6n3D2xhxpT6BR5b2yRLd87dPFXMowjbpvM6M at Creation time: 2026-12-08T18:45:21+00:00; A1 A2 AU started 18:45:39, first leader A2
+2026-12-08T18:52:15.900Z 1460 FP (Firedancer P) started with entrypoints A2 A1 AU, to boot from a peer snapshot (full snapshot at slot 1328)
+2026-12-08T18:53:10.000Z 1658 FP restarted with the Agave RPC endpoints as snapshot servers
+2026-12-08T18:53:23.613Z 1707 watcher started
+2026-12-08T18:54:12.179Z 1880 control nodes N (machine 3) and W (machine 4) started, non-voting, from a peer snapshot
+2026-12-08T18:54:56.615Z 2034 traffic: mixed starts (pre-activation)
+2026-12-08T18:58:33.704Z 2786 pre-activation windows start: idle bn idle bn, 600 s each
+2026-12-08T19:13:12.982Z 6428 netem script test on machine 3 (A1): 100 ms, no loss, 3 pings, then off
+2026-12-08T19:38:34.388Z 14127 activation: transaction signed by the feature key, sent through A1
+2026-12-08T19:38:34.616Z 14129 activation result: activation transaction 59qq3nNXsx8aTrUMf9cjU1dP8KRykh7X5uFfMpBNfqktfSybSfWDP37j2cCy8DFpAVavDPyCKN7N7YuEfxPvEWU3 signed by the feature's key 8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc landed in slot 14129: ok; epoch 3 ends before slot 18000
+2026-12-08T19:38:35.211Z 14132 post.sh: B = 18000
+2026-12-08T19:39:34.634Z 14447 rule 8a: A2 killed with SIGKILL (feature pending)
+2026-12-08T19:40:34.719Z 14782 rule 8a: A2 restarted on its own ledger, same epoch
+2026-12-08T19:50:42.853Z 18008 the cluster reached B = 18000
+2026-12-08T19:50:48.209Z 18036 rule 6: calibration of parameters = 1 done: program 1 parameters 1 n 12: succeeds from 10631 (simulated 10631); the syscall runs out at 10312 ("Computational budget
+2026-12-08T19:50:48.786Z 18039 AU process: exited
+2026-12-08T19:50:48.800Z 18039 rule 8d: AU replaced by P on its own ledger (node AUP)
+2026-12-08T19:51:00.461Z 18105 AUP caught up: 18105 against 18105, 3 s
+2026-12-08T19:51:30.476Z 18264 rule 8b: A1 stopped, restart from the newest full snapshot before B
+2026-12-08T20:00:49.086Z 19263 rule 8b: first start of A1 failed (ledger lock still held by the stopping process); started again, same snapshot
+2026-12-08T20:13:41.451Z 18266 HALT: cluster stopped at slot 19263 since 19:54:30 (A1 down for rule 8b and stuck at 18267; FP missing blocks 19261 and 19262, its repair requests expire). FP restarted with incremental snapshots, to resume
+2026-12-08T20:14:09.839Z 19278 A1 caught up: 19278 against 19278, 1359 s
+2026-12-08T20:14:39.855Z 19437 windows after activation start
+2026-12-08T22:14:40.183Z 55886 windows after activation end
+2026-12-08T22:15:14.871Z 56070 rule 9: netem on machine 3 (A1): 100 ms +- 20 ms delay, 2 % loss, on everything it sends to the private network
+2026-12-08T22:30:17.498Z 60699 rule 9: netem off
+2026-12-08T22:30:17.531Z 60699 A1-after-netem caught up: 60699 against 60699, 0 s
+2026-12-08T22:31:17.547Z 61018 rule 8c: A2 stopped, restart from the newest snapshot archives (after B)
+2026-12-08T22:31:41.731Z 61150 A2 caught up: 61149 against 61149, 9 s
+2026-12-08T22:32:41.746Z 61468 extra: FP killed with SIGKILL
+2026-12-08T22:33:12.164Z 61637 extra: FP restarted, from a peer snapshot
+2026-12-08T22:51:17.830Z 67614 extra: FP did not catch up in 18 min (replayed at about the cluster rate from the full snapshot 60868); killed and restarted with incremental snapshots
+2026-12-08T22:51:56.268Z 67828 FP caught up: 67828 against 67828, 1123 s
+2026-12-08T22:56:56.283Z 69420 end of the events
+2026-12-08T22:57:04.791Z 69465 traffic stopped; final check of slots 2030 to 69465
+2026-12-08T23:01:47.546Z 70964 final analysis done
+2026-12-08T23:06:53.607Z 72588 final analysis done

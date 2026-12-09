@@ -1,0 +1,14 @@
+--log-path ""
+No log
+PROBLEM 9007-0: Firedancer != model: cu_avail 1399213 vs 1399214 || Agave != Firedancer: cu_avail 1399214 vs 1399213 | model: 8: an input is not below the modulus p1 | case: params=0x1 endian=0x1 vals=0x400000060 n=0x2 result=0x200000530 cu=1400000 sbpf=1 loader=v3-upgradeable gate=true
+STOPPED after 1 calls (1 problems)
+SUMMARY seed 9007 in 0 s: 1 calls, 1 with a problem
+           1  # an input in input: writable account data
+           1  # an input overlaps the descriptors
+           1  # an input value: 2^255 or more
+           1  # an input value: below the BN254 prime
+           1  # descriptors in input: writable account data
+           1  # feature direct_account_pointers_in_program_input on
+           1  # result in stack
+           1  8: an input is not below the modulus p1 | gate on
+           1  ~ sbpf v1 | loader v3-upgradeable

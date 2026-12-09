@@ -1,0 +1,6 @@
+# Copied from the console output of a status check at about 22:17 UTC, two minutes after netem was turned on on
+# machine 3 (A1) by scripts/netem.sh on 100 20 2. The original ~/rc/netem.log stayed on machine 5.
+qdisc prio 1: root refcnt 33 bands 4 priomap 1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1
+qdisc netem 40: parent 1:4 limit 1000 delay 100ms  20ms loss 2%
+filter parent 1: protocol ip pref 1 u32 chain 0
+filter parent 1: protocol ip pref 1 u32 chain 0 fh 800: ht divisor 1

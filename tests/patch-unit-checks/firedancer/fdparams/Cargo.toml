@@ -1,0 +1,21 @@
+[package]
+name = "fdparams"
+version = "0.1.0"
+edition = "2021"
+publish = false
+default-run = "fdparams"
+description = "Rust port of Firedancer's src/ballet/bn254/generate_poseidon.py, parameterized by field, with the controls on its output. Second binary fdfeatures: Rust port of src/flamenco/features/gen_features.py."
+
+[dependencies]
+# The port itself: big integers only, as in the Python script.
+num-bigint = "0.4"
+num-traits = "0.2"
+sha2 = "0.10"
+# Reads test-vectors.json for the generated unit test vectors.
+serde_json = "1"
+# The independent algebra check (textbook permutation against the optimized table).
+ark-ff = "0.5"
+ark-bn254 = "0.5"
+ark-bls12-381 = { version = "0.5", default-features = false, features = ["scalar_field"] }
+# Source of the BN254 base constants for the algebra check (the version Agave uses).
+light-poseidon = "=0.4.1"

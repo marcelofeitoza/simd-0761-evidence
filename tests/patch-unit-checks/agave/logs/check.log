@@ -1,0 +1,76 @@
+    Finished `release` profile [optimized] target(s) in 19.00s
+     Running `<work>/tools/release/check`
+[0] bls12381_x5.rs of the patch: 12 widths, 6654 values, 6654 below r; input counts, round numbers, widths, exponents and values equal to those of bls12381_x5_params.txt in the same order: true
+[1] test-vectors.json through patched hashv(Bls12381X5): 96/96 equal the expected output (48 big-endian, 48 little-endian); the independent implementation agrees on the same 96
+[2] random BLS12-381 hashes, 20000 per input count 1..12, both byte orders, patched vs independent arkworks implementation: 240000 of 240000 equal (xor-rotate fold of all outputs 903e5589e86e0b87c23c1a10acf342c0411cec18aa4fbb76ab794feae278a010)
+[3] random BN254 inputs, 20000 per input count 1..12, both byte orders, patched vs untouched crate: 240000 input sets (225281 hash, 14719 are rejected), differences: 0
+[4] error behaviour (codes are PoseidonSyscallError as u64: 1 InvalidParameters, 2 InvalidEndianness, 4 EmptyInput, 5 InvalidInputLength, 7 InputLargerThanModulus, 11 InvalidWidthCircom)
+    ok   BN254 BE 0 inputs: Err(11)
+    ok   BN254 LE 0 inputs: Err(11)
+    ok   BN254 BE 13 inputs: Err(11)
+    ok   BN254 LE 13 inputs: Err(11)
+    ok   BN254 BE 14 inputs: Err(11)
+    ok   BN254 LE 14 inputs: Err(11)
+    ok   BN254 BE input = modulus: Err(7)
+    ok   BN254 LE input = modulus: Err(7)
+    ok   BN254 BE input = modulus, second of 2: Err(7)
+    ok   BN254 LE input = modulus, second of 2: Err(7)
+    ok   BN254 BE input = 2^256 - 1: Err(7)
+    ok   BN254 LE input = 2^256 - 1: Err(7)
+    ok   BN254 BE input = modulus - 1: Ok
+    ok   BN254 LE input = modulus - 1: Ok
+    ok   BN254 BE 12 inputs = modulus - 1: Ok
+    ok   BN254 LE 12 inputs = modulus - 1: Ok
+    ok   BN254 BE 31-byte input: Err(5)
+    ok   BN254 LE 31-byte input: Err(5)
+    ok   BN254 BE 33-byte input: Err(5)
+    ok   BN254 LE 33-byte input: Err(5)
+    ok   BN254 BE empty input: Err(4)
+    ok   BN254 LE empty input: Err(4)
+    ok   BN254 BE 1-byte inputs, 2 of them: Err(5)
+    ok   BN254 LE 1-byte inputs, 2 of them: Err(5)
+    ok   BN254 BE 13 inputs, one too long: Err(11)
+    ok   BN254 LE 13 inputs, one too long: Err(11)
+    ok   BLS12-381 BE 0 inputs: Err(11)
+    ok   BLS12-381 LE 0 inputs: Err(11)
+    ok   BLS12-381 BE 13 inputs: Err(11)
+    ok   BLS12-381 LE 13 inputs: Err(11)
+    ok   BLS12-381 BE 14 inputs: Err(11)
+    ok   BLS12-381 LE 14 inputs: Err(11)
+    ok   BLS12-381 BE input = modulus: Err(7)
+    ok   BLS12-381 LE input = modulus: Err(7)
+    ok   BLS12-381 BE input = modulus, second of 2: Err(7)
+    ok   BLS12-381 LE input = modulus, second of 2: Err(7)
+    ok   BLS12-381 BE input = 2^256 - 1: Err(7)
+    ok   BLS12-381 LE input = 2^256 - 1: Err(7)
+    ok   BLS12-381 BE input = modulus - 1: Ok
+    ok   BLS12-381 LE input = modulus - 1: Ok
+    ok   BLS12-381 BE 12 inputs = modulus - 1: Ok
+    ok   BLS12-381 LE 12 inputs = modulus - 1: Ok
+    ok   BLS12-381 BE 31-byte input: Err(5)
+    ok   BLS12-381 LE 31-byte input: Err(5)
+    ok   BLS12-381 BE 33-byte input: Err(5)
+    ok   BLS12-381 LE 33-byte input: Err(5)
+    ok   BLS12-381 BE empty input: Err(4)
+    ok   BLS12-381 LE empty input: Err(4)
+    ok   BLS12-381 BE 1-byte inputs, 2 of them: Err(5)
+    ok   BLS12-381 LE 1-byte inputs, 2 of them: Err(5)
+    ok   BLS12-381 BE 13 inputs, one too long: Err(11)
+    ok   BLS12-381 LE 13 inputs, one too long: Err(11)
+    ok   Parameters::try_from(2): untouched Some(1), patched Some(1)
+    ok   Parameters::try_from(3): untouched Some(1), patched Some(1)
+    ok   Parameters::try_from(255): untouched Some(1), patched Some(1)
+    ok   Parameters::try_from(256): untouched Some(1), patched Some(1)
+    ok   Parameters::try_from(4294967296): untouched Some(1), patched Some(1)
+    ok   Parameters::try_from(18446744073709551615): untouched Some(1), patched Some(1)
+    ok   Parameters::try_from(0) is Bn254X5 in both crates
+    ok   Parameters::try_from(1): untouched Err(1) (InvalidParameters), patched Bls12381X5
+    ok   u64::from(Bn254X5) == 0, u64::from(Bls12381X5) == 1, Bls12381X5 as u64 == 1
+    ok   Endianness::try_from(0): untouched Ok(0), patched Ok(0)
+    ok   Endianness::try_from(1): untouched Ok(1), patched Ok(1)
+    ok   Endianness::try_from(2): untouched Err(2), patched Err(2)
+    ok   Endianness::try_from(18446744073709551615): untouched Err(2), patched Err(2)
+[5] chained known-answer value (independent implementation) 1d8293672b600af8c2226d8651ef1f10abab8324b485dc9e5dd03a2d84b738e2: patched crate agrees: true
+[6] each table value altered by one, one at a time (independent implementation): the first 8 bytes of the chained value change in 6654 of 6654 cases
+RESULT: ALL CHECKS PASSED
+exit 0

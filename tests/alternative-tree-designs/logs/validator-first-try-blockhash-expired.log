@@ -1,0 +1,90 @@
+solana-test-validator 4.5.0-rc.1 (src:a114a93b; feat:5ee01731, client:Agave)
+VAL version {"feature-set":1591744305,"solana-core":"4.5.0-rc.1"}
+VAL mainnet-active features missing on the local validator: 0 of 259
+VAL feature b1sgUiJ3qu7hYm3tNDyyqZNQd6gLGJmJppnLNa93PCQ on the local validator: "AQAAAAAAAAAA"
+VAL feature EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU on the local validator: "absent"
+    Finished `release` profile [optimized] target(s) in 1.94s
+     Running `~/in-program-tricks/target/release/emit keys ~/in-program-tricks/validator/keys`
+PAYER CH6YwtZUefZhg6G3QVV84XJbHemU6Gr9jvA2tKz23Qb9
+PROGRAM 9BzQE5NgCyfuyxwRy85FHqLv3Sg99gBEnavSf7u1d6vT
+Signature: 5fYjTFnh9qxyPWv9xk89ESinxmW7a1EYFqUiuD5x79YbvUkJ35UKsrneLkGMt9G9EM1s8X1VC1CNqrR7QW9MEFXv
+
+    Blocking waiting for file lock on package cache
+    Finished `release` profile [optimized] target(s) in 1.83s
+     Running `~/in-program-tricks/target/release/emit txs ~/in-program-tricks/validator/keys 9ySWrJMKxcBj116iYcv7Xnyt6HhBTAtb8dR5jxjpCSay`
+EMIT program sha256 85f5e54cc7c068f625d4b19bd8b7cc8eac7beb6ba76e419e79b39b0105b27d33
+EMIT A.pay0 | Bank: ok | CU 150219 | limit 166000 | 919 bytes
+EMIT A.pay1 | Bank: ok | CU 619042 | limit 681000 | 887 bytes
+EMIT A.pay2 | Bank: ok | CU 150229 | limit 166000 | 919 bytes
+EMIT A.pay3 | Bank: ok | CU 619054 | limit 681000 | 887 bytes
+EMIT A.pay4 | Bank: ok | CU 513419 | limit 565000 | 727 bytes
+EMIT A.pay5 | Bank: ok | CU 619054 | limit 681000 | 887 bytes
+EMIT A state 7TJbSWioEBLtaVxXHahXHSeDcBWuH6HsQ1yoYhXug75k | expected account sha256 540f8bbb2b292948a3e75b064607c0c4ae90d8bd1aeff222f110e08eaaca3205
+EMIT B.pay0 | Bank: ok | CU 162336 | limit 179000 | 951 bytes
+EMIT B.pay1 | Bank: ok | CU 275186 | limit 303000 | 919 bytes
+EMIT B.pay2 | Bank: ok | CU 162479 | limit 179000 | 951 bytes
+EMIT B.pay3 | Bank: ok | CU 275186 | limit 303000 | 919 bytes
+EMIT B.pay4 | Bank: ok | CU 169690 | limit 187000 | 759 bytes
+EMIT B.pay5 | Bank: ok | CU 275329 | limit 303000 | 919 bytes
+EMIT B state EP13rCLGvKacychrh8VxAQhPfdJDy5sgVtneTN6sJc7P | expected account sha256 f83a105ad97ab4580a71206cf41c3c15e9d3d8f8f8c21a062dc3e48ce62c02e6
+EMIT B3.pay0 | Bank: ok | CU 155092 | limit 171000 | 1019 bytes
+EMIT B3.pay1 | Bank: ok | CU 155092 | limit 171000 | 1019 bytes
+EMIT B3.pay2 | Bank: ok | CU 155254 | limit 171000 | 1019 bytes
+EMIT B3.pay3 | Bank: ok | CU 155092 | limit 171000 | 1019 bytes
+EMIT B3.pay4 | Bank: ok | CU 162467 | limit 179000 | 827 bytes
+EMIT B3.pay5 | Bank: ok | CU 155254 | limit 171000 | 1019 bytes
+EMIT B3 state EC756h58VcZDxQ7fBmR736gCH6vFgBe874DZzLfL3tJS | expected account sha256 f83a105ad97ab4580a71206cf41c3c15e9d3d8f8f8c21a062dc3e48ce62c02e6
+EMIT C.pay0 | Bank: ok | CU 114337 | limit 126000 | 917 bytes
+EMIT C.pay1 | Bank: ok | CU 114337 | limit 126000 | 917 bytes
+EMIT C.pay2 | Bank: ok | CU 114337 | limit 126000 | 917 bytes
+EMIT C.pay3 | Bank: ok | CU 114337 | limit 126000 | 917 bytes
+EMIT C.pay4 | Bank: ok | CU 114337 | limit 126000 | 917 bytes
+EMIT C.pay5 | Bank: ok | CU 114337 | limit 126000 | 917 bytes
+EMIT C.pay6 | Bank: ok | CU 114337 | limit 126000 | 917 bytes
+EMIT C.pay7 | Bank: ok | CU 114337 | limit 126000 | 917 bytes
+EMIT C.settle | Bank: ok | CU 114457 | limit 126000 | 693 bytes
+EMIT C.pay8 | Bank: ok | CU 114342 | limit 126000 | 917 bytes
+EMIT C.pay9 | Bank: ok | CU 114342 | limit 126000 | 917 bytes
+EMIT C state 2bEjiMTTojNGpYprgVrz2rVbRtWyxe8ADJeqTJBQCdvG | expected account sha256 e481b5417f0103dc2439580dc09375857ef2f9a3fb8cfa2d81c1c01157783bb9
+EMIT std.pay-needs-the-proposal | Bank: executed and failed: InstructionError(1, ProgramFailedToComplete) | CU 114277 | limit 1400000 | 917 bytes
+VAL A.init | validator: ok 1 CU 639 err null | Bank: ok 1 CU 639 | same: yes | 
+VAL A.pay0 | validator: ok 1 CU 150219 err null | Bank: ok 1 CU 150219 | same: yes | 
+VAL A.pay1 | validator: ok 1 CU 619042 err null | Bank: ok 1 CU 619042 | same: yes | 
+VAL A.pay2 | validator: ok 1 CU 150229 err null | Bank: ok 1 CU 150229 | same: yes | 
+VAL A.pay3 | validator: ok 1 CU 619054 err null | Bank: ok 1 CU 619054 | same: yes | 
+VAL A.pay4 | validator: ok 1 CU 513419 err null | Bank: ok 1 CU 513419 | same: yes | 
+VAL A.pay5 | validator: ok 1 CU 619054 err null | Bank: ok 1 CU 619054 | same: yes | 
+VAL B.init | validator: ok 1 CU 639 err null | Bank: ok 1 CU 639 | same: yes | 
+VAL B.pay0 | validator: ok 1 CU 162336 err null | Bank: ok 1 CU 162336 | same: yes | 
+VAL B.pay1 | validator: ok 1 CU 275186 err null | Bank: ok 1 CU 275186 | same: yes | 
+VAL B.pay2 | validator: ok 1 CU 162479 err null | Bank: ok 1 CU 162479 | same: yes | 
+VAL B.pay3 | validator: ok 1 CU 275186 err null | Bank: ok 1 CU 275186 | same: yes | 
+VAL B.pay4 | validator: ok 1 CU 169690 err null | Bank: ok 1 CU 169690 | same: yes | 
+VAL B.pay5 | validator: ok 1 CU 275329 err null | Bank: ok 1 CU 275329 | same: yes | 
+VAL B3.init | validator: ok 1 CU 639 err null | Bank: ok 1 CU 639 | same: yes | 
+VAL B3.pay0 | validator: ok 1 CU 155092 err null | Bank: ok 1 CU 155092 | same: yes | 
+VAL B3.pay1 | validator: ok 1 CU 155092 err null | Bank: ok 1 CU 155092 | same: yes | 
+VAL B3.pay2 | validator: ok 1 CU null err null | Bank: ok 1 CU 155254 | same: NO | 
+VAL B3.pay3 | validator: ok 1 CU null err null | Bank: ok 1 CU 155092 | same: NO | 
+VAL B3.pay4 | validator: ok 1 CU null err null | Bank: ok 1 CU 162467 | same: NO | 
+VAL B3.pay5 | validator: ok 1 CU null err null | Bank: ok 1 CU 155254 | same: NO | 
+VAL C.init | validator: ok 1 CU null err null | Bank: ok 1 CU 705 | same: NO | 
+VAL C.pay0 | validator: ok 1 CU null err null | Bank: ok 1 CU 114337 | same: NO | 
+VAL C.pay1 | validator: ok 1 CU null err null | Bank: ok 1 CU 114337 | same: NO | 
+VAL C.pay2 | validator: ok 1 CU null err null | Bank: ok 1 CU 114337 | same: NO | 
+VAL C.pay3 | validator: ok 1 CU null err null | Bank: ok 1 CU 114337 | same: NO | 
+VAL C.pay4 | validator: ok 1 CU null err null | Bank: ok 1 CU 114337 | same: NO | 
+VAL C.pay5 | validator: ok 1 CU null err null | Bank: ok 1 CU 114337 | same: NO | 
+VAL C.pay6 | validator: ok 1 CU null err null | Bank: ok 1 CU 114337 | same: NO | 
+VAL C.pay7 | validator: ok 1 CU null err null | Bank: ok 1 CU 114337 | same: NO | 
+VAL C.settle | validator: ok 1 CU null err null | Bank: ok 1 CU 114457 | same: NO | 
+VAL C.pay8 | validator: ok 1 CU null err null | Bank: ok 1 CU 114342 | same: NO | 
+VAL C.pay9 | validator: ok 1 CU null err null | Bank: ok 1 CU 114342 | same: NO | 
+VAL std.init | validator: ok 1 CU null err null | Bank: ok 1 CU 703 | same: NO | 
+VAL std.pay-needs-the-proposal | validator: ok 1 CU null err null | Bank: ok 0 CU 114277 | same: NO | 
+VAL kind A account 7TJbSWioEBLtaVxXHahXHSeDcBWuH6HsQ1yoYhXug75k on the validator == Bank == host model (24640 hex digits): yes
+VAL kind B account EP13rCLGvKacychrh8VxAQhPfdJDy5sgVtneTN6sJc7P on the validator == Bank == host model (24640 hex digits): yes
+VAL kind B3 account EC756h58VcZDxQ7fBmR736gCH6vFgBe874DZzLfL3tJS differs: NO
+VAL kind C account 2bEjiMTTojNGpYprgVrz2rVbRtWyxe8ADJeqTJBQCdvG differs: NO
+VAL transactions with the same outcome and CU on validator and Bank: 19, different: 20
+done

@@ -1,0 +1,45 @@
+cargo 1.98.1 (797e8a9bc 2026-08-05)
+rustc 1.98.1 (48a229cea 2026-09-01)
+   Compiling rp-timing v0.1.0 (~/authors-script/timing)
+    Finished `release` profile [optimized] target(s) in 1m 08s
+   Compiling rp-timing v0.1.0 (~/authors-script/timing)
+    Finished `thin` profile [optimized] target(s) in 54.52s
+== release build: checks
+== checks (the program stops if one fails)
+PASS t=3 RP=56, hash(1, 2) = 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa: the proposal's test vector
+PASS t=3 RP=57 (deprecated generator, 57), hash(1, 2) = 28ce19420fc246a05553ad1e8c98f5c9d67166be2c18e9e4cb4b4e317dd2a78a: element 0 of the authors' unchanged poseidonperm_x5_255_3.sage
+PASS control: the 57 constants run with RP=56 give 4334b0d8ff8377b7532dc90923acc25fb1fa286dcd18047faeceb2d80d394343, which must equal neither
+PASS t3_rp56: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t3_rp57: equal to the patched crate on 0 of 256 (must be 0)
+PASS t11_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t11_rp66: equal to the patched crate on 0 of 256 (must be 0)
+PASS t12_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t12_rp60: equal to the patched crate on 0 of 256 (must be 0)
+PASS t13_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t13_rp65: equal to the patched crate on 0 of 256 (must be 0)
+exit 0
+== thin build: checks
+== checks (the program stops if one fails)
+PASS t=3 RP=56, hash(1, 2) = 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa: the proposal's test vector
+PASS t=3 RP=57 (deprecated generator, 57), hash(1, 2) = 28ce19420fc246a05553ad1e8c98f5c9d67166be2c18e9e4cb4b4e317dd2a78a: element 0 of the authors' unchanged poseidonperm_x5_255_3.sage
+PASS control: the 57 constants run with RP=56 give 4334b0d8ff8377b7532dc90923acc25fb1fa286dcd18047faeceb2d80d394343, which must equal neither
+PASS t3_rp56: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t3_rp57: equal to the patched crate on 0 of 256 (must be 0)
+PASS t11_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t11_rp66: equal to the patched crate on 0 of 256 (must be 0)
+PASS t12_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t12_rp60: equal to the patched crate on 0 of 256 (must be 0)
+PASS t13_rp57: this program's path equals the patched crate on 256 of 256 random input sets
+PASS control t13_rp65: equal to the patched crate on 0 of 256 (must be 0)
+exit 0
+2679fffa2303220c8cdff8d22f46fe57fc143c4bd93ea921a4a045655013d5ec  rp-timing-fat
+172ebfac76a202a304487e446f0ad1ea46f3742a60214ae36e6cd349e2d62c60  rp-timing-thin
+c8708c58e78ada7a9900088c8a71d9d96d9f9c5f37037b37e7c33bb9bbc7c395  blocks/t11_rp57.txt
+5401784baa7d1575f6d007b6045bb5087656728b01c1d3c48bf8284a70b017a9  blocks/t11_rp66.txt
+0ed706970f4674594ea15370b3cddae82358a232ace17613536b2a2a46898356  blocks/t12_rp57.txt
+08ac106b0f739b6b5f84c6835f949b528f2a2f529a8d2c4094d2a229a671d1a1  blocks/t12_rp60.txt
+af127bd717c2e2cbc73f2da5ab8806e81544cb2de91ef04d33d6913d4f804d90  blocks/t13_rp57.txt
+61b46dd49ee8202467c5e05d4b8c3417f625a81e2e81b3cde227584ae11b06cf  blocks/t13_rp65.txt
+9f29fd4cc980f91484db1205377080c68e12e352c4f6e1df97a403c22885fa4b  blocks/t3_rp56.txt
+e3454f219f63bc24305e2111cdc24f82366c48b52438a0f295866e85847072ab  blocks/t3_rp57.txt
+done

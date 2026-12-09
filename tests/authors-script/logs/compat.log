@@ -1,0 +1,40 @@
+proposal file sha256: 1b3deaa99f1af1485535bf80b63b09fead229b2bc4db19e1b92a7b9a4ee9f4bf
+== 1. Solana Foundation example (program-examples afbb92d6, poseidon-onchain/after/pinocchio): numbers, output element, constants
+6:const FULL_ROUNDS: usize = 8;
+7:const PARTIAL_ROUNDS: usize = 57;
+20:/// The state starts as `[0, inputs[0], inputs[1]]` and the hash is `state[1]`, the same value as
+41:    Ok(to_bytes(&mul(&state[1], &ONE)))
+example constants and matrix = hadeshash poseidonperm_x5_255_3.sage (R_P = 57): 195 + 9 numbers
+control: example = proposal t=3? no, as expected (other R_P, so other seed)
+== 2. poseidon-bls12381-circom (jmagan, d4f60a7e): round table, state layout, output; constants per width
+12:    out <== in4 * in;
+43:    var N_P_ARRAY[16] = [56, 56, 56, 56, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57];
+66:                    ark[i].in[j] <== 0; 
+68:                    ark[i].in[j] <== in[j - 1];
+99:    out <== m[N_F + N_P - 1].out[0];
+circom constants equal to the proposal: 12 of 12 widths
+control: circom t=3 against the published 57-round instance: different, as expected
+== 3. soroban-poseidon 25.0.1: state layout, output, BLS12-381 presets
+sponge.rs:228:            self.state.set(i + CAPACITY, v);
+sponge.rs:234:        self.state.get_unchecked(0)
+params.rs:11:// which is different from the official values (from in the original paper https://eprint.iacr.org/2019/458.pdf). Circom rounds up the `rounds_p` to the nearest intege
+params.rs:2195:// generated them ourselves. We do not round up rounds_p -- they are calculated
+t=2: soroban constants = proposal (128 + 4)  const ROUNDS_P: u32 = 56;
+t=3: soroban constants = proposal (192 + 9)  const ROUNDS_P: u32 = 56;
+t=4: soroban constants = proposal (256 + 16)  const ROUNDS_P: u32 = 56;
+t=5: soroban constants = proposal (320 + 25)  const ROUNDS_P: u32 = 56;
+t=6: soroban constants = proposal (390 + 36)  const ROUNDS_P: u32 = 57;
+== 4. arkworks crypto-primitives: CRH output and sponge layout
+37:        let res = sponge.squeeze_field_elements::<F>(1);
+38:        Ok(res[0])
+sponge/poseidon/constraints.rs:120:                    self.state[self.parameters.capacity + i + rate_start_index] += element;
+sponge/poseidon/constraints.rs:135:                self.state[self.parameters.capacity + i + rate_start_index] += element;
+sponge/poseidon/mod.rs:60:    pub state: Vec<F>,
+sponge/poseidon/mod.rs:131:                    self.state[self.parameters.capacity + i + rate_start_index] += element;
+== 5. gnark and gnark-crypto: hash packages for BLS12-381 (original Poseidon present?)
+mimc poseidon2 
+mimc poseidon2 gkr-mimc poseidon2 
+== 6. circomlib (iden3, BN254 only): round table and output
+75:    var N_ROUNDS_P[16] = [56, 57, 56, 60, 60, 63, 64, 63, 60, 66, 60, 65, 70, 60, 64, 68];
+203:    pEx.initialState <== 0;
+207:    out <== pEx.out[0];

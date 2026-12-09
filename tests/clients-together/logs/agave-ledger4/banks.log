@@ -1,0 +1,4 @@
+PASS the patched nodes ["n0 AP", "n1 AP"] freeze every slot with one bank hash, and each of them every slot from the first to the last test transaction | 862 slots seen, 862 frozen by two or more of them, 862 by all 2, 0 differ, first None; slots 46 to 837 (first and last test transaction): 792 frozen, 0 missing []
+PASS no patched node logs a bank hash mismatch or a panic | 0 lines
+
+RESULT: 2 PASS, 0 FAIL, 0 s

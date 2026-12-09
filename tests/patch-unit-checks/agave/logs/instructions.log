@@ -1,0 +1,27 @@
+# instructions per hash for 1, 2, 3 and 12 inputs: (count of 4,000 hashes - count of none) / 4,000, /usr/bin/time -l, Apple M3 Max
+# untouched = solana-poseidon 5.0.1, control = the same source compiled a second time, patched = BN254 in the patched crate, bls = BLS12-381
+release | untouched | 168577 | 265982 | 381848 | 3033731
+release | control | 168587 | 265754 | 381184 | 3034133
+release | patched | 171359 | 270162 | 387247 | 3078315
+release | bls | 143107 | 222985 | 331277 | 2584649
+release, thin LTO | untouched | 168210 | 264743 | 380943 | 3031803
+release, thin LTO | control | 167465 | 264940 | 380493 | 3031567
+release, thin LTO | patched | 170077 | 268684 | 386499 | 3075438
+release, thin LTO | bls | 141682 | 222407 | 331307 | 2584790
+fat LTO, one codegen unit | untouched | 177671 | 284610 | 414129 | 3442864
+fat LTO, one codegen unit | control | 176890 | 284550 | 414587 | 3442380
+fat LTO, one codegen unit | patched | 176950 | 284404 | 413949 | 3442888
+fat LTO, one codegen unit | bls | 147288 | 234745 | 354552 | 2857224
+
+# with the crate compiled in several codegen units, adding a second field to it makes BN254 run 1.1 to 1.7 percent more instructions.
+# It is not the `dyn` call: an earlier form of this patch gave 171,398 and 3,077,796 (1 and 12 inputs, release), and a variant that
+# returns early for BLS12-381 and leaves every BN254 statement as it is today gave 170,952 and 3,077,280. With one codegen unit the counts
+# are equal to those of the untouched crate. The times are in timing.log, timing-thin-lto.log and timing-fat-lto.log.
+
+# the same count in programs that contain one crate each (2,000 hashes, 1 and 12 inputs; measured in an earlier run, same code). The programs above contain all the crates at once,
+# so a difference that only appears when BLS12-381 is absent could not be seen there.
+thin LTO | untouched only | 167719 | 3033402
+thin LTO | patched only | 170090 | 3076169
+fat LTO, one codegen unit | untouched only | 177262 | 3445897
+fat LTO, one codegen unit | patched only | 177107 | 3444734
+# the same as above. One codegen unit: equal within 0.1 percent. Thin LTO: 1.4 percent more.

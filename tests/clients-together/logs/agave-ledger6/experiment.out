@@ -1,0 +1,136 @@
+ct0              UNKNOWN        10.77.0.11/32 fe80::1/64 
+ct1              UNKNOWN        10.77.0.12/32 fe80::1/64 
+ct2              UNKNOWN        10.77.0.13/32 fe80::1/64 
+ct3              UNKNOWN        10.77.0.14/32 fe80::1/64 
+ct4              UNKNOWN        10.77.0.15/32 fe80::1/64 
+ct5              UNKNOWN        10.77.0.16/32 fe80::1/64 
+Cluster type: Development
+Genesis hash: GWJRF72CmqAgw7qhw5WsV4uAPKs78w35R8aW7yKeG8Di
+Shred version: 10007
+Slots per epoch: 256
+node 0 (AP, build P) at 10.77.0.11: started
+node 1 (AP, build P) at 10.77.0.12: started
+
+#### cluster ["n0 AP 8cPTdSZvTBorCC3RFge1GeL1gKc9tkZMZsaphqTcqmPU", "n1 AP 9PWiMLLipVh7drWH8J1eVQMoQT8ZiKbWSBGPRHaR5mPL"]; transactions sent through ["10.77.0.11:8899", "10.77.0.12:8899"] (0 s)
+version {"feature-set":1821685990,"solana-core":"5.0.0-alpha.2"}
+PASS the feature account does not exist before the test | 8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc
+
+#### programs (9 s)
+deployed ~/clients-together/repo/simd-poseidon-bls-coverage/clients-together/sbf-v0/probe2.so (27712 bytes, sha256 5d5218f9969a768c..., sBPF v0) as DQEdi7w58fxzLfx5AQy8TYQ43xBPFG1ssnXk1gCE3Nwo by transactions in 2.1 s
+deployed ~/clients-together/repo/simd-poseidon-bls-coverage/clients-together/sbf-v3/probe2.so (31360 bytes, sha256 ea384545ccbe5a25..., sBPF v3) as 8tQ17pRLkuyHSmpih5uR96zG3aYjSTWbuQyNakbHZV5j by transactions in 2.1 s
+deployed ~/clients-together/repo/simd-poseidon-bls-e2e/sbf-out/e2e_program.so (107824 bytes, sha256 1184b99cf69025bc..., sBPF v0) as 7T9yUpqY1uLaKu2e2HouauVHCE88j6jpZm26qFEKz1MU by transactions in 2.1 s
+loader v2 program 5DpZbnXtUjkdfVvaHeNHmK2Cqo7qQjTn3HdYGxCjFZMc, loader v1 program rArAhZoZw7RuaeNr1n2EbcGwtqKippSJ1V2FX5ceyYH (both in genesis); 4 writable records and one read-only record per program
+units of a whole transaction with one BN254 call, measured: "V0/1:2179 V0/2:2383 V0/3:2709 V0/4:3157 V0/5:3727 V0/6:4419 V0/7:5233 V0/8:6169 V0/9:7227 V0/10:8407 V0/11:9709 V0/12:11133 V3/1:2102 V3/2:2301 V3/3:2622 V3/4:3065 V3/5:3630 V3/6:4317 V3/7:5126 V3/8:6057 V3/9:7110 V3/10:8285 V3/11:9582 V3/12:11001 L1/1:1604 L1/2:1808 L1/3:2134 L1/4:2582 L1/5:3152 L1/6:3844 L1/7:4658 L1/8:5594 L1/9:6652 L1/10:7832 L1/11:9134 L1/12:10558"
+     (with one unit less the same transaction must fail, and with p = 1 it must need exactly the same units: the "Exact" calls below)
+units spent up to and including the call instruction (a step-1 abort, parameters = 2), measured: "V0/1:993 V0/2:1014 V0/3:1035 V0/4:1056 V0/5:1077 V0/6:1098 V0/7:1119 V0/8:1140 V0/9:1161 V0/10:1182 V0/11:1203 V0/12:1224 V0/13:1245 V3/1:916 V3/2:932 V3/3:948 V3/4:964 V3/5:980 V3/6:996 V3/7:1012 V3/8:1028 V3/9:1044 V3/10:1060 V3/11:1076 V3/12:1092 V3/13:1108 L1/1:513 L1/2:534 L1/3:555 L1/4:576 L1/5:597 L1/6:618 L1/7:639 L1/8:660 L1/9:681 L1/10:702 L1/11:723 L1/12:744 L1/13:765"
+     (the "budget" calls below set the limit to that plus the units they leave at the call; -1 must stop before the call)
+1569 calls in the list, 207 of them budget calls
+
+#### end-to-end program, gate off (18 s)
+PASS BN254: Groth16 proof and two leaves in one transaction | ok, slot 44, 141215 CU
+PASS BLS12-381: the same flow fails while the gate is off | {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters., slot 46
+
+#### 1569 calls per round, from slot 264 (82 s)
+round 0: 1569 transactions sent in 9.9 s, now slot 317
+round 1: 1569 transactions sent in 10.0 s, now slot 374
+round 2: 1569 transactions sent in 10.0 s, now slot 434
+activation transaction 66Rs85FKk2rDSkCd2cG2jYR3iWvA9cRGoWyecxfqmUQsQuEjwVa3SxmGTNHzd5qJiVsemGhqLXLwk1SrTo78GHS signed by the feature's key landed in slot 471; the epoch ends before slot 512
+round 3000: 96 transactions sent in 0.6 s, now slot 509
+round 3001: 96 transactions sent in 0.6 s, now slot 513
+round 3002: 96 transactions sent in 0.6 s, now slot 516
+boundary burst: 3 times 96 calls, from slot 506 to 516
+round 3: 1569 transactions sent in 10.1 s, now slot 569
+round 4: 1569 transactions sent in 9.9 s, now slot 627
+round 5: 1569 transactions sent in 10.1 s, now slot 685
+round 6: 1569 transactions sent in 10.0 s, now slot 745
+PASS the feature became active in the first slot of the next epoch | activated_at Some(512), boundary 512
+
+#### end-to-end program, gate on (188 s)
+PASS BLS12-381: Groth16 proof and two leaves in one transaction, root equal to the reference | ok, slot 828, 142207 CU, root 4687c0a561117b5e...
+
+#### results (188 s)
+PASS every landed transaction ends as the proposal says (outcome, return value, output, and units where predicted) | 11271 of 11271 landed (11271 sent)
+     judged by Abort(""): any abort: 66 transactions, 12 different calls
+     judged by Any: no prediction, only the two clients are compared: 330 transactions, 60 different calls
+     judged by error or success and the exact units: 2121 transactions, 303 different calls
+     judged by outcome, return value, output: 8754 transactions, 1278 different calls
+PASS budget calls landed, and some ended with the budget error of step 4 | {"{\"InstructionError\":[2,\"ComputationalBudgetExceeded\"]}": 517, "{\"InstructionError\":[2,\"ProgramFailedToComplete\"]}": 1076}
+PASS the gate at the boundary: correct calls with parameters = 1 fail in the slot before activation and succeed in its slot | activation slot 512; correct calls with parameters = 1 near it: 507: 4 failed 0 ok (4 of the 4 compute a hash), 508: 6 failed 0 ok (6 of the 6 compute a hash), 509: 8 failed 0 ok (8 of the 8 compute a hash), 510: 8 failed 0 ok (8 of the 8 compute a hash), 511: 7 failed 0 ok (7 of the 7 compute a hash), 512: 0 failed 7 ok (7 of the 7 compute a hash), 513: 0 failed 7 ok (7 of the 7 compute a hash), 514: 0 failed 8 ok (8 of the 8 compute a hash), 515: 0 failed 8 ok (8 of the 8 compute a hash), 516: 0 failed 6 ok (6 of the 6 compute a hash), 517: 0 failed 3 ok (3 of the 3 compute a hash)
+PASS every call landed at least once before activation | 0 of 1569 calls never landed before: []
+PASS every call landed at least once after activation | 0 of 1569 never landed after: []
+PASS correct calls with parameters = 1: all fail before activation, all succeed from it on | before: 786 failed, 0 succeeded; from slot 512: 0 failed, 1043 succeeded
+PASS every staked client produced finalized blocks before and after activation | finalized blocks by leader, before and from slot 512: {(false, "n0 AP"): 239, (false, "n1 AP"): 272, (true, "?"): 6, (true, "n0 AP"): 124, (true, "n1 AP"): 193}
+
+RESULT: 12 PASS, 0 FAIL, 190 s
+PASS the patched nodes ["n0 AP", "n1 AP"] freeze every slot with one bank hash, and each of them every slot from the first to the last test transaction | 852 slots seen, 852 frozen by two or more of them, 852 by all 2, 0 differ, first None; slots 44 to 828 (first and last test transaction): 785 frozen, 0 missing []
+PASS no patched node logs a bank hash mismatch or a panic | 0 lines
+
+RESULT: 2 PASS, 0 FAIL, 0 s
+stopped
+backtest exit 0
+NOTICE  2026-12-08 20:24:40.823736418 GMT+00 2326320:2326329 user:machine-1:f32  ctbtP:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(362)[finish]: Backtest playback done. replay completed - slots: 851, published: 2.480589 s, elapsed: 2.566573 s, sec/s
+PASS firedancer P replays every slot with the cluster's bank hash | replayed slots 1 to 851: 851 bank hashes equal to the cluster's, 0 differ, first different slot None; the cluster's last slot with a test transaction is 828
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+backtest exit 1
+ERR     2026-12-08 20:24:45.027014966 GMT+00 2326422:2326428 user:machine-1:f32  ctbtU:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=512 as dead
+     9 user:machine-1:f32  ctbtU:[group]:replay:0 src/discof/replay/fd_replay_tile.c(1776)[replay_block_complete]: slot 512: bank hash mismatch, footer declares 9hM58qZAQUWu1pNEzxUPTNTKm7mkq39SZbdKTXz33xgK but executed BZDHSUyGshcuJnHYcvHeUCyNfHZto5gUJwuWNGFqyPJ1. 
+     ERR     2026-12-08 20:24:45.027014966 GMT+00 2326422:2326428 user:machine-1:f32  ctbtU:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=512 as dead
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+backtest exit 1
+ERR     2026-12-08 20:24:47.521753516 GMT+00 2326466:2326471 user:machine-1:f32  ctbtN:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=46 as dead
+     72 user:machine-1:f32  ctbtN:[group]:replay:0 src/discof/replay/fd_replay_tile.c(1776)[replay_block_complete]: slot 46: bank hash mismatch, footer declares 2HnwvUe1y7QJwBfeCEu85jTJ6cHudjY5aSy7RmiDU5tM but executed Gdkjf9mktNeXHqDas4ojyuv3HNHBWzCvMNHs7WS9hakf. 
+     ERR     2026-12-08 20:24:47.521753516 GMT+00 2326466:2326471 user:machine-1:f32  ctbtN:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=46 as dead
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+backtest exit 1
+ERR     2026-12-08 20:24:50.238180026 GMT+00 2326509:2326515 user:machine-1:f32  ctbtW:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=513 as dead
+     16 user:machine-1:f32  ctbtW:[group]:replay:0 src/discof/replay/fd_replay_tile.c(1776)[replay_block_complete]: slot 513: bank hash mismatch, footer declares jFETQQDSXwMU4u6LKBEb6mMPMuLbd8JeSMS2TZTXBBM but executed 5nqJrBHWoFC3f9cirrf2hVJwZCcq7x5QCP3sJ8pxYLYj. 
+     ERR     2026-12-08 20:24:50.238180026 GMT+00 2326509:2326515 user:machine-1:f32  ctbtW:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=513 as dead
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+backtest exit 1
+ERR     2026-12-08 20:24:55.052928857 GMT+00 2326621:2326627 user:machine-1:f32  ctbtC:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=537 as dead
+     8 user:machine-1:f32  ctbtC:[group]:replay:0 src/discof/replay/fd_replay_tile.c(1776)[replay_block_complete]: slot 537: bank hash mismatch, footer declares EUWFbmCX3YDxxH7TMH8fiZHDdwoyRBx9HnoMnEaGiEYh but executed 6ANHTGfSBs8yU4M8tmjyMYW6sRVa43kEjEhKCQ8oaPYZ. 
+     ERR     2026-12-08 20:24:55.052928857 GMT+00 2326621:2326627 user:machine-1:f32  ctbtC:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=537 as dead
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+PASS replay (Firedancer backtest-P) and Agave give every transaction the same error, units and fee | 11274 of 11274 landed transactions seen in its events, 11274 equal; budget calls with cost - 1 left after activation, parameters = 1: 163
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+PASS replay (Firedancer backtest-C, the control) differs from Agave exactly where a one-unit charge difference must show | 5544 of 11274 landed transactions seen before it left the chain, 5338 equal; differences outside parameters = 1 after activation: 0; budget calls with cost - 1 left: 55 seen, 55 differ as predicted; other differing calls with parameters = 1: 151
+     budget: v0 budget p=1 6 inputs: cost - 1 units left at the call | Agave: {"InstructionError":[2,"ComputationalBudgetExceeded"]} 3835 CU fee 5000 | Firedancer: instruction_error program_failed_to_complete 4294967295 3835 CU fee 5000
+     budget: v0 budget p=1 7 inputs: cost - 1 units left at the call | Agave: {"InstructionError":[2,"ComputationalBudgetExceeded"]} 4649 CU fee 5000 | Firedancer: instruction_error program_failed_to_complete 4294967295 4649 CU fee 5000
+     budget: v0 budget p=1 8 inputs: cost - 1 units left at the call | Agave: {"InstructionError":[2,"ComputationalBudgetExceeded"]} 5585 CU fee 5000 | Firedancer: instruction_error program_failed_to_complete 4294967295 5585 CU fee 5000
+     budget: v0 budget p=1 9 inputs: cost - 1 units left at the call | Agave: {"InstructionError":[2,"ComputationalBudgetExceeded"]} 6643 CU fee 5000 | Firedancer: instruction_error program_failed_to_complete 4294967295 6643 CU fee 5000
+     v0 p=1 random 5 inputs little-endian | Agave:  3727 CU fee 5000 | Firedancer: success success 4294967295 3726 CU fee 5000
+     v0 budget p=1 6 inputs: cost - 1 units left at the call | Agave: {"InstructionError":[2,"ComputationalBudgetExceeded"]} 3835 CU fee 5000 | Firedancer: instruction_error program_failed_to_complete 4294967295 3835 CU fee 5000
+     v0 p=1 random 6 inputs little-endian | Agave:  4419 CU fee 5000 | Firedancer: success success 4294967295 4418 CU fee 5000
+     v0 p=1 random 6 inputs big-endian | Agave:  4419 CU fee 5000 | Firedancer: success success 4294967295 4418 CU fee 5000
+     v0 budget p=1 7 inputs: cost - 1 units left at the call | Agave: {"InstructionError":[2,"ComputationalBudgetExceeded"]} 4649 CU fee 5000 | Firedancer: instruction_error program_failed_to_complete 4294967295 4649 CU fee 5000
+     v0 p=1 random 7 inputs little-endian | Agave:  5233 CU fee 5000 | Firedancer: success success 4294967295 5232 CU fee 5000
+     v0 p=1 random 7 inputs big-endian | Agave:  5233 CU fee 5000 | Firedancer: success success 4294967295 5232 CU fee 5000
+     v0 budget p=1 8 inputs: cost - 1 units left at the call | Agave: {"InstructionError":[2,"ComputationalBudgetExceeded"]} 5585 CU fee 5000 | Firedancer: instruction_error program_failed_to_complete 4294967295 5585 CU fee 5000
+     v0 p=1 random 8 inputs little-endian | Agave:  6169 CU fee 5000 | Firedancer: success success 4294967295 6168 CU fee 5000
+     v0 p=1 random 8 inputs big-endian | Agave:  6169 CU fee 5000 | Firedancer: success success 4294967295 6168 CU fee 5000
+     v0 budget p=1 9 inputs: cost - 1 units left at the call | Agave: {"InstructionError":[2,"ComputationalBudgetExceeded"]} 6643 CU fee 5000 | Firedancer: instruction_error program_failed_to_complete 4294967295 6643 CU fee 5000
+     v0 p=1 random 9 inputs little-endian | Agave:  7227 CU fee 5000 | Firedancer: success success 4294967295 7226 CU fee 5000
+     v0 p=1 random 9 inputs big-endian | Agave:  7227 CU fee 5000 | Firedancer: success success 4294967295 7226 CU fee 5000
+     v0 budget p=1 10 inputs: cost - 1 units left at the call | Agave: {"InstructionError":[2,"ComputationalBudgetExceeded"]} 7823 CU fee 5000 | Firedancer: instruction_error program_failed_to_complete 4294967295 7823 CU fee 5000
+     v0 p=1 random 10 inputs little-endian | Agave:  8407 CU fee 5000 | Firedancer: success success 4294967295 8406 CU fee 5000
+     v0 p=1 random 10 inputs big-endian | Agave:  8407 CU fee 5000 | Firedancer: success success 4294967295 8406 CU fee 5000
+     v0 budget p=1 11 inputs: cost - 1 units left at the call | Agave: {"InstructionError":[2,"ComputationalBudgetExceeded"]} 9125 CU fee 5000 | Firedancer: instruction_error program_failed_to_complete 4294967295 9125 CU fee 5000
+     v0 p=1 random 11 inputs little-endian | Agave:  9709 CU fee 5000 | Firedancer: success success 4294967295 9708 CU fee 5000
+     v0 budget p=1 12 inputs: cost - 1 units left at the call | Agave: {"InstructionError":[2,"ComputationalBudgetExceeded"]} 10549 CU fee 5000 | Firedancer: instruction_error program_failed_to_complete 4294967295 10549 CU fee 5000
+     v0 p=1 random 11 inputs big-endian | Agave:  9709 CU fee 5000 | Firedancer: success success 4294967295 9708 CU fee 5000
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+PASS the gate at the boundary: correct calls with parameters = 1 fail in the slot before activation and succeed in its slot | activation slot 512; correct calls with parameters = 1 near it: 507: 4 failed 0 ok (4 of the 4 compute a hash), 508: 6 failed 0 ok (6 of the 6 compute a hash), 509: 8 failed 0 ok (8 of the 8 compute a hash), 510: 8 failed 0 ok (8 of the 8 compute a hash), 511: 7 failed 0 ok (7 of the 7 compute a hash), 512: 0 failed 7 ok (7 of the 7 compute a hash), 513: 0 failed 7 ok (7 of the 7 compute a hash), 514: 0 failed 8 ok (8 of the 8 compute a hash), 515: 0 failed 8 ok (8 of the 8 compute a hash), 516: 0 failed 6 ok (6 of the 6 compute a hash), 517: 0 failed 3 ok (3 of the 3 compute a hash)
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+ledger tool exit 0
+PASS agave P replays every slot with the cluster's bank hash | replayed slots 0 to 851: 852 bank hashes equal to the cluster's, 0 differ, first different slot None; the cluster's last slot with a test transaction is 828
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+ALL DONE

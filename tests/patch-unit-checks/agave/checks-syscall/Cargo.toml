@@ -1,0 +1,32 @@
+# Checks of the three validator-side crates of the patch, built against the patched solana-poseidon.
+#   tests/syscall_boundary.rs  the syscall test of an earlier prototype plus a BN254 call with the gate off:
+#                              `SyscallPoseidon::rust` of the patched solana-syscalls called directly, 32 probes x 6 calls
+#   tests/feature_set.rs       the feature id reaches the runtime flag through the patched agave-feature-set
+# Own workspace and lockfile (it needs the runtime's test-only helpers, feature `dev-context-only-utils`).
+[package]
+name = "syscall-check"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dev-dependencies]
+solana-syscalls = { version = "=4.4.2", features = ["agave-unstable-api"] }
+solana-program-runtime = { version = "=4.4.2", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-transaction-context = { version = "=4.4.2", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-svm-callback = { version = "=4.4.2", features = ["agave-unstable-api"] }
+solana-svm-feature-set = { version = "=4.4.2", features = ["agave-unstable-api"] }
+solana-svm-log-collector = { version = "=4.4.2", features = ["agave-unstable-api"] }
+agave-feature-set = { version = "=4.4.2", features = ["agave-unstable-api"] }
+solana-sbpf = "=0.24.0"
+solana-account = "5"
+solana-pubkey = "4.3"
+solana-sdk-ids = "3.1"
+solana-poseidon = "5"
+
+[patch.crates-io]
+solana-poseidon = { path = "../patched/solana-poseidon" }
+solana-svm-feature-set = { path = "../patched/solana-svm-feature-set" }
+solana-syscalls = { path = "../patched/solana-syscalls" }
+agave-feature-set = { path = "../patched/agave-feature-set" }

@@ -1,0 +1,9 @@
+    Finished `release` profile [optimized] target(s) in 3.57s
+     Running `~/in-program-tricks/target/release/count circuits 7`
+PROVER forest B3, anchors and up to 3 merge facts by evaluation | 20631 constraints | 10 public inputs | threads 8 | Groth16 prove over BLS12-381, median of 7 (interleaved): 1616 ms (min 1280, max 1974)
+PROVER standard depth-32 tree (comparator, needs the proposal) | 17539 constraints | 9 public inputs | threads 8 | Groth16 prove over BLS12-381, median of 7 (interleaved): 767 ms (min 718, max 786)
+PROVER forest A, anchors as public inputs | 17967 constraints | 39 public inputs | threads 8 | Groth16 prove over BLS12-381, median of 7 (interleaved): 737 ms (min 665, max 784)
+PROVER forest A, anchors by evaluation | 19434 constraints | 10 public inputs | threads 8 | Groth16 prove over BLS12-381, median of 7 (interleaved): 1314 ms (min 1054, max 1562)
+PROVER forest B, anchors as public inputs, merge fact | 18205 constraints | 42 public inputs | threads 8 | Groth16 prove over BLS12-381, median of 7 (interleaved): 795 ms (min 739, max 824)
+PROVER forest B, anchors by evaluation, merge fact | 19672 constraints | 13 public inputs | threads 8 | Groth16 prove over BLS12-381, median of 7 (interleaved): 1405 ms (min 1098, max 1582)
+PROVER settle 16 queued leaves (design C) | 17926 constraints | 6 public inputs | threads 8 | Groth16 prove over BLS12-381, median of 7 (interleaved): 1081 ms (min 1009, max 1270)

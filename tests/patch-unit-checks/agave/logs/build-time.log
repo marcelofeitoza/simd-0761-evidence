@@ -1,0 +1,9 @@
+# solana-sdk 916c242f: time to build or check solana-poseidon alone in its own profiles, Rust 1.98.1, with the patch and without it
+with the patch: build     Finished `release` profile [optimized] target(s) in 4.76s
+with the patch: check     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.43s
+with the patch: build     Finished `release` profile [optimized] target(s) in 4.35s
+with the patch: check     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.42s
+without it: build     Finished `release` profile [optimized] target(s) in 1.94s
+without it: check     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
+without it: build     Finished `release` profile [optimized] target(s) in 2.12s
+without it: check     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s

@@ -1,0 +1,145 @@
++ J=20
++ D=~/shared/firedancer
++ H=~/clients-together
++ PLACEHOLDER=EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU
+++ ~/shared/agave/U/bin/solana-keygen pubkey ~/shared/agave/P/feature-keypair.json
++ F=8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc
++ OBJ=build/native/gcc/13.3.0
++ git -C ~/shared/firedancer/U rev-parse HEAD
+63597192773461e98a1aef91fcf36f6db828b91a
+++ git -C ~/shared/firedancer/U status --porcelain
++ test -z ''
++ for k in P N W C
++ '[' -d ~/shared/firedancer/P ']'
++ for k in P N W C
++ '[' -d ~/shared/firedancer/N ']'
++ for k in P N W C
++ '[' -d ~/shared/firedancer/W ']'
++ for k in P N W C
++ '[' -d ~/shared/firedancer/C ']'
++ sed -i 's/params!=0UL \&\& ( params!=1UL || !FD_FEATURE_ACTIVE_BANK( vm->instr_ctx->bank, enable_poseidon_bls12_381 ) )/params!=0UL \&\& params!=1UL/' ~/shared/firedancer/N/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
++ grep -q 'params!=0UL && params!=1UL ) )' ~/shared/firedancer/N/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
++ f=~/shared/firedancer/W/src/ballet/bn254/fd_poseidon_bls12_381_params.c
++ cp ~/shared/firedancer/P/src/ballet/bn254/fd_poseidon_bls12_381_params.c ~/shared/firedancer/W/src/ballet/bn254/fd_poseidon_bls12_381_params.c
++ sed -i s/0x3b3b14ce0e0ea2c5/0x3b3b14ce0e0ea2c4/ ~/shared/firedancer/W/src/ballet/bn254/fd_poseidon_bls12_381_params.c
++ grep -c 0x3b3b14ce0e0ea2c4 ~/shared/firedancer/W/src/ballet/bn254/fd_poseidon_bls12_381_params.c
+1
++ sed -i 's|^  FD_VM_CU_UPDATE( vm, cost );|  FD_VM_CU_UPDATE( vm, cost-params );|' ~/shared/firedancer/C/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
++ for k in N W C
++ cd ~/shared/firedancer/N
++ git add -A
++ diff -r -q ~/shared/firedancer/P/src ~/shared/firedancer/N/src
+Only in ~/shared/firedancer/P/src/disco/gui: dist_cmp
+Files ~/shared/firedancer/P/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c and ~/shared/firedancer/N/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c differ
+Only in ~/shared/firedancer/P/src/util: fd_version_generated.h
++ true
++ diff -u -r ~/shared/firedancer/P/src ~/shared/firedancer/N/src
++ true
++ cat ~/shared/firedancer/N.diff
+Only in ~/shared/firedancer/P/src/disco/gui: dist_cmp
+diff -u -r ~/shared/firedancer/P/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c ~/shared/firedancer/N/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
+--- ~/shared/firedancer/P/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c	2026-12-08 18:05:37.940438017 +0000
++++ ~/shared/firedancer/N/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c	2026-12-08 18:06:00.180228084 +0000
+@@ -241,7 +241,7 @@
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1688 */
+ 
+-  if( FD_UNLIKELY( params!=0UL && ( params!=1UL || !FD_FEATURE_ACTIVE_BANK( vm->instr_ctx->bank, enable_poseidon_bls12_381 ) ) ) ) {
++  if( FD_UNLIKELY( params!=0UL && params!=1UL ) ) {
+     FD_VM_ERR_FOR_LOG_SYSCALL( vm, FD_VM_SYSCALL_ERR_POSEIDON_INVALID_PARAMS );
+     return FD_VM_SYSCALL_ERR_POSEIDON_INVALID_PARAMS; /* PoseidonSyscallError::InvalidParameters */
+   }
+Only in ~/shared/firedancer/P/src/util: fd_version_generated.h
++ for k in N W C
++ cd ~/shared/firedancer/W
++ git add -A
++ diff -r -q ~/shared/firedancer/P/src ~/shared/firedancer/W/src
+Files ~/shared/firedancer/P/src/ballet/bn254/fd_poseidon_bls12_381_params.c and ~/shared/firedancer/W/src/ballet/bn254/fd_poseidon_bls12_381_params.c differ
+Only in ~/shared/firedancer/P/src/disco/gui: dist_cmp
+Only in ~/shared/firedancer/P/src/util: fd_version_generated.h
++ true
++ diff -u -r ~/shared/firedancer/P/src ~/shared/firedancer/W/src
++ true
++ cat ~/shared/firedancer/W.diff
+diff -u -r ~/shared/firedancer/P/src/ballet/bn254/fd_poseidon_bls12_381_params.c ~/shared/firedancer/W/src/ballet/bn254/fd_poseidon_bls12_381_params.c
+--- ~/shared/firedancer/P/src/ballet/bn254/fd_poseidon_bls12_381_params.c	2026-12-08 18:05:37.939622006 +0000
++++ ~/shared/firedancer/W/src/ballet/bn254/fd_poseidon_bls12_381_params.c	2026-12-08 18:06:00.188850695 +0000
+@@ -11074,7 +11074,7 @@
+ };
+ 
+ static const fd_bn254_scalar_t fd_poseidon_ark_start_13[] = {
+-  {{ 0x3b3b14ce0e0ea2c5, 0xf7742747a8a371dc, 0x2100bb1975e0e57e, 0x0bb16e4e1885c78f, }},
++  {{ 0x3b3b14ce0e0ea2c4, 0xf7742747a8a371dc, 0x2100bb1975e0e57e, 0x0bb16e4e1885c78f, }},
+   {{ 0xfd82dc5815a05d9d, 0x341aeb7262cae47c, 0x87698695e895bbff, 0x4e9da9ccacba0c5f, }},
+   {{ 0xd5d31ee1f01b36a1, 0x27dc8e9d6880606e, 0x8b1ac3ae621c1279, 0x0ac4a0f30bd09395, }},
+   {{ 0x85ac9bcceaaa888a, 0xef17de2995c0636d, 0x1cca34fa13ecc210, 0x390992336e5c1628, }},
+Only in ~/shared/firedancer/P/src/disco/gui: dist_cmp
+Only in ~/shared/firedancer/P/src/util: fd_version_generated.h
++ for k in N W C
++ cd ~/shared/firedancer/C
++ git add -A
++ diff -r -q ~/shared/firedancer/P/src ~/shared/firedancer/C/src
+Only in ~/shared/firedancer/P/src/disco/gui: dist_cmp
+Files ~/shared/firedancer/P/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c and ~/shared/firedancer/C/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c differ
+Only in ~/shared/firedancer/P/src/util: fd_version_generated.h
++ true
++ diff -u -r ~/shared/firedancer/P/src ~/shared/firedancer/C/src
++ true
++ cat ~/shared/firedancer/C.diff
+Only in ~/shared/firedancer/P/src/disco/gui: dist_cmp
+diff -u -r ~/shared/firedancer/P/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c ~/shared/firedancer/C/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
+--- ~/shared/firedancer/P/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c	2026-12-08 18:05:37.940438017 +0000
++++ ~/shared/firedancer/C/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c	2026-12-08 18:06:00.194850686 +0000
+@@ -64,7 +64,7 @@
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1551 */
+ 
+-  FD_VM_CU_UPDATE( vm, cost );
++  FD_VM_CU_UPDATE( vm, cost-params );
+ 
+   uchar * call_result = FD_VM_HADDR_QUERY_U8_SLICE( vm, result_addr, output_sz );
+   uchar const * input = FD_VM_MEM_SLICE_HADDR_LD( vm, input_addr,  FD_VM_ALIGN_RUST_U8, input_sz );
+@@ -169,7 +169,7 @@
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1813 */
+ 
+-  FD_VM_CU_UPDATE( vm, cost );
++  FD_VM_CU_UPDATE( vm, cost-params );
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1815-L1827 */
+ 
+@@ -287,7 +287,7 @@
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1708 */
+ 
+-  FD_VM_CU_UPDATE( vm, cost );
++  FD_VM_CU_UPDATE( vm, cost-params );
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1710-L1715 */
+ 
+Only in ~/shared/firedancer/P/src/util: fd_version_generated.h
++ for k in P N W C
++ cd ~/shared/firedancer/P
++ make -j20 firedancer firedancer-dev
++ tail -1 ~/clients-together/build-fd-P.log
+LD	firedancer-dev (bin)
++ git diff --cached --stat
++ tail -12
++ for k in P N W C
++ cd ~/shared/firedancer/N
++ make -j20 firedancer firedancer-dev
++ tail -1 ~/clients-together/build-fd-N.log
+LD	firedancer-dev (bin)
++ git diff --cached --stat
++ tail -12
++ for k in P N W C
++ cd ~/shared/firedancer/W
++ make -j20 firedancer firedancer-dev
++ tail -1 ~/clients-together/build-fd-W.log
+LD	firedancer-dev (bin)
++ git diff --cached --stat
++ tail -12
++ for k in P N W C
++ cd ~/shared/firedancer/C
++ make -j20 firedancer firedancer-dev
+exit 2

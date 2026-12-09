@@ -1,0 +1,4 @@
+ 534655	      0	      0	 534655	  8287f	fd/build/obj-linux_gcc_icelake/obj/ballet/bn254/fd_poseidon.o
+ 952895	      0	      0	 952895	  e8a3f	fd/build/obj-linux_gcc_icelake/obj/ballet/bn254/fd_poseidon_bls12_381.o
+1421062	      0	      0	1421062	 15af06	fd/build/obj-linux_clang_icelake/obj/ballet/bn254/fd_poseidon.o
+1855129	      0	      0	1855129	 1c4e99	fd/build/obj-linux_clang_icelake/obj/ballet/bn254/fd_poseidon_bls12_381.o

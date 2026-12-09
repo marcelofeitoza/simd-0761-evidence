@@ -1,0 +1,10 @@
+Apple clang version 17.0.0 (clang-1700.3.19.1), znver4: BN254 object fd_poseidon.o, text+rodata 1419519 -> 1419506 bytes; disassembly of every code section with relocations identical: NO; new object fd_poseidon_bls12_381.o 443237
+Apple clang version 17.0.0 (clang-1700.3.19.1), icelake-server: BN254 object fd_poseidon.o, text+rodata 1419026 -> 1419013 bytes; disassembly of every code section with relocations identical: NO; new object fd_poseidon_bls12_381.o 441160
+Apple clang version 17.0.0 (clang-1700.3.19.1), haswell: BN254 object fd_poseidon.o, text+rodata 491161 -> 491148 bytes; disassembly of every code section with relocations identical: NO; new object fd_poseidon_bls12_381.o 442188
+Homebrew clang version 21.1.3, znver4: BN254 object fd_poseidon.o, text+rodata 1430470 -> 1430470 bytes; disassembly of every code section with relocations identical: yes; new object fd_poseidon_bls12_381.o 444325
+Homebrew clang version 21.1.3, icelake-server: BN254 object fd_poseidon.o, text+rodata 1426598 -> 1426598 bytes; disassembly of every code section with relocations identical: yes; new object fd_poseidon_bls12_381.o 445957
+Homebrew clang version 21.1.3, haswell: BN254 object fd_poseidon.o, text+rodata 497284 -> 497284 bytes; disassembly of every code section with relocations identical: yes; new object fd_poseidon_bls12_381.o 447077
+Homebrew clang 21.1.3, znver4: fd_poseidon_bls12_381.o of alternatives/firedancer-mul 1853381
+Homebrew clang 21.1.3, icelake-server: fd_poseidon_bls12_381.o of alternatives/firedancer-mul 1854809
+Homebrew clang 21.1.3, znver4: fd_poseidon_bls12_381.o of alternatives/own-field 1497970
+Homebrew clang 21.1.3, icelake-server: fd_poseidon_bls12_381.o of alternatives/own-field 1497938

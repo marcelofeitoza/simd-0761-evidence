@@ -1,0 +1,13 @@
+--- solana-sdk/poseidon/src/lib.rs.orig	2026-12-08 18:40:45.467545021 +0000
++++ solana-sdk/poseidon/src/lib.rs	2026-12-08 18:40:45.471578130 +0000
+@@ -253,6 +253,10 @@
+             }
+         }
+ 
++        // MUTANT: reduce inputs modulo r instead of refusing them
++        let reduced: Vec<[u8; 32]> = vals.iter().map(|v| { let mut b = [0u8; 32]; if v.len() == 32 { b.copy_from_slice(v); } let le = matches!(endianness, Endianness::LittleEndian); if le { b.reverse(); } let r: [u8; 32] = [0x73,0xed,0xa7,0x53,0x29,0x9d,0x7d,0x48,0x33,0x39,0xd8,0x08,0x09,0xa1,0xd8,0x05,0x53,0xbd,0xa4,0x02,0xff,0xfe,0x5b,0xfe,0xff,0xff,0xff,0xff,0x00,0x00,0x00,0x01]; while b >= r { let mut borrow = 0i32; for i in (0..32).rev() { let d = b[i] as i32 - r[i] as i32 - borrow; b[i] = d.rem_euclid(256) as u8; borrow = (d < 0) as i32; } } if le { b.reverse(); } b }).collect();
++        let reduced_refs: Vec<&[u8]> = reduced.iter().zip(vals.iter()).map(|(r, v)| if v.len() == 32 { &r[..] } else { *v }).collect();
++        let vals: &[&[u8]] = if matches!(parameters, Parameters::Bls12381X5) { &reduced_refs } else { vals };
+         let hasher: &mut dyn PoseidonBytesHasher = match parameters {
+             Parameters::Bn254X5 => &mut Poseidon::<Fr>::new_circom(vals.len())?,
+             Parameters::Bls12381X5 => &mut Poseidon::new(bls12381_x5::parameters(vals.len())?),

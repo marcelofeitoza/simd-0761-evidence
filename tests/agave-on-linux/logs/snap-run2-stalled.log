@@ -1,0 +1,26 @@
+U: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:b39f6a2b, client:Agave)
+P: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+N: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+W: agave-validator 5.0.0-alpha.2 (src:5426d0ee; feat:6c94b8e6, client:Agave)
+machine: 64 | Linux 7.0.0-1021-gcp x86_64 | model name	: AMD EPYC 7B13 | 50.74 39.91 30.50 | 
+
+#### snap: six staked patched validators (E starts late), five more nodes join late; 512 slots an epoch (0 s)
+snap: Genesis hash: EWGkcAD4JJdAk5rvAvL4krLV1LqS9PFvXFoRRPsCWc36
+snap: Slots per epoch: 512
+A (P) started with --no-genesis-fetch --no-snapshot-fetch --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50
+B (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.13.10:8001 --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50
+C (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.13.10:8001 --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50
+D (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.13.10:8001 --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50
+F (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.13.10:8001 --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50
+G (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.13.10:8001 --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50
+finalized slots [("A", 12), ("B", 12), ("C", 12), ("D", 13), ("F", 12), ("G", 13)]
+deployed probe_sbpv0.so (18920 bytes, sha256 89a0217f4f1422a1..., sBPF v0) as vc8zSnEaTFjQuvYnTAaoGGnL8X7DLAa8THjwB9T1hMQ in 2.1 s
+B stopped at slot 305; its latest snapshot archive: snapshot-255-7zNvj8zAgbHDSFcU4TJ4ke6BSBPxZJnqUWN8qqCscRaA.tar.zst
+B (P) started with --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50 --entrypoint 10.187.13.10:8001 --no-genesis-fetch --no-snapshot-fetch --use-snapshot-archives-at-startup always
+activation transaction iRGoQ1MC4Q29CHq2wMCAUHJqmmsESuG5KwLotxwfP1Q3BD11urMFv1Tmd7HVAXQykmpSjy7wfXhXPL2moDGvamo signed by the feature's key landed in slot 357; its epoch ends before slot 512
+JU0 (U) started with --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50 --no-voting --entrypoint 10.187.13.14:8001 --only-known-rpc --known-validator 7m6Naj9LJHP6A53qWzXf4rthCTssfy3H9ihaFXjRuKEg --known-validator 2NepbbGvQZkz1BsWXCX7VFEPg697Rs5cVK977f44PUws --known-validator FkREpAqhs2L2NZ4hwLmw8NQjnHo4CyJFYELJpik1M8da
+JN (N) started with --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50 --no-voting --entrypoint 10.187.13.14:8001 --only-known-rpc --known-validator 7m6Naj9LJHP6A53qWzXf4rthCTssfy3H9ihaFXjRuKEg --known-validator 2NepbbGvQZkz1BsWXCX7VFEPg697Rs5cVK977f44PUws --known-validator FkREpAqhs2L2NZ4hwLmw8NQjnHo4CyJFYELJpik1M8da
+C stopped at slot 447; its latest snapshot archive: incremental-snapshot-255-399-AweZXD2ayJNicgVrZmcD7d67Ae1ASGaBFhxRUdzAowx5.tar.zst
+C (P) started with --snapshot-interval-slots 50 --full-snapshot-interval-slots 200 --maximum-full-snapshots-to-retain 20 --maximum-incremental-snapshots-to-retain 50 --entrypoint 10.187.13.10:8001 --no-genesis-fetch --no-snapshot-fetch --use-snapshot-archives-at-startup always
+D stopped at slot 627; latest snapshot archive snapshot-549-8xx8fZ1To3Arf3fP5pGJBmQinqqa7mYGFgqze6uMm44R.tar.zst; deleted rocksdb vote_history-*.bin; left: accounts contact-info.bin events genesis.bin genesis.tar.bz2 incremental-snapshot-255-477-Bn9G5E9TTbT6k69ru6EoreyChnrboV8AWP26iPyQW3Lf.tar.zst ledger.lock snapshot-255-7zNvj8zAgbHDSFcU4TJ4ke6BSBPxZJnqUWN8qqCscRaA.tar.zst snapshot-549-8xx8fZ1To3Arf3fP5pGJBmQinqqa7mYGFgqze6uMm44R.tar.zst snapshots 
+G stopped at slot 627; latest snapshot archive snapshot-549-8xx8fZ1To3Arf3fP5pGJBmQinqqa7mYGFgqze6uMm44R.tar.zst; deleted rocksdb; left: accounts contact-info.bin events genesis.bin genesis.tar.bz2 incremental-snapshot-255-477-Bn9G5E9TTbT6k69ru6EoreyChnrboV8AWP26iPyQW3Lf.tar.zst ledger.lock snapshot-255-7zNvj8zAgbHDSFcU4TJ4ke6BSBPxZJnqUWN8qqCscRaA.tar.zst snapshot-549-8xx8fZ1To3Arf3fP5pGJBmQinqqa7mYGFgqze6uMm44R.tar.zst snapshots vote_history-CVxjFZ9RztGm7DUk2sRpT1Yihp4o5zc93zQejo4fdHxS.bin 

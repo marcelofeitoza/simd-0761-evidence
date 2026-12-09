@@ -1,0 +1,81 @@
+diff --git a/feature-set/src/lib.rs b/feature-set/src/lib.rs
+index 10d289e..640be4d 100644
+--- a/feature-set/src/lib.rs
++++ b/feature-set/src/lib.rs
+@@ -84,6 +84,7 @@ pub struct FeatureSnapshot {
+     pub increase_tx_v1_account_lock_limit: bool,
+     pub invoke_signed_v2: bool,
+     pub loaderv3_programdata_size_floor: bool,
++    pub enable_poseidon_bls12_381: bool,
+ }
+ 
+ impl From<&AHashMap<Pubkey, u64>> for FeatureSnapshot {
+@@ -191,6 +192,7 @@ impl From<&AHashMap<Pubkey, u64>> for FeatureSnapshot {
+             increase_tx_v1_account_lock_limit: is_active(&increase_tx_v1_account_lock_limit::ID),
+             invoke_signed_v2: is_active(&invoke_signed_v2::ID),
+             loaderv3_programdata_size_floor: is_active(&loaderv3_programdata_size_floor::ID),
++            enable_poseidon_bls12_381: is_active(&enable_poseidon_bls12_381::ID),
+         }
+     }
+ }
+@@ -353,6 +355,7 @@ impl FeatureSet {
+             loader_v3_remove_extend_program: snapshot.loader_v3_remove_extend_program,
+             invoke_signed_v2: snapshot.invoke_signed_v2,
+             loaderv3_programdata_size_floor: snapshot.loaderv3_programdata_size_floor,
++            enable_poseidon_bls12_381: snapshot.enable_poseidon_bls12_381,
+         }
+     }
+ }
+@@ -1613,6 +1616,10 @@ pub mod loaderv3_programdata_size_floor {
+     solana_pubkey::declare_id!("8whkDenELnfwYLirBc4Wb4H2Z1z5K7tiykpdxJS7cWg1");
+ }
+ 
++pub mod enable_poseidon_bls12_381 {
++    solana_pubkey::declare_id!("EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU");
++}
++
+ pub static FEATURE_NAMES: LazyLock<AHashMap<Pubkey, &'static str>> = LazyLock::new(|| {
+     [
+         (secp256k1_program_enabled::id(), "secp256k1 program"),
+@@ -2759,6 +2766,7 @@ pub static FEATURE_NAMES: LazyLock<AHashMap<Pubkey, &'static str>> = LazyLock::n
+             loaderv3_programdata_size_floor::id(),
+             "Apply a minimum loaded data size to loader-v3 ProgramData accounts",
+         ),
++        (enable_poseidon_bls12_381::id(), "SIMD-0000: Poseidon BLS12"),
+         /*************** ADD NEW FEATURES HERE ***************/
+         /***** ADD NEW FEATURE BOOL TO `FeatureSnapshot` *****/
+     ]
+diff --git a/svm-feature-set/src/lib.rs b/svm-feature-set/src/lib.rs
+index 5524667..41edfb0 100644
+--- a/svm-feature-set/src/lib.rs
++++ b/svm-feature-set/src/lib.rs
+@@ -51,6 +51,7 @@ pub struct SVMFeatureSet {
+     pub loader_v3_remove_extend_program: bool,
+     pub invoke_signed_v2: bool,
+     pub loaderv3_programdata_size_floor: bool,
++    pub enable_poseidon_bls12_381: bool,
+ }
+ 
+ impl SVMFeatureSet {
+@@ -106,6 +107,7 @@ impl SVMFeatureSet {
+             loader_v3_remove_extend_program: true,
+             invoke_signed_v2: true,
+             loaderv3_programdata_size_floor: true,
++            enable_poseidon_bls12_381: true,
+         }
+     }
+ }
+diff --git a/syscalls/src/lib.rs b/syscalls/src/lib.rs
+index f3df2a2..ec318c7 100644
+--- a/syscalls/src/lib.rs
++++ b/syscalls/src/lib.rs
+@@ -2571,6 +2571,9 @@ impl BuiltinFunctionDefinition<InvokeContext<'_, '_>> for SyscallPoseidon {
+         vals_len: u64,
+         result_addr: u64,
+     ) -> Result<u64, Error> {
++        if parameters == 1 && !invoke_context.get_feature_set().enable_poseidon_bls12_381 {
++            return Err(poseidon::PoseidonSyscallError::InvalidParameters.into());
++        }
+         let parameters: poseidon::Parameters = parameters.try_into()?;
+         let endianness: poseidon::Endianness = endianness.try_into()?;
+ 

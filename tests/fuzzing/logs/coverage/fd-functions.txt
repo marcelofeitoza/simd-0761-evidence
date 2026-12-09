@@ -1,0 +1,26 @@
+File '~/fuzz/src/firedancer/src/ballet/bn254/fd_poseidon.c':
+Name                                                     Regions    Miss   Cover     Lines    Miss   Cover  Branches    Miss   Cover
+fd_poseidon_init                                               4       1  75.00%         9       2  77.78%         2       1  50.00%
+fd_poseidon_append                                            15       2  86.67%        22       4  81.82%        10       2  80.00%
+fd_poseidon_fini                                              50       4  92.00%        47       7  85.11%        48      11  77.08%
+fd_poseidon.c:fd_poseidon_get_params                          25       0 100.00%        26       0 100.00%        26       1  96.15%
+fd_poseidon.c:fd_poseidon_permute                             10       0 100.00%        27       0 100.00%         6       0 100.00%
+fd_poseidon.c:fd_poseidon_apply_ark                            4       0 100.00%         5       0 100.00%         2       0 100.00%
+fd_poseidon.c:fd_poseidon_apply_sbox_full                      4       0 100.00%         8       0 100.00%         2       0 100.00%
+fd_poseidon.c:fd_poseidon_apply_mds                           10       0 100.00%        13       0 100.00%         6       0 100.00%
+fd_poseidon.c:fd_poseidon_apply_sbox_partial                   1       0 100.00%         3       0 100.00%         0       0   0.00%
+fd_poseidon.c:fd_poseidon_apply_sparse_mds                     7       0 100.00%        15       0 100.00%         4       0 100.00%
+fd_poseidon.c:fd_poseidon_apply_mds_row0                       4       0 100.00%         9       0 100.00%         2       0 100.00%
+fd_poseidon_bls12_381_init                                     4       4   0.00%         9       9   0.00%         2       2   0.00%
+fd_poseidon_bls12_381_append                                  16       2  87.50%        22       4  81.82%        10       2  80.00%
+fd_poseidon_bls12_381_fini                                    87      16  81.61%        44       7  84.09%        48      11  77.08%
+fd_poseidon_bls12_381.c:fd_poseidon_get_params                25       0 100.00%        26       0 100.00%        26       1  96.15%
+fd_poseidon_bls12_381.c:fd_poseidon_permute                   11       0 100.00%        27       0 100.00%         6       0 100.00%
+fd_poseidon_bls12_381.c:fd_poseidon_apply_ark                  5       0 100.00%         5       0 100.00%         2       0 100.00%
+fd_poseidon_bls12_381.c:fd_poseidon_apply_sbox_full            7       0 100.00%         8       0 100.00%         2       0 100.00%
+fd_poseidon_bls12_381.c:fd_poseidon_apply_mds                 12       0 100.00%        13       0 100.00%         6       0 100.00%
+fd_poseidon_bls12_381.c:fd_poseidon_apply_sbox_partial         1       0 100.00%         3       0 100.00%         0       0   0.00%
+fd_poseidon_bls12_381.c:fd_poseidon_apply_sparse_mds          11       0 100.00%        15       0 100.00%         4       0 100.00%
+fd_poseidon_bls12_381.c:fd_poseidon_apply_mds_row0             6       0 100.00%         9       0 100.00%         2       0 100.00%
+Name                                                     Regions    Miss   Cover     Lines    Miss   Cover  Branches    Miss   Cover
+fd_vm_syscall_sol_poseidon                                   197      46  76.65%        50       1  98.00%        80      22  72.50%

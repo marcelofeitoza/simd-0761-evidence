@@ -1,0 +1,21 @@
+N: froze 236 slots; first slot with another hash than the patched nodes: 2035
+AU: froze 17465 slots; first slot with another hash than the patched nodes: 18000
+W: froze 16072 slots; first slot with another hash than the patched nodes: 18007
+== AU
+[2026-12-08T19:50:41.313687346Z WARN  solana_core::replay_stage] For slot 18000 the leader said the bank hash should be: E6TDRcvT64GPptGJipJrXpquYLVRzwDrZt4CVjPdQbzG however we computed: 5qnGKfWuMqwCya5DKM9D4XRTYnXpRvzw4TuHtpFrpTRw
+thread 'solVotorEvLoop' (4346) panicked at votor/src/event_handler.rs:1009:21:
+FSasD6hbtVXYeLJDoSo7y7mhdbVohmoFq1WNXfkuACq: Block Block { slot: 18000, block_id: BlockId(Fr9Hpo2hYHc8LVdXpXf2beHKw9Lon9tW4qKf1MEzsvw3) } has been finalized, however we have a bank hash mismatch. The cluster bank hash is E6TDRcvT64GPptGJipJrXpquYLVRzwDrZt4CVjPdQbzG however we computed 5qnGKfWuMqwCya5DKM9D4XRTYnXpRvzw4TuHtpFrpTRw. At this point we will be unable to recover. Ensure that you are runn
+[2026-12-08T19:50:41.368659281Z ERROR solana_metrics::metrics] datapoint: panic program="validator" thread="solVotorEvLoop" one=1i message="panicked at votor/src/event_handler.rs:1009:21:
+    FSasD6hbtVXYeLJDoSo7y7mhdbVohmoFq1WNXfkuACq: Block Block { slot: 18000, block_id: BlockId(Fr9Hpo2hYHc8LVdXpXf2beHKw9Lon9tW4qKf1MEzsvw3) } has been finalized, however we have a bank hash mismatch. The cluster bank hash is E6TDRcvT64GPptGJipJrXpquYLVRzwDrZt4CVjPdQbzG however we computed 5qnGKfWuMqwCya5DKM9D4XRTYnXpRvzw4TuHtpFrpTRw. At this point we will be unable to recover. Ensure that you are 
+== N
+[2026-12-08T18:54:56.844663136Z WARN  solana_core::replay_stage] For slot 2035 the leader said the bank hash should be: 3zngaVAeAaE3xq61xAHzgmt21tUHWVL4tE9XsVyULnQ5 however we computed: 3dDLTaGmAstwCdNht5dPTVkwcCiAWd1W8xYeTp5GnUnD
+thread 'solVotorEvLoop' (6333) panicked at votor/src/event_handler.rs:1009:21:
+HqrVpWRxt8T886RyRXSoiXwxPnj1CaFtxHXJFD5yKBro: Block Block { slot: 2035, block_id: BlockId(jGoFVjsePdFo7cv74hdBogskZGyHmePp8RnsHdVv7g5) } has been finalized, however we have a bank hash mismatch. The cluster bank hash is 3zngaVAeAaE3xq61xAHzgmt21tUHWVL4tE9XsVyULnQ5 however we computed 3dDLTaGmAstwCdNht5dPTVkwcCiAWd1W8xYeTp5GnUnD. At this point we will be unable to recover. Ensure that you are runni
+[2026-12-08T18:54:57.154074215Z ERROR solana_metrics::metrics] datapoint: panic program="validator" thread="solVotorEvLoop" one=1i message="panicked at votor/src/event_handler.rs:1009:21:
+    HqrVpWRxt8T886RyRXSoiXwxPnj1CaFtxHXJFD5yKBro: Block Block { slot: 2035, block_id: BlockId(jGoFVjsePdFo7cv74hdBogskZGyHmePp8RnsHdVv7g5) } has been finalized, however we have a bank hash mismatch. The cluster bank hash is 3zngaVAeAaE3xq61xAHzgmt21tUHWVL4tE9XsVyULnQ5 however we computed 3dDLTaGmAstwCdNht5dPTVkwcCiAWd1W8xYeTp5GnUnD. At this point we will be unable to recover. Ensure that you are r
+== W
+[2026-12-08T19:50:42.682031103Z WARN  solana_core::replay_stage] For slot 18007 the leader said the bank hash should be: BiZe13tGKh5X6yRnBSTe7xdWPa8DBjri8ywGBmu3bDvB however we computed: Bq2S8NHpZcJz76zfnjCEzhGyn79ZmB3utL4u6sA925JD
+thread 'solVotorEvLoop' (6217) panicked at votor/src/event_handler.rs:1009:21:
+AXpUqnJVjAwTCUZNfNtL4tLuMDuEq5sG9J3W9EWZxtQV: Block Block { slot: 18007, block_id: BlockId(A2Nz7yDxMxA5ePJNUByJHtzy77kW2YE1wMoPgm9a9Tbs) } has been finalized, however we have a bank hash mismatch. The cluster bank hash is BiZe13tGKh5X6yRnBSTe7xdWPa8DBjri8ywGBmu3bDvB however we computed Bq2S8NHpZcJz76zfnjCEzhGyn79ZmB3utL4u6sA925JD. At this point we will be unable to recover. Ensure that you are run
+[2026-12-08T19:50:42.873593067Z ERROR solana_metrics::metrics] datapoint: panic program="validator" thread="solVotorEvLoop" one=1i message="panicked at votor/src/event_handler.rs:1009:21:
+    AXpUqnJVjAwTCUZNfNtL4tLuMDuEq5sG9J3W9EWZxtQV: Block Block { slot: 18007, block_id: BlockId(A2Nz7yDxMxA5ePJNUByJHtzy77kW2YE1wMoPgm9a9Tbs) } has been finalized, however we have a bank hash mismatch. The cluster bank hash is BiZe13tGKh5X6yRnBSTe7xdWPa8DBjri8ywGBmu3bDvB however we computed Bq2S8NHpZcJz76zfnjCEzhGyn79ZmB3utL4u6sA925JD. At this point we will be unable to recover. Ensure that you are

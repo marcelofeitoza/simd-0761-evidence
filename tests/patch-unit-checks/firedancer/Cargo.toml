@@ -1,0 +1,13 @@
+# Standalone workspace: not a member of any other workspace.
+#   fdparams  Rust port of Firedancer's generate_poseidon.py, plus the checks on its output
+#   fdhash    compiles the patched Firedancer Poseidon with the cc crate and compares it
+#             with independent Rust implementations
+# vendor/solana-poseidon is a copy of the patched solana-poseidon crate (see ../README.md),
+# used by fdhash as a path dependency.
+[workspace]
+members = ["fdparams", "fdhash"]
+exclude = ["vendor"]
+resolver = "2"
+
+[profile.release]
+opt-level = 3

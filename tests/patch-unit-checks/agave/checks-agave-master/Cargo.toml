@@ -1,0 +1,28 @@
+# The same checks as ../checks-syscall, against Agave master instead of the published 4.4.2 crates.
+# Needs a checkout of Agave 5426d0eec802b30661120a70fe3d48c7e0518434 with
+# patch 1 (../../../../patches/1-agave-5426d0ee-gate.patch) applied, in ../upstream/agave (see ../../README.md).
+# tests/syscall_boundary.rs differs from ../checks-syscall in one line: master no longer has `get_check_aligned`.
+[package]
+name = "syscall-check-master"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dev-dependencies]
+solana-syscalls = { path = "../upstream/agave/syscalls", features = ["agave-unstable-api"] }
+solana-program-runtime = { path = "../upstream/agave/program-runtime", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-transaction-context = { path = "../upstream/agave/transaction-context", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-svm-callback = { path = "../upstream/agave/svm-callback", features = ["agave-unstable-api"] }
+solana-svm-feature-set = { path = "../upstream/agave/svm-feature-set", features = ["agave-unstable-api"] }
+solana-svm-log-collector = { path = "../upstream/agave/svm-log-collector", features = ["agave-unstable-api"] }
+agave-feature-set = { path = "../upstream/agave/feature-set", features = ["agave-unstable-api"] }
+solana-sbpf = "=0.29.0"
+solana-account = "5"
+solana-pubkey = "4.3"
+solana-sdk-ids = "3.1"
+solana-poseidon = "5"
+
+[patch.crates-io]
+solana-poseidon = { path = "../patched/solana-poseidon" }

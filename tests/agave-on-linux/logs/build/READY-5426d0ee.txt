@@ -1,0 +1,29 @@
+Agave 5426d0eec802b30661120a70fe3d48c7e0518434 (solana-sdk 916c242f for solana-poseidon), rustc 1.99.1 (58cf8f9c3 2026-10-13) on Linux x86_64, cargo profile "release"
+made by ~/agave-edge/build.sh; <letter>/agave.diff and <letter>/sdk.diff are what differs from the untouched sources
+U  untouched
+P  patches 1, 2 and 3 of simd-poseidon-bls-minimal/agave/final. Two local changes: the patched SDK stands in for solana-poseidon 6.0.0
+   (not published), and the feature id is the throwaway key P/feature-keypair.json, so that the feature can be activated
+N  control: P without the three lines of the gate
+W  control: P with one wrong digit in one of the 6,654 constants (12 inputs, last round: ...6579 -> ...6578)
+feature id: 8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc
+each bin/ has agave-validator, agave-ledger-tool, solana-genesis, solana-keygen, solana
+9743f526f96c04e77dbd039fe4d57feec7a8facd314a25bcebc2205b815e2f49  N/bin/agave-ledger-tool
+415136acabb2915ce6413bb825349a01b8e40f43668485db487996888371aecd  N/bin/agave-validator
+4e2a3c14c3abcee04c37d05ae68b59b417754dc0abf8957da1ab72ad893485ec  N/bin/solana
+3b3804e30fb98810ea549aab32b477f8b226efb10b5bad6717a73f1495b38500  N/bin/solana-genesis
+83e2d16fb019b5e0cf7b74767766c33b1358a6c21b473e918b47ef86523a902b  N/bin/solana-keygen
+10701f5eaffd3be5db7f70f283f00d6f0cd68615bf8854f73696ee5e3abc57b4  P/bin/agave-ledger-tool
+15046d042533617caad19bf121b6d147575ad67923944d8d95659cb08b51705e  P/bin/agave-validator
+a9c0feef99e8de9baae9468e8c73e218cec5349defb6d7fcbf12ba32e8945b91  P/bin/solana
+e57dda97d35d8debb12c31b634fe9aca93fd4e97697b7e0137c92e7d1e3b1ab7  P/bin/solana-genesis
+83e2d16fb019b5e0cf7b74767766c33b1358a6c21b473e918b47ef86523a902b  P/bin/solana-keygen
+79a5f9bd631bb6e42286119e2bf907e1c4b5440ef7b8fee6d7dc732a11a25208  U/bin/agave-ledger-tool
+04f3fc760dedf0b64e12df2f2c02b761d7accb37ebefab87b4c0389df6abf52f  U/bin/agave-validator
+9442f63ce4c09d505c9954ffcfb00f6e811d74ee2d10de51e5dc8fbb78be65e8  U/bin/solana
+470ab7f00ec6c5760aa0dfbac1e7a93a3d0ded213a77358131591c50e5e2b806  U/bin/solana-genesis
+c23660401ebe0d3df8e5f69d16cf877045095613ce4bae4a2a5de9630ca575bb  U/bin/solana-keygen
+2fb318fc9300066b6982c245f9fabf97a4b8a541b9bcf005650b12ce1dd1e878  W/bin/agave-ledger-tool
+43156c2c74fc7e27b4409ddca14cb85c7444d84130f946f67f755f0985c78bef  W/bin/agave-validator
+79ba640ca56654242397999a8b7735eb26b035a9e5c1e3d826633ff4bda21c35  W/bin/solana
+e57dda97d35d8debb12c31b634fe9aca93fd4e97697b7e0137c92e7d1e3b1ab7  W/bin/solana-genesis
+83e2d16fb019b5e0cf7b74767766c33b1358a6c21b473e918b47ef86523a902b  W/bin/solana-keygen

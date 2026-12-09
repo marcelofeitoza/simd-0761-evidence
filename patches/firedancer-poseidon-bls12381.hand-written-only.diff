@@ -1,0 +1,178 @@
+diff --git a/src/ballet/bn254/Local.mk b/src/ballet/bn254/Local.mk
+index c6de3e2..f303830 100644
+--- a/src/ballet/bn254/Local.mk
++++ b/src/ballet/bn254/Local.mk
+@@ -1,5 +1,6 @@
+ $(call add-hdrs,fd_bn254.h fd_bn254_scalar.h fd_poseidon.h)
+ $(call add-objs,fd_bn254 fd_bn254_field fd_bn254_field_ext fd_bn254_fp12 fd_bn254_g1 fd_bn254_g2 fd_bn254_g2_check fd_bn254_pairing fd_bn254_final_exp fd_poseidon,fd_ballet)
++$(call add-objs,fd_poseidon_bls12_381,fd_ballet)
+ $(call make-unit-test,test_bn254,test_bn254,fd_ballet fd_util)
+ $(call make-unit-test,test_poseidon,test_poseidon,fd_ballet fd_util)
+ $(call run-unit-test,test_bn254)
+diff --git a/src/ballet/bn254/fd_poseidon.c b/src/ballet/bn254/fd_poseidon.c
+index 317340d..ada7c12 100644
+--- a/src/ballet/bn254/fd_poseidon.c
++++ b/src/ballet/bn254/fd_poseidon.c
+@@ -1,5 +1,7 @@
+ #include "./fd_poseidon.h"
++#ifndef FD_POSEIDON_PERMUTE_CASE /* see fd_poseidon_bls12_381.c */
+ #include "fd_poseidon_params.c"
++#endif
+ 
+ /* Poseidon internals */
+ 
+@@ -127,7 +129,6 @@ static inline void
+ fd_poseidon_get_params( fd_poseidon_par_t * params,
+                         ulong const         width ) {
+ #define FD_POSEIDON_GET_PARAMS(w) case (w):                       \
+-  params->ark            = fd_poseidon_ark_## w;                  \
+   params->mds            = fd_poseidon_mds_## w;                  \
+   params->ark_start      = fd_poseidon_ark_start_## w;            \
+   params->ark_partial    = fd_poseidon_ark_partial_## w;          \
+@@ -210,7 +211,7 @@ fd_poseidon_fini( fd_poseidon_t * pos,
+   const ulong width = pos->cnt+1;
+   fd_poseidon_par_t params[1] = { 0 };
+   fd_poseidon_get_params( params, width );
+-  if( FD_UNLIKELY( !params->ark            ||
++  if( FD_UNLIKELY(
+                    !params->mds            ||
+                    !params->ark_start      ||
+                    !params->ark_partial    ||
+@@ -221,7 +222,9 @@ fd_poseidon_fini( fd_poseidon_t * pos,
+     return NULL;
+   }
+ 
++#ifndef FD_POSEIDON_PERMUTE_CASE
+ #define FD_POSEIDON_PERMUTE_CASE(w,p) case (w): fd_poseidon_permute( pos->state, (w), params, (p) ); break
++#endif
+   switch( width ) {
+   FD_POSEIDON_PERMUTE_CASE( 2UL,  56UL );
+   FD_POSEIDON_PERMUTE_CASE( 3UL,  57UL );
+diff --git a/src/ballet/bn254/fd_poseidon.h b/src/ballet/bn254/fd_poseidon.h
+index ed751b5..4604ec4 100644
+--- a/src/ballet/bn254/fd_poseidon.h
++++ b/src/ballet/bn254/fd_poseidon.h
+@@ -27,7 +27,6 @@ struct FD_ALIGNED fd_poseidon {
+ typedef struct fd_poseidon fd_poseidon_t;
+ 
+ struct fd_poseidon_par {
+-  fd_bn254_scalar_t const * ark;
+   fd_bn254_scalar_t const * mds;
+   fd_bn254_scalar_t const * ark_start;
+   fd_bn254_scalar_t const * ark_partial;
+@@ -80,6 +79,7 @@ fd_poseidon_t *
+ fd_poseidon_append( fd_poseidon_t * pos,
+                     uchar const *   data,
+                     ulong           sz );
++fd_poseidon_t * fd_poseidon_bls12_381_append( fd_poseidon_t * pos, uchar const * data, ulong sz ); /* same, over the BLS12-381 scalar field */
+ 
+ /* fd_poseidon_fini finishes a Poseidon calculation.
+    pos is assumed to be valid (i.e. is a current local join to a Poseidon
+@@ -94,6 +94,7 @@ fd_poseidon_append( fd_poseidon_t * pos,
+ uchar *
+ fd_poseidon_fini( fd_poseidon_t * pos,
+                   uchar           hash[ FD_POSEIDON_HASH_SZ ] );
++uchar * fd_poseidon_bls12_381_fini( fd_poseidon_t * pos, uchar hash[ FD_POSEIDON_HASH_SZ ] ); /* same, over the BLS12-381 scalar field */
+ 
+ FD_PROTOTYPES_END
+ 
+diff --git a/src/ballet/bn254/fd_poseidon_bls12_381.c b/src/ballet/bn254/fd_poseidon_bls12_381.c
+new file mode 100644
+index 0000000..d72ab16
+--- /dev/null
++++ b/src/ballet/bn254/fd_poseidon_bls12_381.c
+@@ -0,0 +1,15 @@
++#include "fd_poseidon.h"
++#include "fd_poseidon_bls12_381_params.c" /* python3 generate_poseidon.py fd_poseidon_bls12_381_params.c */
++#include "../../third_party/blst/bindings/blst.h"
++static const fd_uint256_t fd_bls12_381_const_r[1] = {{{ 0xffffffff00000001, 0x53bda402fffe5bfe, 0x3339d80809a1d805, 0x73eda753299d7d48, }}};
++#define fd_bn254_scalar_validate(s)    blst_scalar_fr_check( fd_type_pun_const( (s) ) )
++#define fd_bn254_scalar_add(r,a,b)     blst_fr_add( fd_type_pun( (r) ), fd_type_pun_const( (a) ), fd_type_pun_const( (b) ) )
++#define fd_bn254_scalar_mul(r,a,b)     fd_uint256_mul_mod_p( (r), (a), (b), fd_bls12_381_const_r, 0xfffffffeffffffffUL /* -1/r mod 2^64 */ )
++#define fd_bn254_scalar_sqr(r,a)       fd_uint256_mul_mod_p( (r), (a), (a), fd_bls12_381_const_r, 0xfffffffeffffffffUL )
++#define fd_bn254_scalar_to_mont(r,a)   blst_fr_from_uint64( fd_type_pun( (r) ), fd_type_pun_const( (a) ) )
++#define fd_bn254_scalar_from_mont(r,a) blst_uint64_from_fr( fd_type_pun( (r) ), fd_type_pun_const( (a) ) )
++#define fd_poseidon_init               fd_poseidon_bls12_381_init
++#define fd_poseidon_append             fd_poseidon_bls12_381_append
++#define fd_poseidon_fini               fd_poseidon_bls12_381_fini
++#define FD_POSEIDON_PERMUTE_CASE(w,p)  case (w): fd_poseidon_permute( pos->state, (w), params, (w)<6UL ? 56UL : 57UL ); break
++#include "fd_poseidon.c" /* compiled again, over the BLS12-381 scalar field */
+diff --git a/src/ballet/bn254/generate_poseidon.py b/src/ballet/bn254/generate_poseidon.py
+index 2695171..34abe0c 100644
+--- a/src/ballet/bn254/generate_poseidon.py
++++ b/src/ballet/bn254/generate_poseidon.py
+@@ -25,6 +25,9 @@ PARTIAL_ROUNDS = {
+     12: 60,
+     13: 65,
+ }
++if sys.argv[-1].endswith("bls12_381_params.c"):
++    FIELD_BITS, P, R = 255, 0x73EDA753299D7D483339D80809A1D80553BDA402FFFE5BFEFFFFFFFF00000001, 2**256
++    PARTIAL_ROUNDS = {width: 56 if width < 6 else 57 for width in PARTIAL_ROUNDS}
+ 
+ 
+ class GrainLFSR:
+@@ -386,6 +389,7 @@ def render():
+         optimized.append(c_array(f"fd_poseidon_sparse_mds_row_{width}", sparse_row))
+         optimized.append(c_array(f"fd_poseidon_sparse_mds_col_{width}", sparse_col))
+ 
++    chunks = [x for x in chunks if FIELD_BITS == 254 or "_ark_" not in x]  # unused in C
+     chunks.extend(optimized)
+     return "\n".join(chunks).rstrip() + "\n"
+ 
+diff --git a/src/ballet/bn254/test_poseidon.c b/src/ballet/bn254/test_poseidon.c
+index 0d183a8..e6fa003 100644
+--- a/src/ballet/bn254/test_poseidon.c
++++ b/src/ballet/bn254/test_poseidon.c
+@@ -243,6 +243,13 @@ int main( int     argc,
+     uchar res[32];
+     fd_poseidon_fini( pos, res );
+     FD_TEST(memcmp(res, FLIST[12], FD_POSEIDON_HASH_SZ) == 0);
++    fd_memset( res, 0, 32 ); /* BLS12-381: from 0, hash n copies of the last hash for n=1 to 12 */
++    for( ulong n=1; n<=12; n++ ) {
++      FD_TEST( !fd_poseidon_bls12_381_append( fd_poseidon_init( pos, 1 ), (uchar const *)"\x73\xed\xa7\x53\x29\x9d\x7d\x48\x33\x39\xd8\x08\x09\xa1\xd8\x05\x53\xbd\xa4\x02\xff\xfe\x5b\xfe\xff\xff\xff\xff\x00\x00\x00\x01", 32 ) ); /* modulus */
++      for( ulong i=0; i<n; i++ ) FD_TEST( fd_poseidon_bls12_381_append( pos, res, 32 ) );
++      FD_TEST( fd_poseidon_bls12_381_fini( pos, res ) );
++    }
++    FD_TEST( !memcmp( res, "\x1d\x82\x93\x67\x2b\x60\x0a\xf8\xc2\x22\x6d\x86\x51\xef\x1f\x10\xab\xab\x83\x24\xb4\x85\xdc\x9e\x5d\xd0\x3a\x2d\x84\xb7\x38\xe2", 32 ) );
+ 
+     /* benchmark */
+     char cstr[128];
+diff --git a/src/flamenco/features/feature_map.json b/src/flamenco/features/feature_map.json
+index e9b1574..3837796 100644
+--- a/src/flamenco/features/feature_map.json
++++ b/src/flamenco/features/feature_map.json
+@@ -315,5 +315,6 @@
+   {"name":"pass_input_metadata_in_vm_r3_r5","implemented":1,"pubkey":"r3r5hXFhEZLB2VCDXmUysuDZj4oMbtW8JRVUqvQSgqE"},
+   {"name":"single_program_runtime_environment","implemented":1,"pubkey":"Hh4mTuC2AVFALH78RjiL8Rih1CcLxXpm4ehXCJNsUei1"},
+   {"name":"early_instruction_trace_overflow_detection","implemented":1,"pubkey":"HeqqMQXVqavmiJsGTEXgCMydzMEWiiQTAgbs9KVKJVww"},
++  {"name":"enable_poseidon_bls12_381","implemented":1,"pubkey":"EqxSSjYTcCk14ue5Q7pZKkgPAxePHJz23kJazY4nqeRU","comment":"IMPORTANT:NEED REKEY"},
+   {"name":"enable_sol_multi3","implemented":1,"pubkey":"MU1ti3U6qzMwbqT975cqUGkDLK1sHGqhK3aMr7HDrjp"}
+ ]
+diff --git a/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c b/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
+index d84c0f5..2e5ce76 100644
+--- a/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
++++ b/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
+@@ -241,7 +241,7 @@ fd_vm_syscall_sol_poseidon( void *  _vm,
+ 
+   /* https://github.com/anza-xyz/agave/blob/v1.18.12/programs/bpf_loader/src/syscalls/mod.rs#L1688 */
+ 
+-  if( FD_UNLIKELY( params!=0UL ) ) {
++  if( FD_UNLIKELY( params!=0UL && ( params!=1UL || !FD_FEATURE_ACTIVE_BANK( vm->instr_ctx->bank, enable_poseidon_bls12_381 ) ) ) ) {
+     FD_VM_ERR_FOR_LOG_SYSCALL( vm, FD_VM_SYSCALL_ERR_POSEIDON_INVALID_PARAMS );
+     return FD_VM_SYSCALL_ERR_POSEIDON_INVALID_PARAMS; /* PoseidonSyscallError::InvalidParameters */
+   }
+@@ -324,12 +324,12 @@ fd_vm_syscall_sol_poseidon( void *  _vm,
+   fd_poseidon_init( pos, big_endian );
+ 
+   for( ulong i=0UL; i<vals_len; i++ ) {
+-    if( FD_UNLIKELY( fd_poseidon_append( pos, inputs_haddr[ i ], input_vec_haddr[i].len )==NULL ) ) {
++    if( FD_UNLIKELY( ( params ? fd_poseidon_bls12_381_append : fd_poseidon_append )( pos, inputs_haddr[ i ], input_vec_haddr[i].len )==NULL ) ) {
+       goto soft_error;
+     }
+   }
+ 
+-  ret = !fd_poseidon_fini( pos, hash_result );
++  ret = !( params ? fd_poseidon_bls12_381_fini : fd_poseidon_fini )( pos, hash_result );
+ 
+ soft_error:
+   vm->reg[0] = ret;

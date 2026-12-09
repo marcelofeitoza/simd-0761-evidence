@@ -1,0 +1,20 @@
+Date: 2026-12-09 00:04 UTC. Agave 5426d0eec802b30661120a70fe3d48c7e0518434 with patch 1 applied (fresh shallow clone). Agave's rustfmt.toml. Files: the four that patch 1 touches. Lines about options that stable rustfmt cannot set are left out.
+$ rustfmt +nightly --edition 2024 --color never --check feature-set/src/lib.rs runtime/src/bank/tests.rs svm-feature-set/src/lib.rs syscalls/src/lib.rs   (rustfmt 1.8.0-nightly (b68e16cfc0 2026-01-11))
+exit 0
+$ rustfmt +1.98.1 --edition 2024 --color never --check feature-set/src/lib.rs runtime/src/bank/tests.rs svm-feature-set/src/lib.rs syscalls/src/lib.rs   (rustfmt 1.9.0-stable (48a229ceae 2026-09-01))
+exit 0
+
+Control: a copy of the patched tests.rs, outside the tree, with three spaces put before the comma after the new hash.
+$ rustfmt +nightly --edition 2024 --color never --check tests.rs
+Diff in tests.rs:5947:
+ 
+     assert_eq!(
+         bank2.hash().to_string(),
+-        "4viWPVQmasXBDGxojDzBkzWigwCJ5515SmLbm6ecgRY"   ,
++        "4viWPVQmasXBDGxojDzBkzWigwCJ5515SmLbm6ecgRY",
+     );
+ }
+ 
+exit 1
+$ rustfmt +nightly --edition 2024 --color never --check tests-ok.rs   (the same copy, unaltered)
+exit 0

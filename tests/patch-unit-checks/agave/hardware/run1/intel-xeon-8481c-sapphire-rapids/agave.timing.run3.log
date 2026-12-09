@@ -1,0 +1,6 @@
+ns per hash, 75 interleaved samples of 2000/inputs hashes each: best (median) median against untouched
+                                             1 input                 2 inputs                 3 inputs                12 inputs
+BN254 untouched 5.0.1            17589 (17632) +0.0%      28307 (28400) +0.0%      40820 (40967) +0.0%    355848 (363202) +0.0%
+BN254 untouched, 2nd copy        17606 (17642) +0.1%      28251 (28347) -0.2%      40896 (41089) +0.3%    363877 (368995) +1.6%
+BN254 patched                    17418 (17474) -0.9%      28227 (28344) -0.2%      40886 (41081) +0.3%    352716 (356674) -1.8%
+BLS12-381 patched               12312 (12399) -29.7%     20018 (20166) -29.0%     30192 (30535) -25.5%   296166 (297410) -18.1%

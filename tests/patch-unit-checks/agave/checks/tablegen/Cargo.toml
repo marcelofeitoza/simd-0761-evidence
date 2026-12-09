@@ -1,0 +1,8 @@
+[package]
+name = "tablegen"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+paramgen = { path = "../paramgen" }

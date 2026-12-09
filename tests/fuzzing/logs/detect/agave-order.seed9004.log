@@ -1,0 +1,85 @@
+--log-path ""
+No log
+PROBLEM 9004-37: Agave != model: input regions [InputDataRegion { offset: 0, content_hash: 13260968866704530078, is_writable: true }, InputDataRegion { offset: 96, content_hash: 16133048512538188201, is_writable: true }, InputDataRegion { offset: 10693, content_hash: 16928923590729091368, is_writable: true }, InputDataRegion { offset: 10800, content_hash: 4066932475394253474, is_writable: true }, InputDataRegion { offset: 21154, content_hash: 17961734069153364609, is_writable: true }, InputDataRegion { offset: 21256, content_hash: 4824314695239685187, is_writable: true }, InputDataRegion { offset: 32062, content_hash: 3173669750307569377, is_writable: true }] vs [InputDataRegion { offset: 0, content_hash: 13260968866704530078, is_writable: true }, InputDataRegion { offset: 96, content_hash: 7296586039234725948, is_writable: true }, InputDataRegion { offset: 10693, content_hash: 16928923590729091368, is_writable: true }, InputDataRegion { offset: 10800, content_hash: 4066932475394253474, is_writable: true }, InputDataRegion { offset: 21154, content_hash: 17961734069153364609, is_writable: true }, InputDataRegion { offset: 21256, content_hash: 4824314695239685187, is_writable: true }, InputDataRegion { offset: 32062, content_hash: 3173669750307569377, is_writable: true }] || Agave != Firedancer: input regions [InputDataRegion { offset: 0, content_hash: 13260968866704530078, is_writable: true }, InputDataRegion { offset: 96, content_hash: 16133048512538188201, is_writable: true }, InputDataRegion { offset: 10693, content_hash: 16928923590729091368, is_writable: true }, InputDataRegion { offset: 10800, content_hash: 4066932475394253474, is_writable: true }, InputDataRegion { offset: 21154, content_hash: 17961734069153364609, is_writable: true }, InputDataRegion { offset: 21256, content_hash: 4824314695239685187, is_writable: true }, InputDataRegion { offset: 32062, content_hash: 3173669750307569377, is_writable: true }] vs [InputDataRegion { offset: 0, content_hash: 13260968866704530078, is_writable: true }, InputDataRegion { offset: 96, content_hash: 7296586039234725948, is_writable: true }, InputDataRegion { offset: 10693, content_hash: 16928923590729091368, is_writable: true }, InputDataRegion { offset: 10800, content_hash: 4066932475394253474, is_writable: true }, InputDataRegion { offset: 21154, content_hash: 17961734069153364609, is_writable: true }, InputDataRegion { offset: 21256, content_hash: 4824314695239685187, is_writable: true }, InputDataRegion { offset: 32062, content_hash: 3173669750307569377, is_writable: true }] | model: 8: an input is not below the modulus p0 | case: params=0x0 endian=0x1 vals=0x400007da8 n=0x6 result=0x40000125e cu=1400000 sbpf=1 loader=v3-upgradeable gate=false
+STOPPED after 38 calls (1 problems)
+SUMMARY seed 9004 in 0 s: 38 calls, 1 with a problem
+           1  # an account grew on the write check of the result
+          10  # an input in heap
+           1  # an input in input: after the data of a writable account
+           9  # an input in input: instruction data
+          11  # an input in input: writable account data
+           2  # an input in nothing mapped
+           7  # an input in rodata
+          11  # an input in stack
+           1  # an input of length 0
+           1  # an input of length 1
+           1  # an input of length 16
+           4  # an input of length 65 to 2^63-1
+           3  # an input of length over 2^63-1
+           5  # an input overlaps the descriptors
+           4  # an input value: 0
+           3  # an input value: 2^255 or more
+          17  # an input value: below the BN254 prime
+           1  # an input value: between r and 2^255
+           7  # an input value: between the BN254 prime and r
+           4  # descriptors in heap
+           4  # descriptors in input: instruction data
+           3  # descriptors in input: writable account data
+           2  # descriptors in nothing mapped
+           7  # descriptors in stack
+           4  # descriptors not 8-aligned, loader v1 (exempt)
+           2  # descriptors not 8-aligned, loader v2+ (checked)
+           1  # fault: access violation at heap
+           1  # fault: access violation at input: after the data of a read-only account
+           1  # fault: access violation at input: after the data of a writable account
+           1  # fault: access violation at input: read-only account data
+           4  # fault: access violation at nothing mapped
+           1  # fault: access violation at rodata
+           1  # fault: stack access violation at stack
+           4  # fault: the range starts in a mapped region (crosses its end, or is read-only)
+          25  # feature direct_account_pointers_in_program_input on
+           3  # result in heap
+           1  # result in input: after the data of a read-only account
+           1  # result in input: after the data of a writable account
+           4  # result in input: instruction data
+           1  # result in input: read-only account data
+           6  # result in input: writable account data
+           1  # result in nothing mapped
+           6  # result in stack
+           7  # result overlaps an input
+          10  # the same input twice
+           3  1: parameters unassigned | gate on
+           3  1: parameters=1, gate off | gate off
+           1  2: endianness p0 | gate on
+           4  2: endianness p1 | gate on
+           1  3: more than 12 inputs p0 | gate on
+           1  4: budget below price p0 | gate on
+           2  4: budget below price p1 | gate on
+           1  5: result does not map p0 | gate on
+           2  5: result does not map p1 | gate on
+           3  7: descriptors do not map p0 | gate on
+           4  7: input does not map p1 | gate on
+           2  7: input length over 2^63-1 p0 | gate on
+           1  7: input length over 2^63-1 p1 | gate on
+           1  8: an input is not 32 bytes p0 | gate on
+           1  8: an input is not below the modulus p0 | gate off
+           1  8: an input is not below the modulus p0 | gate on
+           1  8: an input is not below the modulus p1 | gate on
+           1  9: hash written p0 n=3 | gate off
+           2  9: hash written p1 n=2 | gate on
+           1  9: hash written p1 n=7 | gate on
+           2  9: hash written p1 n=9 | gate on
+           2  ~ sbpf v0 | loader v1-deprecated
+           2  ~ sbpf v0 | loader v2
+           5  ~ sbpf v0 | loader v3-upgradeable
+           1  ~ sbpf v1 | loader native
+           2  ~ sbpf v1 | loader v1-deprecated
+           5  ~ sbpf v1 | loader v3-upgradeable
+           2  ~ sbpf v1 | loader v4
+           4  ~ sbpf v2 | loader v1-deprecated
+           4  ~ sbpf v2 | loader v3-upgradeable
+           2  ~ sbpf v2 | loader v4
+           3  ~ sbpf v3 | loader v1-deprecated
+           2  ~ sbpf v3 | loader v2
+           3  ~ sbpf v3 | loader v3-upgradeable
+           1  ~ sbpf v3 | loader v4

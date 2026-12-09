@@ -1,0 +1,3 @@
+windows: BLS12-381 3/2982 against BN254 5/2955: one-sided Fisher p = 0.859
+windows: BLS12-381 3/2982 against idle 3/3185: one-sided Fisher p = 0.625
+smallest rise detectable on windows (80 % power, one-sided 5 %): 0.22 percentage points of windows over 0.12 %

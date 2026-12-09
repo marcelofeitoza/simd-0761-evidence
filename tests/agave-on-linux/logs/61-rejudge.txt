@@ -1,0 +1,16 @@
+== ../logs/61-x86/single.log
+   2 inputs: BN254 800 of 800 landed, 5.9 million units a slot over 178 slots; BLS12-381 800 of 800 landed, 11.0 million units a slot over 95 slots; ratio 1.87: NOT like-for-like
+  12 inputs: BN254 724 of 800 landed, 5.5 million units a slot over 181 slots; BLS12-381 800 of 800 landed, 8.3 million units a slot over 133 slots; ratio 1.50: NOT like-for-like
+  4.2, 4.3, 4.3s, 6.2, 6.2s: NO MEASUREMENT (no shape is like-for-like)
+== ../logs/61-single-run2/single.log
+   2 inputs: BN254 733 of 800 landed, 5.3 million units a slot over 181 slots; BLS12-381 800 of 800 landed, 10.1 million units a slot over 104 slots; ratio 1.90: NOT like-for-like
+  12 inputs: BN254 435 of 800 landed, 3.3 million units a slot over 181 slots; BLS12-381 800 of 800 landed, 7.3 million units a slot over 151 slots; ratio 2.21: NOT like-for-like
+  4.2, 4.3, 4.3s, 6.2, 6.2s: NO MEASUREMENT (no shape is like-for-like)
+== ../logs/61-single-run3/single.log
+   2 inputs: BN254 721 of 800 landed, 5.2 million units a slot over 181 slots; BLS12-381 800 of 800 landed, 10.3 million units a slot over 102 slots; ratio 1.97: NOT like-for-like
+  12 inputs: BN254 609 of 800 landed, 4.7 million units a slot over 179 slots; BLS12-381 800 of 800 landed, 7.7 million units a slot over 142 slots; ratio 1.66: NOT like-for-like
+  4.2, 4.3, 4.3s, 6.2, 6.2s: NO MEASUREMENT (no shape is like-for-like)
+== ../logs/61-rel/single.log
+   2 inputs: BN254 383 of 800 landed, 2.8 million units a slot over 178 slots; BLS12-381 623 of 800 landed, 4.5 million units a slot over 181 slots; ratio 1.60: NOT like-for-like
+  12 inputs: BN254 33 of 800 landed, 0.3 million units a slot over 163 slots; BLS12-381 413 of 800 landed, 3.1 million units a slot over 184 slots; ratio 11.16: NOT like-for-like
+  4.2, 4.3, 4.3s, 6.2, 6.2s: NO MEASUREMENT (no shape is like-for-like)

@@ -1,0 +1,3 @@
+log file: ~/rc/nodes/A1/agave.log
+Error: Unable to lock ~/rc/nodes/A1/ledger directory. Check if another validator is running
+log file: ~/rc/nodes/A1/agave.log

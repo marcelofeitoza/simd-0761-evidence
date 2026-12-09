@@ -1,0 +1,16 @@
+--log-path ""
+No log
+SUMMARY 427787 values of parameters, each also as endianness, and both at once: 1283361 calls, 0 with a problem
+           5  # an input in heap
+           5  # an input value: 1
+           5  # an input value: below the BN254 prime
+           5  # descriptors in heap
+           5  # result in stack
+      427785  1: parameters unassigned | gate off
+      427785  1: parameters unassigned | gate on
+           1  1: parameters=1, gate off | gate off
+      427785  2: endianness p1 | gate on
+           1  9: hash written p0 n=2 | gate off
+           1  9: hash written p0 n=2 | gate on
+           3  9: hash written p1 n=2 | gate on
+     1283361  ~ sbpf v3 | loader v3-upgradeable

@@ -1,0 +1,9 @@
+gcc-icelake: make exit 0, test exit 0
+clang-icelake: make exit 0, test exit 0
+gcc-x86_64: make exit 0, test exit 0
+native-gcc: make exit 0, test exit 0
+native-clang: make exit 0, test exit 0
+gcc-11: make exit 0, test exit 0
+gcc-12: make exit 0, test exit 0
+asan-ubsan: make exit 0, test exit 0
+link of the syscall: make exit 0

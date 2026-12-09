@@ -1,0 +1,23 @@
+FAIL replay (Firedancer backtest-C) and Agave give every transaction the same error, units and fee | 5807 of 11003 landed transactions seen in its events, 5669 equal
+     v0 p=1 test vector 79 (10 inputs, little) | Agave:  8407 CU fee 5000 | Firedancer: success success 4294967295 8406 CU fee 5000
+     v0 p=1 test vector 82 (11 inputs, big) | Agave:  9709 CU fee 5000 | Firedancer: success success 4294967295 9708 CU fee 5000
+     v0 p=1 test vector 80 (11 inputs, big) | Agave:  9709 CU fee 5000 | Firedancer: success success 4294967295 9708 CU fee 5000
+     v0 p=1 test vector 83 (11 inputs, big) | Agave:  9709 CU fee 5000 | Firedancer: success success 4294967295 9708 CU fee 5000
+     v0 p=1 test vector 86 (11 inputs, little) | Agave:  9709 CU fee 5000 | Firedancer: success success 4294967295 9708 CU fee 5000
+     v0 p=1 test vector 84 (11 inputs, little) | Agave:  9709 CU fee 5000 | Firedancer: success success 4294967295 9708 CU fee 5000
+     v0 p=1 test vector 87 (11 inputs, little) | Agave:  9709 CU fee 5000 | Firedancer: success success 4294967295 9708 CU fee 5000
+     v0 p=1 test vector 81 (11 inputs, big) | Agave:  9709 CU fee 5000 | Firedancer: success success 4294967295 9708 CU fee 5000
+     v0 p=1 test vector 90 (12 inputs, big) | Agave:  11133 CU fee 5000 | Firedancer: success success 4294967295 11132 CU fee 5000
+     v0 p=1 test vector 91 (12 inputs, big) | Agave:  11133 CU fee 5000 | Firedancer: success success 4294967295 11132 CU fee 5000
+     v0 p=1 test vector 88 (12 inputs, big) | Agave:  11133 CU fee 5000 | Firedancer: success success 4294967295 11132 CU fee 5000
+     v0 p=1 test vector 94 (12 inputs, little) | Agave:  11133 CU fee 5000 | Firedancer: success success 4294967295 11132 CU fee 5000
+     v0 p=1 test vector 95 (12 inputs, little) | Agave:  11133 CU fee 5000 | Firedancer: success success 4294967295 11132 CU fee 5000
+     v0 p=1 test vector 92 (12 inputs, little) | Agave:  11133 CU fee 5000 | Firedancer: success success 4294967295 11132 CU fee 5000
+     v0 p=1 test vector 85 (11 inputs, little) | Agave:  9709 CU fee 5000 | Firedancer: success success 4294967295 9708 CU fee 5000
+     v0 p=1 test vector 89 (12 inputs, big) | Agave:  11133 CU fee 5000 | Firedancer: success success 4294967295 11132 CU fee 5000
+     v0 p=1 test vector 93 (12 inputs, little) | Agave:  11133 CU fee 5000 | Firedancer: success success 4294967295 11132 CU fee 5000
+     v0 p=1 output does not map | Agave: {"InstructionError":[2,"ProgramFailedToComplete"]} 1796 CU fee 5000 | Firedancer: instruction_error program_failed_to_complete 4294967295 1795 CU fee 5000
+     v0 p=1 no inputs, output does not map | Agave: {"InstructionError":[2,"ProgramFailedToComplete"]} 1552 CU fee 5000 | Firedancer: instruction_error program_failed_to_complete 4294967295 1551 CU fee 5000
+     v0 p=1 output is read-only memory | Agave: {"InstructionError":[2,"ProgramFailedToComplete"]} 1799 CU fee 5000 | Firedancer: instruction_error program_failed_to_complete 4294967295 1798 CU fee 5000
+
+RESULT: 0 PASS, 1 FAIL, 0 s

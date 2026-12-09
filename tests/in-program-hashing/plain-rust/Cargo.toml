@@ -1,0 +1,10 @@
+[workspace]
+members = ["program", "harness", "xtask"]
+resolver = "2"
+
+# Host harness only: integer overflow panics and debug assertions stay on in release builds, so
+# the lazy-reduction bounds of the unsaturated field code are checked on every host run.
+# This does not touch the SBF program.
+[profile.release.package.harness]
+overflow-checks = true
+debug-assertions = true

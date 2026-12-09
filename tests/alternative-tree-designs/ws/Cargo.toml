@@ -1,0 +1,18 @@
+[workspace]
+members = ["harness"]
+resolver = "2"
+
+# An earlier prototype of the proposal, used read-only, so that the SAME Bank can run the comparator
+# (sol_poseidon(parameters = 1), gate on) and the tricks (gate off). The four crates were copied
+# unchanged from that prototype into ../ext/spike-vendor. They are not included (see ../README.md).
+# With the gate off this Bank behaves as unpatched Agave 4.4.2. The tricks are ALSO
+# run on an unpatched Agave 4.5.0-rc.1 test validator with mainnet's feature set (run.sh validator).
+[patch.crates-io]
+solana-poseidon = { path = "../ext/spike-vendor/solana-poseidon" }
+solana-svm-feature-set = { path = "../ext/spike-vendor/solana-svm-feature-set" }
+agave-feature-set = { path = "../ext/spike-vendor/agave-feature-set" }
+solana-syscalls = { path = "../ext/spike-vendor/solana-syscalls" }
+
+[profile.release]
+opt-level = 3
+debug = false

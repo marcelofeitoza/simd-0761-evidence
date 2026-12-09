@@ -1,0 +1,7 @@
+--log-path ""
+No log
+progress: 1000 records, 1000 equal, 0 differ, 0 refused
+progress: 2000 records, 2000 equal, 0 differ, 0 refused
+progress: 3000 records, 3000 equal, 0 differ, 0 refused
+progress: 4000 records, 4000 equal, 0 differ, 0 refused
+progress: 5000 records, 5000 equal, 0 differ, 0 refused

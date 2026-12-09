@@ -1,0 +1,39 @@
+--log-path ""
+No log
+SUMMARY every budget from 0 to the price + 1, n = 0 to 13, both parameter sets, both byte orders, gate on: 186904 calls, 0 with a problem
+          96  # an input in heap
+          96  # an input value: 1
+          88  # an input value: below the BN254 prime
+          96  # descriptors in heap
+         104  # result in stack
+           8  3: more than 12 inputs p0 | gate on
+           8  3: more than 12 inputs p1 | gate on
+       93392  4: budget below price p0 | gate on
+       93392  4: budget below price p1 | gate on
+           4  6: zero inputs p0 | gate on
+           4  6: zero inputs p1 | gate on
+           4  9: hash written p0 n=1 | gate on
+           4  9: hash written p0 n=10 | gate on
+           4  9: hash written p0 n=11 | gate on
+           4  9: hash written p0 n=12 | gate on
+           4  9: hash written p0 n=2 | gate on
+           4  9: hash written p0 n=3 | gate on
+           4  9: hash written p0 n=4 | gate on
+           4  9: hash written p0 n=5 | gate on
+           4  9: hash written p0 n=6 | gate on
+           4  9: hash written p0 n=7 | gate on
+           4  9: hash written p0 n=8 | gate on
+           4  9: hash written p0 n=9 | gate on
+           4  9: hash written p1 n=1 | gate on
+           4  9: hash written p1 n=10 | gate on
+           4  9: hash written p1 n=11 | gate on
+           4  9: hash written p1 n=12 | gate on
+           4  9: hash written p1 n=2 | gate on
+           4  9: hash written p1 n=3 | gate on
+           4  9: hash written p1 n=4 | gate on
+           4  9: hash written p1 n=5 | gate on
+           4  9: hash written p1 n=6 | gate on
+           4  9: hash written p1 n=7 | gate on
+           4  9: hash written p1 n=8 | gate on
+           4  9: hash written p1 n=9 | gate on
+      186904  ~ sbpf v3 | loader v3-upgradeable

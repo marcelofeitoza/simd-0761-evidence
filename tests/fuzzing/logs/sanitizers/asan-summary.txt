@@ -1,0 +1,25 @@
+SUMMARY emit seed 300: 150000 records written: 150000 calls, 0 with a problem
+SUMMARY emit seed 301: 150000 records written: 150000 calls, 0 with a problem
+SUMMARY emit seed 302: 150000 records written: 150000 calls, 0 with a problem
+SUMMARY emit seed 303: 150000 records written: 150000 calls, 0 with a problem
+SUMMARY emit seed 304: 150000 records written: 150000 calls, 0 with a problem
+SUMMARY emit seed 305: 150000 records written: 150000 calls, 0 with a problem
+SUMMARY emit seed 306: 150000 records written: 150000 calls, 0 with a problem
+SUMMARY emit seed 307: 150000 records written: 150000 calls, 0 with a problem
+SUMMARY emit seed 400: 60000 records written: 60000 calls, 0 with a problem
+SUMMARY emit seed 401: 60000 records written: 60000 calls, 0 with a problem
+SUMMARY emit seed 402: 60000 records written: 60000 calls, 0 with a problem
+SUMMARY emit seed 403: 60000 records written: 60000 calls, 0 with a problem
+asan seed 300: fdrun ~/fuzz/libs/fd-asan.so: 150000 records, 150000 equal, 0 differ, 0 refused exit 0 | sanitizer reports: 0
+asan seed 301: fdrun ~/fuzz/libs/fd-asan.so: 150000 records, 150000 equal, 0 differ, 0 refused exit 0 | sanitizer reports: 0
+asan seed 302: fdrun ~/fuzz/libs/fd-asan.so: 150000 records, 150000 equal, 0 differ, 0 refused exit 0 | sanitizer reports: 0
+asan seed 303: fdrun ~/fuzz/libs/fd-asan.so: 150000 records, 150000 equal, 0 differ, 0 refused exit 0 | sanitizer reports: 0
+asan seed 304: fdrun ~/fuzz/libs/fd-asan.so: 150000 records, 150000 equal, 0 differ, 0 refused exit 0 | sanitizer reports: 0
+asan seed 305: fdrun ~/fuzz/libs/fd-asan.so: 150000 records, 150000 equal, 0 differ, 0 refused exit 0 | sanitizer reports: 0
+asan seed 306: fdrun ~/fuzz/libs/fd-asan.so: 150000 records, 150000 equal, 0 differ, 0 refused exit 0 | sanitizer reports: 0
+asan seed 307: fdrun ~/fuzz/libs/fd-asan.so: 150000 records, 150000 equal, 0 differ, 0 refused exit 0 | sanitizer reports: 0
+asan seed 400: fdrun ~/fuzz/libs/fd-asan.so: 60000 records, 60000 equal, 0 differ, 0 refused exit 0 | sanitizer reports: 0
+asan seed 401: fdrun ~/fuzz/libs/fd-asan.so: 60000 records, 60000 equal, 0 differ, 0 refused exit 0 | sanitizer reports: 0
+asan seed 402: fdrun ~/fuzz/libs/fd-asan.so: 60000 records, 60000 equal, 0 differ, 0 refused exit 0 | sanitizer reports: 0
+asan seed 403: fdrun ~/fuzz/libs/fd-asan.so: 60000 records, 60000 equal, 0 differ, 0 refused exit 0 | sanitizer reports: 0
+done

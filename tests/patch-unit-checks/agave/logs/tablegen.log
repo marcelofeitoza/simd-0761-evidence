@@ -1,0 +1,4 @@
+$ cargo +1.98.1 run --locked --release -p tablegen -- t.rs && cmp t.rs ../patched/solana-poseidon/src/bls12381_x5.rs
+wrote t.rs: 495292 bytes, 921 lines, 6654 field elements
+identical
+2af7508a33792e83108ed3649e128fcbbe5fbf060a03915100c15e26764f6c12  t.rs

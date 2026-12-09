@@ -1,0 +1,66 @@
+# solana-sdk 916c242ffb0dd7318de6ff6b8996bf13aceb50ae + patches/2-solana-sdk-916c242f.patch
+$ git apply --index, git diff --cached -M --numstat
+1	0	Cargo.lock
+1	0	poseidon/Cargo.toml
+921	0	poseidon/src/bls12381_x5.rs
+18	4	poseidon/src/lib.rs
+
+$ cargo +nightly fmt --all -- --check
+exit 0
+
+$ cargo +nightly clippy --locked -p solana-poseidon --all-targets -- --deny=warnings --deny=clippy::default_trait_access --deny=clippy::arithmetic_side_effects --deny=clippy::manual_let_else --deny=clippy::used_underscore_binding
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.36s
+exit 0
+
+$ cargo +1.98.1 clippy --locked -p solana-poseidon --all-targets -- --deny=warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.84s
+exit 0
+
+$ cargo +1.89.0 check --locked -p solana-poseidon --all-targets
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.98s
+exit 0
+
+$ env RUSTDOCFLAGS=-D warnings cargo +nightly doc --locked -p solana-poseidon --all-features --no-deps
+ Documenting solana-poseidon v5.0.1 (<work>/sdk/poseidon)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.88s
+   Generated <work>/sdk/doc/solana_poseidon/index.html
+exit 0
+
+$ cargo +1.89.0-sbpf-solana-v1.52 check --locked -p solana-poseidon --target sbpf-solana-solana
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s
+exit 0
+
+$ cargo +nightly check --locked -Zbuild-std=core --target=bpfel-unknown-none -p solana-poseidon
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.18s
+exit 0
+
+$ git diff --cached --check
+exit 0
+
+$ cargo +1.93.1 test --locked -p solana-poseidon
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.68s
+     Running unittests src/lib.rs (<work>/sdk/debug/deps/solana_poseidon-0bf808fb1d43f343)
+
+running 7 tests
+test tests::test_poseidon_input_ones_be ... ok
+test tests::test_poseidon_input_ones_le ... ok
+test tests::test_poseidon_input_ones_twos_le ... ok
+test tests::test_poseidon_input_ones_twos_be ... ok
+test tests::test_poseidon_bls12381_all_widths ... ok
+test tests::test_poseidon_input_without_padding ... ok
+test tests::test_poseidon_input_one ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests solana_poseidon
+
+running 2 tests
+test poseidon/src/lib.rs - hashv (line 188) ... ok
+test poseidon/src/lib.rs - hash (line 294) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+exit 0
+
+The repository pins Rust 1.93.0, which is not installed here; 1.93.1 is. Building the tests takes 3 minutes with the patch and without it
+(3m 01s in an untouched checkout): it is light-poseidon's own BN254 table. After a change in this crate it is 0.7 s against 0.3 s.

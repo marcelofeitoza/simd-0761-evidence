@@ -1,0 +1,3 @@
+2026-12-08T19:50:52.353Z AU's ledger moved to AUP; dead slots from 17990: 18000 
+[2026-12-08T19:50:57.369182151Z INFO  agave_ledger_tool] ledger tool took 5.0s
+2026-12-08T19:50:57.405Z start agave P key AU ip 192.0.2.4 base 8000 vote nofetch 192.0.2.6:8001 192.0.2.3:8001 192.0.2.5:8001 

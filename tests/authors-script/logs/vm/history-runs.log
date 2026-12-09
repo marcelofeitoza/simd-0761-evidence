@@ -1,0 +1,243 @@
+repository 208b5a164c6a252b137997694d90931b2bb851c5; 10.10
+== R10. the deprecated generator generate_parameters_grain.sage (208b5a16, unchanged) with R_F = 8 and other R_P
+sha256 8d692787eee9dbd3ff8aab083a0ffc35c118d9ac70466d3feb179d2b0eaa1630
+blocks/t11_rp57.txt: T 11 8 57, 836 numbers, 0 not of 64 hex digits
+blocks/t11_rp66.txt: T 11 8 66, 935 numbers, 0 not of 64 hex digits
+blocks/t12_rp57.txt: T 12 8 57, 924 numbers, 0 not of 64 hex digits
+blocks/t12_rp60.txt: T 12 8 60, 960 numbers, 0 not of 64 hex digits
+blocks/t13_rp57.txt: T 13 8 57, 1014 numbers, 0 not of 64 hex digits
+blocks/t13_rp65.txt: T 13 8 65, 1118 numbers, 0 not of 64 hex digits
+blocks/t3_rp56.txt: T 3 8 56, 201 numbers, 0 not of 64 hex digits
+blocks/t3_rp57.txt: T 3 8 57, 204 numbers, 0 not of 64 hex digits
+control: blocks/t3_rp57 equals the published poseidonperm_x5_255_3.sage (R_P = 57)
+
+== R8a. 2021-03-31 (59898e2): the BLS12-381 instance files with R_P = 56, run unchanged; control: the same files after the revert (659de89)
+59898e2 poseidonperm_x5_255_3.sage: sha256 ca0426b579a5fda0, R_P = 56
+  exit 0
+  constants: EQUAL to the proposal's t=3 block
+  output state[0] = 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa  EQUALS the proposal
+  whole output list equals test_vectors.txt of the same commit: yes
+659de89 poseidonperm_x5_255_3.sage: sha256 a1d6378253fd87a2, R_P = 57
+  exit 0
+  constants: differ from the proposal's t=3 block
+  output state[0] = 28ce19420fc246a05553ad1e8c98f5c9d67166be2c18e9e4cb4b4e317dd2a78a  differs from the proposal
+  whole output list equals test_vectors.txt of the same commit: yes
+59898e2 poseidonperm_x5_255_5.sage: sha256 9ff2365a21c0c936, R_P = 56
+  exit 0
+  constants: EQUAL to the proposal's t=5 block
+  output state[0] = 2ebfd520dd8b5f26dfdc74e4ca0861495e119e6b43f7df3369dbb2f190cd5866  EQUALS the proposal
+  whole output list equals test_vectors.txt of the same commit: yes
+659de89 poseidonperm_x5_255_5.sage: sha256 ec15930158c8b1c6, R_P = 60
+  exit 0
+  constants: differ from the proposal's t=5 block
+  output state[0] = 2a918b9c9f9bd7bb509331c81e297b5707f6fc7393dcee1b13901a0b22202e18  differs from the proposal
+  whole output list equals test_vectors.txt of the same commit: yes
+
+== R8b. 2020-06-18 (d9382db): t=3 (R_P = 56) and t=5 (R_P = 57). Python 2 print statements: a copy with only those changed (sed)
+-- t=3: R_P = 56; diff of the copy:
+<     print ["{0:#0{1}x}".format(int(entry), hex_length) for entry in words]
+>     print(["{0:#0{1}x}".format(int(entry), hex_length) for entry in words])
+< print "Input:"
+> print("Input:")
+< print "Output:"
+> print("Output:")
+< print "Input (concat):"
+< print "0x" + hex(concat_words_to_large(input_words))
+< print "Output (concat):"
+< print "0x" + hex(concat_words_to_large(output_words))
+> print("Input (concat):")
+> print("0x" + hex(concat_words_to_large(input_words)))
+> print("Output (concat):")
+> print("0x" + hex(concat_words_to_large(output_words)))
+  exit 0
+  output state[0] = 56e1047f7fd060749356b12e34496ff92d7acdb42ba86fcfaf1c9167aaada4cf  differs from the proposal
+-- t=5: R_P = 57; diff of the copy:
+<     print ["{0:#0{1}x}".format(int(entry), hex_length) for entry in words]
+>     print(["{0:#0{1}x}".format(int(entry), hex_length) for entry in words])
+< print "Input:"
+> print("Input:")
+< print "Output:"
+> print("Output:")
+< print "Input (concat):"
+< print "0x" + hex(concat_words_to_large(input_words))
+< print "Output (concat):"
+< print "0x" + hex(concat_words_to_large(output_words))
+> print("Input (concat):")
+> print("0x" + hex(concat_words_to_large(input_words)))
+> print("Output (concat):")
+> print("0x" + hex(concat_words_to_large(output_words)))
+  exit 0
+  output state[0] = 23cd4bc12812b55ec6af37b48fb1ceb9c8956c6e3cda6afb2d263fcd9e3a27ec  differs from the proposal
+the June 2020 t=5 file equals the deprecated generator with R_P = 57 (350 numbers)
+-- t=3 with the two bugs fixed on 2021-03-07 (M * state instead of state * M; the matrix also in the last round), by sed:
+49c49
+<         state_words = list(vector(state_words) * MDS_matrix_field)
+---
+>         state_words = list(MDS_matrix_field * vector(state_words))
+58c58
+<         state_words = list(vector(state_words) * MDS_matrix_field)
+---
+>         state_words = list(MDS_matrix_field * vector(state_words))
+61c61
+<     for r in range(0, R_f - 1):
+---
+>     for r in range(0, R_f):
+68c68
+<         state_words = list(vector(state_words) * MDS_matrix_field)
+---
+>         state_words = list(MDS_matrix_field * vector(state_words))
+70,77d69
+<     # Last round (no matrix multiplication)
+<     # Round constants, nonlinear layer
+<     for i in range(0, t):
+<         state_words[i] = state_words[i] + round_constants_field[round_constants_counter]
+<         round_constants_counter += 1
+<     for i in range(0, t):
+<         state_words[i] = (state_words[i])^5
+<     
+  exit 0
+  output state[0] = 3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa  EQUALS the proposal
+
+== R9. round-number calculators: every distinct version, this prime (255 bits), x^5, 128 bits, t = 2 to 13
+python 2: Python 2.7.15, pycryptodome 3.9.7; python 3: Python 3.12.16
+-- 2019 versions (code/scripts/calc_round_numbers.py), command line <N> <t> <M> <field> <sbox> = 255t t 128 1 1, run unchanged.
+   12be4ee and f07495e print their recommendation without margin, 9d80ec0 with. A copy cut after the recommendation adds one
+   line that prints the other setting.
+12be4ee: sha256 628baf8f2a65cac1; the copy keeps lines 1-166 of 211 and adds: print "OTHER MARGIN (True):", calc_final_numbers_fixed(True)
+f07495e: sha256 27672a847edb3865; the copy keeps lines 1-166 of 211 and adds: print "OTHER MARGIN (True):", calc_final_numbers_fixed(True)
+9d80ec0: sha256 b850ecf8d403c3ac; the copy keeps lines 1-195 of 276 and adds: print "OTHER MARGIN (False):", calc_final_numbers_fixed(False)
+12be4ee t=2: unchanged R_F = 6 R_P = 52 | OTHER MARGIN (True): [8, 56, 72, 18360]
+12be4ee t=3: unchanged R_F = 6 R_P = 52 | OTHER MARGIN (True): [8, 56, 80, 20400]
+12be4ee t=4: unchanged R_F = 6 R_P = 53 | OTHER MARGIN (True): [8, 57, 89, 22695]
+12be4ee t=5: unchanged R_F = 6 R_P = 53 | OTHER MARGIN (True): [8, 57, 97, 24735]
+12be4ee t=6: unchanged R_F = 6 R_P = 53 | OTHER MARGIN (True): [8, 57, 105, 26775]
+12be4ee t=7: unchanged R_F = 6 R_P = 53 | OTHER MARGIN (True): [8, 57, 113, 28815]
+12be4ee t=8: unchanged R_F = 6 R_P = 54 | OTHER MARGIN (True): [8, 59, 123, 31365]
+12be4ee t=9: unchanged R_F = 6 R_P = 54 | OTHER MARGIN (True): [8, 59, 131, 33405]
+12be4ee t=10: unchanged R_F = 6 R_P = 54 | OTHER MARGIN (True): [8, 59, 139, 35445]
+12be4ee t=11: unchanged R_F = 6 R_P = 54 | OTHER MARGIN (True): [8, 59, 147, 37485]
+12be4ee t=12: unchanged R_F = 6 R_P = 54 | OTHER MARGIN (True): [8, 59, 155, 39525]
+12be4ee t=13: unchanged R_F = 6 R_P = 54 | OTHER MARGIN (True): [8, 59, 163, 41565]
+f07495e t=2: unchanged R_F = 6 R_P = 52 | OTHER MARGIN (True): [8, 56, 72, 18360]
+f07495e t=3: unchanged R_F = 6 R_P = 52 | OTHER MARGIN (True): [8, 56, 80, 20400]
+f07495e t=4: unchanged R_F = 6 R_P = 53 | OTHER MARGIN (True): [8, 57, 89, 22695]
+f07495e t=5: unchanged R_F = 6 R_P = 53 | OTHER MARGIN (True): [8, 57, 97, 24735]
+f07495e t=6: unchanged R_F = 6 R_P = 53 | OTHER MARGIN (True): [8, 57, 105, 26775]
+f07495e t=7: unchanged R_F = 6 R_P = 53 | OTHER MARGIN (True): [8, 57, 113, 28815]
+f07495e t=8: unchanged R_F = 6 R_P = 54 | OTHER MARGIN (True): [8, 59, 123, 31365]
+f07495e t=9: unchanged R_F = 6 R_P = 54 | OTHER MARGIN (True): [8, 59, 131, 33405]
+f07495e t=10: unchanged R_F = 6 R_P = 54 | OTHER MARGIN (True): [8, 59, 139, 35445]
+f07495e t=11: unchanged R_F = 6 R_P = 54 | OTHER MARGIN (True): [8, 59, 147, 37485]
+f07495e t=12: unchanged R_F = 6 R_P = 54 | OTHER MARGIN (True): [8, 59, 155, 39525]
+f07495e t=13: unchanged R_F = 6 R_P = 54 | OTHER MARGIN (True): [8, 59, 163, 41565]
+9d80ec0 t=2: unchanged R_F = 8 R_P = 55 | OTHER MARGIN (False): [6, 51, 63, 16065]
+9d80ec0 t=3: unchanged R_F = 8 R_P = 55 | OTHER MARGIN (False): [6, 51, 69, 17595]
+9d80ec0 t=4: unchanged R_F = 8 R_P = 56 | OTHER MARGIN (False): [6, 52, 76, 19380]
+9d80ec0 t=5: unchanged R_F = 8 R_P = 56 | OTHER MARGIN (False): [6, 52, 82, 20910]
+9d80ec0 t=6: unchanged R_F = 8 R_P = 56 | OTHER MARGIN (False): [6, 52, 88, 22440]
+9d80ec0 t=7: unchanged R_F = 8 R_P = 56 | OTHER MARGIN (False): [6, 52, 94, 23970]
+9d80ec0 t=8: unchanged R_F = 8 R_P = 57 | OTHER MARGIN (False): [6, 53, 101, 25755]
+9d80ec0 t=9: unchanged R_F = 8 R_P = 57 | OTHER MARGIN (False): [6, 53, 107, 27285]
+9d80ec0 t=10: unchanged R_F = 8 R_P = 57 | OTHER MARGIN (False): [6, 53, 113, 28815]
+9d80ec0 t=11: unchanged R_F = 8 R_P = 57 | OTHER MARGIN (False): [6, 53, 119, 30345]
+9d80ec0 t=12: unchanged R_F = 8 R_P = 57 | OTHER MARGIN (False): [6, 53, 125, 31875]
+9d80ec0 t=13: unchanged R_F = 8 R_P = 57 | OTHER MARGIN (False): [6, 53, 131, 33405]
+-- 2020-06-18 (d9382db, Python 2) and 2021-03-31 (59898e2, Python 3): prime-based. Unchanged (random primes), then with the exact
+   primes: the lines after '# Single tests' replaced by call lines
+d9382db unchanged: exit 0; first lines: [8, 56, 80, 20400] [8, 57, 105, 26775] [8, 56, 80, 20320] [8, 57, 105, 26670] [8, 42, 234, 14976] 
+59898e2 unchanged: exit 0; all it prints (255, 255, 254, 254 bits with t = 3, 5, 3, 5, then 64 bits t=24): ~/authors-script/hist-runs/calc_59898e2.py:93: SyntaxWarning: invalid escape sequence '\m'   field_string = "\mathbb F_{p}" [8, 56, 80, 20400] [8, 56, 96, 24480] [8, 56, 80, 20320] [8, 56, 96, 24384] [8, 42, 234, 14976] 
+d9382db: the copy keeps 96 of 145 lines and adds 24 call lines
+59898e2: the copy keeps 96 of 146 lines and adds 24 call lines
+d9382db exact: exit 0
+R t=2 with margin [8, 56, 72, 18360] without [6, 52, 64, 16320]
+R t=3 with margin [8, 56, 80, 20400] without [6, 52, 70, 17850]
+R t=4 with margin [8, 56, 88, 22440] without [6, 52, 76, 19380]
+R t=5 with margin [8, 56, 96, 24480] without [6, 52, 82, 20910]
+R t=6 with margin [8, 57, 105, 26775] without [6, 53, 89, 22695]
+R t=7 with margin [8, 57, 113, 28815] without [6, 53, 95, 24225]
+R t=8 with margin [8, 57, 121, 30855] without [6, 53, 101, 25755]
+R t=9 with margin [8, 57, 129, 32895] without [6, 53, 107, 27285]
+R t=10 with margin [8, 57, 137, 34935] without [6, 53, 113, 28815]
+R t=11 with margin [8, 57, 145, 36975] without [6, 53, 119, 30345]
+R t=12 with margin [8, 57, 153, 39015] without [6, 53, 125, 31875]
+R t=13 with margin [8, 57, 161, 41055] without [6, 53, 131, 33405]
+B t=2 with margin [8, 56, 72, 18288] without [6, 52, 64, 16256]
+B t=3 with margin [8, 56, 80, 20320] without [6, 52, 70, 17780]
+B t=4 with margin [8, 56, 88, 22352] without [6, 52, 76, 19304]
+B t=5 with margin [8, 56, 96, 24384] without [6, 52, 82, 20828]
+B t=6 with margin [8, 57, 105, 26670] without [6, 53, 89, 22606]
+B t=7 with margin [8, 57, 113, 28702] without [6, 53, 95, 24130]
+B t=8 with margin [8, 57, 121, 30734] without [6, 53, 101, 25654]
+B t=9 with margin [8, 57, 129, 32766] without [6, 53, 107, 27178]
+B t=10 with margin [8, 57, 137, 34798] without [6, 53, 113, 28702]
+B t=11 with margin [8, 57, 145, 36830] without [6, 53, 119, 30226]
+B t=12 with margin [8, 57, 153, 38862] without [6, 53, 125, 31750]
+B t=13 with margin [8, 57, 161, 40894] without [6, 53, 131, 33274]
+59898e2 exact: exit 0
+~/authors-script/hist-runs/calc_59898e2_exact.py:93: SyntaxWarning: invalid escape sequence '\m'
+  field_string = "\mathbb F_{p}"
+R t=2 with margin [8, 56, 72, 18360] without [6, 52, 64, 16320]
+R t=3 with margin [8, 56, 80, 20400] without [6, 52, 70, 17850]
+R t=4 with margin [8, 56, 88, 22440] without [6, 52, 76, 19380]
+R t=5 with margin [8, 56, 96, 24480] without [6, 52, 82, 20910]
+R t=6 with margin [8, 57, 105, 26775] without [6, 53, 89, 22695]
+R t=7 with margin [8, 57, 113, 28815] without [6, 53, 95, 24225]
+R t=8 with margin [8, 57, 121, 30855] without [6, 53, 101, 25755]
+R t=9 with margin [8, 57, 129, 32895] without [6, 53, 107, 27285]
+R t=10 with margin [8, 57, 137, 34935] without [6, 53, 113, 28815]
+R t=11 with margin [8, 57, 145, 36975] without [6, 53, 119, 30345]
+R t=12 with margin [8, 57, 153, 39015] without [6, 53, 125, 31875]
+R t=13 with margin [8, 57, 161, 41055] without [6, 53, 131, 33405]
+B t=2 with margin [8, 56, 72, 18288] without [6, 52, 64, 16256]
+B t=3 with margin [8, 56, 80, 20320] without [6, 52, 70, 17780]
+B t=4 with margin [8, 56, 88, 22352] without [6, 52, 76, 19304]
+B t=5 with margin [8, 56, 96, 24384] without [6, 52, 82, 20828]
+B t=6 with margin [8, 57, 105, 26670] without [6, 53, 89, 22606]
+B t=7 with margin [8, 57, 113, 28702] without [6, 53, 95, 24130]
+B t=8 with margin [8, 57, 121, 30734] without [6, 53, 101, 25654]
+B t=9 with margin [8, 57, 129, 32766] without [6, 53, 107, 27178]
+B t=10 with margin [8, 57, 137, 34798] without [6, 53, 113, 28702]
+B t=11 with margin [8, 57, 145, 36830] without [6, 53, 119, 30226]
+B t=12 with margin [8, 57, 153, 38862] without [6, 53, 125, 31750]
+B t=13 with margin [8, 57, 161, 40894] without [6, 53, 131, 33274]
+-- generate_params_poseidon.sage, the three versions whose round-number code differs: a38e1c1 (2022-07-17), 32d64c0 (2023-03-14),
+   053a139 (2023-05-02, = 208b5a16). Copy: CR removed, everything from 'FILE = None' on removed, one print line added
+a38e1c1: sha256 4f6ded562d3b53fb; the copy keeps 144 of 504 lines
+32d64c0: sha256 5758c97a5d1a67f1; the copy keeps 144 of 506 lines
+053a139: sha256 a451c8b8d8f1ba05; the copy keeps 154 of 516 lines
+a38e1c1 t=2: ROUNDS with margin [8, 56] without [6, 52]
+a38e1c1 t=3: ROUNDS with margin [8, 56] without [6, 52]
+a38e1c1 t=4: ROUNDS with margin [8, 56] without [6, 52]
+a38e1c1 t=5: ROUNDS with margin [8, 56] without [6, 52]
+a38e1c1 t=6: ROUNDS with margin [8, 57] without [6, 53]
+a38e1c1 t=7: ROUNDS with margin [8, 57] without [6, 53]
+a38e1c1 t=8: ROUNDS with margin [8, 57] without [6, 53]
+a38e1c1 t=9: ROUNDS with margin [8, 57] without [6, 53]
+a38e1c1 t=10: ROUNDS with margin [8, 57] without [6, 53]
+a38e1c1 t=11: ROUNDS with margin [8, 57] without [6, 53]
+a38e1c1 t=12: ROUNDS with margin [8, 57] without [6, 53]
+a38e1c1 t=13: ROUNDS with margin [8, 57] without [6, 53]
+32d64c0 t=2: ROUNDS with margin [8, 56] without [6, 52]
+32d64c0 t=3: ROUNDS with margin [8, 56] without [6, 52]
+32d64c0 t=4: ROUNDS with margin [8, 56] without [6, 52]
+32d64c0 t=5: ROUNDS with margin [8, 56] without [6, 52]
+32d64c0 t=6: ROUNDS with margin [8, 57] without [6, 53]
+32d64c0 t=7: ROUNDS with margin [8, 57] without [6, 53]
+32d64c0 t=8: ROUNDS with margin [8, 57] without [6, 53]
+32d64c0 t=9: ROUNDS with margin [8, 57] without [6, 53]
+32d64c0 t=10: ROUNDS with margin [8, 57] without [6, 53]
+32d64c0 t=11: ROUNDS with margin [8, 57] without [6, 53]
+32d64c0 t=12: ROUNDS with margin [8, 57] without [6, 53]
+32d64c0 t=13: ROUNDS with margin [8, 57] without [6, 53]
+053a139 t=2: ROUNDS with margin [8, 56] without [6, 52]
+053a139 t=3: ROUNDS with margin [8, 56] without [6, 52]
+053a139 t=4: ROUNDS with margin [8, 56] without [6, 52]
+053a139 t=5: ROUNDS with margin [8, 56] without [6, 52]
+053a139 t=6: ROUNDS with margin [8, 57] without [6, 53]
+053a139 t=7: ROUNDS with margin [8, 57] without [6, 53]
+053a139 t=8: ROUNDS with margin [8, 57] without [6, 53]
+053a139 t=9: ROUNDS with margin [8, 57] without [6, 53]
+053a139 t=10: ROUNDS with margin [8, 57] without [6, 53]
+053a139 t=11: ROUNDS with margin [8, 57] without [6, 53]
+053a139 t=12: ROUNDS with margin [8, 57] without [6, 53]
+053a139 t=13: ROUNDS with margin [8, 57] without [6, 53]

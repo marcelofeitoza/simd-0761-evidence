@@ -1,0 +1,11 @@
+--- firedancer/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c.orig	2026-12-08 19:00:54.263376456 +0000
++++ firedancer/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c	2026-12-08 19:00:54.269118892 +0000
+@@ -325,7 +325,7 @@
+ 
+   for( ulong i=0UL; i<vals_len; i++ ) {
+     if( FD_UNLIKELY( ( params ? fd_poseidon_bls12_381_append : fd_poseidon_append )( pos, inputs_haddr[ i ], input_vec_haddr[i].len )==NULL ) ) {
+-      goto soft_error;
++      fd_memset( hash_result, 0, 32UL ); goto soft_error;
+     }
+   }
+ 

@@ -1,0 +1,22 @@
+diff --git a/src/flamenco/runtime/tests/fd_vm_harness.c b/src/flamenco/runtime/tests/fd_vm_harness.c
+index 78b7cdf3a..a095b897f 100644
+--- a/src/flamenco/runtime/tests/fd_vm_harness.c
++++ b/src/flamenco/runtime/tests/fd_vm_harness.c
+@@ -250,7 +250,7 @@ fd_solfuzz_pb_syscall_run( fd_solfuzz_runner_t * runner,
+       FD_LOG_WARNING(( "TODO: syscall returns error, but exec_err not set. this is probably missing a log." ));
+       effects->error = -1;
+     } else {
+-      effects->error = (exec_err <= 0) ? -exec_err : -1;
++      effects->error = (exec_err <= 0) ? -exec_err : -(100+exec_err); /* detail harness: Poseidon errors apart (official: -1) */
+ 
+       /* Map error kind, equivalent to:
+           effects->error_kind = (fd_exec_test_err_kind_t)(vm->instr_ctx->txn_ctx->err.exec_err_kind); */
+@@ -285,7 +285,7 @@ fd_solfuzz_pb_syscall_run( fd_solfuzz_runner_t * runner,
+   /* Skip comparing input data regions if execution failed, because
+      Agave leaks data into the input regions under these circumstances. */
+   ulong input_regions_size = 0UL;
+-  if( syscall_err ) {
++  if( 0 && syscall_err ) { /* detail harness: report the input regions after an abort too */
+     effects->input_data_regions       = NULL;
+     effects->input_data_regions_count = 0UL;
+   } else {

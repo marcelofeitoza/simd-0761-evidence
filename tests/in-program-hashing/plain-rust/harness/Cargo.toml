@@ -1,0 +1,10 @@
+[package]
+name = "harness"
+version = "0.2.0"
+edition = "2021"
+
+[dependencies]
+ark-ff = "0.6"
+ark-bls12-381 = "0.6"
+ark-std = "0.6"
+sha2 = "0.10"

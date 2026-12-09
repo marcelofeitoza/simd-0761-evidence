@@ -1,0 +1,19 @@
+# The untouched source of solana-poseidon 5.0.1 compiled a second time, to measure the noise of the timing.
+[package]
+name = "control"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "../../orig/solana-poseidon/src/lib.rs"
+test = false
+doctest = false
+
+[dependencies]
+ark-bn254 = "0.5.0"
+light-poseidon = "0.4.1"
+thiserror = "2.0"
+
+[lints.rust]
+unexpected_cfgs = "allow"

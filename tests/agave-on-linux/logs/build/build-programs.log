@@ -1,0 +1,158 @@
++ . ~/.cargo/env
+++ case ":${PATH}:" in
+++ export PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ export PATH=~/agave-edge/tools/bin:~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ PATH=~/agave-edge/tools/bin:~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ W=~/agave-edge
++ P=~/agave-edge/top/simd-poseidon-bls-validator/program
++ O=~/agave-edge/sbf
++ rm -rf ~/agave-edge/sbf
++ mkdir -p ~/agave-edge/sbf
++ export CARGO_TARGET_DIR=~/agave-edge/target-sbf
++ CARGO_TARGET_DIR=~/agave-edge/target-sbf
++ cargo-build-sbf --version
+cargo-build-sbf 4.5.0
+Default platform-tools: v1.57
+Default Rust: 1.95.0
++ for v in v0 v1 v2 v3
++ cd ~/agave-edge/top/simd-poseidon-bls-validator/program
++ cargo build-sbf --arch v0 --sbf-out-dir ~/agave-edge/sbf/v0
+info: uninstalling toolchain 1.95.0-sbpf-solana-v1.57
+info: toolchain 1.95.0-sbpf-solana-v1.57 uninstalled
+    Finished `release` profile [optimized] target(s) in 0.17s
++ cp ~/agave-edge/sbf/v0/probe_program.so ~/agave-edge/sbf/probe_sbpv0.so
++ for v in v0 v1 v2 v3
++ cd ~/agave-edge/top/simd-poseidon-bls-validator/program
++ cargo build-sbf --arch v1 --sbf-out-dir ~/agave-edge/sbf/v1
+    Finished `release` profile [optimized] target(s) in 0.19s
++ cp ~/agave-edge/sbf/v1/probe_program.so ~/agave-edge/sbf/probe_sbpv1.so
++ for v in v0 v1 v2 v3
++ cd ~/agave-edge/top/simd-poseidon-bls-validator/program
++ cargo build-sbf --arch v2 --sbf-out-dir ~/agave-edge/sbf/v2
+    Finished `release` profile [optimized] target(s) in 0.16s
++ cp ~/agave-edge/sbf/v2/probe_program.so ~/agave-edge/sbf/probe_sbpv2.so
++ for v in v0 v1 v2 v3
++ cd ~/agave-edge/top/simd-poseidon-bls-validator/program
++ cargo build-sbf --arch v3 --sbf-out-dir ~/agave-edge/sbf/v3
+    Finished `release` profile [optimized] target(s) in 0.18s
++ cp ~/agave-edge/sbf/v3/probe_program.so ~/agave-edge/sbf/probe_sbpv3.so
++ cp ~/agave-edge/sbf/probe_sbpv0.so ~/agave-edge/sbf/probe_program.so
++ cd ~/agave-edge/programs/cpi
++ cargo build-sbf --arch v0 --sbf-out-dir ~/agave-edge/sbf/v0
+   Compiling cpi-program v0.1.0 (~/agave-edge/programs/cpi)
+    Finished `release` profile [optimized] target(s) in 0.59s
++ cargo build-sbf --arch v3 --sbf-out-dir ~/agave-edge/sbf/v3
+   Compiling cpi-program v0.1.0 (~/agave-edge/programs/cpi)
+    Finished `release` profile [optimized] target(s) in 0.53s
++ cp ~/agave-edge/sbf/v0/cpi_program.so ~/agave-edge/sbf/cpi_program.so
++ cp ~/agave-edge/sbf/v3/cpi_program.so ~/agave-edge/sbf/cpi_v3.so
++ D=~/agave-edge/programs/probe-v1
++ mkdir -p ~/agave-edge/programs/probe-v1/src
++ sed -e 's/name = "probe-program"/name = "probe-v1"/' -e 's/^solana-program-entrypoint = "3"/solana-program = "=6.0.0"/' ~/agave-edge/top/simd-poseidon-bls-validator/program/Cargo.toml
++ sed -e 's/^solana_program_entrypoint::entrypoint!/solana_program::entrypoint_deprecated!/' ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs
++ diff ~/agave-edge/top/simd-poseidon-bls-validator/program/Cargo.toml ~/agave-edge/programs/probe-v1/Cargo.toml
+2c2
+< name = "probe-program"
+---
+> name = "probe-v1"
+13c13
+< solana-program-entrypoint = "3"
+---
+> solana-program = "=6.0.0"
++ true
++ diff ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs ~/agave-edge/programs/probe-v1/src/lib.rs
+26c26
+< solana_program_entrypoint::entrypoint!(process_instruction);
+---
+> solana_program::entrypoint_deprecated!(process_instruction);
++ true
++ cd ~/agave-edge/programs/probe-v1
++ cargo build-sbf --arch v0 --sbf-out-dir ~/agave-edge/sbf/v0
+   Compiling probe-v1 v0.1.0 (~/agave-edge/programs/probe-v1)
+    Finished `release` profile [optimized] target(s) in 0.45s
++ cp ~/agave-edge/sbf/v0/probe_v1.so ~/agave-edge/sbf/probe_v1.so
++ sha256sum ~/agave-edge/sbf/cpi_program.so ~/agave-edge/sbf/cpi_v3.so ~/agave-edge/sbf/probe_program.so ~/agave-edge/sbf/probe_sbpv0.so ~/agave-edge/sbf/probe_sbpv1.so ~/agave-edge/sbf/probe_sbpv2.so ~/agave-edge/sbf/probe_sbpv3.so ~/agave-edge/sbf/probe_v1.so
+9aaed89ba7346fab4d123cdf9115a033669f8ea87c1c7ac4f0da1b6eb4794934  ~/agave-edge/sbf/cpi_program.so
+7c8e44f43e65525d614f976b98ef8dae1b64853886e622acc32b85f023fe38ac  ~/agave-edge/sbf/cpi_v3.so
+89a0217f4f1422a1e5cdaf1363797a90464db767658f9902c5c2d3b17222a2af  ~/agave-edge/sbf/probe_program.so
+89a0217f4f1422a1e5cdaf1363797a90464db767658f9902c5c2d3b17222a2af  ~/agave-edge/sbf/probe_sbpv0.so
+7f92d980076ef3de551dff3fbcb444b0e725e88f5ddb19f2f66653ba7eec209e  ~/agave-edge/sbf/probe_sbpv1.so
+1641e7059e6ef5166a0f5c75fb175f10255806a4b98ad214bf164739cdf51de7  ~/agave-edge/sbf/probe_sbpv2.so
+61536377ffde38ca0bdceadbd64df32e98cbecdcfd437f3535b2bad2bccac596  ~/agave-edge/sbf/probe_sbpv3.so
+96bf60c6b2beafbdb8e05b18905e7fb28c742ace4260ff12b78c274549c727b5  ~/agave-edge/sbf/probe_v1.so
++ for f in $O/*.so
+++ basename ~/agave-edge/sbf/cpi_program.so
+++ stat -c %s ~/agave-edge/sbf/cpi_program.so
+++ od -An -tu1 -j48 -N1 ~/agave-edge/sbf/cpi_program.so
++ echo 'cpi_program.so 26656 bytes, sBPF version byte    0'
+cpi_program.so 26656 bytes, sBPF version byte    0
++ for f in $O/*.so
+++ basename ~/agave-edge/sbf/cpi_v3.so
+++ stat -c %s ~/agave-edge/sbf/cpi_v3.so
+++ od -An -tu1 -j48 -N1 ~/agave-edge/sbf/cpi_v3.so
++ echo 'cpi_v3.so 24488 bytes, sBPF version byte    3'
+cpi_v3.so 24488 bytes, sBPF version byte    3
++ for f in $O/*.so
+++ basename ~/agave-edge/sbf/probe_program.so
+++ stat -c %s ~/agave-edge/sbf/probe_program.so
+++ od -An -tu1 -j48 -N1 ~/agave-edge/sbf/probe_program.so
++ echo 'probe_program.so 18920 bytes, sBPF version byte    0'
+probe_program.so 18920 bytes, sBPF version byte    0
++ for f in $O/*.so
+++ basename ~/agave-edge/sbf/probe_sbpv0.so
+++ stat -c %s ~/agave-edge/sbf/probe_sbpv0.so
+++ od -An -tu1 -j48 -N1 ~/agave-edge/sbf/probe_sbpv0.so
++ echo 'probe_sbpv0.so 18920 bytes, sBPF version byte    0'
+probe_sbpv0.so 18920 bytes, sBPF version byte    0
++ for f in $O/*.so
+++ basename ~/agave-edge/sbf/probe_sbpv1.so
+++ stat -c %s ~/agave-edge/sbf/probe_sbpv1.so
+++ od -An -tu1 -j48 -N1 ~/agave-edge/sbf/probe_sbpv1.so
++ echo 'probe_sbpv1.so 18920 bytes, sBPF version byte    1'
+probe_sbpv1.so 18920 bytes, sBPF version byte    1
++ for f in $O/*.so
+++ basename ~/agave-edge/sbf/probe_sbpv2.so
+++ stat -c %s ~/agave-edge/sbf/probe_sbpv2.so
+++ od -An -tu1 -j48 -N1 ~/agave-edge/sbf/probe_sbpv2.so
++ echo 'probe_sbpv2.so 19064 bytes, sBPF version byte    2'
+probe_sbpv2.so 19064 bytes, sBPF version byte    2
++ for f in $O/*.so
+++ basename ~/agave-edge/sbf/probe_sbpv3.so
+++ stat -c %s ~/agave-edge/sbf/probe_sbpv3.so
+++ od -An -tu1 -j48 -N1 ~/agave-edge/sbf/probe_sbpv3.so
++ echo 'probe_sbpv3.so 16808 bytes, sBPF version byte    3'
+probe_sbpv3.so 16808 bytes, sBPF version byte    3
++ for f in $O/*.so
+++ basename ~/agave-edge/sbf/probe_v1.so
+++ stat -c %s ~/agave-edge/sbf/probe_v1.so
+++ od -An -tu1 -j48 -N1 ~/agave-edge/sbf/probe_v1.so
++ echo 'probe_v1.so 18536 bytes, sBPF version byte    0'
+probe_v1.so 18536 bytes, sBPF version byte    0
++ D=~/agave-edge/programs/probe-hi
++ mkdir -p ~/agave-edge/programs/probe-hi/src
++ sed -e 's/name = "probe-program"/name = "probe-hi"/' ~/agave-edge/top/simd-poseidon-bls-validator/program/Cargo.toml
++ sed -e 's/^const UNMAPPED: u64 = 0x10;$/const UNMAPPED: u64 = 0x7_0000_0010;/' ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs
++ diff ~/agave-edge/top/simd-poseidon-bls-validator/program/src/lib.rs ~/agave-edge/programs/probe-hi/src/lib.rs
+28c28
+< const UNMAPPED: u64 = 0x10;
+---
+> const UNMAPPED: u64 = 0x7_0000_0010;
++ true
++ for v in v0 v3
++ cd ~/agave-edge/programs/probe-hi
++ cargo build-sbf --arch v0 --sbf-out-dir ~/agave-edge/sbf/v0
+   Compiling probe-hi v0.1.0 (~/agave-edge/programs/probe-hi)
+    Finished `release` profile [optimized] target(s) in 0.46s
++ cp ~/agave-edge/sbf/v0/probe_hi.so ~/agave-edge/sbf/probe_hi_v0.so
++ for v in v0 v3
++ cd ~/agave-edge/programs/probe-hi
++ cargo build-sbf --arch v3 --sbf-out-dir ~/agave-edge/sbf/v3
+   Compiling probe-hi v0.1.0 (~/agave-edge/programs/probe-hi)
+    Finished `release` profile [optimized] target(s) in 0.43s
++ cp ~/agave-edge/sbf/v3/probe_hi.so ~/agave-edge/sbf/probe_hi_v3.so
++ sha256sum ~/agave-edge/sbf/probe_hi_v0.so ~/agave-edge/sbf/probe_hi_v3.so ~/agave-edge/sbf/cpi_program.so ~/agave-edge/sbf/cpi_v3.so
+20d7d2652ddfd2a0fa49ef11e50ab2357483b3e0767c2087141de37cf78abaff  ~/agave-edge/sbf/probe_hi_v0.so
+68a080fd0dec0c4b919fc7b168a44acc1b977e2691ddefc36bb610fe8d19a4df  ~/agave-edge/sbf/probe_hi_v3.so
+9aaed89ba7346fab4d123cdf9115a033669f8ea87c1c7ac4f0da1b6eb4794934  ~/agave-edge/sbf/cpi_program.so
+7c8e44f43e65525d614f976b98ef8dae1b64853886e622acc32b85f023fe38ac  ~/agave-edge/sbf/cpi_v3.so

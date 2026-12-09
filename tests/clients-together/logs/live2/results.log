@@ -1,0 +1,4 @@
+PASS n0 (Firedancer P) and Agave give every transaction the same error, units and fee | 12322 of 12322 landed transactions seen in its events, 12322 equal; budget calls with cost - 1 left after activation, parameters = 1: 0
+PASS n1 (Firedancer P) and Agave give every transaction the same error, units and fee | 12322 of 12322 landed transactions seen in its events, 12322 equal; budget calls with cost - 1 left after activation, parameters = 1: 0
+
+RESULT: 2 PASS, 0 FAIL, 0 s

@@ -1,0 +1,61 @@
+--log-path ""
+No log
+PROBLEM 9004-19: Firedancer != model: error 8/2 vs -101/2; cu_avail 1397262 vs 1400000 || Agave != Firedancer: error -101/2 vs 8/2; cu_avail 1400000 vs 1397262 | model: 1: parameters unassigned | case: params=0x100000000 endian=0x0 vals=0x200001002 n=0x6 result=0x300000008 cu=1400000 sbpf=0 loader=v3-upgradeable gate=true
+STOPPED after 20 calls (1 problems)
+SUMMARY seed 9004 in 0 s: 20 calls, 1 with a problem
+           4  # an input in heap
+           1  # an input in input: after the data of a writable account
+           4  # an input in input: instruction data
+           8  # an input in input: writable account data
+           2  # an input in nothing mapped
+           3  # an input in rodata
+           6  # an input in stack
+           2  # an input of length 65 to 2^63-1
+           2  # an input of length over 2^63-1
+           2  # an input overlaps the descriptors
+           3  # an input value: 0
+           2  # an input value: 2^255 or more
+          10  # an input value: below the BN254 prime
+           2  # an input value: between the BN254 prime and r
+           1  # descriptors in heap
+           3  # descriptors in input: instruction data
+           2  # descriptors in input: writable account data
+           2  # descriptors in nothing mapped
+           4  # descriptors in stack
+           2  # descriptors not 8-aligned, loader v1 (exempt)
+           1  # descriptors not 8-aligned, loader v2+ (checked)
+           1  # fault: access violation at input: after the data of a writable account
+           1  # fault: access violation at input: read-only account data
+           3  # fault: access violation at nothing mapped
+           1  # fault: access violation at rodata
+           2  # fault: the range starts in a mapped region (crosses its end, or is read-only)
+          14  # feature direct_account_pointers_in_program_input on
+           2  # result in heap
+           2  # result in input: instruction data
+           1  # result in input: read-only account data
+           5  # result in input: writable account data
+           3  # result in stack
+           4  # result overlaps an input
+           6  # the same input twice
+           1  1: parameters unassigned | gate on
+           2  1: parameters=1, gate off | gate off
+           3  2: endianness p1 | gate on
+           1  4: budget below price p1 | gate on
+           1  5: result does not map p1 | gate on
+           2  7: descriptors do not map p0 | gate on
+           3  7: input does not map p1 | gate on
+           2  7: input length over 2^63-1 p0 | gate on
+           1  8: an input is not below the modulus p0 | gate on
+           1  9: hash written p0 n=3 | gate off
+           2  9: hash written p1 n=2 | gate on
+           1  9: hash written p1 n=9 | gate on
+           1  ~ sbpf v0 | loader v1-deprecated
+           5  ~ sbpf v0 | loader v3-upgradeable
+           1  ~ sbpf v1 | loader v1-deprecated
+           2  ~ sbpf v1 | loader v3-upgradeable
+           2  ~ sbpf v2 | loader v1-deprecated
+           2  ~ sbpf v2 | loader v3-upgradeable
+           2  ~ sbpf v2 | loader v4
+           2  ~ sbpf v3 | loader v1-deprecated
+           1  ~ sbpf v3 | loader v2
+           2  ~ sbpf v3 | loader v3-upgradeable

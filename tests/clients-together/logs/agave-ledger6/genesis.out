@@ -1,0 +1,17 @@
+Creation time: 2026-12-08T20:21:10+00:00
+Cluster type: Development
+Genesis hash: GWJRF72CmqAgw7qhw5WsV4uAPKs78w35R8aW7yKeG8Di
+Shred version: 10007
+Ticks per slot: 64
+Hashes per tick: None
+Target tick duration: 4.6875ms
+Slots per epoch: 256
+Warmup epochs: disabled
+Slots per year: 105189753.312
+Inflation { initial: 0.08, terminal: 0.015, taper: 0.15, foundation: 0.05, foundation_term: 7.0, __unused: 0.0 }
+Rent { lamports_per_byte: 6960, exemption_threshold: [0, 0, 0, 0, 0, 0, 240, 63], burn_percent: 50 }
+FeeRateGovernor { lamports_per_signature: 9500, target_lamports_per_signature: 10000, target_signatures_per_slot: 20000, min_lamports_per_signature: 5000, max_lamports_per_signature: 100000, burn_percent: 50 }
+Capitalization: 1003320649799520 lamports in 300 accounts
+Native instruction processors: []
+Rewards pool: {}
+

@@ -1,0 +1,11 @@
+N: 2805
+Security level M: 128
+Field: Prime
+S-box: f(x) = x^5
+[8, 57, 145, 36975]
+Recommendation for N=2805, t=11:
+R_F = 8
+R_P = 57
+S-box cost = 145
+Size cost = 36975
+OTHER MARGIN (False): [6, 53, 119, 30345]

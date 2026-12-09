@@ -1,0 +1,5 @@
+PASS control, firedancer N (no gate: leaves it at the first block with a correct call with parameters = 1 before activation) | replayed slots 1 to 48: 47 bank hashes equal to the cluster's, 1 differ, first different slot Some(48); the cluster's last slot with a test transaction is 863; predicted from the landed transactions: Some((48, 48))
+     93 user:machine-1:f32  ctbtN:[group]:replay:0 src/discof/replay/fd_replay_tile.c(1776)[replay_block_complete]: slot 48: bank hash mismatch, footer declares 8QLo7C3fvR2vabjnFoXE3uk1cQeoEENTEiWpSEsCWKMm but executed DiMPDEJeoCBuQahquy4eq88x5n4j5kw5QPUVrdKqw1ES. 
+     ERR     2026-12-08 19:30:48.746406418 GMT+00 1554859:1555892 user:machine-1:f32  ctbtN:[group]:backt:0 src/discof/backtest/fd_backtest_tile.c(488)[returnable_frag]: replay marked slot=48 as dead
+
+RESULT: 1 PASS, 0 FAIL, 0 s

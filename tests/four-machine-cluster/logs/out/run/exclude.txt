@@ -1,0 +1,3 @@
+14447 15021 rule 8a: A2 killed and restarted
+18000 18105 B: AU refused and exited, replaced by AUP
+18264 19437 rule 8b: A1 restarted from a snapshot before B; cluster halted 19263 (19:54:30 to 20:14)

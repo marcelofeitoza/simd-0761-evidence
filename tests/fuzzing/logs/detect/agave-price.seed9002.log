@@ -1,0 +1,14 @@
+--log-path ""
+No log
+PROBLEM 9002-1: Agave != model: cu_avail 1399396 vs 1399397 || Agave != Firedancer: cu_avail 1399396 vs 1399397 | model: 9: hash written p1 n=1 | case: params=0x1 endian=0x0 vals=0x1000002e8 n=0x1 result=0x400000084 cu=1400000 sbpf=2 loader=v1-deprecated gate=true
+STOPPED after 2 calls (1 problems)
+SUMMARY seed 9002 in 0 s: 2 calls, 1 with a problem
+           1  # an input in stack
+           1  # an input value: between the BN254 prime and r
+           1  # descriptors in rodata
+           1  # feature direct_account_pointers_in_program_input on
+           1  # result in input: instruction data
+           1  1: parameters unassigned | gate on
+           1  9: hash written p1 n=1 | gate on
+           1  ~ sbpf v1 | loader v2
+           1  ~ sbpf v2 | loader v1-deprecated

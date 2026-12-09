@@ -1,0 +1,6 @@
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '~/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+/tmp/sage_i_zfryyp/gp_a38e1c1_8l6fzcbvo.sage.py:137: SyntaxWarning: invalid escape sequence '\m'
+  field_string = "\mathbb F_{p}"
+ROUNDS with margin [8, 57] without [6, 53]

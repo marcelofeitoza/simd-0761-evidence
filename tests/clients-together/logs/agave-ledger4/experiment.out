@@ -1,0 +1,90 @@
+ct0              UNKNOWN        10.77.0.11/32 fe80::1/64 
+ct1              UNKNOWN        10.77.0.12/32 fe80::1/64 
+ct2              UNKNOWN        10.77.0.13/32 fe80::1/64 
+ct3              UNKNOWN        10.77.0.14/32 fe80::1/64 
+ct4              UNKNOWN        10.77.0.15/32 fe80::1/64 
+ct5              UNKNOWN        10.77.0.16/32 fe80::1/64 
+Cluster type: Development
+Genesis hash: HWjA7mLusBWH9A454DaFetYWb26cHNZveY919C6Vrwr9
+Shred version: 49474
+Slots per epoch: 256
+node 0 (AP, build P) at 10.77.0.11: started
+node 1 (AP, build P) at 10.77.0.12: started
+
+#### cluster ["n0 AP FHsqDaze5CjUNVh5dSMQ2AC8SUEjwyC9xDX5b9whbbEg", "n1 AP 68SeMZZ1s1PYTfs4v2aR7mAqmPxZj7uZzqnqmd2Pc4H9"]; transactions sent through ["10.77.0.11:8899", "10.77.0.12:8899"] (0 s)
+version {"feature-set":1821685990,"solana-core":"5.0.0-alpha.2"}
+PASS the feature account does not exist before the test | 8EH4jhBKbrA5jEdnUhmUJNuD5T6vUDuhUBkC1o6xfqPc
+
+#### programs (9 s)
+deployed ~/clients-together/repo/simd-poseidon-bls-coverage/clients-together/sbf-v0/probe2.so (27712 bytes, sha256 5d5218f9969a768c..., sBPF v0) as 4Yu8qhoR1nHB3kNpfEu9FAGByJnrJHDQwtyivgWLfKmN by transactions in 2.1 s
+deployed ~/clients-together/repo/simd-poseidon-bls-coverage/clients-together/sbf-v3/probe2.so (31360 bytes, sha256 ea384545ccbe5a25..., sBPF v3) as 9yoLVpJfpCYZQRgrYVggE7iKAVNvqNxu4BTiyCgn6rUc by transactions in 2.1 s
+deployed ~/clients-together/repo/simd-poseidon-bls-e2e/sbf-out/e2e_program.so (107824 bytes, sha256 1184b99cf69025bc..., sBPF v0) as AmwnWXrCvRMaU39jL5SAFuzgo3undnMHoBRavAQQ5iH9 by transactions in 2.1 s
+loader v2 program HbAGVMH6B6TLgMMhKgzx1FuXLzxgqh2xwYwZJe6bg3iv, loader v1 program 5rcnCLsHCT6cVMAyqVEZE18VdfqQmVaoE3qftVUSpeDg (both in genesis); 4 writable records and one read-only record per program
+units of a whole transaction with one BN254 call, measured: "V0/1:2179 V0/2:2383 V0/3:2709 V0/4:3157 V0/5:3727 V0/6:4419 V0/7:5233 V0/8:6169 V0/9:7227 V0/10:8407 V0/11:9709 V0/12:11133 V3/1:2102 V3/2:2301 V3/3:2622 V3/4:3065 V3/5:3630 V3/6:4317 V3/7:5126 V3/8:6057 V3/9:7110 V3/10:8285 V3/11:9582 V3/12:11001 L1/1:1604 L1/2:1808 L1/3:2134 L1/4:2582 L1/5:3152 L1/6:3844 L1/7:4658 L1/8:5594 L1/9:6652 L1/10:7832 L1/11:9134 L1/12:10558"
+     (with one unit less the same transaction must fail, and with p = 1 it must need exactly the same units: the "Exact" calls below)
+
+#### end-to-end program, gate off (18 s)
+PASS BN254: Groth16 proof and two leaves in one transaction | ok, slot 46, 141215 CU
+PASS BLS12-381: the same flow fails while the gate is off | {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters., slot 48
+
+#### 1362 calls per round, from slot 264 (82 s)
+round 0: 1362 transactions sent in 9.3 s, now slot 313
+round 1: 1362 transactions sent in 9.2 s, now slot 370
+round 2: 1362 transactions sent in 9.4 s, now slot 430
+activation transaction 534Ux2jrrhuhXDobTooGZhZVKeSsY8ZY4i9rEehryr33css6WFiT1eiLG7r6exuK23c2LpfVaqgHRBKRi4iy7jDH signed by the feature's key landed in slot 472; the epoch ends before slot 512
+round 3: 1362 transactions sent in 9.2 s, now slot 520
+round 4: 1362 transactions sent in 9.3 s, now slot 578
+round 5: 1362 transactions sent in 9.3 s, now slot 637
+round 6: 1362 transactions sent in 9.3 s, now slot 696
+round 7: 1362 transactions sent in 9.2 s, now slot 753
+PASS the feature became active in the first slot of the next epoch | activated_at Some(512), boundary 512
+
+#### end-to-end program, gate on (191 s)
+PASS BLS12-381: Groth16 proof and two leaves in one transaction, root equal to the reference | ok, slot 837, 142207 CU, root 4687c0a561117b5e...
+
+#### results (191 s)
+PASS every landed transaction ends as the proposal says (outcome, return value, output) | 10896 of 10896 landed (10896 sent)
+PASS every call landed at least once before activation | 0 of 1362 calls never landed before: []
+PASS every call landed at least once after activation | 0 of 1362 never landed after: []
+PASS correct calls with parameters = 1: all fail before activation, all succeed from it on | before: 967 failed, 0 succeeded; from slot 512: 0 failed, 1233 succeeded
+PASS every staked client produced finalized blocks before and after activation | finalized blocks by leader, before and from slot 512: {(false, "n0 AP"): 272, (false, "n1 AP"): 236, (true, "?"): 8, (true, "n0 AP"): 196, (true, "n1 AP"): 130}
+
+RESULT: 10 PASS, 0 FAIL, 193 s
+PASS the patched nodes ["n0 AP", "n1 AP"] freeze every slot with one bank hash | 862 slots seen, 862 frozen by two or more of them, 862 by all 2, 0 differ, first None
+PASS no patched node logs a bank hash mismatch or a panic | 0 lines
+
+RESULT: 2 PASS, 0 FAIL, 0 s
+stopped
+backtest exit 1
+ERR     2026-12-08 19:22:02.489332394 GMT+00 1419852:1419852 user:machine-1:f32  ctbtP:[group]:main src/app/shared/commands/run/run.c(918)[initialize_workspaces]: ENOMEM-Out of memory when trying to create workspace `metric` at `/mnt/.fdct/.huge/ctbtP_metric.w
+FAIL firedancer P replays every slot with the cluster's bank hash | replayed slots 0 to 0: 0 bank hashes equal to the cluster's, 0 differ, first different slot None; the cluster's last slot with a test transaction is 837
+
+RESULT: 0 PASS, 1 FAIL, 0 s
+backtest exit 1
+ERR     2026-12-08 19:22:04.785738988 GMT+00 1420886:1420886 user:machine-1:f32  ctbtU:[group]:main src/app/shared/commands/run/run.c(918)[initialize_workspaces]: ENOMEM-Out of memory when trying to create workspace `metric` at `/mnt/.fdct/.huge/ctbtU_metric.w
+FAIL control, firedancer U (untouched: leaves the chain at the first slot of the epoch in which the feature becomes active) | replayed slots 0 to 0: 0 bank hashes equal to the cluster's, 0 differ, first different slot None; the cluster's last slot with a test transaction is 837; predicted from the landed transactions: Some((512, 512))
+
+RESULT: 0 PASS, 1 FAIL, 0 s
+backtest exit 1
+ERR     2026-12-08 19:22:05.114800438 GMT+00 1420935:1420935 user:machine-1:f32  ctbtN:[group]:main src/app/shared/commands/run/run.c(918)[initialize_workspaces]: ENOMEM-Out of memory when trying to create workspace `metric` at `/mnt/.fdct/.huge/ctbtN_metric.w
+FAIL control, firedancer N (no gate: leaves it at the first block with a correct call with parameters = 1 before activation) | replayed slots 0 to 0: 0 bank hashes equal to the cluster's, 0 differ, first different slot None; the cluster's last slot with a test transaction is 837; predicted from the landed transactions: Some((48, 48))
+
+RESULT: 0 PASS, 1 FAIL, 0 s
+backtest exit 1
+ERR     2026-12-08 19:22:05.417710904 GMT+00 1421084:1421084 user:machine-1:f32  ctbtW:[group]:main src/app/shared/commands/run/run.c(918)[initialize_workspaces]: ENOMEM-Out of memory when trying to create workspace `metric` at `/mnt/.fdct/.huge/ctbtW_metric.w
+FAIL control, firedancer W (one wrong digit: leaves it at the first block with a hash of 12 inputs) | replayed slots 0 to 0: 0 bank hashes equal to the cluster's, 0 differ, first different slot None; the cluster's last slot with a test transaction is 837; predicted from the landed transactions: Some((518, 518))
+
+RESULT: 0 PASS, 1 FAIL, 0 s
+backtest exit 1
+ERR     2026-12-08 19:22:05.717717652 GMT+00 1421220:1421220 user:machine-1:f32  ctbtC:[group]:main src/app/shared/commands/run/run.c(918)[initialize_workspaces]: ENOMEM-Out of memory when trying to create workspace `metric` at `/mnt/.fdct/.huge/ctbtC_metric.w
+FAIL control, firedancer C (one unit less: leaves it at the first block with a call that has one unit too few) | replayed slots 0 to 0: 0 bank hashes equal to the cluster's, 0 differ, first different slot None; the cluster's last slot with a test transaction is 837; predicted from the landed transactions: Some((544, 544))
+
+RESULT: 0 PASS, 1 FAIL, 0 s
+FAIL replay (Firedancer backtest-P) and Agave give every transaction the same error, units and fee | 0 of 10899 landed transactions seen in its events, 0 equal
+
+RESULT: 0 PASS, 1 FAIL, 0 s
+ledger tool exit 0
+PASS agave P replays every slot with the cluster's bank hash | replayed slots 0 to 861: 862 bank hashes equal to the cluster's, 0 differ, first different slot None; the cluster's last slot with a test transaction is 837
+
+RESULT: 1 PASS, 0 FAIL, 0 s
+ALL DONE

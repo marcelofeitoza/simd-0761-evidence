@@ -1,0 +1,48 @@
+fdhash: the patched Firedancer Poseidon, compiled natively, against independent Rust implementations
+[build] sha256 ea96fc2ae42c247e91c28a05da443fa70982696947db939506b197d18e0a60b4 src/third_party/blst/bindings/blst.h
+[build] sha256 d0a46f773857136a15edfe379962740b8acaaa4af055694f2968f2b3d25502d8 src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
+[build] sha256 644052f7c65b093c93e1d4dd854b6655335178788b6e32a78fe8107a7f09ee0f src/ballet/bn254/fd_poseidon.c
+[build] sha256 23f4196bd194d1b53c2411a26d9445ebd386652127024a8aba0e28debd8c1d6f src/ballet/bn254/fd_poseidon_bls12_381.c
+[build] sha256 8a54e84fbe0549ed0074963b430ed5f0a3a66a03c1ec18a31abb1632aceec5e5 src/ballet/bn254/fd_poseidon.h
+[build] sha256 8d8def0ab6dae1e41c55e02171978975cc9174bc1a240ca8d58c46fc05d03a15 src/ballet/bn254/fd_poseidon_params.c
+[build] sha256 30794842cf068862d8eac87fbad866827dd4afed2a027524792639381f1ffbc2 src/ballet/bn254/fd_poseidon_bls12_381_params.c
+[build] sha256 dabc9292635a2cab5d922951ca9d560b27bd819033fd225d46a6c4210b213fb7 src/ballet/bn254/fd_bn254_scalar.h
+[build] sha256 927b065941e646f255e40f45dad03c29b5a9bda61e9ab7677a6c5073adf00b9c src/ballet/bigint/fd_uint256.h
+[build] sha256 18b0bfa07395d4624f2aa32bf449a521f711f3bfbe255910798733b1d1b9eb8c src/ballet/bigint/fd_uint256_mul.h
+[build] sha256 eaea7abd93e8cbce987629030b04e5d651c959e760537fe1b075316d32a9f272 src/ballet/bigint/fd_uint256_mul.inc
+[build] sha256 bfe2fea01dcd9e78bfaca1cc16bc81cd0e4f3661753084f7382208239145f3d4 src/third_party/fiat-crypto/bn254_scalar_64.c
+[build] C compiler: Ubuntu clang version 18.1.3 (1ubuntu1) (clang, chosen with SHIM_CC)
+[build] flags from: config/machine/native.mk (feature macros from the compiler's predefined macros for this -march, the rule that file uses), config/base.mk, config/extra/with-gcc.mk or with-clang.mk, with-x86-64.mk, with-debug.mk, with-security.mk, with-brutality.mk (without -Werror), with-optimization.mk, with-threads.mk, with-hosted.mk, config/everything.mk (-fcf-protection=return)
+[build] flags: -std=c17 -fno-strict-overflow -DFD_USING_CLANG=1 -g2 -fno-omit-frame-pointer -O3 -ffp-contract=off -fno-math-errno -DFD_HAS_OPTIMIZATION=1 -mfpmath=sse -falign-functions=32 -Xclang -target-feature -Xclang +fast-vector-fsqrt -Wall -Wextra -Wpedantic -Wstrict-aliasing=2 -Wconversion -Wdouble-promotion -Wformat-security -Wimplicit-fallthrough -Wno-address-of-packed-member -Wno-unused-command-line-argument -Wno-bitwise-instead-of-logical -Wno-gnu-zero-variadic-macro-arguments -fPIC -fstack-protector-strong -D_FORTIFY_SOURCE=2 -fcf-protection=return -D_XOPEN_SOURCE=700 -DFD_HAS_HOSTED=1 -pthread -DFD_HAS_ATOMIC=1 -march=native -mtune=native -DFD_HAS_SHANI=1 -DFD_HAS_INT128=1 -DFD_HAS_ALLOCA=1 -DFD_HAS_THREADS=1 -DFD_HAS_X86=1 -DFD_HAS_SSE=1 -DFD_HAS_AVX=1 -DFD_HAS_GFNI=1 -DFD_IS_X86_64=1 -DFD_HAS_AESNI=1 -DFD_HAS_AVX512=1 -DFD_HAS_DOUBLE=1
+[build] blst: the tree's src/third_party/blst
+[build] compiled src/ballet/bn254/fd_poseidon.c: 0 compiler warning(s)
+[build] compiled src/ballet/bn254/fd_poseidon_bls12_381.c: 0 compiler warning(s)
+[build] compiled src/flamenco/vm/syscall/fd_vm_syscall_crypto.c: 0 compiler warning(s)
+[build] compiled shim.c: 0 compiler warning(s)
+[build] compiled src/third_party/blst/fd_blst_curve.c: 0 compiler warning(s)
+[build] compiled src/third_party/blst/fd_blst_field.c: 0 compiler warning(s)
+[build] compiled src/third_party/blst/build/assembly.S: 0 compiler warning(s)
+[build] compiler warnings located in files the patch adds or changes, or in shim.c: 0; located in Firedancer files the patch does not touch: 0 (Firedancer's make uses -Werror; this build does not)
+[e] compiled code path: FD_HAS_X86 1, __BMI2__ 1, __ADX__ 1, FD_HAS_INT128 1, USE_FIAT_CRYPTO_MUL 0, FD_HAS_AVX 1, FD_HAS_AVX512 1
+[e] multiplication fd_uint256_mul_mod_p (BN254; also BLS12-381, except in alternatives/blst): ASSEMBLY branch of fd_uint256_mul.h (src/ballet/bigint/fd_uint256_mul.inc: mulx, adcx, adox)
+[e] fd_poseidon_t: 448 bytes, alignment 64
+[e] host CPU (CPUID brand string): AMD EPYC 9B14
+[e] CPUID leaf 7 subleaf 0 EBX: bit 8 (BMI2) 1, bit 19 (ADX) 1
+[e] x86 extensions the compiler was allowed to use (-march): sse3 ssse3 sse4.1 sse4.2 popcnt avx avx2 fma bmi1 bmi2 adx lzcnt movbe aes pclmulqdq sha avx512f avx512bw avx512cd avx512dq avx512vl avx512ifma avx512vbmi gfni vaes vpclmulqdq f16c avx512vnni avx512bitalg avx512vbmi2 avx512vpopcntdq avx512bf16 sse4a
+[e] every one of them is reported by this CPU: yes
+[e] tree that was compiled: this folder's patch (fd_poseidon_bls12_381.c compiles fd_poseidon.c a second time)
+nanoseconds per hash, new inputs for every hash, through Firedancer's code (init, one append per input, fini), little endian
+each figure: min and median of 21 repetitions; one repetition is 2000 hashes (500 from 4 inputs up)
+inputs  1:  BN254 min   10653.9 median   10663.5  BLS12-381 min    9654.6 median    9671.5  BLS12-381/BN254 (min) 0.906
+inputs  2:  BN254 min   15041.7 median   15055.8  BLS12-381 min   13392.9 median   13440.8  BLS12-381/BN254 (min) 0.890
+inputs  3:  BN254 min   19365.2 median   19386.7  BLS12-381 min   17526.6 median   17556.5  BLS12-381/BN254 (min) 0.905
+inputs  4:  BN254 min   25346.7 median   25408.9  BLS12-381 min   21714.6 median   21769.6  BLS12-381/BN254 (min) 0.857
+inputs  5:  BN254 min   30781.6 median   30832.1  BLS12-381 min   26674.0 median   26740.8  BLS12-381/BN254 (min) 0.867
+inputs  6:  BN254 min   37714.4 median   37781.3  BLS12-381 min   31987.1 median   32037.2  BLS12-381/BN254 (min) 0.848
+inputs  7:  BN254 min   44821.8 median   44878.0  BLS12-381 min   37344.0 median   37418.8  BLS12-381/BN254 (min) 0.833
+inputs  8:  BN254 min   50582.4 median   50644.3  BLS12-381 min   43299.1 median   43395.8  BLS12-381/BN254 (min) 0.856
+inputs  9:  BN254 min   55531.6 median   55604.3  BLS12-381 min   49377.2 median   49433.4  BLS12-381/BN254 (min) 0.889
+inputs 10:  BN254 min   66057.7 median   66132.4  BLS12-381 min   55618.4 median   55666.1  BLS12-381/BN254 (min) 0.842
+inputs 11:  BN254 min   69740.6 median   69808.8  BLS12-381 min   62149.8 median   62219.9  BLS12-381/BN254 (min) 0.891
+inputs 12:  BN254 min   80946.3 median   81035.5  BLS12-381 min   68998.3 median   69066.5  BLS12-381/BN254 (min) 0.852
+Run on x86_64 linux, CPU AMD EPYC 9B14, compiler clang 18.1.3 (1ubuntu1), -march=native -mtune=native, multiplication branch: assembly (mulx, adcx, adox).

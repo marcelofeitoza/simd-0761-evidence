@@ -1,0 +1,250 @@
+program 8be57cfa82824140ef6142f6a68faebc0705ff0f6b4272ca1c8492c5e8754995
+workspace 8f9b0f95f248bcc6dca9d00e462f617774de5e3f6757c2a0996e46d0e7efe042
+control workspace b343e9a3ab89347249be0736944b6db576c17a38a096acfcbe3ad7210eebc56a
+0100000000000000000000000000000000000000000000000000000000000000 0200000000000000000000000000000000000000000000000000000000000000
+  expected fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+  agave interpreter result: Ok(0)
+  agave interpreter return data: fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+  agave jit result: Ok(0)
+  agave jit return data: fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: fae5084e433db1cc958dacdcd2b1a765f9f3cbcff9c5febf752b960e0b31b83f
+0000000000000000000000000000000000000000000000000000000000000000 0000000000000000000000000000000000000000000000000000000000000000
+  expected 5e50aafa7da529234e62d37de16fa73353adb6f47f8aaf8e61c4252499720772
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 5e50aafa7da529234e62d37de16fa73353adb6f47f8aaf8e61c4252499720772
+  agave jit result: Ok(0)
+  agave jit return data: 5e50aafa7da529234e62d37de16fa73353adb6f47f8aaf8e61c4252499720772
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 5e50aafa7da529234e62d37de16fa73353adb6f47f8aaf8e61c4252499720772
+00000000fffffffffe5bfeff02a4bd5305d8a10908d83933487d9d2953a7ed73 00000000fffffffffe5bfeff02a4bd5305d8a10908d83933487d9d2953a7ed73
+  expected 6d98d794680a75329094ae1c44c001dcf133d1b1fa6fe45bedb325bec7aa651e
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 6d98d794680a75329094ae1c44c001dcf133d1b1fa6fe45bedb325bec7aa651e
+  agave jit result: Ok(0)
+  agave jit return data: 6d98d794680a75329094ae1c44c001dcf133d1b1fa6fe45bedb325bec7aa651e
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 6d98d794680a75329094ae1c44c001dcf133d1b1fa6fe45bedb325bec7aa651e
+e7d1cc2fdb14b4df41caba8f6e9e4f6610d3d9a7b773d2d4e326e5cb39ba8b62 6c8dd6a4f36ab8850b6e878d972415d298d70eaa620e6be13f12ad68c151bc4f
+  expected cf65a42db4ff1c054bf90dc156ada9c9b9623d6f8e7ddbfc45d1773681776c13
+  agave interpreter result: Ok(0)
+  agave interpreter return data: cf65a42db4ff1c054bf90dc156ada9c9b9623d6f8e7ddbfc45d1773681776c13
+  agave jit result: Ok(0)
+  agave jit return data: cf65a42db4ff1c054bf90dc156ada9c9b9623d6f8e7ddbfc45d1773681776c13
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: cf65a42db4ff1c054bf90dc156ada9c9b9623d6f8e7ddbfc45d1773681776c13
+0000000000000000000000000000000000000000000000000000000000000000 00000000fffffffffe5bfeff02a4bd5305d8a10908d83933487d9d2953a7ed73
+  expected 6def9e21392fcd3a0a01309a199a2471a7c6c8a0dfec4a7a0de390dd08be601a
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 6def9e21392fcd3a0a01309a199a2471a7c6c8a0dfec4a7a0de390dd08be601a
+  agave jit result: Ok(0)
+  agave jit return data: 6def9e21392fcd3a0a01309a199a2471a7c6c8a0dfec4a7a0de390dd08be601a
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 6def9e21392fcd3a0a01309a199a2471a7c6c8a0dfec4a7a0de390dd08be601a
+00000000fffffffffe5bfeff02a4bd5305d8a10908d83933487d9d2953a7ed73 0100000000000000000000000000000000000000000000000000000000000000
+  expected 97267837d435fc57554d4338a8877f861abebaf5ea919294b75c5d182f45c619
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 97267837d435fc57554d4338a8877f861abebaf5ea919294b75c5d182f45c619
+  agave jit result: Ok(0)
+  agave jit return data: 97267837d435fc57554d4338a8877f861abebaf5ea919294b75c5d182f45c619
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 97267837d435fc57554d4338a8877f861abebaf5ea919294b75c5d182f45c619
+e7e3a8ea0b286c7fe0abf91c871971e4b7a0b858414a1735361c5bd8fa1fce62 8e67b6972c9783ecc12873be3316f90cd0de7d9d855e1f106d9130502597d81f
+  expected f5638819ed021a2660c85d7155ee4d814db520d7023a96e0410d1304d5336845
+  agave interpreter result: Ok(0)
+  agave interpreter return data: f5638819ed021a2660c85d7155ee4d814db520d7023a96e0410d1304d5336845
+  agave jit result: Ok(0)
+  agave jit return data: f5638819ed021a2660c85d7155ee4d814db520d7023a96e0410d1304d5336845
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: f5638819ed021a2660c85d7155ee4d814db520d7023a96e0410d1304d5336845
+0f0b87126b4c9487d926b3c96514ca36d4d69aa76c34bc3479d6486eab46e834 94f94443ea312c9e275984b52ce0861bc761d6a5b27191eb76bdd14cfc3adc4b
+  expected cf5a9fad89f9cd3d601f45724d0908e60416dc7847b8cdad6a49917ea6a6e96d
+  agave interpreter result: Ok(0)
+  agave interpreter return data: cf5a9fad89f9cd3d601f45724d0908e60416dc7847b8cdad6a49917ea6a6e96d
+  agave jit result: Ok(0)
+  agave jit return data: cf5a9fad89f9cd3d601f45724d0908e60416dc7847b8cdad6a49917ea6a6e96d
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: cf5a9fad89f9cd3d601f45724d0908e60416dc7847b8cdad6a49917ea6a6e96d
+0aab0ec2ae24b09bdc34f9a0942536f0b5710472349a3c4516b4e67dc9cb6e17 fdbcce39d94bf15808828591605fdb6d76e0bf3396281aa483884e3cf5eca352
+  expected 4d8004ef71af087b72b7d190d33ed4135d0bdc5b2ebe22c4ee574d2f52b46b32
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 4d8004ef71af087b72b7d190d33ed4135d0bdc5b2ebe22c4ee574d2f52b46b32
+  agave jit result: Ok(0)
+  agave jit return data: 4d8004ef71af087b72b7d190d33ed4135d0bdc5b2ebe22c4ee574d2f52b46b32
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 4d8004ef71af087b72b7d190d33ed4135d0bdc5b2ebe22c4ee574d2f52b46b32
+00cf9f90fbb478a69e3091d83f7a4da37ff5814fd0de4d24554966a3169bb46f 8770967fd4dee63aa69da9c74fd0f7b31d67cf4f01d7bae0939e4c6fd0ef242d
+  expected 943783b1b7b57551ed9c7e1e3df5985c4a21b1864f499b99521d40ec73f2556a
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 943783b1b7b57551ed9c7e1e3df5985c4a21b1864f499b99521d40ec73f2556a
+  agave jit result: Ok(0)
+  agave jit return data: 943783b1b7b57551ed9c7e1e3df5985c4a21b1864f499b99521d40ec73f2556a
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 943783b1b7b57551ed9c7e1e3df5985c4a21b1864f499b99521d40ec73f2556a
+6dc3bb093341440e6953e7256b8ea6bb30e6a23f66f70b8f82fd0d7de148de63 bfde1fb7ebeace54c2aed5019303e0fe1ff55b0da589b27135e575a561fa7b68
+  expected f9d77d80d0be262b0cf0dc26b53f2efa1476061230804768e39b7087bd329c65
+  agave interpreter result: Ok(0)
+  agave interpreter return data: f9d77d80d0be262b0cf0dc26b53f2efa1476061230804768e39b7087bd329c65
+  agave jit result: Ok(0)
+  agave jit return data: f9d77d80d0be262b0cf0dc26b53f2efa1476061230804768e39b7087bd329c65
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: f9d77d80d0be262b0cf0dc26b53f2efa1476061230804768e39b7087bd329c65
+bde39e4095aebc55ba19a43ea6d87950114ea5157b1fb73897ced035a2dcf414 757725cd830f7068db40baacd32cc5849a625ca8263df1eedf3cf90773bf3d4f
+  expected 1fe2eaf4c8febd15be8f750c429c87c4559d1336e46f6883b0bea132938ad74e
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 1fe2eaf4c8febd15be8f750c429c87c4559d1336e46f6883b0bea132938ad74e
+  agave jit result: Ok(0)
+  agave jit return data: 1fe2eaf4c8febd15be8f750c429c87c4559d1336e46f6883b0bea132938ad74e
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 1fe2eaf4c8febd15be8f750c429c87c4559d1336e46f6883b0bea132938ad74e
+6519ee0a78084409d500fb2557a0ed1c684303e912f09f66d3acbf6f61127173 8e7678ef07fe9cc5a36930b9785bf719a4d869b2f5ade8594030fd3ebac72858
+  expected 62a5a0208d3d440bdcfcf095465074021f40245df5fc05db96ee8ad9c0c3cf55
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 62a5a0208d3d440bdcfcf095465074021f40245df5fc05db96ee8ad9c0c3cf55
+  agave jit result: Ok(0)
+  agave jit return data: 62a5a0208d3d440bdcfcf095465074021f40245df5fc05db96ee8ad9c0c3cf55
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 62a5a0208d3d440bdcfcf095465074021f40245df5fc05db96ee8ad9c0c3cf55
+d3faf7f4392fc05ae6c176c6f1d491e0e595bc4b0a33753c8e35ae49ed17323e 64cacbaaa75d7c3fb20844e5ab9dbf32331456732b6d330398901498c9601972
+  expected ef063010840a431533f098868681caebc579016b92fd2c33bc417f65b2447035
+  agave interpreter result: Ok(0)
+  agave interpreter return data: ef063010840a431533f098868681caebc579016b92fd2c33bc417f65b2447035
+  agave jit result: Ok(0)
+  agave jit return data: ef063010840a431533f098868681caebc579016b92fd2c33bc417f65b2447035
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: ef063010840a431533f098868681caebc579016b92fd2c33bc417f65b2447035
+fb11f8f616331f3518ff1e994fd8fffee604bc97dafb888b6f85d04762d42409 a49f99580702cd09db89118aedad12ba8bf4d9837bdc470c00c2f2a953156150
+  expected f4de237fd842a2a61e2fec06a475e468043a649355e85d09ffea0837eb19c402
+  agave interpreter result: Ok(0)
+  agave interpreter return data: f4de237fd842a2a61e2fec06a475e468043a649355e85d09ffea0837eb19c402
+  agave jit result: Ok(0)
+  agave jit return data: f4de237fd842a2a61e2fec06a475e468043a649355e85d09ffea0837eb19c402
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: f4de237fd842a2a61e2fec06a475e468043a649355e85d09ffea0837eb19c402
+36cdbde7ba29cfb72c3bffb2e90c12595a8e8525a0563851c653ea1278e0324e e0b6e17fa7bddb21cd913926deb300bc1199756cab0712f8ec7cd265c5944c50
+  expected 310eaa30394cfc7353d94e57d3d47014de2c0b9e2409e96d99071d3332c6ff20
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 310eaa30394cfc7353d94e57d3d47014de2c0b9e2409e96d99071d3332c6ff20
+  agave jit result: Ok(0)
+  agave jit return data: 310eaa30394cfc7353d94e57d3d47014de2c0b9e2409e96d99071d3332c6ff20
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 310eaa30394cfc7353d94e57d3d47014de2c0b9e2409e96d99071d3332c6ff20
+8008cb8b3d6ae33dd142b05cabcca5e1e79f0e0e91ce21c4face5d3646745234 5aeaab2e39a268060e6b5b5d6dcecca358deea00b81f6ef4e49d5f2ab50ec26c
+  expected 86c464c8c130e712539e7f6ae5e542b6df86bbfb241a72b20c8ed7792c7a6023
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 86c464c8c130e712539e7f6ae5e542b6df86bbfb241a72b20c8ed7792c7a6023
+  agave jit result: Ok(0)
+  agave jit return data: 86c464c8c130e712539e7f6ae5e542b6df86bbfb241a72b20c8ed7792c7a6023
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 86c464c8c130e712539e7f6ae5e542b6df86bbfb241a72b20c8ed7792c7a6023
+dedbee9309ca1c28a9b55581ca83f62386fbcf60ffbd00b8a435db7dab630834 8878556324a93f7d3974aeff77a9cf1893afae6a63c8c2364f43a7fd55ba0533
+  expected 94a013f5721ab7c39eea9f529b3857c03dd60a22c2befd1737350c643c46615a
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 94a013f5721ab7c39eea9f529b3857c03dd60a22c2befd1737350c643c46615a
+  agave jit result: Ok(0)
+  agave jit return data: 94a013f5721ab7c39eea9f529b3857c03dd60a22c2befd1737350c643c46615a
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 94a013f5721ab7c39eea9f529b3857c03dd60a22c2befd1737350c643c46615a
+d58c84259bb1c5585014ea012936ed8a6a7b7e815107755ac1aabf802cea3c29 18b070077aa063133a1b25d13183d0809207f41715796395a074e6fc0e5b0200
+  expected 48642073aa98e74279d5dfc0634f87e2019221baade105308ffca30b63dcba49
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 48642073aa98e74279d5dfc0634f87e2019221baade105308ffca30b63dcba49
+  agave jit result: Ok(0)
+  agave jit return data: 48642073aa98e74279d5dfc0634f87e2019221baade105308ffca30b63dcba49
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 48642073aa98e74279d5dfc0634f87e2019221baade105308ffca30b63dcba49
+0a8c19242146250fd48117e83e832453a30ab7065ecce7cb257c32fb36e98b3f dd9debc712fd1d8b262574d551fc1e59934532c30735151165bfc25623b15614
+  expected a418ee813f468ec8f4f2f3d5ac68850cd88350605bae2dab2299334bb5399540
+  agave interpreter result: Ok(0)
+  agave interpreter return data: a418ee813f468ec8f4f2f3d5ac68850cd88350605bae2dab2299334bb5399540
+  agave jit result: Ok(0)
+  agave jit return data: a418ee813f468ec8f4f2f3d5ac68850cd88350605bae2dab2299334bb5399540
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: a418ee813f468ec8f4f2f3d5ac68850cd88350605bae2dab2299334bb5399540
+c59f72cd9fbe88747aef46698d8aa26caa6752c5a34c8c18c85e16f29415e505 a8bfa1230299d16fd716d2d534ced1213ae752446a6e68ec74cc6c40a4dd3d39
+  expected 3adc8f5426cc674b1bfcae1bee4e6eb563180c91c9682adda63fd893c8708f4c
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 3adc8f5426cc674b1bfcae1bee4e6eb563180c91c9682adda63fd893c8708f4c
+  agave jit result: Ok(0)
+  agave jit return data: 3adc8f5426cc674b1bfcae1bee4e6eb563180c91c9682adda63fd893c8708f4c
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 3adc8f5426cc674b1bfcae1bee4e6eb563180c91c9682adda63fd893c8708f4c
+ec88899ba153890dfd203b4a938d9013fcc98015ecad1d406f3778da4e064e2a c1fcae26e26c254e78b134f4ee77b1561a86ebbe8555c91896979850f5ee2511
+  expected e74e637b7485854d544e6b893d1684ab6390288b1fb2641f15eea5919571fb3a
+  agave interpreter result: Ok(0)
+  agave interpreter return data: e74e637b7485854d544e6b893d1684ab6390288b1fb2641f15eea5919571fb3a
+  agave jit result: Ok(0)
+  agave jit return data: e74e637b7485854d544e6b893d1684ab6390288b1fb2641f15eea5919571fb3a
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: e74e637b7485854d544e6b893d1684ab6390288b1fb2641f15eea5919571fb3a
+39839c88b2af7dc97f5434f2c85ccaae17c364e29e2c8f2c512f5080d774e95a 4d7b2fc8b81e33b37b5efd6d2646c1210bacfd9d3233ed545d81f16446ed6a06
+  expected a15830c235b45509677c02a5af297ab1047eb2f7615960def10894c71c0dec27
+  agave interpreter result: Ok(0)
+  agave interpreter return data: a15830c235b45509677c02a5af297ab1047eb2f7615960def10894c71c0dec27
+  agave jit result: Ok(0)
+  agave jit return data: a15830c235b45509677c02a5af297ab1047eb2f7615960def10894c71c0dec27
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: a15830c235b45509677c02a5af297ab1047eb2f7615960def10894c71c0dec27
+5a788b15ce11089e2a3821f433b8bafcda3036dd3ec69ed43b2a6d7f95f90753 ae1ec016e96bc5d453799ddf9a4fd2f6721eea8a01682fa14c021bfb096e7d45
+  expected f1cd69ef984524c4eca1c36173b5399ccee039088328d3570e2801333d7a9d0b
+  agave interpreter result: Ok(0)
+  agave interpreter return data: f1cd69ef984524c4eca1c36173b5399ccee039088328d3570e2801333d7a9d0b
+  agave jit result: Ok(0)
+  agave jit return data: f1cd69ef984524c4eca1c36173b5399ccee039088328d3570e2801333d7a9d0b
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: f1cd69ef984524c4eca1c36173b5399ccee039088328d3570e2801333d7a9d0b
+6b6aca6b914e24bb7f0434febb62cc2cb79328a3ca2355f750cf9c7039f30b0d ce2238f9d87dab7a0b218d400c474e91891977ec492e1b78fab5acea51b52872
+  expected 2bbd02f15eafaa4b7295bd4f8ddfa3f577530f44ba719c03e7910cf9a3371528
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 2bbd02f15eafaa4b7295bd4f8ddfa3f577530f44ba719c03e7910cf9a3371528
+  agave jit result: Ok(0)
+  agave jit return data: 2bbd02f15eafaa4b7295bd4f8ddfa3f577530f44ba719c03e7910cf9a3371528
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 2bbd02f15eafaa4b7295bd4f8ddfa3f577530f44ba719c03e7910cf9a3371528
+10d2c9d0c464637ef689b69457b2526f79794429e9ba897a1485e27d6122be4d 58153404f63a1076722b7631a0a8a4bea45bb85e331c40b413424119c5c1be40
+  expected 12a4aac9c61096a1051a7fce114b141255176b42f5349603eefdec5272efbf49
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 12a4aac9c61096a1051a7fce114b141255176b42f5349603eefdec5272efbf49
+  agave jit result: Ok(0)
+  agave jit return data: 12a4aac9c61096a1051a7fce114b141255176b42f5349603eefdec5272efbf49
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 12a4aac9c61096a1051a7fce114b141255176b42f5349603eefdec5272efbf49
+5524cfa3ecb8e645e19778fed690cffd7502de02cf5321ce5457c06215c29904 047e742a3a0e6f0b7c1f0fe6998242b649ae318a78f9cfca57a7c7e5505c8312
+  expected 5dec9fd8ff572c09af8bf8ac8454dd86ed63bf3298c519bc7c38397fe1f8cb55
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 5dec9fd8ff572c09af8bf8ac8454dd86ed63bf3298c519bc7c38397fe1f8cb55
+  agave jit result: Ok(0)
+  agave jit return data: 5dec9fd8ff572c09af8bf8ac8454dd86ed63bf3298c519bc7c38397fe1f8cb55
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 5dec9fd8ff572c09af8bf8ac8454dd86ed63bf3298c519bc7c38397fe1f8cb55
+aadeb37e88cac7b5d717c240c0a17b06aceea36bc7072cfa33445357c165cd11 feff1272edb5b0b981e5b4b8f5e663ad0acc587ad9ef9f86123f3a392f87b469
+  expected d8ee7e9c63ef44d1bedc15bddebee90d9b5a7013562535589fb81108a656cc62
+  agave interpreter result: Ok(0)
+  agave interpreter return data: d8ee7e9c63ef44d1bedc15bddebee90d9b5a7013562535589fb81108a656cc62
+  agave jit result: Ok(0)
+  agave jit return data: d8ee7e9c63ef44d1bedc15bddebee90d9b5a7013562535589fb81108a656cc62
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: d8ee7e9c63ef44d1bedc15bddebee90d9b5a7013562535589fb81108a656cc62
+ebcffdf1841e337d74f377ae5a2367fe27476b75d0967ce00af1594a063e3934 4f749f39b37207d567b976a4da1a7054d5ed1600b1af14664e158b90823e5c67
+  expected 215f55173c6cb697a85444b9a4caec3c65b0ba03f0023e616ce3b27e7503b418
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 215f55173c6cb697a85444b9a4caec3c65b0ba03f0023e616ce3b27e7503b418
+  agave jit result: Ok(0)
+  agave jit return data: 215f55173c6cb697a85444b9a4caec3c65b0ba03f0023e616ce3b27e7503b418
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 215f55173c6cb697a85444b9a4caec3c65b0ba03f0023e616ce3b27e7503b418
+e4900ef4c7dfd809c534d4c3b8350dd0ec0d1eda15da64c5f7ca7a22bd42b305 a062965a9d104033e9ee2448db8ed2e35f0c8dbb03005423024d9072de88b313
+  expected 4c40a3b0d9743b3c59172a9c98e3abd38b8d4d8fd52f6a4faaf8f5cbda02bc29
+  agave interpreter result: Ok(0)
+  agave interpreter return data: 4c40a3b0d9743b3c59172a9c98e3abd38b8d4d8fd52f6a4faaf8f5cbda02bc29
+  agave jit result: Ok(0)
+  agave jit return data: 4c40a3b0d9743b3c59172a9c98e3abd38b8d4d8fd52f6a4faaf8f5cbda02bc29
+  firedancer result: err 0 (SUCCESS success), r0 0
+  firedancer output: 4c40a3b0d9743b3c59172a9c98e3abd38b8d4d8fd52f6a4faaf8f5cbda02bc29
+cases: 30
+agave interpreter: 30 of 30 match
+agave jit: 30 of 30 match
+firedancer: 30 of 30 match
+control, one changed constant: agave fails 30 of 30, firedancer fails 30 of 30
+control, expected hash of another case: agave result: Ok(5), firedancer result: err 0 (SUCCESS success), r0 5
+done

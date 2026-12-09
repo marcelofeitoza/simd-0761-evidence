@@ -1,0 +1,28 @@
+calibration of program 0, parameters 0 loaded
+calibration of program 1, parameters 0 loaded
+BN254 load chains of 240 hashes made in 5.5 s
+BLS12-381 load chains of 240 hashes made in 5.0 s
+generator up: 3 targets, 64 payers
+1796756096672 mode mixed
+1796756313928 mode idle
+1796756914197 mode mixed+bn
+1796757513949 mode idle
+1796758114228 mode mixed+bn
+1796758713962 mode mixed
+calibration of program 0, parameters 1 loaded
+calibration of program 1, parameters 1 loaded
+1796760880340 mode idle
+1796761480110 mode mixed+bn
+1796762080351 mode mixed+bls
+1796762680087 mode idle
+1796763280351 mode mixed+bn
+1796763880081 mode mixed+bls
+1796764480310 mode idle
+1796765080069 mode mixed+bn
+1796765680290 mode mixed+bls
+1796766280529 mode idle
+1796766880322 mode mixed+bn
+1796767480526 mode mixed+bls
+1796768080233 mode mixed
+1796770625138 mode idle
+1796771043150 mode mixed

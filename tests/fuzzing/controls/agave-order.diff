@@ -1,0 +1,18 @@
+--- agave/syscalls/src/lib.rs.orig	2026-12-08 18:41:26.581502124 +0000
++++ agave/syscalls/src/lib.rs	2026-12-08 18:41:26.584478153 +0000
+@@ -2470,15 +2470,6 @@
+         invoke_context.consume_checked(cost.to_owned())?;
+ 
+         let abi = invoke_context.abi();
+-        {
+-            // Just a check that this will map later for error compatibility with old code.
+-            translate_mut!(
+-                invoke_context,
+-                abi,
+-                let _result: (&mut [MaybeUninit<u8>]) =
+-                    map(result_addr, poseidon::HASH_BYTES as u64)?;
+-            );
+-        }
+         let memory_mapping = invoke_context.memory_contexts.memory_mapping()?;
+         let inputs = translate_slice::<VmSlice<u8>>(memory_mapping, vals_addr, vals_len, abi)?;
+         let inputs = inputs

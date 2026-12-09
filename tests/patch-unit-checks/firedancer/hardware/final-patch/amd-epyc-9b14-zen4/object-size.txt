@@ -1,0 +1,4 @@
+ 534999	      0	      0	 534999	  829d7	fd/build/obj-linux_gcc_zen4/obj/ballet/bn254/fd_poseidon.o
+ 953023	      0	      0	 953023	  e8abf	fd/build/obj-linux_gcc_zen4/obj/ballet/bn254/fd_poseidon_bls12_381.o
+1467718	      0	      0	1467718	 166546	fd/build/obj-linux_clang_zen4/obj/ballet/bn254/fd_poseidon.o
+1853343	      0	      0	1853343	 1c479f	fd/build/obj-linux_clang_zen4/obj/ballet/bn254/fd_poseidon_bls12_381.o

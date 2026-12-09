@@ -1,0 +1,68 @@
+--log-path ""
+No log
+PROBLEM 9005-29: Firedancer != model: cu_avail 1400000 vs 1399397 || Agave != Firedancer: cu_avail 1399397 vs 1400000 | model: 5: result does not map p1 | case: params=0x1 endian=0x1 vals=0x300000f58 n=0x1 result=0x1fffff440 cu=1400000 sbpf=0 loader=v2 gate=true
+STOPPED after 30 calls (1 problems)
+SUMMARY seed 9005 in 0 s: 30 calls, 1 with a problem
+           4  # an input in heap
+           2  # an input in input: instruction data
+           1  # an input in input: read-only account data
+           4  # an input in input: writable account data
+           2  # an input in nothing mapped
+           3  # an input in rodata
+           4  # an input in stack
+           2  # an input overlaps the descriptors
+           1  # an input value: 0
+           1  # an input value: 1
+           4  # an input value: 2^255 or more
+           1  # an input value: BN254 prime
+           8  # an input value: below the BN254 prime
+           2  # an input value: between the BN254 prime and r
+           1  # an input value: r - 1
+           1  # descriptors in heap
+           3  # descriptors in input: instruction data
+           1  # descriptors in input: writable account data
+           2  # descriptors in rodata
+           4  # descriptors in stack
+           1  # descriptors not 8-aligned, loader v1 (exempt)
+           1  # fault: access violation at nothing mapped
+           2  # fault: stack access violation at nothing mapped
+          24  # feature direct_account_pointers_in_program_input on
+           4  # result in heap
+           2  # result in input: instruction data
+           2  # result in input: writable account data
+           1  # result in nothing mapped
+           3  # result in stack
+           2  # result overlaps an input
+           1  # result overlaps the descriptors
+           1  # the same input twice
+           1  1: parameters unassigned | gate off
+           7  1: parameters unassigned | gate on
+           4  1: parameters=1, gate off | gate off
+           1  2: endianness p1 | gate on
+           1  3: more than 12 inputs p0 | gate on
+           2  3: more than 12 inputs p1 | gate on
+           2  4: budget below price p1 | gate on
+           1  5: result does not map p1 | gate on
+           1  7: input does not map p0 | gate on
+           1  7: input does not map p1 | gate on
+           1  8: an input is not below the modulus p0 | gate off
+           1  8: an input is not below the modulus p0 | gate on
+           3  8: an input is not below the modulus p1 | gate on
+           1  9: hash written p0 n=1 | gate on
+           1  9: hash written p0 n=2 | gate on
+           1  9: hash written p1 n=11 | gate on
+           1  9: hash written p1 n=3 | gate on
+           1  ~ sbpf v0 | loader v1-deprecated
+           2  ~ sbpf v0 | loader v2
+           4  ~ sbpf v0 | loader v3-upgradeable
+           1  ~ sbpf v0 | loader v4
+           1  ~ sbpf v1 | loader native
+           2  ~ sbpf v1 | loader v1-deprecated
+           2  ~ sbpf v2 | loader native
+           1  ~ sbpf v2 | loader v1-deprecated
+           3  ~ sbpf v2 | loader v2
+           3  ~ sbpf v2 | loader v3-upgradeable
+           1  ~ sbpf v2 | loader v4
+           2  ~ sbpf v3 | loader native
+           4  ~ sbpf v3 | loader v1-deprecated
+           3  ~ sbpf v3 | loader v3-upgradeable

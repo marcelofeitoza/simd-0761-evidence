@@ -1,0 +1,21 @@
+[package]
+name = "batch-tree-program"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+# The versions of simd-poseidon-bls-e2e/program.
+[dependencies]
+solana-define-syscall = "=5.4.0"
+solana-program-entrypoint = "3"
+solana-account-info = "3"
+solana-pubkey = "3"
+solana-program-error = "3"
+
+[lints.rust]
+unexpected_cfgs = { level = "allow" }
+
+[workspace]

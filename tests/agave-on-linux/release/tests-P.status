@@ -1,0 +1,27 @@
++ . ~/.cargo/env
+++ case ":${PATH}:" in
+++ export PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ export PATH=~/agave-edge/tools/bin:~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ PATH=~/agave-edge/tools/bin:~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ K=P
++ FILTER=
++ OUT=~/agave-edge/release/tests
++ mkdir -p ~/agave-edge/release/tests
++ '[' P = U ']'
++ R=~/agave-edge/src/rel
++ export CARGO_TARGET_DIR=~/agave-edge/target-rel-test
++ CARGO_TARGET_DIR=~/agave-edge/target-rel-test
++ export RUST_BACKTRACE=1 'RUSTFLAGS=-D warnings'
++ RUST_BACKTRACE=1
++ RUSTFLAGS='-D warnings'
++ cd ~/agave-edge/src/rel
++ git log -1 '--format=%H %s'
++ git status --short
++ git diff
++ ulimit -n 1000000
++ '[' -z '' ']'
++ nice -n 19 cargo nextest run --profile ci --cargo-profile ci --workspace --tests --exclude solana-local-cluster --build-jobs 24 -j 16 --no-fail-fast
++ echo 'exit 100'
+exit 100
+done

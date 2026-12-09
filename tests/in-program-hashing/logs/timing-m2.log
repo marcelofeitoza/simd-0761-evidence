@@ -1,0 +1,5 @@
+cpu: AMD EPYC 9B14, 16 threads, load: 1.20 1.22 1.99 2/746 19960
+agave jit: 33 hashes, 1267920 units, best of 7: 9807 us, = 7.73 ns per unit
+agave interpreter: 33 hashes, 1267920 units, best of 7: 10358 us, = 8.16 ns per unit
+firedancer: 33 hashes, 1267817 units, best of 7: 3833 us = 3.02 ns per unit
+cpu: 1.20 1.22 1.99 3/746 20136 at the end

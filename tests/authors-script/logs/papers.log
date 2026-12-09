@@ -1,0 +1,51 @@
+== ePrint abstract pages (opened: https://eprint.iacr.org/<id>; the server refused automated PDF downloads, HTTP 403 with a browser check)
+2020/179 | Mind the Middle Layer: The HADES Design Strategy Revisited | Nathan Keller;Asaf Rosemarin | 2021-09-11: revised,2020-02-14: received | sha256 ea8057e32f35ceef
+2020/188 | Out of Oddity -- New Cryptanalytic Techniques against Symmetric Primitives Optimized for Integrity Proof Systems | Tim Beyne;Anne Canteaut;Itai Dinur;Maria Eichlseder;Gregor Leander;Gaëtan Leurent;María Naya-Plasencia;Léo Perrin;Yu Sasaki;Yosuke Todo;Friedrich Wiemer | 2020-11-11: last,2020-02-18: received | sha256 7387159da1fc06b8
+2020/500 | Proving Resistance Against Infinitely Long Subspace Trails: How to Choose the Linear Layer | Lorenzo Grassi;Christian Rechberger;Markus Schofnegger | 2021-05-28: last,2020-04-30: received | sha256 0a592da8affedf7c
+2022/1403 | On the Dual Attack of LWE Schemes in the Presence of Hints | Han Wu;Xiaoyun Wang;Guangwu Xu | 2022-10-23: approved,2022-10-16: received | sha256 c2f212e42fd45ad9
+2023/537 | Algebraic Cryptanalysis of HADES Design Strategy: Application to POSEIDON and Poseidon2 | Tomer Ashur;Thomas Buschman;Mohammad Mahzoun | 2023-11-21: last,2023-04-14: received | sha256 c0e12503b7681638
+2024/310 | A Zero-Dimensional Gröbner Basis for Poseidon | Matthias Johann Steiner | 2024-12-23: withdrawn,2024-02-23: received | sha256 e32531754804036d
+2024/886 | A New Security Evaluation Method Based on Resultant for Arithmetic-Oriented Algorithms | Hong-Sen Yang;Qun-Xiong Zheng;Jing Yang;Quan-feng Liu;Deng Tang | 2024-12-06: revised,2024-06-03: received | sha256 aec55c5d9f0843f2
+2025/1916 | Graeffe-Based Attacks on Poseidon and NTT Lower Bounds | Ziyu Zhao;Antonio Sanso;Giuseppe Vitto;Jintai Ding | 2025-10-17: approved,2025-10-14: received | sha256 2d6cffcba1892fa0
+2025/2040 | The CheapLunch attack: Extending Efficient Gröbner Basis Computation on AO Primitives to CICO-k | Antoine Bak;Augustin Bariant;Aurélien Boeuf;Pierre Briaud;Morten Øygarden;Atharva Phanse | 2026-11-30: revised,2025-11-03: received | sha256 0f3b4058fc917b36
+2025/937 | Attacking Poseidon via Graeffe-Based Root-Finding over NTT-Friendly Fields | Antonio Sanso;Giuseppe Vitto | 2025-05-23: approved,2025-05-23: received | sha256 f3dc6a4c05367d3f
+2025/950 | Breaking Poseidon Challenges with Graeffe  Transforms and Complexity Analysis by FFT  Lower Bounds | Ziyu Zhao;Jintai Ding | 2025-05-26: approved,2025-05-25: received | sha256 d6adbed3dcfe334c
+2025/954 | Poseidon and Neptune: Gröbner Basis Cryptanalysis Exploiting Subspace Trails | Lorenzo Grassi;Katharina Koschatko;Christian Rechberger | 2025-05-26: approved,2025-05-26: received | sha256 e2b2e4a37493cfd2
+2026/1254 | Top Gun: Degree Annihilation Attacks on Poseidon | Antonio Sanso;Giuseppe Vitto | 2026-09-18: last,2026-06-14: received | sha256 025d73c5fe1edb5e
+2026/1281 | Resultants Meet Resultant: Improving CICO-1 and CICO-2 Attacks on ZK-Friendly Permutations | Antoine Bak;Augustin Bariant;Maël Hostettler;Vincent Neiger | 2026-06-29: revised,2026-06-18: received | sha256 d434e9d952fc54a7
+2026/150 | Claiming bounties on small scale Poseidon and Poseidon2 instances using resultant-based algebraic attacks | Antoine Bak;Augustin Bariant;Aurélien Boeuf;Maël Hostettler;Guilhem Jazeron | 2026-02-11: revised,2026-01-30: received | sha256 691c716e6dab6a77
+2026/1579 | Slipway: Accessing Finite Subspace Trails in Poseidon | Giuseppe Vitto | 2026-09-18: revised,2026-08-02: received | sha256 e3fbe12ae44f6e8f
+2026/1692 | How to Attack Poseidon via Smart Subspace Restriction | Amit Singh Bhati;Sundas Tariq;Tomer Ashur | 2026-10-04: revised,2026-08-15: received | sha256 70ba0f582cfa956e
+2026/1760 | Midpoint Reset: A Full-Round Poseidon Collision from an Adaptively Chosen MDS Matrix | Sunghyeon Jo | 2026-08-22: approved,2026-08-21: received | sha256 69cf20716f3946e7
+2026/1792 | Beyond Linear Subspace Trails: Nonlinear Subspaces for Gr"obner Basis Attacks on Poseidon/Poseidon2 and Neptune | Enyan Li;Fukang Liu;Gaoli Wang | 2026-08-26: approved,2026-08-24: received | sha256 e57c0ac4ea935a21
+2026/1905 | A Better Bivariate Resultant Attack on Round-Reduced Poseidon | Antoine Bak;Maël Hostettler | 2026-11-20: revised,2026-09-07: received | sha256 0a66d6215d6edb24
+2026/1969 | Efficient Polynomial System Solving via Dixon Resultants: Applications to AO Primitives | Haohai Suo;Jiamin Cui | 2026-09-21: last,2026-09-10: received | sha256 5525b2fbd87e9026
+2026/306 | Skipping Class: Algebraic Attacks exploiting weak matrices and operation modes of Poseidon2(b) | Simon-Philipp Merz;Àlex Rodríguez García | 2026-02-18: approved,2026-02-18: received | sha256 c359d33bd263b018
+2026/3174 | Improved Dixon Resultants: Applications to Poseidon | Haohai Suo;Shiyao Chen;Guowei Liu;Meiqin Wang | 2026-12-07: revised,2026-12-02: received | sha256 53e655ec98bc72b4
+2026/409 | Cryptanalysis of Poseidon-Based Fiat-Shamir Protocols | Hayk Hovhannisyan;Nerses Asaturyan;Gohar Hovhannisyan | 2026-03-02: approved,2026-02-27: received | sha256 ea8e1b7b01e8bed2
+2026/967 | Revisiting Linear Subspace Trails in Poseidon | Enyan Li;Gaoli Wang | 2026-06-24: last,2026-05-15: received | sha256 344ac7ec91ac62a6
+== full texts read (eprint-*: from eprint.iacr.org, directly on 2026-12-07 or through web.archive.org; see fetch-sources.sh)
+bariant2022-tosc.pdf | Pages: 29 | first line: IACR Transactions on Symmetric Cryptology | sha256 b11ad6c6dc147b1187a0e86c28b70cf194b034d7acd15fe05a4b6476d4cf301b
+ef-bounty-2025-details.md | sha256 779959e2334722260cdd65ddc344670298a289e090ecc4eac4e31888fb601fce
+eprint-2019-458.pdf | Pages: 30 | first line: P OSEIDON: A New Hash Function for Zero-Knowledge Proof Systems | sha256 d2c3db047e15deec443ccde723be81309d340953ccf2e484dd9941e20f3cb6de
+eprint-2023-537.pdf | Pages: 20 | first line: Algebraic Cryptanalysis of the HADES Design | sha256 380d021dcaa211e40101d6e0671c8de19e5fd1863e064d9f7e3fa3d9418ab212
+eprint-2025-1916.pdf | Pages: 26 | first line: Graeffe-Based Attacks on Poseidon and NTT | sha256 a3cd1c277191784ad3116f6520405952b9edb29d843fda2ff29d70cb28ca56f6
+eprint-2025-2040.pdf | Pages: 50 | first line: The Algebraic CheapLunch: | sha256 c5db9a02576259197890fd9bdd49925601cbc7fe36243bb57781ed34c3f8beae
+eprint-2025-937.pdf | Pages: 14 | first line: Attacking Poseidon via Graeffe-Based Root-Finding over | sha256 f896db2168aa3524bb5da2c7d9eeee999e478854b4a079c29186c96d0db16988
+eprint-2025-950.pdf | Pages: 24 | first line: Breaking Poseidon Challenges with Graeffe | sha256 5802bd43da17e93561838d7d7e17a0bec68616b0e0f12ef1064abbddf6ff4909
+eprint-2026-1254.pdf | Pages: 18 | first line: Top Gun: Degree Annihilation Attacks on Poseidon | sha256 03bdca3befcd9322f080bb9303390f10bb2c0652793271d6adb8334d887c9a64
+eprint-2026-1281.pdf | Pages: 38 | first line: Resultants Meet Resultant: | sha256 a5b446b63cef5a804da43398b0dc3834df12dce44bd6cd531146fcc7ae5a32f6
+eprint-2026-150.pdf | Pages: 14 | first line: Ethereum Poseidon bounties | sha256 2c92b7329227785df675b2d9fdd3b0df431e6ff27873db4d332c395dcd331ae0
+eprint-2026-1579.pdf | Pages: 37 | first line: Slipway: Accessing Finite Subspace Trails in | sha256 e1878008ef0b993d922eee16ef1b8a949d741869af0dc2ccec2c507bd6de00ad
+eprint-2026-1692.pdf | Pages: 19 | first line: From Round Skipping to S-Box Skipping | sha256 d2d712449b7e179d04e44c7eb8da4bf32f37e54b8f323fb5eadcaf05807d6077
+eprint-2026-1760.pdf | Pages: 12 | first line: Midpoint Reset: | sha256 2618dbf7d0af5cda7f8c12d3340f1f9fe389ef21f1892b1e5565ff2053910627
+eprint-2026-1792.pdf | Pages: 49 | first line: Beyond Linear Subspace Trails: Nonlinear | sha256 006cf8bc3b47df053d662b6552aa82fd8add2a75a152e08f9c63db73a29564cb
+eprint-2026-1905.pdf | Pages: 32 | first line: A Better Bivariate Resultant Attack on | sha256 e77758ca8849db899d1c94f64c1f945a085342e04fc3ea9271be69601723d6e0
+eprint-2026-1969.pdf | Pages: 70 | first line: Efficient Polynomial System Solving via Dixon | sha256 cfa2e38b7774c32ed7c36f5a7e5058be037e0a22b2deff297316c21888bfafc3
+eprint-2026-306.pdf | Pages: 38 | first line: Skipping Class: Algebraic Attacks exploiting | sha256 8297df539a48859678ad2e4ba79d005a544e1a9686770a4f72a30ad358f76249
+eprint-2026-409.pdf | Pages: 11 | first line: Cryptanalysis of Poseidon-Based Fiat-Shamir Protocols | sha256 15b37fee73a7504e3b4b738964ff5724d27a8fbd643e097fcf5b0b1746255982
+eprint-2026-967.pdf | Pages: 21 | first line: Revisiting Linear Subspace Trails in Poseidon | sha256 62751ce00ed92a77a0d8fc37c3540485361c560e583e68cde1863cd078a634b1
+gkr2025-tosc.pdf | Pages: 53 | first line: IACR Transactions on Symmetric Cryptology | sha256 49faa23040681152b7c67ca291e2f99692f937b607c33b9c01ef83ebfe8e9f32
+initiative.html | sha256 767866cb880ae53e740f8bc704efbc6ccc7bc6223409cfa218e3047240695fb8
+starknet-report-hal-02883253.pdf | Pages: 52 | first line: Report on the Security of STARK-friendly Hash | sha256 729c595da20e755fd85c57cc48589cdff52e00160d90daa347dd8eb6fd2b3175
+survey-2024-11-22.pdf | Pages: 7 | first line: Survey of attacks on Poseidon and Poseidon2 | sha256 4a013fc56c55b1d6340a0cb83b0e72d2a6b2d00560061b0700d36076e7c194bd

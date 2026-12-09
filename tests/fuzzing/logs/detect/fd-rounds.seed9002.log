@@ -1,0 +1,118 @@
+--log-path ""
+No log
+PROBLEM 9002-139: Firedancer != model: heap || Agave != Firedancer: heap | model: 9: hash written p1 n=5 | case: params=0x1 endian=0x1 vals=0x400000494 n=0x5 result=0x300000120 cu=1400000 sbpf=2 loader=v1-deprecated gate=true
+STOPPED after 140 calls (1 problems)
+SUMMARY seed 9002 in 0 s: 140 calls, 1 with a problem
+           2  # an account grew on the write check of the result
+          30  # an input in heap
+           2  # an input in input: after the data of a writable account
+          18  # an input in input: instruction data
+           1  # an input in input: other serialized bytes
+          11  # an input in input: read-only account data
+          13  # an input in input: writable account data
+           8  # an input in nothing mapped
+          19  # an input in rodata
+          32  # an input in stack
+           2  # an input of length 0
+           1  # an input of length 1
+           1  # an input of length 31
+           2  # an input of length 33
+           4  # an input of length 65 to 2^63-1
+           3  # an input of length over 2^63-1
+          17  # an input overlaps the descriptors
+           9  # an input value: 0
+           4  # an input value: 2^255 or more
+           1  # an input value: BN254 prime + 1
+          47  # an input value: below the BN254 prime
+          19  # an input value: between the BN254 prime and r
+           1  # an input value: r - 1
+          12  # descriptors in heap
+           3  # descriptors in input: instruction data
+           1  # descriptors in input: other serialized bytes
+           7  # descriptors in input: read-only account data
+          10  # descriptors in input: writable account data
+          12  # descriptors in rodata
+          13  # descriptors in stack
+           6  # descriptors not 8-aligned, loader v1 (exempt)
+           2  # fault: access violation at heap
+           1  # fault: access violation at input: after the data of a read-only account
+           3  # fault: access violation at input: other serialized bytes
+           3  # fault: access violation at input: read-only account data
+           1  # fault: access violation at input: writable account data
+           7  # fault: access violation at nothing mapped
+           3  # fault: access violation at rodata
+           1  # fault: access violation at stack
+           1  # fault: stack access violation at stack
+          14  # fault: the range starts in a mapped region (crosses its end, or is read-only)
+         103  # feature direct_account_pointers_in_program_input on
+          20  # result in heap
+           1  # result in input: after the data of a read-only account
+           1  # result in input: after the data of a writable account
+          10  # result in input: instruction data
+           1  # result in input: other serialized bytes
+           3  # result in input: read-only account data
+          11  # result in input: writable account data
+           3  # result in nothing mapped
+           2  # result in rodata
+          21  # result in stack
+          18  # result overlaps an input
+           2  # result overlaps the descriptors
+          15  # the same input twice
+           4  1: parameters unassigned | gate off
+          26  1: parameters unassigned | gate on
+           9  1: parameters=1, gate off | gate off
+           1  2: endianness p0 | gate off
+           5  2: endianness p0 | gate on
+           8  2: endianness p1 | gate on
+           3  3: more than 12 inputs p0 | gate off
+           6  3: more than 12 inputs p0 | gate on
+           2  3: more than 12 inputs p1 | gate on
+           2  4: budget below price p0 | gate on
+           1  4: budget below price p1 | gate on
+           4  5: result does not map p0 | gate on
+           6  5: result does not map p1 | gate on
+           1  6: zero inputs p0 | gate off
+           2  6: zero inputs p0 | gate on
+           2  6: zero inputs p1 | gate on
+           1  7: descriptors do not map p1 | gate on
+           6  7: input does not map p0 | gate on
+           5  7: input does not map p1 | gate on
+           2  7: input length over 2^63-1 p0 | gate on
+           1  8: an input is not 32 bytes p0 | gate off
+           1  8: an input is not 32 bytes p0 | gate on
+           3  8: an input is not below the modulus p0 | gate on
+           2  8: an input is not below the modulus p1 | gate on
+           3  9: hash written p0 n=1 | gate on
+           2  9: hash written p0 n=2 | gate on
+           3  9: hash written p0 n=3 | gate on
+           1  9: hash written p0 n=9 | gate on
+           9  9: hash written p1 n=1 | gate on
+           1  9: hash written p1 n=10 | gate on
+           1  9: hash written p1 n=11 | gate on
+           1  9: hash written p1 n=12 | gate on
+           7  9: hash written p1 n=2 | gate on
+           1  9: hash written p1 n=3 | gate on
+           1  9: hash written p1 n=4 | gate on
+           1  9: hash written p1 n=5 | gate on
+           1  9: hash written p1 n=6 | gate on
+           2  9: hash written p1 n=7 | gate on
+           1  9: hash written p1 n=8 | gate on
+           2  9: hash written p1 n=9 | gate on
+           4  ~ sbpf v0 | loader v2
+          19  ~ sbpf v0 | loader v3-upgradeable
+           6  ~ sbpf v0 | loader v4
+           7  ~ sbpf v1 | loader native
+          10  ~ sbpf v1 | loader v1-deprecated
+           3  ~ sbpf v1 | loader v2
+          17  ~ sbpf v1 | loader v3-upgradeable
+           2  ~ sbpf v1 | loader v4
+           3  ~ sbpf v2 | loader native
+           9  ~ sbpf v2 | loader v1-deprecated
+           3  ~ sbpf v2 | loader v2
+          15  ~ sbpf v2 | loader v3-upgradeable
+           5  ~ sbpf v2 | loader v4
+           4  ~ sbpf v3 | loader native
+          11  ~ sbpf v3 | loader v1-deprecated
+           3  ~ sbpf v3 | loader v2
+          14  ~ sbpf v3 | loader v3-upgradeable
+           5  ~ sbpf v3 | loader v4

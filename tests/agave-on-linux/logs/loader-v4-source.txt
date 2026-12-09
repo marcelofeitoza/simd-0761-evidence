@@ -1,0 +1,130 @@
+Agave 5426d0eec802b30661120a70fe3d48c7e0518434, read from the public repository (https://raw.githubusercontent.com/anza-xyz/agave/5426d0eec802b30661120a70fe3d48c7e0518434/...). Line numbers are those of that commit.
+
+== genesis/src/main.rs: --bpf-program stores the file as the account data, for any loader
+901:    if let Some(values) = matches.values_of("bpf_program") {
+902-        for (address, loader, program) in values.tuples() {
+903-            let address = parse_address(address, "address");
+904-            let loader = parse_address(loader, "loader");
+905-            let program_data = parse_program_data(program);
+906-            genesis_config.add_account(
+907-                address,
+908-                AccountSharedData::from(Account {
+909-                    lamports: genesis_config.rent.minimum_balance(program_data.len()),
+910-                    data: program_data,
+911-                    executable: true,
+912-                    owner: loader,
+913-                    ..Account::default()
+914-                }),
+915-            );
+916-        }
+917-    }
+
+== svm/src/program_loader.rs: a loader-v4 account must start with a LoaderV4State that is not Retracted
+59-) -> Option<ProgramAccountLoadResult> {
+60-    let program_account = callbacks.get_account_shared_data(pubkey)?;
+61-
+62:    let load_result = if loader_v4::check_id(program_account.owner()) {
+63-        // V4 programs must have valid state and must not be retracted!
+64-        // Loader V4 state does not have a leading discriminator, and
+65-        // `LoaderV4Status::Retracted` holds variant 0, so a gifting attack
+66-        // can happen if we don't disallow `Retracted`.
+67-        loader_v4_get_state(program_account.data())
+68-            .ok()
+69-            .and_then(|state| {
+70-                (!matches!(state.status, LoaderV4Status::Retracted)).then_some(state.slot)
+71-            })
+72-            .map(|slot| ProgramAccountLoadResult::ProgramOfLoaderV4(program_account, slot))
+73-            .unwrap_or(ProgramAccountLoadResult::InvalidAccountData(
+74-                ProgramCacheEntryOwner::LoaderV4,
+75-            ))
+76-    } else if bpf_loader_upgradeable::check_id(program_account.owner()) {
+77-        // V3 programs must have both a valid Program account as well as
+78-        // a valid ProgramData account.
+259-// Plucked from the now-removed Loader V4 program library.
+260:fn loader_v4_get_state(data: &[u8]) -> Result<&LoaderV4State, InstructionError> {
+261-    unsafe {
+262-        let data = data
+263-            .get(0..LoaderV4State::program_data_offset())
+264-            .ok_or(InstructionError::AccountDataTooSmall)?
+265-            .try_into()
+266-            .unwrap();
+267-        Ok(std::mem::transmute::<
+268-            &[u8; LoaderV4State::program_data_offset()],
+269-            &LoaderV4State,
+270-        >(data))
+271-    }
+272-}
+273-
+274-#[cfg(test)]
+
+== svm/src/account_loader.rs: loader v4 is a valid program owner, so the transaction loads
+43:pub const PROGRAM_OWNERS: &[Pubkey] = &[
+44-    bpf_loader_upgradeable::id(),
+45-    bpf_loader::id(),
+46-    bpf_loader_deprecated::id(),
+47-    loader_v4::id(),
+48-];
+49-
+
+== program-runtime/src/invoke_context.rs: the owner is looked up as a builtin; none for loader v4 -> UnsupportedProgramId
+629:    fn process_executable_chain(
+630-        &mut self,
+631-        compute_units_consumed: &mut u64,
+632-        timings: &mut ExecuteTimings,
+633-    ) -> Result<(), InstructionError> {
+634-        let instruction_context = self.transaction_context.get_current_instruction_context()?;
+635-        let process_executable_chain_time = Measure::start("process_executable_chain_time");
+636-
+637-        let builtin_id = {
+638-            let owner_id = instruction_context.get_program_owner()?;
+639-            if native_loader::check_id(&owner_id) {
+640-                *instruction_context.get_program_key()?
+641-            } else if bpf_loader_deprecated::check_id(&owner_id)
+642-                || bpf_loader::check_id(&owner_id)
+643-                || bpf_loader_upgradeable::check_id(&owner_id)
+644-                || loader_v4::check_id(&owner_id)
+645-            {
+646-                owner_id
+647-            } else {
+648-                return Err(InstructionError::UnsupportedProgramId);
+649-            }
+650-        };
+651-
+652-        // The Murmur3 hash value (used by RBPF) of the string "entrypoint"
+653-        const ENTRYPOINT_KEY: u32 = 0x71E3CF81;
+654-        let entry = self
+655-            .program_cache_for_tx_batch
+656-            .find(&builtin_id)
+657-            .ok_or(InstructionError::UnsupportedProgramId)?;
+658-        let function = match &entry.program {
+659-            ProgramCacheEntryType::Builtin(program) => program
+
+== builtins/src/lib.rs: the builtins of this Agave (no loader v4 among them)
+34:        name: "solana_system_program",
+36:        program_id: solana_system_program::id(),
+44:        name: "solana_vote_program",
+46:        program_id: solana_vote_program::id(),
+54:        name: "solana_bpf_loader_program",
+56:        program_id: bpf_loader_deprecated::id(),
+64:        name: "solana_bpf_loader_program",
+66:        program_id: bpf_loader::id(),
+74:        name: "solana_bpf_loader_upgradeable_program",
+76:        program_id: bpf_loader_upgradeable::id(),
+84:        name: "compute_budget_program",
+86:        program_id: solana_sdk_ids::compute_budget::id(),
+94:        name: "zk_token_proof_program",
+96:        program_id: solana_sdk_ids::zk_token_proof_program::id(),
+104:        name: "zk_elgamal_proof_program",
+106:        program_id: solana_sdk_ids::zk_elgamal_proof_program::id(),
+149:            datapoint_name: "migrate_builtin_to_core_bpf_system_program",
+169:            datapoint_name: "migrate_builtin_to_core_bpf_vote_program",
+189:            datapoint_name: "migrate_builtin_to_core_bpf_bpf_loader_deprecated_program",
+209:            datapoint_name: "migrate_builtin_to_core_bpf_bpf_loader_program",
+229:            datapoint_name: "migrate_builtin_to_core_bpf_bpf_loader_upgradeable_program",
+249:            datapoint_name: "migrate_builtin_to_core_bpf_compute_budget_program",
+269:            datapoint_name: "migrate_builtin_to_core_bpf_zk_token_proof_program",
+289:            datapoint_name: "migrate_builtin_to_core_bpf_zk_elgamal_proof_program",
+== feature-set/src/lib.rs: enable_loader_v4
+1097:pub mod enable_loader_v4 {
+1098-    solana_pubkey::declare_id!("LoaderV4WasAbandoned11111111111111111111111");
+1099-}

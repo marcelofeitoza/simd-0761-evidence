@@ -1,0 +1,22 @@
+# release profile with thin LTO (Agave's release profile), Apple M3 Max, Rust 1.98.1
+18:15  up 1 day, 23:15, 8 users, load averages: 22.55 23.94 25.78
+ns per hash, 75 interleaved samples of 2000/inputs hashes each: best (median) median against untouched
+                                             1 input                 2 inputs                 3 inputs                12 inputs
+BN254 untouched 5.0.1              9231 (9436) +0.0%      14254 (14582) +0.0%      20449 (20812) +0.0%    164480 (168611) +0.0%
+BN254 untouched, 2nd copy          9227 (9459) +0.3%      14343 (14629) +0.3%      20375 (20800) -0.1%    165277 (168088) -0.3%
+BN254 patched                      9270 (9443) +0.1%      14274 (14614) +0.2%      20317 (20756) -0.3%    163577 (167236) -0.8%
+BLS12-381 patched                 7411 (7651) -18.9%     11293 (11609) -20.4%     16495 (16968) -18.5%   128804 (131450) -22.0%
+18:15  up 1 day, 23:16, 8 users, load averages: 29.02 25.36 26.24
+ns per hash, 75 interleaved samples of 2000/inputs hashes each: best (median) median against untouched
+                                             1 input                 2 inputs                 3 inputs                12 inputs
+BN254 untouched 5.0.1              9182 (9517) +0.0%      14369 (14995) +0.0%      20383 (21179) +0.0%    165022 (172259) +0.0%
+BN254 untouched, 2nd copy          9299 (9574) +0.6%      14409 (14981) -0.1%      20467 (21095) -0.4%    164725 (172191) -0.0%
+BN254 patched                      9265 (9611) +1.0%      14505 (14999) +0.0%      20391 (21110) -0.3%    164317 (170992) -0.7%
+BLS12-381 patched                 7439 (7759) -18.5%     11337 (11763) -21.6%     16588 (17150) -19.0%   128884 (134319) -22.0%
+18:15  up 1 day, 23:16, 8 users, load averages: 31.14 26.12 26.49
+ns per hash, 75 interleaved samples of 2000/inputs hashes each: best (median) median against untouched
+                                             1 input                 2 inputs                 3 inputs                12 inputs
+BN254 untouched 5.0.1              9301 (9583) +0.0%      14470 (14938) +0.0%      20630 (21321) +0.0%    169448 (175578) +0.0%
+BN254 untouched, 2nd copy          9296 (9554) -0.3%      14297 (14881) -0.4%      20593 (21275) -0.2%    168319 (174477) -0.6%
+BN254 patched                      9412 (9675) +1.0%      14553 (14989) +0.3%      20482 (21355) +0.2%    167673 (174203) -0.8%
+BLS12-381 patched                 7515 (7740) -19.2%     11441 (11860) -20.6%     16772 (17302) -18.9%   131230 (136530) -22.2%

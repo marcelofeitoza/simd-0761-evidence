@@ -1,0 +1,12 @@
+1	1801	1482	Computational budget exceeded	exceeded CUs meter at BPF instruction
+2	2005	1686	Computational budget exceeded	exceeded CUs meter at BPF instruction
+3	2331	2012	Computational budget exceeded	exceeded CUs meter at BPF instruction
+4	2779	2460	Computational budget exceeded	exceeded CUs meter at BPF instruction
+5	3349	3030	Computational budget exceeded	exceeded CUs meter at BPF instruction
+6	4041	3722	Computational budget exceeded	exceeded CUs meter at BPF instruction
+7	4855	4536	Computational budget exceeded	exceeded CUs meter at BPF instruction
+8	5791	5472	Computational budget exceeded	exceeded CUs meter at BPF instruction
+9	6849	6530	Computational budget exceeded	exceeded CUs meter at BPF instruction
+10	8029	7710	Computational budget exceeded	exceeded CUs meter at BPF instruction
+11	9331	9012	Computational budget exceeded	exceeded CUs meter at BPF instruction
+12	10755	10436	Computational budget exceeded	exceeded CUs meter at BPF instruction

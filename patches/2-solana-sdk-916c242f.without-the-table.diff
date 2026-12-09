@@ -1,0 +1,131 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index cb79e31..93674cf 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -4130,6 +4130,7 @@ name = "solana-poseidon"
+ version = "5.0.1"
+ dependencies = [
+  "ark-bn254",
++ "ark-ff",
+  "light-poseidon",
+  "solana-define-syscall",
+  "thiserror 2.0.19",
+diff --git a/poseidon/Cargo.toml b/poseidon/Cargo.toml
+index d83ff6a..02bbb0c 100644
+--- a/poseidon/Cargo.toml
++++ b/poseidon/Cargo.toml
+@@ -22,6 +22,7 @@ solana-define-syscall = { workspace = true }
+ 
+ [target.'cfg(not(any(target_os = "solana", target_arch = "bpf")))'.dependencies]
+ ark-bn254 = { workspace = true }
++ark-ff = { workspace = true }
+ light-poseidon = { workspace = true }
+ 
+ [lints]
+diff --git a/poseidon/src/lib.rs b/poseidon/src/lib.rs
+index ae60651..437220d 100644
+--- a/poseidon/src/lib.rs
++++ b/poseidon/src/lib.rs
+@@ -5,6 +5,8 @@
+ //! [Poseidon]: https://www.poseidon-hash.info/
+ 
+ use thiserror::Error;
++#[cfg(not(any(target_os = "solana", target_arch = "bpf")))]
++mod bls12381_x5;
+ 
+ /// Length of Poseidon hash result.
+ pub const HASH_BYTES: usize = 32;
+@@ -106,6 +108,8 @@ pub enum Parameters {
+     /// - **Partial rounds**: Depending on width: [56, 57, 56, 60, 60, 63, 64,
+     ///   63, 60, 66, 60, 65]
+     Bn254X5 = 0,
++    /// Same as `Bn254X5` over the BLS12-381 scalar field, with 56 (t < 6) or 57 partial rounds.
++    Bls12381X5 = 1,
+ }
+ 
+ impl TryFrom<u64> for Parameters {
+@@ -114,6 +118,7 @@ impl TryFrom<u64> for Parameters {
+     fn try_from(value: u64) -> Result<Self, Self::Error> {
+         match value {
+             x if x == Parameters::Bn254X5 as u64 => Ok(Parameters::Bn254X5),
++            x if x == Parameters::Bls12381X5 as u64 => Ok(Parameters::Bls12381X5),
+             _ => Err(PoseidonSyscallError::InvalidParameters),
+         }
+     }
+@@ -123,6 +128,7 @@ impl From<Parameters> for u64 {
+     fn from(value: Parameters) -> Self {
+         match value {
+             Parameters::Bn254X5 => 0,
++            Parameters::Bls12381X5 => 1,
+         }
+     }
+ }
+@@ -207,8 +213,6 @@ pub use solana_define_syscall::definitions::sol_poseidon;
+ /// ```
+ #[allow(unused_variables)]
+ pub fn hashv(
+-    // This parameter is not used currently, because we support only one curve
+-    // (BN254). It should be used in case we add more curves in the future.
+     parameters: Parameters,
+     endianness: Endianness,
+     vals: &[&[u8]],
+@@ -249,8 +253,10 @@ pub fn hashv(
+             }
+         }
+ 
+-        let mut hasher =
+-            Poseidon::<Fr>::new_circom(vals.len()).map_err(PoseidonSyscallError::from)?;
++        let hasher: &mut dyn PoseidonBytesHasher = match parameters {
++            Parameters::Bn254X5 => &mut Poseidon::<Fr>::new_circom(vals.len())?,
++            Parameters::Bls12381X5 => &mut Poseidon::new(bls12381_x5::parameters(vals.len())?),
++        };
+         let res = match endianness {
+             Endianness::BigEndian => hasher.hash_bytes_be(vals),
+             Endianness::LittleEndian => hasher.hash_bytes_le(vals),
+@@ -467,4 +473,12 @@ mod tests {
+             assert!(res.is_err());
+         }
+     }
++
++    #[test]
++    fn test_poseidon_bls12381_all_widths() {
++        let hash = (1..=12).try_fold(PoseidonHash([0; HASH_BYTES]), |hash, n| {
++            hashv(1.try_into()?, Endianness::BigEndian, &vec![&hash.0[..]; n])
++        });
++        assert_eq!(hash.unwrap().0[..8], [29, 130, 147, 103, 43, 96, 10, 248]);
++    }
+ }
+
+poseidon/src/bls12381_x5.rs (generated): its first 18 lines, the lines around the first matrix, and its last 4 lines, each cut at 160 characters. Everything left out is data in the same form.
+
+// Generated. Poseidon parameters over the BLS12-381 scalar field: round constants (one line per
+// round) and MDS matrix (one line per row) of https://extgit.iaik.tugraz.at/krypto/hadeshash,
+// `sage generate_params_poseidon.sage 1 0 255 <width> 5 128 0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001`.
+#![allow(unexpected_cfgs)] // in `derive(MontConfig)`
+
+use ark_ff::{Fp256, MontBackend, MontConfig, MontFp as F};
+
+#[derive(MontConfig)]
+#[modulus = "52435875175126190479447740508185965837690552500527637822603658699938581184513"]
+#[generator = "7"]
+pub struct FrConfig;
+type Fr = Fp256<MontBackend<FrConfig, 4>>;
+
+#[rustfmt::skip]
+pub fn parameters(inputs: usize) -> Result<light_poseidon::PoseidonParameters<Fr>, crate::PoseidonSyscallError> {
+match inputs {
+1 => { const ARK: &[Fr] = &[
+F!("0x6267f5556c88257324c1c8b00d5871b2eba13cc39d72aa10dde6b69bc44c41c7"), F!("0x30347723511438a085118166c68bf0c4f4ab5c10a2c55adb5cf87cc9e030f60f"),
+...
+F!("0x221d9df33836d262a34e9566471db96efbe80c8e0602d8ea7af1c2560afc4ed9"), F!("0x0f12e59c448a18bae09585d74c637be4ef24ec3d5ba000964cf76c6032d159af"),
+F!("0x10376fa0adb3a50540dfd9aa95fa8b5c120f4e6843590ed156b5fcb93ecb7a27"), F!("0x031597a49ea890a50ed8381799fa51e27e540902ada5f8d8a7529a980458eac8"),
+]; const MDS: &[Fr] = &[
+F!("0x1e6d0cd936714f2124fc4c78321266174fe2855e689c6511a36ecadc3cccc268"), F!("0x1240406fed29618b5515b2170437e1cbe9dbf814d630e4c71109f74a157a9bcd"),
+F!("0x70720066b0150aa415f3fff26ea0b231e657f63112a36a97f0833f3c18dfa4c5"), F!("0x6b07f55f01bb144fece2d7068241cef3eda1aba1730dab73367f3d06e994a23e"),
+]; Ok(light_poseidon::PoseidonParameters::new(ARK.to_vec(), MDS.chunks(2).map(Vec::from).collect(), 8, 56, 2, 5)) }
+2 => { const ARK: &[Fr] = &[
+...
+]; Ok(light_poseidon::PoseidonParameters::new(ARK.to_vec(), MDS.chunks(13).map(Vec::from).collect(), 8, 57, 13, 5)) }
+_ => Err(crate::PoseidonSyscallError::InvalidWidthCircom),
+}
+}

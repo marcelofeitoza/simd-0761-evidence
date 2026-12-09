@@ -1,0 +1,21 @@
+[package]
+name = "cpi-program"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+solana-define-syscall = "=5.4.0"
+solana-program-entrypoint = "3"
+solana-account-info = "3"
+solana-pubkey = "3"
+solana-program-error = "3"
+solana-cpi = "3"
+solana-instruction = "3"
+
+[lints.rust]
+unexpected_cfgs = { level = "allow" }
+
+[workspace]

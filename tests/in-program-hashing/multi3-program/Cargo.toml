@@ -1,0 +1,37 @@
+[package]
+name = "poseidon-bls-multi3"
+version = "0.2.0"
+edition = "2021"
+
+# cdylib only: with an additional `lib` output cargo does not apply link-time optimisation to
+# the program, and the runner builds every variant a second time with it.
+[lib]
+crate-type = ["cdylib"]
+
+# Exactly one variant feature per SBF build. The runner (xtask) builds the program once per
+# variant and per sBPF version, so every row of the table has its own program file and size.
+[features]
+default = []
+v0e = ["dep:ark-ff", "dep:ark-bls12-381"]
+v1a = []
+v1b = []
+v2a = []
+v2b = []
+v3 = []
+v4 = []
+v5s = []
+v5 = []
+# the 64x64 -> 128 limb product by sol_multi3 (SIMD-0645) instead of the u128 multiply
+m3 = []
+
+[dependencies]
+solana-define-syscall = "=5.4.0"
+solana-program-entrypoint = "3"
+solana-account-info = "3"
+solana-pubkey = "3"
+solana-program-error = "3"
+ark-ff = { version = "0.6", default-features = false, optional = true }
+ark-bls12-381 = { version = "0.6", default-features = false, features = ["scalar_field"], optional = true }
+
+[lints.rust]
+unexpected_cfgs = { level = "allow" }

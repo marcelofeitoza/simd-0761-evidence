@@ -1,0 +1,35 @@
+--log-path ""
+No log
+PROBLEM 9001-9: Agave != model: error 15/2 vs -101/2 || Agave != Firedancer: error 15/2 vs -101/2 | model: 1: parameters=1, gate off | case: params=0x1 endian=0x1 vals=0x100000140 n=0xd result=0x200000c27 cu=1400000 sbpf=0 loader=native gate=false
+STOPPED after 10 calls (1 problems)
+SUMMARY seed 9001 in 0 s: 10 calls, 1 with a problem
+           1  # an input in input: instruction data
+           2  # an input in input: writable account data
+           2  # an input in rodata
+           3  # an input in stack
+           1  # an input overlaps the descriptors
+           2  # an input value: 0
+           3  # an input value: below the BN254 prime
+           1  # an input value: between the BN254 prime and r
+           1  # descriptors in heap
+           2  # descriptors in rodata
+           1  # descriptors in stack
+           7  # feature direct_account_pointers_in_program_input on
+           2  # result in input: writable account data
+           2  # result in stack
+           3  # result overlaps an input
+           2  # the same input twice
+           2  1: parameters unassigned | gate on
+           1  1: parameters=1, gate off | gate off
+           1  2: endianness p0 | gate on
+           1  2: endianness p1 | gate on
+           1  3: more than 12 inputs p0 | gate on
+           1  9: hash written p0 n=1 | gate on
+           1  9: hash written p0 n=3 | gate on
+           1  9: hash written p1 n=2 | gate on
+           1  9: hash written p1 n=7 | gate on
+           1  ~ sbpf v0 | loader native
+           2  ~ sbpf v0 | loader v3-upgradeable
+           2  ~ sbpf v1 | loader native
+           4  ~ sbpf v1 | loader v1-deprecated
+           1  ~ sbpf v2 | loader v2

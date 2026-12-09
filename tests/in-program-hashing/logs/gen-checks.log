@@ -1,0 +1,9 @@
+# 2026-12-08T20:35:52Z Darwin arm64
+42 | pub fn hex_be(x: &F) -> String {
+
+gen: exit 0
+gen --mutate 7 (control): exit 1
+gen --weak-d (control): exit 1
+gen/out: workspace and constants identical to bin/ (the files the VMs ran)
+gen/out-mut: workspace and constants identical to bin/ (the files the VMs ran)
+gen/out/ws_hash.s identical to the program source that was built

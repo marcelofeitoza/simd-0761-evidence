@@ -1,0 +1,29 @@
+SUMMARY emit seed 400: 60000 records written: 60000 calls, 0 with a problem
+SUMMARY emit seed 401: 60000 records written: 60000 calls, 0 with a problem
+SUMMARY emit seed 402: 60000 records written: 60000 calls, 0 with a problem
+SUMMARY emit seed 403: 60000 records written: 60000 calls, 0 with a problem
+-rw-rw-r-- 1 user user 1552635027 Dec  8 21:13 out/records/rec-400.bin
+-rw-rw-r-- 1 user user 1527549104 Dec  8 21:13 out/records/rec-401.bin
+-rw-rw-r-- 1 user user 1531851557 Dec  8 21:13 out/records/rec-402.bin
+-rw-rw-r-- 1 user user 1529082994 Dec  8 21:13 out/records/rec-403.bin
+built fd-asan-heap-planted
+built fd-asan-uaf-planted
+built fd-msan-heap-planted
+built fd-msan-stack-planted
+built fd-ubsan-planted
+asan tree restored: same library as fd-asan.so
+msan tree restored: same library as fd-msan.so
+scripts/san-controls.sh: line 59:  4662 Aborted                 (core dumped) $L/fdrun-$k $L/fd-$p-planted.so $D/rec-400.bin 2000 > $O/planted-$p.log 2>&1
+planted asan-heap: exit 134 | 'ERROR: AddressSanitizer: heap-buffer-overflow': 1 | ASan reports: 1 | UBSan reports: 0 | MSan reports: 0 | PASS
+scripts/san-controls.sh: line 59:  4694 Aborted                 (core dumped) $L/fdrun-$k $L/fd-$p-planted.so $D/rec-400.bin 2000 > $O/planted-$p.log 2>&1
+planted asan-uaf: exit 134 | 'ERROR: AddressSanitizer: heap-use-after-free': 1 | ASan reports: 1 | UBSan reports: 0 | MSan reports: 0 | PASS
+scripts/san-controls.sh: line 59:  4722 Aborted                 (core dumped) $L/fdrun-$k $L/fd-$p-planted.so $D/rec-400.bin 2000 > $O/planted-$p.log 2>&1
+planted msan-heap: exit 134 | 'WARNING: MemorySanitizer: use-of-uninitialized-value': 1 | ASan reports: 0 | UBSan reports: 0 | MSan reports: 1 | PASS
+scripts/san-controls.sh: line 59:  4780 Aborted                 (core dumped) $L/fdrun-$k $L/fd-$p-planted.so $D/rec-400.bin 2000 > $O/planted-$p.log 2>&1
+planted msan-stack: exit 134 | 'WARNING: MemorySanitizer: use-of-uninitialized-value': 1 | ASan reports: 0 | UBSan reports: 0 | MSan reports: 1 | PASS
+scripts/san-controls.sh: line 59:  4841 Aborted                 (core dumped) $L/fdrun-$k $L/fd-$p-planted.so $D/rec-400.bin 2000 > $O/planted-$p.log 2>&1
+planted ubsan: exit 134 | 'runtime error: load of address': 1 | ASan reports: 0 | UBSan reports: 1 | MSan reports: 0 | PASS
+scripts/sighup.sh: line 17:  5066 Hangup                  PF_FEATURES=$O/features.txt $P run --agave $L/agave-detail2.so --agave-only-memory --detail --seed 9300 --count 20000 > $O/agave-only.log 2>&1
+with-fd: backtrace lines: 16, first frame: fd-detail2.so(+0x5ffebb) [0x7ba1abdffebb], SUMMARY: 1, exit 0
+agave-only: backtrace lines: 0, first frame: , SUMMARY: 0, exit 129
+done

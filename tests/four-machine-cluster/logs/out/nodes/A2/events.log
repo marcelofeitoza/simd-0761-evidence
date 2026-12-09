@@ -1,0 +1,6 @@
+2026-12-08T18:45:38.494Z start agave P key A2 ip 192.0.2.3 base 8000 vote nofetch 192.0.2.6:8001 192.0.2.4:8001 192.0.2.5:8001
+2026-12-08T19:39:34.647Z stop KILL
+2026-12-08T19:40:34.736Z start agave P key A2 ip 192.0.2.3 base 8000 vote nofetch 192.0.2.6:8001 192.0.2.4:8001 192.0.2.5:8001 
+2026-12-08T22:31:17.559Z stop TERM
+2026-12-08T22:31:32.623Z snapshot restart (after B=18000): full snapshot-60868-Gj9MCT7Wh6KwVPN49NEmYTeBSAvWySXXB5kceosfMMfQ.tar.zst, newest incremental incremental-snapshot-59868-60668-2JxjJzXdXvhAbyzgZrRxHW14FjnwDGvsKE2TDyQx4sHj.tar.zst, moved aside 1
+2026-12-08T22:31:32.642Z start agave P key A2 ip 192.0.2.3 base 8000 vote nofetch 192.0.2.6:8001 192.0.2.4:8001 192.0.2.5:8001 --use-snapshot-archives-at-startup always

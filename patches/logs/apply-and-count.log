@@ -1,0 +1,90 @@
+Date: 2026-12-09 00:02 UTC. git 2.53.0. Each tree is a fresh shallow clone: git init; git fetch --depth 1 <url> <commit>; git checkout FETCH_HEAD.
+Counting: git apply --cached <patch>, then git diff --cached -M --numstat (added, removed, file). Lines that begin with # say what was done where the command itself was not kept.
+
+=== Agave https://github.com/anza-xyz/agave 5426d0eec802b30661120a70fe3d48c7e0518434
+$ git apply --check -v 1-agave-5426d0ee-gate.patch
+Checking patch feature-set/src/lib.rs...
+Checking patch runtime/src/bank/tests.rs...
+Checking patch svm-feature-set/src/lib.rs...
+Checking patch syscalls/src/lib.rs...
+exit 0
+$ git apply --cached 1-agave-5426d0ee-gate.patch && git diff --cached -M --numstat
+9	0	feature-set/src/lib.rs
+1	1	runtime/src/bank/tests.rs
+2	0	svm-feature-set/src/lib.rs
+3	0	syscalls/src/lib.rs
+# patch 1 applied to the working tree too and committed, in this local clone only
+ok
+$ git apply --check -v 3-agave-5426d0ee-bump.patch   (on top of patch 1)
+Checking patch Cargo.toml...
+Checking patch programs/sbf/Cargo.toml...
+exit 0
+$ git apply --cached 3-agave-5426d0ee-bump.patch && git diff --cached -M --numstat
+1	1	Cargo.toml
+1	1	programs/sbf/Cargo.toml
+# grep for the pinned hash in runtime/src/bank/tests.rs after patch 1
+5950:        "4viWPVQmasXBDGxojDzBkzWigwCJ5515SmLbm6ecgRY",
+
+=== solana-sdk https://github.com/anza-xyz/solana-sdk 916c242ffb0dd7318de6ff6b8996bf13aceb50ae
+$ git apply --check -v 2-solana-sdk-916c242f.patch
+Checking patch Cargo.lock...
+Checking patch poseidon/Cargo.toml...
+Checking patch poseidon/src/bls12381_x5.rs...
+Checking patch poseidon/src/lib.rs...
+exit 0
+$ git apply --cached 2-solana-sdk-916c242f.patch && git diff --cached -M --numstat
+1	0	Cargo.lock
+1	0	poseidon/Cargo.toml
+921	0	poseidon/src/bls12381_x5.rs
+18	4	poseidon/src/lib.rs
+# wc -c and SHA-256 of the generated file
+  495292
+2af7508a33792e83108ed3649e128fcbbe5fbf060a03915100c15e26764f6c12  poseidon/src/bls12381_x5.rs
+
+=== Firedancer https://github.com/firedancer-io/firedancer 63597192773461e98a1aef91fcf36f6db828b91a
+$ git apply --check firedancer-poseidon-bls12381.diff
+exit 0
+$ git apply firedancer-poseidon-bls12381.diff && git add -A && git diff --cached -M --numstat 63597192773461e98a1aef91fcf36f6db828b91a
+1	0	src/ballet/bn254/Local.mk
+5	2	src/ballet/bn254/fd_poseidon.c
+2	1	src/ballet/bn254/fd_poseidon.h
+15	0	src/ballet/bn254/fd_poseidon_bls12_381.c
+12847	0	src/ballet/bn254/fd_poseidon_bls12_381_params.c
+4	0	src/ballet/bn254/generate_poseidon.py
+7	0	src/ballet/bn254/test_poseidon.c
+11	2	src/flamenco/features/fd_features_generated.c
+3	2	src/flamenco/features/fd_features_generated.h
+1	0	src/flamenco/features/feature_map.json
+3	3	src/flamenco/vm/syscall/fd_vm_syscall_crypto.c
+# SHA-256 of the generated files and of the patched generator
+30794842cf068862d8eac87fbad866827dd4afed2a027524792639381f1ffbc2  src/ballet/bn254/fd_poseidon_bls12_381_params.c
+67f67beacb9fe7aba864b2cf7e92ebfa59bf50d99f770d4b4e54ef1553239905  src/flamenco/features/fd_features_generated.c
+4797ed25dfee7023011416dbb25883f272b981f1f786ce886e394a3b83c039c1  src/flamenco/features/fd_features_generated.h
+3423b813f70f5aca6adcbb8d6bd94afd7c8418d559ddd29965cddaf241da7b06  src/ballet/bn254/generate_poseidon.py
+
+=== git apply --numstat (no tree), for comparison
+-- 1-agave-5426d0ee-gate.patch
+9	0	feature-set/src/lib.rs
+1	1	runtime/src/bank/tests.rs
+2	0	svm-feature-set/src/lib.rs
+3	0	syscalls/src/lib.rs
+-- 2-solana-sdk-916c242f.patch
+1	0	Cargo.lock
+1	0	poseidon/Cargo.toml
+921	0	poseidon/src/bls12381_x5.rs
+18	4	poseidon/src/lib.rs
+-- 3-agave-5426d0ee-bump.patch
+1	1	Cargo.toml
+1	1	programs/sbf/Cargo.toml
+-- firedancer-poseidon-bls12381.diff
+1	0	src/ballet/bn254/Local.mk
+5	2	src/ballet/bn254/fd_poseidon.c
+2	1	src/ballet/bn254/fd_poseidon.h
+15	0	src/ballet/bn254/fd_poseidon_bls12_381.c
+12847	0	src/ballet/bn254/fd_poseidon_bls12_381_params.c
+4	0	src/ballet/bn254/generate_poseidon.py
+7	0	src/ballet/bn254/test_poseidon.c
+11	2	src/flamenco/features/fd_features_generated.c
+3	2	src/flamenco/features/fd_features_generated.h
+1	0	src/flamenco/features/feature_map.json
+3	3	src/flamenco/vm/syscall/fd_vm_syscall_crypto.c

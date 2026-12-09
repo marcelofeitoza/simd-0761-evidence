@@ -1,0 +1,18 @@
+1b3deaa99f1af1485535bf80b63b09fead229b2bc4db19e1b92a7b9a4ee9f4bf  params.txt
+1b3deaa99f1af1485535bf80b63b09fead229b2bc4db19e1b92a7b9a4ee9f4bf  from-script.txt
+constants in the proposal's file: 6654   from the script: 6654
+R1: IDENTICAL, byte for byte
+T 2 8 56: 132 constants, 0 differ
+T 3 8 56: 201 constants, 0 differ
+T 4 8 56: 272 constants, 0 differ
+T 5 8 56: 345 constants, 0 differ
+T 6 8 57: 426 constants, 0 differ
+T 7 8 57: 504 constants, 0 differ
+T 8 8 57: 584 constants, 0 differ
+T 9 8 57: 666 constants, 0 differ
+T 10 8 57: 750 constants, 0 differ
+T 11 8 57: 836 constants, 0 differ
+T 12 8 57: 924 constants, 0 differ
+T 13 8 57: 1014 constants, 0 differ
+--- control: one hexadecimal digit changed, at 40 places spread over the file; every one has to be seen
+seen: 40

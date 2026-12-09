@@ -1,0 +1,14 @@
+built fd-digit
+built fd-norange
+built fd-rangeeq
+built fd-price
+built fd-order-len
+built fd-order-endian
+built fd-order-zero
+built fd-order-charge
+built fd-nogate
+built fd-u32
+built fd-write1
+built fd-rounds
+fd tree restored: same library as fd-detail2
+done

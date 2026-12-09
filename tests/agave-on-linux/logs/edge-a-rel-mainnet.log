@@ -1,0 +1,115 @@
+U: agave-validator 4.5.0-rc.1 (src:a114a93b; feat:5ee01731, client:Agave)
+P: agave-validator 4.5.0-rc.1 (src:a114a93b; feat:c67b3047, client:Agave)
+N: agave-validator 4.5.0-rc.1 (src:a114a93b; feat:c67b3047, client:Agave)
+W: agave-validator 4.5.0-rc.1 (src:a114a93b; feat:c67b3047, client:Agave)
+machine: 64 | Linux 7.0.0-1021-gcp x86_64 | model name	: AMD EPYC 7B13 | 30.98 36.51 48.08 | 
+
+#### edge-a: three patched validators, 512 slots an epoch (0 s)
+genesis programs: loader v1 DuuXiWjzYyYHzWPyb66ZDPcXcaetpAf2uoG3r2451yAv, loader v2 HP1VyrzCnkBf7vdsxveJttMpgkdeY4wEXzoJ9CQcXy6z, loader v3 7P4KiZcVyofSdU5LACvXMRsmugK3FgWF5ms4Wx3pM37w, loader v4 6k6Ho6j5UXtvxyh4NX985P988jjXQXykmPENqjD28r8K
+edge-a: Genesis hash: Hie4xrgGFgPj6CvximDBCVotXsSBwgxdYYiUnGjZUBEH
+edge-a: Slots per epoch: 512
+P0 (P) started with --no-genesis-fetch --no-snapshot-fetch --no-snapshots
+P1 (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.61.10:8001 --no-snapshots
+P2 (P) started with --no-genesis-fetch --no-snapshot-fetch --entrypoint 10.187.61.10:8001 --no-snapshots
+finalized slots [("P0", 9), ("P1", 9), ("P2", 9)]
+activation transaction 2bMQFipWDcuwkVmKBGDS5zKL8dvYWqdTei57D2h1HTXi3Z4UDo4CmRaoR7HZPYcqegPs2634gGjTnSNmjN4v9td2 signed by the feature's key landed in slot 10; its epoch ends before slot 512
+PASS E0 the feature is pending in epoch 0 | activation landed in slot 10, boundary 512
+deployed probe_sbpv0.so (18792 bytes, sha256 1e926c0035cf3bcd..., sBPF v0) as CT665F6sF6VXXSKDwuS6QpQVmD5DEu44hGwM6YGFNHjK in 3.7 s
+deployed probe_hi_v3.so (16792 bytes, sha256 bbdd02a597c14f44..., sBPF v3) as BxCYKR4R4LrtRcSmbEq3cT2vS9rKE2CsD7ZYn7UMPGpq in 3.7 s
+deployed cpi_program.so (26656 bytes, sha256 9aaed89ba7346fab..., sBPF v0) as GzBDLF7eQniK4WHNWWeB1V8YbFRgcmhVaxrRVRp2Xtug in 3.7 s
+deployed probe_sbpv2.so (18936 bytes, sha256 e59fe00410ed7cc2..., sBPF v2) as HypM9zsxbZC1AkSMvevV8s6CJNb848X7FeevWJzUg2Ph in 3.7 s
+deployed probe_sbpv0.so (18792 bytes, sha256 1e926c0035cf3bcd..., sBPF v0) as GeahZn4ThnLTaoJtNjgYjhZ9sbcFuR7jMihiDvowwVDs in 3.7 s
+deployed probe_sbpv3.so (16760 bytes, sha256 eebf79f16a163d38..., sBPF v3) as 3B6twKG86jXxtRkx6yaWKSPxm6ca6NFMmmjaSWbbbYEZ in 3.7 s
+deployed cpi_v3.so (24488 bytes, sha256 7c8e44f43e65525d..., sBPF v3) as 8kK6KaC4tKcWCfZcRQonPF2iUhKcDHeGVCmPSLdxLefn in 3.7 s
+deployed probe_sbpv1.so (18792 bytes, sha256 ddcaccbdf3304d65..., sBPF v1) as 2CvuQ3px1pfYKyyMj75tV72XCS9VPb4WfbCnyFhUyn9d in 3.7 s
+deployed probe_hi_v0.so (18824 bytes, sha256 d0c4b216cff89000..., sBPF v0) as HaMXu7eZzmYXtBV9GcS4PrB7mvgqf84fLe8b9S4m2Y15 in 3.7 s
+deployed probe_sbpv0.so (18792 bytes, sha256 1e926c0035cf3bcd..., sBPF v0) as GVHM8ind5SbbQfMneh2vJ3WT64mVeKo67zA4fYZoYMMd in 3.7 s
+deployed cpi_branch.so (26680 bytes, sha256 cbf66b1dcbc894ad..., sBPF v0) as a8YhvACwPRgF4GifVZK2LwmiEYXW4rhWJU59ZLHWk99 in 3.7 s
+buffers written; slot 21
+
+#### before activation: every loader, CPI, memory, simulation, preflight (16 s)
+PASS E1 gate off: parameters = 1 fails exactly like parameters = 2 in every loader and sBPF version, and BN254 works | loader v3 by transaction, sBPF v0 (T): fails like 2; loader v3 in genesis: fails like 2; loader v2: fails like 2; loader v1: fails like 2; sBPF v1: fails like 2; sBPF v2: fails like 2; sBPF v3: fails like 2; probe with an address that maps in no version, sBPF v0 (H0): fails like 2; the same, sBPF v3 (H3): fails like 2
+     loader v4 before activation, parameters 1, 0, 2: simulated: Some("\"ProgramCacheHitMaxLimit\"") None; sent: never landed | simulated: Some("\"ProgramCacheHitMaxLimit\"") None; sent: never landed | simulated: Some("\"ProgramCacheHitMaxLimit\"") None; sent: never landed
+PASS E2 gate off: a correct call with parameters = 1 that would write an account fails and writes nothing | {"InstructionError":[1,"ProgramFailedToComplete"]} Invalid parameters.
+PASS E3 gate off: parameters = 1 fails at every CPI depth from 0 to 3 | [true, true, true, true]
+PASS E4 gate off: simulateTransaction and the preflight of sendTransaction refuse parameters = 1 | simulation: Some("{\"InstructionError\":[1,\"ProgramFailedToComplete\"]}") in slot 118; preflight: sendTransaction: {"code":-32002,"data":{"accounts":null,"err":{"InstructionError":[1,"ProgramFailedToComplete"]},"fee":5000,"innerInstructions":null,"loadedAcco
+     X called before activation: BN254 ok, parameters = 1 {"InstructionError":[0,"ProgramFailedToComplete"]} Invalid parameters.
+     slot 135 of 512; machine load 42.08 38.84 48.27
+
+#### the boundary, slot 512: deployments in the last slots, calls and simulations in every slot (50 s)
+PASS E5 the feature became active in the first slot of epoch 1 | activated_at Some(512)
+     Xup: deployed by one transaction in slot Some(508) (-4 from the boundary)
+     Z1: deployed by one transaction in slot Some(452) (-60 from the boundary)
+     Z2: deployed by one transaction in slot Some(500) (-12 from the boundary)
+     Z3: deployed by one transaction in slot Some(506) (-6 from the boundary)
+     Z4: deployed by one transaction in slot Some(509) (-3 from the boundary)
+     Z5: deployed by one transaction in slot Some(510) (-2 from the boundary)
+     Z6: deployed by one transaction in slot Some(511) (-1 from the boundary)
+     Z7: deployed by one transaction in slot Some(513) (+1 from the boundary)
+PASS E6 calls in flight: parameters = 1 fails before the boundary and hashes from it on, in every program, also those deployed or upgraded in the last slots | 14 programs; 0 unexpected
+     CPI depth 2: 268 calls, 199 failed before, 69 hashed, first hash in slot Some(512)
+     T: 268 calls, 199 failed before, 69 hashed, first hash in slot Some(512)
+     X: 268 calls, 199 failed before, 69 hashed, first hash in slot Some(512)
+     Y: 268 calls, 199 failed before, 69 hashed, first hash in slot Some(512)
+     Z1: 268 calls, 199 failed before, 69 hashed, first hash in slot Some(512), deployed in 452
+     Z2: 268 calls, 199 failed before, 69 hashed, first hash in slot Some(512), deployed in 500
+     Z3: 268 calls, 199 failed before, 69 hashed, first hash in slot Some(512), deployed in 506
+     Z4: 268 calls, 199 failed before, 69 hashed, first hash in slot Some(512), deployed in 509
+     Z5: 268 calls, 199 failed before, 69 hashed, first hash in slot Some(512), deployed in 510
+     Z6: 268 calls, 199 failed before, 69 hashed, first hash in slot Some(512), deployed in 511
+     Z7: 268 calls, 199 failed before, 65 hashed, first hash in slot Some(514), deployed in 513
+     loader v1: 268 calls, 199 failed before, 69 hashed, first hash in slot Some(512)
+     loader v2: 268 calls, 199 failed before, 69 hashed, first hash in slot Some(512)
+     loader v3 genesis: 268 calls, 199 failed before, 69 hashed, first hash in slot Some(512)
+PASS E7 at least three programs were deployed in the last six slots before the boundary, and X upgraded there | deployed in the last six slots: 4; X upgraded in Some(508)
+PASS E8 simulateTransaction follows the bank it runs on: fails before the boundary, hashes from it on, at every commitment | 656 simulations, 0 unexpected []; (commitment, after) counts {("confirmed", false): 165, ("confirmed", true): 54, ("finalized", false): 164, ("finalized", true): 55, ("processed", false): 164, ("processed", true): 54}; units of the successful ones {1474}
+PASS E9 the preflight of sendTransaction refuses parameters = 1 before the boundary and accepts it after | 178 sent, 44 accepted, 134 refused; unexpected (more than 2 slots from the boundary): []
+
+#### after activation: every loader and sBPF version, the whole battery (176 s)
+     old probe, sBPF v3, descriptors do not map and are misaligned: parameters 1: {"InstructionError":[1,"ProgramFailedToComplete"]} Unaligned pointer None | parameters 0: {"InstructionError":[1,"ProgramFailedToComplete"]} Unaligned pointer None
+     old probe, sBPF v3, first input does not map: parameters 1: ok Some((0, 0)) | parameters 0: ok Some((1, 0))
+     old probe, sBPF v3, second input does not map: parameters 1: ok Some((0, 0)) | parameters 0: ok Some((1, 0))
+     old probe, sBPF v3, input of 0 bytes whose address does not map: parameters 1: ok Some((1, 0)) | parameters 0: ok Some((1, 0))
+     old probe, sBPF v3, first input is r, second does not map: parameters 1: ok Some((1, 0)) | parameters 0: ok Some((1, 0))
+     old probe, sBPF v3, first input has 31 bytes, second does not map: parameters 1: ok Some((1, 0)) | parameters 0: ok Some((1, 0))
+PASS E10 after activation: 96 vectors and 46 error and edge cases with their charges, in every loader and sBPF version | loader v3 by transaction, sBPF v0 (T): vectors 96/96, cases 46/46, charges 46/46 (aborts only: no meter), same as BN254 31/31; loader v3 in genesis: vectors 96/96, cases 46/46, charges 46/46 (aborts only: no meter), same as BN254 31/31; loader v2: vectors 96/96, cases 46/46, charges 46/46 (aborts only: no meter), same as BN254 31/31; loader v1: vectors 96/96, cases 46/46, charges 46/46 (aborts only: no meter), same as BN254 30/30 (misaligned descriptors: returns 0); sBPF v1: vectors 96/96, cases 46/46, charges 46/46 (aborts only: no meter), same as BN254 31/31; sBPF v2: vectors 96/96, cases 46/46, charges 46/46 (aborts only: no meter), same as BN254 31/31; probe with an address that maps in no version, sBPF v0 (H0): vectors 96/96, cases 46/46, charges 46/46 (aborts only: no meter), same as BN254 31/31; the same, sBPF v3 (H3): vectors 96/96, cases 46/46, charges 46/46 (aborts only: no meter), same as BN254 31/31
+PASS E11 loader v4 cannot run any program, before or after activation, whatever parameters says | all six calls: simulated: Some("\"ProgramCacheHitMaxLimit\"") None; sent: never landed
+
+#### after activation: CPI (204 s)
+PASS E12 CPI depth 0 to 3, every level hashes before and after its call and passes the result up as return data: equal to the reference, same units as BN254; depth 4 refused alike | 12 rows
+     depth 4 with sBPF v0 over T: {"InstructionError":[1,"CallDepth"]} Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep
+     sBPF v0 over T: units at depth 0..3 (equal for both curves): 5378 9635 13892 18149 limit
+     depth 4 with sBPF v3 over T: {"InstructionError":[1,"CallDepth"]} Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep
+     sBPF v3 over T: units at depth 0..3 (equal for both curves): 5364 9607 13850 18093 limit
+     depth 4 with sBPF v0 over loader v1: {"InstructionError":[1,"CallDepth"]} Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep
+     sBPF v0 over loader v1: units at depth 0..3 (equal for both curves): 5381 9711 14041 18371 limit
+     depth 4 with sBPF v3 over loader v1: {"InstructionError":[1,"CallDepth"]} Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep
+     sBPF v3 over loader v1: units at depth 0..3 (equal for both curves): 5367 9683 13999 18315 limit
+     depth 4 with sBPF v0 over loader v2: {"InstructionError":[1,"CallDepth"]} Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep
+     sBPF v0 over loader v2: units at depth 0..3 (equal for both curves): 5378 9710 14042 18374 limit
+     depth 4 with sBPF v3 over loader v2: {"InstructionError":[1,"CallDepth"]} Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep / Cross-program invocation call depth too deep
+     sBPF v3 over loader v2: units at depth 0..3 (equal for both curves): 5364 9682 14000 18318 limit
+     the CPI program of the first run (curve chosen by a branch): depth 0: BLS12-381 ok 5380 CU, BN254 ok 5381 CU; depth 1: BLS12-381 ok 9639 CU, BN254 ok 9641 CU; depth 2: BLS12-381 ok 13898 CU, BN254 ok 13901 CU
+
+#### after activation: the output and the inputs in every kind of memory (217 s)
+PASS E16 the output and the inputs in each kind of memory: BLS12-381 ends exactly as BN254 (error, log, units, return value); the hash is right where the inputs are known; written into an account it stays there | 60 of 60 combinations end as with BN254; 36 of 36 hashes with known inputs right; 9 of 9 hashes found in the account afterwards
+     Failed to reallocate account data                            out/in: 0/4 1/4 2/4 3/4 4/4 8/4
+     instruction modified data of a read-only account             out/in: 6/0 6/1 6/2 6/3 6/4 6/5
+     instruction modified data of an account it does not own      out/in: 7/0 7/1 7/2 7/3 7/4 7/5
+     returns 0                                                    out/in: 0/0 0/1 0/2 0/3 1/0 1/1 1/2 1/3 2/0 2/1 2/2 2/3 2/5 3/0 3/1 3/2 3/3 3/5 4/0 4/1 4/2 4/3 4/5 5/0 5/1 5/2 5/3 5/4 5/5 8/0 8/1 8/2 8/3 8/5 9/0 9/1 9/2 9/3 9/4 9/5
+     returns 1                                                    out/in: 0/5 1/5
+PASS E13 simulateTransaction after activation: the hash, its return data and its units equal the real transaction; without signature check; CPI depth 3 with 4 inner instructions (3 levels and the leaf) | simulated 1474 units, real 1474; replaced blockhash: ok; depth 7: return data equal to the reference, 4 inner instructions
+PASS E14 a hash of 12 inputs written to an account | slot 815 ok
+
+#### the three nodes, then replays of P0's ledger (220 s)
+PASS E15 the three nodes froze the same bank hash in every slot, and none panicked | 827 slots frozen by at least two of them (0 to 836), 0 differ None; panics or mismatches per node [0, 0, 0]
+replaying the ledger of P0
+PASS R replay by P: every bank hash equal | expected first difference None; slots 0 to 836: 827 equal, 0 differ (first None), 6 s, exit status: 0
+PASS R replay by U (untouched): equal until the first slot of the new epoch, then it refuses | expected first difference Some(512); slots 0 to 512: 502 equal, 1 differ (first Some(512)), 4 s, exit status: 0
+     [2026-12-08T19:48:46.125470213Z WARN  solana_ledger::blockstore_processor] slot 512 failed to freeze, bank hash mismatch expected 2aKEM1AM1bgBM2ds9XgRY8iVuUsFVxEXLy46dBxjVM5C computed CfYJavvKyjiA8gCuTWdnSBnHNFPSTS5UFidMHvnpnFXK
+PASS R replay by control N (no gate): refuses the first block with a state-changing call that the gate refused | expected first difference Some(113); slots 0 to 113: 110 equal, 1 differ (first Some(113)), 2 s, exit status: 0
+     [2026-12-08T19:48:48.275890153Z WARN  solana_ledger::blockstore_processor] slot 113 failed to freeze, bank hash mismatch expected 8QWhYxTxFrrM4mX9Y9b2TYWd3Qrb3Yj4j14j7pb83uPL computed 4Atu1VoW7x6r3DFDgNVnRKsDn5fmSGfehm75MroWHx5R
+PASS R replay by control W (one wrong digit): refuses the first block with a state-changing hash of 12 inputs | expected first difference Some(815); slots 0 to 815: 805 equal, 1 differ (first Some(815)), 7 s, exit status: 0
+     [2026-12-08T19:48:55.334187576Z WARN  solana_ledger::blockstore_processor] slot 815 failed to freeze, bank hash mismatch expected BcCu87iyayfLbCTeoi7NWowprzYsF3X1gx2miaWMrnhN computed 6JsGkfgLK2XfcjivMEHn29HR6VE43TdiSDg1trkfWJQW
+
+RESULT: 21 PASS, 0 FAIL, 246 s

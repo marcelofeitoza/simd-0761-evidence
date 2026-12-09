@@ -1,0 +1,41 @@
+--log-path ""
+No log
+PROBLEM 9004-8: Agave != model: cu_avail 1392076 vs 1392077 || Agave != Firedancer: cu_avail 1392076 vs 1392077 | model: 7: input does not map p1 | case: params=0x1 endian=0x0 vals=0x300000518 n=0xb result=0x4000006db cu=1400000 sbpf=2 loader=v1-deprecated gate=true
+STOPPED after 9 calls (1 problems)
+SUMMARY seed 9004 in 0 s: 9 calls, 1 with a problem
+           2  # an input in heap
+           2  # an input in input: writable account data
+           1  # an input in nothing mapped
+           2  # an input in rodata
+           2  # an input in stack
+           2  # an input of length 65 to 2^63-1
+           2  # an input of length over 2^63-1
+           1  # an input value: 0
+           3  # an input value: below the BN254 prime
+           1  # descriptors in heap
+           1  # descriptors in input: writable account data
+           2  # descriptors in nothing mapped
+           1  # descriptors in stack
+           1  # descriptors not 8-aligned, loader v1 (exempt)
+           1  # descriptors not 8-aligned, loader v2+ (checked)
+           2  # fault: access violation at nothing mapped
+           1  # fault: access violation at rodata
+           1  # fault: the range starts in a mapped region (crosses its end, or is read-only)
+           7  # feature direct_account_pointers_in_program_input on
+           1  # result in heap
+           2  # result in input: writable account data
+           2  # result in stack
+           1  # result overlaps an input
+           1  # the same input twice
+           1  1: parameters=1, gate off | gate off
+           3  2: endianness p1 | gate on
+           2  7: descriptors do not map p0 | gate on
+           1  7: input does not map p1 | gate on
+           2  7: input length over 2^63-1 p0 | gate on
+           1  ~ sbpf v0 | loader v3-upgradeable
+           1  ~ sbpf v1 | loader v1-deprecated
+           1  ~ sbpf v1 | loader v3-upgradeable
+           2  ~ sbpf v2 | loader v1-deprecated
+           1  ~ sbpf v2 | loader v3-upgradeable
+           1  ~ sbpf v3 | loader v1-deprecated
+           2  ~ sbpf v3 | loader v3-upgradeable

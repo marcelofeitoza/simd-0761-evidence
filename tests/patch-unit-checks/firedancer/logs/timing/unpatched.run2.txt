@@ -1,0 +1,13 @@
+fdhash: the patched Firedancer Poseidon, compiled natively, against independent Rust implementations
+[e] compiled code path: FD_HAS_X86 0, __BMI2__ 0, __ADX__ 0, FD_HAS_INT128 1, USE_FIAT_CRYPTO_MUL 0, FD_HAS_AVX 0, FD_HAS_AVX512 0
+[e] multiplication fd_uint256_mul_mod_p (BN254; also BLS12-381 in the trees that do not call blst): portable C branch of fd_uint256_mul.h
+[e] fd_poseidon_t: 432 bytes, alignment 16
+[e] host is not x86-64: no CPUID, and FD_HAS_X86 is 0
+[e] tree that was compiled: the unpatched commit (BN254 only); only --timing is supported for it
+nanoseconds per hash through Firedancer's code (init, one append per input, fini), little endian
+each figure: min and median of 21 repetitions; one repetition is 2000 hashes (500 for 12 inputs)
+inputs  1:  BN254 min    7939.5 median    8022.5
+inputs  2:  BN254 min   11207.2 median   11286.0
+inputs  3:  BN254 min   14598.1 median   14660.8
+inputs 12:  BN254 min   62009.8 median   62433.5
+Run on aarch64 macos, compiler clang 17.0.0 (clang-1700.3.19.1), -mcpu=apple-m1, multiplication branch: portable C.

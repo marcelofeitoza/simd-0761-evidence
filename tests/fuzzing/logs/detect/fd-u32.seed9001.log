@@ -1,0 +1,16 @@
+--log-path ""
+No log
+PROBLEM 9001-3: Firedancer != model: error -102/2 vs -101/2 || Agave != Firedancer: error -101/2 vs -102/2 | model: 1: parameters unassigned | case: params=0x8000000000000001 endian=0x251c0178cb5a490a vals=0x400000060 n=0xa result=0x300000f30 cu=6714 sbpf=2 loader=v2 gate=true
+STOPPED after 4 calls (1 problems)
+SUMMARY seed 9001 in 0 s: 4 calls, 1 with a problem
+           1  # an input in input: writable account data
+           1  # an input value: below the BN254 prime
+           1  # descriptors in rodata
+           3  # feature direct_account_pointers_in_program_input on
+           1  # result in input: writable account data
+           1  # result overlaps an input
+           2  1: parameters unassigned | gate on
+           1  2: endianness p0 | gate on
+           1  9: hash written p0 n=1 | gate on
+           3  ~ sbpf v1 | loader v1-deprecated
+           1  ~ sbpf v2 | loader v2

@@ -1,0 +1,99 @@
+# 2026-12-08T19:56:09Z https://github.com/solana-foundation/solana-improvement-documents
+main is at 1974773ff2279699b534e41934248c40a1413bfa, 2026-12-04T01:22:23+00:00
+
+### proposals/0529-big-integer-modexp-syscall.md
+simd: '0529'
+title: Big Integer ModExp Syscall
+status: Idea
+created: 2026-05-01
+feature: expHkkpN92z71GU7EwB7AXCy8Mz4kzDJFpGY1dZV9A7
+last commits that changed it:
+  6cf17cb 2026-11-20 Amend 0529: charge a flat cu first before execution (#707)
+  0434aab 2026-11-01 rekey simd-0529 big int mod exp (#715)
+  51dbb64 2026-10-23 [SIMD-0529] Finalize compute unit costs for the SIMD-0529 big_mod_exp syscall (#699)
+  7895f79 2026-06-16 SIMD-0529: big integer modexp syscall (#529)
+
+### proposals/0645-svm-jit-intrinsics.md
+simd: '0645'
+title: SVM JIT Intrinsics
+status: Draft
+created: 2026-08-25
+feature: TBD
+last commits that changed it:
+  8ffed2d 2026-12-01 SIMD-0645: SVM JIT intrinsics sol_multi3 (#645)
+
+### proposals/0174-sbpf-arithmetics-improvements.md
+simd: '0174'
+title: SBPF arithmetics improvements
+status: Activated
+created: 2024-09-06
+feature: F6UVKh1ujTEFK3en2SyAL3cdVnqko1FVEXWhmdLRu6WP
+extends: SIMD-0161
+last commits that changed it:
+  6cc1753 2026-10-28 Mark SIMDs as Activated (#710)
+  35045d2 2025-07-10 SIMD-0174: SBPF arithmetics improvements (#174)
+
+### proposals/0302-bn254-g2-syscalls.md
+simd: '0302'
+title: BN254 G2 Arithmetic Syscalls
+status: Activated
+created: 2025-06-12
+feature:
+supersedes:
+superseded-by:
+extends:
+last commits that changed it:
+  6cc1753 2026-10-28 Mark SIMDs as Activated (#710)
+  87a661d 2026-03-03 Specify that subgroup check is skipped for add in SIMD-0302 (#451)
+  3e32363 2025-08-15 rename simd 302 file (#338)
+
+### proposals/0388-bls12-381-syscalls.md
+simd: "0388"
+title: BLS12-381 Elliptic Curve Syscalls
+status: Activated
+created: 2025-10-28
+feature: (fill in with feature tracking issues once accepted)
+last commits that changed it:
+  6cc1753 2026-10-28 Mark SIMDs as Activated (#710)
+  43ce53d 2026-05-15 [SIMD-0388] Specify that the pairing length will be bounded by 8 (#521)
+  72d7a3c 2026-03-04 Add details on target group encoding and subgroup check to SIMD-0388 (#450)
+  d7be661 2025-11-16 SIMD-0388: BLS12-381 Elliptic Curve Syscalls (#388)
+
+### proposals/0565-secp256r1-syscalls.md
+simd: "0565"
+title: secp256r1 (NIST P-256) Curve Syscalls
+status: Draft
+created: 2026-06-16
+feature: (fill in with feature tracking issues once accepted)
+last commits that changed it:
+  f13f5d6 2026-10-20 [SIMD-0565] Specify compute unit costs for the SIMD-0565 secp256r1 syscalls (#695)
+  5b1a323 2026-07-10 SIMD-0565: Secp256r1 curve syscalls (#565)
+
+### pull request 714, head 746702a38d8635c2adead9374246f3b4a4b7d309
+head commit date: 2026-12-02T09:49:03-06:00
+file: proposals/0714-simd.md
+simd: '0714'
+title: SIMD
+status: Draft
+created: 2026-10-28
+feature:
+  mentions of a 52-bit or high multiply in the head text: 1
+  vector registers in the head text:       1 16 vector registers;
+commits of the pull request branch:
+  746702a 2026-12-02 fix link
+  6825b8a 2026-12-02 src=2
+  a1fa216 2026-11-02 fix various typos
+  d4f2263 2026-10-30 fix
+  11a82e5 2026-10-29 update to 714
+  18863aa 2026-10-29 update bench numbers
+  7b04bbe 2026-10-29 SIMD-0708: SIMD
+  c32333b 2026-10-29 add phillip, dean, joe as authors
+  8285f25 2026-10-28 update with full-isa changes
+  d620bf1 2026-10-28 switch formatting
+  ed4626a 2026-10-28 simd-708 vector intrinsics draft 1
+
+### GitHub API (no token)
+ "number": 714,  "state": "open",  "title": "SIMD-0714: SIMD",  "created_at": "2026-10-30T01:57:06Z",  "updated_at": "2026-12-02T15:49:17Z",  "closed_at": null,  "merged_at": null,  "draft": false, 
+ "number": 529,  "state": "closed",  "title": "SIMD-0529: big integer modexp syscall",  "created_at": "2026-05-04T18:10:03Z",  "updated_at": "2026-07-07T15:50:58Z",  "closed_at": "2026-06-16T03:25:03Z",  "merged_at": "2026-06-16T03:25:03Z",  "draft": false, 
+ "number": 645,  "state": "closed",  "title": "SIMD-0645: SVM JIT intrinsics sol_multi3",  "created_at": "2026-09-17T12:22:04Z",  "updated_at": "2026-12-01T05:29:03Z",  "closed_at": "2026-12-01T05:29:02Z",  "merged_at": "2026-12-01T05:29:02Z",  "draft": false, 
+done

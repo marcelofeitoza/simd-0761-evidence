@@ -1,0 +1,76 @@
+python env: Python 3.12.16 pycryptodome 4.4.0
+== A. deprecated calc_round_numbers.py, unchanged (it draws random primes of 255, 254 and 64 bits; t = 3 and 6 for 255 bits)
+exit 0
+~/authors-script/hadeshash/code/calc_round_numbers.py:93: SyntaxWarning: invalid escape sequence '\m'
+  field_string = "\mathbb F_{p}"
+[8, 56, 80, 20400]
+[8, 57, 105, 26775]
+[8, 56, 80, 20320]
+== B. the same script for the exact primes and every width: the lines after '# Single tests' replaced by these calls
+< # Single tests
+< # print calc_final_numbers_fixed(Crypto.Util.number.getPrime(64), 24, 3, 128, True)
+< # print calc_final_numbers_fixed(Crypto.Util.number.getPrime(253), 6, -1, 128, True)
+(the removed lines are the script's own examples and tables; 12 + 12 call lines added)
+exit 0
+~/authors-script/rounds/calc_exact.py:93: SyntaxWarning: invalid escape sequence '\m'
+  field_string = "\mathbb F_{p}"
+R t=2 with margin [8, 56, 72, 18360] without [6, 52, 64, 16320]
+R t=3 with margin [8, 56, 80, 20400] without [6, 52, 70, 17850]
+R t=4 with margin [8, 56, 88, 22440] without [6, 52, 76, 19380]
+R t=5 with margin [8, 56, 96, 24480] without [6, 52, 82, 20910]
+R t=6 with margin [8, 57, 105, 26775] without [6, 53, 89, 22695]
+R t=7 with margin [8, 57, 113, 28815] without [6, 53, 95, 24225]
+R t=8 with margin [8, 57, 121, 30855] without [6, 53, 101, 25755]
+R t=9 with margin [8, 57, 129, 32895] without [6, 53, 107, 27285]
+R t=10 with margin [8, 57, 137, 34935] without [6, 53, 113, 28815]
+R t=11 with margin [8, 57, 145, 36975] without [6, 53, 119, 30345]
+R t=12 with margin [8, 57, 153, 39015] without [6, 53, 125, 31875]
+R t=13 with margin [8, 57, 161, 41055] without [6, 53, 131, 33405]
+B t=2 with margin [8, 56, 72, 18288] without [6, 52, 64, 16256]
+B t=3 with margin [8, 56, 80, 20320] without [6, 52, 70, 17780]
+B t=4 with margin [8, 56, 88, 22352] without [6, 52, 76, 19304]
+B t=5 with margin [8, 56, 96, 24384] without [6, 52, 82, 20828]
+B t=6 with margin [8, 57, 105, 26670] without [6, 53, 89, 22606]
+B t=7 with margin [8, 57, 113, 28702] without [6, 53, 95, 24130]
+B t=8 with margin [8, 57, 121, 30734] without [6, 53, 101, 25654]
+B t=9 with margin [8, 57, 129, 32766] without [6, 53, 107, 27178]
+B t=10 with margin [8, 57, 137, 34798] without [6, 53, 113, 28702]
+B t=11 with margin [8, 57, 145, 36830] without [6, 53, 119, 30226]
+B t=12 with margin [8, 57, 153, 38862] without [6, 53, 125, 31750]
+B t=13 with margin [8, 57, 161, 40894] without [6, 53, 131, 33274]
+== C. current generate_params_poseidon.sage, only the round numbers: margin True (as shipped) and False; everything from 'FILE = None' on removed
+144c144
+< ROUND_NUMBERS = calc_final_numbers_fixed(PRIME_NUMBER, NUM_CELLS, ALPHA, SECURITY_LEVEL, True)
+> ROUND_NUMBERS = calc_final_numbers_fixed(PRIME_NUMBER, NUM_CELLS, ALPHA, SECURITY_LEVEL, False)
+155,517d154
+margin True: Params: n=255, t=2, alpha=5, M=128, R_F=8, R_P=56 Number of S-boxes: 72
+margin True: Params: n=255, t=3, alpha=5, M=128, R_F=8, R_P=56 Number of S-boxes: 80
+margin True: Params: n=255, t=4, alpha=5, M=128, R_F=8, R_P=56 Number of S-boxes: 88
+margin True: Params: n=255, t=5, alpha=5, M=128, R_F=8, R_P=56 Number of S-boxes: 96
+margin True: Params: n=255, t=6, alpha=5, M=128, R_F=8, R_P=57 Number of S-boxes: 105
+margin True: Params: n=255, t=7, alpha=5, M=128, R_F=8, R_P=57 Number of S-boxes: 113
+margin True: Params: n=255, t=8, alpha=5, M=128, R_F=8, R_P=57 Number of S-boxes: 121
+margin True: Params: n=255, t=9, alpha=5, M=128, R_F=8, R_P=57 Number of S-boxes: 129
+margin True: Params: n=255, t=10, alpha=5, M=128, R_F=8, R_P=57 Number of S-boxes: 137
+margin True: Params: n=255, t=11, alpha=5, M=128, R_F=8, R_P=57 Number of S-boxes: 145
+margin True: Params: n=255, t=12, alpha=5, M=128, R_F=8, R_P=57 Number of S-boxes: 153
+margin True: Params: n=255, t=13, alpha=5, M=128, R_F=8, R_P=57 Number of S-boxes: 161
+margin False: Params: n=255, t=2, alpha=5, M=128, R_F=6, R_P=52 Number of S-boxes: 64
+margin False: Params: n=255, t=3, alpha=5, M=128, R_F=6, R_P=52 Number of S-boxes: 70
+margin False: Params: n=255, t=4, alpha=5, M=128, R_F=6, R_P=52 Number of S-boxes: 76
+margin False: Params: n=255, t=5, alpha=5, M=128, R_F=6, R_P=52 Number of S-boxes: 82
+margin False: Params: n=255, t=6, alpha=5, M=128, R_F=6, R_P=53 Number of S-boxes: 89
+margin False: Params: n=255, t=7, alpha=5, M=128, R_F=6, R_P=53 Number of S-boxes: 95
+margin False: Params: n=255, t=8, alpha=5, M=128, R_F=6, R_P=53 Number of S-boxes: 101
+margin False: Params: n=255, t=9, alpha=5, M=128, R_F=6, R_P=53 Number of S-boxes: 107
+margin False: Params: n=255, t=10, alpha=5, M=128, R_F=6, R_P=53 Number of S-boxes: 113
+margin False: Params: n=255, t=11, alpha=5, M=128, R_F=6, R_P=53 Number of S-boxes: 119
+margin False: Params: n=255, t=12, alpha=5, M=128, R_F=6, R_P=53 Number of S-boxes: 125
+margin False: Params: n=255, t=13, alpha=5, M=128, R_F=6, R_P=53 Number of S-boxes: 131
+== D. where the bound sits: the script's own sat_inequiv_alpha at RF = 6, around the chosen RP (call lines appended to C's copy)
+t=2 [(4, 50, False), (4, 51, False), (4, 52, False), (4, 53, False), (4, 54, False), (6, 50, False), (6, 51, False), (6, 52, True), (6, 53, True), (6, 54, True)]
+t=3 [(4, 50, False), (4, 51, False), (4, 52, False), (4, 53, False), (4, 54, False), (6, 50, False), (6, 51, False), (6, 52, True), (6, 53, True), (6, 54, True)]
+t=5 [(4, 50, False), (4, 51, False), (4, 52, False), (4, 53, False), (4, 54, False), (6, 50, False), (6, 51, False), (6, 52, True), (6, 53, True), (6, 54, True)]
+t=6 [(4, 50, False), (4, 51, False), (4, 52, False), (4, 53, False), (4, 54, False), (6, 50, False), (6, 51, False), (6, 52, False), (6, 53, True), (6, 54, True)]
+t=13 [(4, 50, False), (4, 51, False), (4, 52, False), (4, 53, False), (4, 54, False), (6, 50, False), (6, 51, False), (6, 52, False), (6, 53, True), (6, 54, True)]
+done

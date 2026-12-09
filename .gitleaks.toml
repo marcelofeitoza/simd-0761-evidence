@@ -1,0 +1,18 @@
+# gitleaks reports six bank hashes of the test logs as "generic-api-key", because each of these base58 strings
+# happens to contain the letters "key". They are public values from the bank hash tables, listed here one by one.
+title = "evidence folder"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "bank hashes that contain the letters key"
+regexTarget = "match"
+regexes = [
+  '''2fQQ69uGW2DTMWJ2WJ7ZCqj6A6XhpFRmF3YKeykmbisz''',
+  '''6TJq5Ue32uujqJiR9vz8H2fjbbVJY3HXmSN8MDmqekey''',
+  '''8sMwJxb66FC2vn4uHg8xckeyhPi5GaXobibGWWVwKxUg''',
+  '''B4KJkamr34Sd1fi9YedMiZvxiSoKEYNpyXrC26pHpuvG''',
+  '''C39iWezJLr3kSMpFrUwFjZ4shnhaWcZtpKEYWjPYkDiT''',
+  '''EHpXK43UfVm7BY95v8QLbkeyYYxh8hCoLGsMphQwZV3A''',
+]

@@ -1,0 +1,91 @@
+--- a/contrib/event-test-server/Cargo.toml
++++ b/contrib/event-test-server/Cargo.toml
+@@ -1,8 +1,10 @@
+ [package]
+-name = "event-test-server"
++name = "ct-events"
+ version = "0.1.0"
+ edition = "2021"
+ 
++# Firedancer's own contrib/event-test-server (commit 63597192), with one change: it writes the transaction results and the
++# completed blocks it receives to a file, one line each. It listens on 127.0.0.1 only.
+ [dependencies]
+ tonic = "0.14"
+ prost = "0.14"
+@@ -17,6 +19,7 @@
+ bytes = "1"
+ http = "1"
+ tower = "0.5"
++bs58 = "0.5"
+ 
+ [build-dependencies]
+ tonic-build = "0.14.2"
+--- a/contrib/event-test-server/build.rs
++++ b/contrib/event-test-server/build.rs
+@@ -1,6 +1,5 @@
+ fn main() -> Result<(), Box<dyn std::error::Error>> {
+-    tonic_prost_build::configure()
+-        .build_server(true)
+-        .compile_protos(&["../../src/disco/events/schema/event.proto"], &["../../src/disco/events/schema"])?;
++    let schema = std::env::var("FD_EVENTS_SCHEMA").unwrap_or_else(|_| format!("{}/shared/firedancer/U/src/disco/events/schema", std::env::var("HOME").unwrap()));
++    tonic_prost_build::configure().build_server(true).compile_protos(&[format!("{schema}/event.proto")], &[schema])?;
+     Ok(())
+ }
+--- a/contrib/event-test-server/src/main.rs
++++ b/contrib/event-test-server/src/main.rs
+@@ -15,7 +15,33 @@
+     AuthenticateRequest, AuthenticateResponse,
+ };
+ use events::event::Event;
++use std::io::Write;
+ 
++static OUT: std::sync::OnceLock<std::sync::Mutex<std::fs::File>> = std::sync::OnceLock::new();
++
++/// One line per transaction result and per completed block (added for the two-client test).
++fn record(event: &Option<events::Event>) {
++    let b58 = |b: &[u8]| bs58::encode(b).into_string();
++    let line = match event.as_ref().and_then(|e| e.event.as_ref()) {
++        Some(Event::RuntimeTxn(t)) => format!(
++            "TX {} {} committable={} fees_only={} txn_err={} exec_err={} kind={} idx={} custom={} cu_limit={} cu={} fee={} prio={}",
++            t.slot, b58(&t.signature), t.is_committable, t.is_fees_only,
++            events::RuntimeTxnTxnErr::try_from(t.txn_err).map(|e| e.as_str_name()).unwrap_or("?"),
++            events::RuntimeTxnExecErr::try_from(t.exec_err).map(|e| e.as_str_name()).unwrap_or("?"),
++            events::RuntimeTxnExecErrKind::try_from(t.exec_err_kind).map(|e| e.as_str_name()).unwrap_or("?"),
++            t.exec_err_idx, t.custom_err, t.compute_unit_limit, t.compute_units_consumed, t.execution_fee, t.priority_fee
++        ),
++        Some(Event::BlockCompleted(b)) => format!(
++            "BLOCK {} {} leader={} dead={} abandoned={} block_id={}",
++            b.slot, b58(&b.bank_hash), b.is_leader, b.dead, b.abandoned, b58(&b.block_id)
++        ),
++        _ => return,
++    };
++    if let Some(f) = OUT.get() {
++        let _ = writeln!(f.lock().unwrap(), "{line}");
++    }
++}
++
+ fn event_kind_name(event: &Option<events::Event>) -> &'static str {
+     match event.as_ref().and_then(|e| e.event.as_ref()) {
+         Some(Event::Txn(_)) => "Txn",
+@@ -43,8 +69,7 @@
+                         return;
+                     }
+                     for event_tx in batch {
+-                        println!("Received event: nonce={}, event_id={}, kind={}",
+-                            event_tx.nonce, event_tx.event_id, event_kind_name(&event_tx.event));
++                        record(&event_tx.event);
+                         let ack = StreamEventsResponse { nonce: event_tx.nonce };
+                         if tx.send(Ok(ack)).await.is_err() {
+                             eprintln!("Failed to send ack, client disconnected");
+@@ -223,7 +248,10 @@
+ 
+ #[tokio::main]
+ async fn main() -> Result<(), Box<dyn std::error::Error>> {
+-    let addr = "127.0.0.1:7878".parse()?;
++    let port = std::env::args().nth(1).unwrap_or("7878".into());
++    let out = std::env::args().nth(2).expect("usage: ct-events <port> <output file>");
++    OUT.set(std::sync::Mutex::new(std::fs::OpenOptions::new().create(true).append(true).open(out)?)).unwrap();
++    let addr = format!("127.0.0.1:{port}").parse()?;
+     println!("Listening on {}", addr);
+ 
+     Server::builder()

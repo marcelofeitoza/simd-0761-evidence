@@ -1,0 +1,37 @@
++ . ~/.cargo/env
+++ case ":${PATH}:" in
+++ export PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ export PATH=~/agave-edge/tools/bin:~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin RUST_BACKTRACE=1 'RUSTFLAGS=-D warnings'
++ PATH=~/agave-edge/tools/bin:~/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ RUST_BACKTRACE=1
++ RUSTFLAGS='-D warnings'
++ OUT=~/agave-edge/release/tests
++ mkdir -p ~/agave-edge/release/tests
++ cd ~/agave-edge/src/agave
++ git log -1 '--format=%H %s'
++ git status --short
++ git diff
++ ulimit -n 1000000
++ export CARGO_TARGET_DIR=~/agave-edge/target-5426-test
++ CARGO_TARGET_DIR=~/agave-edge/target-5426-test
++ nice -n 19 cargo nextest run --profile ci --cargo-profile ci --workspace --tests --exclude solana-local-cluster --build-jobs 24 -j 16 --no-fail-fast
++ echo 'P exit 100'
+P exit 100
+++ grep -E '^\s+(FAIL|FLAKY|TIMEOUT)' ~/agave-edge/release/tests/5426-P-nextest.log
+++ sed -E 's/.*\) [^ ]+ //'
+++ sort -u
+++ sed 's/^/test(=/; s/$/)/'
+++ paste '-sd|'
+++ sed 's/|/ | /g'
++ F='test(=thread::tests::test_nice)'
++ echo 'rerun on the untouched tree: test(=thread::tests::test_nice)'
+rerun on the untouched tree: test(=thread::tests::test_nice)
++ '[' -n 'test(=thread::tests::test_nice)' ']'
++ cd ~/agave-edge/src/agave-u
++ export CARGO_TARGET_DIR=~/agave-edge/target-5426-test-u
++ CARGO_TARGET_DIR=~/agave-edge/target-5426-test-u
++ nice -n 19 cargo nextest run --profile ci --cargo-profile ci --workspace --tests --exclude solana-local-cluster --build-jobs 24 -j 8 --no-fail-fast -E 'test(=thread::tests::test_nice)'
++ echo 'U exit 100'
+U exit 100
+done

@@ -1,0 +1,26 @@
+# Time per hash with the proposal's round numbers against the alternatives (57 at t=3; Bn254X5's numbers at t = 11, 12, 13).
+# Same code path as the patched solana-poseidon (light-poseidon 0.4.1, parameters built on every call), new inputs for every hash.
+#   cargo +1.98.1 build --release            (fat LTO, one codegen unit: Agave's release-with-lto)
+#   cargo +1.98.1 build --profile thin       (thin LTO: Agave's release)
+#   ./rp-timing <folder with the parameter blocks> [--checks-only]
+[package]
+name = "rp-timing"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+ark-ff = "=0.5.0"
+light-poseidon = "=0.4.1"
+patched = { package = "solana-poseidon", path = "../patched-solana-poseidon" }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+
+[profile.thin]
+inherits = "release"
+lto = "thin"
+codegen-units = 16

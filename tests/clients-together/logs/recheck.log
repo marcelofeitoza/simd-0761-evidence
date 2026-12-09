@@ -1,0 +1,56 @@
+recheck.sh on the packed logs of each run, 2026-12-08T20:31Z: banks.tsv, the gate and the results recomputed from the kept lines only
+== ~/clients-together/logs/agave-ledger4
+PASS the patched nodes ["n0 AP", "n1 AP"] freeze every slot with one bank hash, and each of them every slot from the first to the last test transaction | 862 slots seen, 862 frozen by two or more of them, 862 by all 2, 0 differ, first None; slots 46 to 837 (first and last test transaction): 792 frozen, 0 missing []
+PASS no patched node logs a bank hash mismatch or a panic | 0 lines
+PASS the gate at the boundary: correct calls with parameters = 1 fail in the slot before activation and succeed in its slot | activation slot 512; correct calls with parameters = 1 near it: 506: 10 failed 0 ok (4 of the 10 compute a hash), 507: 2 failed 0 ok (2 of the 2 compute a hash), 508: 2 failed 0 ok (2 of the 2 compute a hash), 509: 5 failed 0 ok (4 of the 5 compute a hash), 510: 1 failed 0 ok (1 of the 1 compu
+banks.tsv recomputed from the kept lines: identical to the kept banks.tsv
+== ~/clients-together/logs/live2
+PASS the patched nodes ["n0 FP", "n1 FP", "n2 AP", "n3 AP"] freeze every slot with one bank hash, and each of them every slot from the first to the last test transaction | 958 slots seen, 958 frozen by two or more of them, 929 by all 4, 0 differ, first None; slots 59 to 906 (first and last test transaction): 848 frozen, 0 missing []
+PASS no patched node logs a bank hash mismatch or a panic | 0 lines
+PASS control n4 fU: leaves the chain where the transactions say | first slot it does not freeze with the cluster's hash: Some(512), predicted Some((512, 512)); last slot it froze 512; 585 lines refuse a block
+FAIL control n5 fC: leaves the chain where the transactions say | first slot it does not freeze with the cluster's hash: None, predicted Some((527, 527)); last slot it froze 0; 0 lines refuse a block
+FAIL the gate at the boundary: correct calls with parameters = 1 fail in the slot before activation and succeed in its slot | activation slot 512; correct calls with parameters = 1 near it: 506: 31 failed 0 ok (31 of the 31 compute a hash), 507: 19 failed 0 ok (19 of the 19 compute a hash), 516: 0 failed 2 ok (0 of the 2 compute a hash), 517: 0 failed 8 ok (0 of the 8 compute a hash), 518: 0 failed 5 ok (5 of the 5 c
+PASS n0 (Firedancer P) and Agave give every transaction the same error, units and fee | 12322 of 12322 landed transactions seen in its events, 12322 equal; budget calls with cost - 1 left after activation, parameters = 1: 0
+PASS n1 (Firedancer P) and Agave give every transaction the same error, units and fee | 12322 of 12322 landed transactions seen in its events, 12322 equal; budget calls with cost - 1 left after activation, parameters = 1: 0
+banks.tsv recomputed from the kept lines: identical to the kept banks.tsv
+== ~/clients-together/logs/live3
+PASS the patched nodes ["n0 FP", "n1 AP"] freeze every slot with one bank hash, and each of them every slot from the first to the last test transaction | 920 slots seen, 919 frozen by two or more of them, 919 by all 2, 0 differ, first None; slots 46 to 863 (first and last test transaction): 818 frozen, 0 missing []
+PASS no patched node logs a bank hash mismatch or a panic | 0 lines
+PASS control n2 fN: leaves the chain where the transactions say | first slot it does not freeze with the cluster's hash: Some(48), predicted Some((48, 48)); last slot it froze 48; 798 lines refuse a block
+PASS control n3 fW: leaves the chain where the transactions say | first slot it does not freeze with the cluster's hash: Some(512), predicted Some((512, 512)); last slot it froze 512; 563 lines refuse a block
+PASS control n4 fC: leaves the chain where the transactions say | first slot it does not freeze with the cluster's hash: Some(534), predicted Some((534, 534)); last slot it froze 534; 713 lines refuse a block
+PASS the gate at the boundary: correct calls with parameters = 1 fail in the slot before activation and succeed in its slot | activation slot 512; correct calls with parameters = 1 near it: 506: 4 failed 0 ok (3 of the 4 compute a hash), 507: 12 failed 0 ok (12 of the 12 compute a hash), 508: 11 failed 0 ok (11 of the 11 compute a hash), 509: 27 failed 0 ok (27 of the 27 compute a hash), 510: 28 failed 0 ok (28 of th
+PASS n0 (Firedancer P) and Agave give every transaction the same error, units and fee | 11003 of 11003 landed transactions seen in its events, 11003 equal; budget calls with cost - 1 left after activation, parameters = 1: 0
+banks.tsv recomputed from the kept lines: identical to the kept banks.tsv
+== ~/clients-together/logs/fd-leads2
+PASS the patched nodes ["n0 FP", "n1 aP"] freeze every slot with one bank hash, and each of them every slot from the first to the last test transaction | 848 slots seen, 847 frozen by two or more of them, 847 by all 2, 0 differ, first None; slots 120 to 813 (first and last test transaction): 694 frozen, 0 missing []
+PASS no patched node logs a bank hash mismatch or a panic | 0 lines
+PASS control n2 aU: leaves the chain where the transactions say | first slot it does not freeze with the cluster's hash: Some(512), predicted Some((512, 512)); last slot it froze 512; 5 lines refuse a block
+PASS the gate at the boundary: correct calls with parameters = 1 fail in the slot before activation and succeed in its slot | activation slot 512; correct calls with parameters = 1 near it: 506: 7 failed 0 ok (5 of the 7 compute a hash), 507: 2 failed 0 ok (2 of the 2 compute a hash), 508: 3 failed 0 ok (2 of the 3 compute a hash), 509: 8 failed 0 ok (8 of the 8 compute a hash), 510: 15 failed 0 ok (15 of the 15 comp
+PASS n0 (Firedancer P) and Agave give every transaction the same error, units and fee | 10899 of 10899 landed transactions seen in its events, 10899 equal; budget calls with cost - 1 left after activation, parameters = 1: 0
+banks.tsv recomputed from the kept lines: identical to the kept banks.tsv
+== ~/clients-together/logs/agave-ledger5
+PASS the patched nodes ["n0 AP", "n1 AP"] freeze every slot with one bank hash, and each of them every slot from the first to the last test transaction | 853 slots seen, 853 frozen by two or more of them, 853 by all 2, 0 differ, first None; slots 45 to 830 (first and last test transaction): 786 frozen, 0 missing []
+PASS no patched node logs a bank hash mismatch or a panic | 0 lines
+FAIL the gate at the boundary: correct calls with parameters = 1 fail in the slot before activation and succeed in its slot | activation slot 512; correct calls with parameters = 1 near it: 508: 2 failed 0 ok (2 of the 2 compute a hash), 509: 16 failed 0 ok (16 of the 16 compute a hash), 510: 6 failed 0 ok (6 of the 6 compute a hash), 512: 0 failed 12 ok (12 of the 12 compute a hash), 513: 0 failed 12 ok (12 of the 1
+banks.tsv recomputed from the kept lines: identical to the kept banks.tsv
+== ~/clients-together/logs/live4
+PASS the patched nodes ["n0 FP", "n1 AP"] freeze every slot with one bank hash, and each of them every slot from the first to the last test transaction | 939 slots seen, 938 frozen by two or more of them, 938 by all 2, 0 differ, first None; slots 45 to 899 (first and last test transaction): 855 frozen, 0 missing []
+PASS no patched node logs a bank hash mismatch or a panic | 0 lines
+PASS control n2 fC: leaves the chain where the transactions say | first slot it does not freeze with the cluster's hash: Some(536), predicted Some((536, 536)); last slot it froze 536; 826 lines refuse a block
+FAIL the gate at the boundary: correct calls with parameters = 1 fail in the slot before activation and succeed in its slot | activation slot 512; correct calls with parameters = 1 near it: 509: 15 failed 0 ok (15 of the 15 compute a hash), 510: 9 failed 0 ok (9 of the 9 compute a hash), 512: 0 failed 11 ok (11 of the 11 compute a hash), 513: 0 failed 13 ok (13 of the 13 compute a hash), 515: 0 failed 11 ok (11 of th
+PASS n0 (Firedancer P) and Agave give every transaction the same error, units and fee | 11564 of 11564 landed transactions seen in its events, 11564 equal; budget calls with cost - 1 left after activation, parameters = 1: 157
+banks.tsv recomputed from the kept lines: identical to the kept banks.tsv in slots 45 to 899 (the test transactions); outside them: 6 rows differ, the slots after the kept table was made
+== ~/clients-together/logs/agave-ledger6
+PASS the patched nodes ["n0 AP", "n1 AP"] freeze every slot with one bank hash, and each of them every slot from the first to the last test transaction | 852 slots seen, 852 frozen by two or more of them, 852 by all 2, 0 differ, first None; slots 44 to 828 (first and last test transaction): 785 frozen, 0 missing []
+PASS no patched node logs a bank hash mismatch or a panic | 0 lines
+PASS the gate at the boundary: correct calls with parameters = 1 fail in the slot before activation and succeed in its slot | activation slot 512; correct calls with parameters = 1 near it: 507: 4 failed 0 ok (4 of the 4 compute a hash), 508: 6 failed 0 ok (6 of the 6 compute a hash), 509: 8 failed 0 ok (8 of the 8 compute a hash), 510: 8 failed 0 ok (8 of the 8 compute a hash), 511: 7 failed 0 ok (7 of the 7 compute
+banks.tsv recomputed from the kept lines: identical to the kept banks.tsv
+== ~/clients-together/logs/live5
+PASS the patched nodes ["n0 FP", "n1 FP", "n2 AP", "n3 AP"] freeze every slot with one bank hash, and each of them every slot from the first to the last test transaction | 960 slots seen, 960 frozen by two or more of them, 934 by all 4, 0 differ, first None; slots 44 to 899 (first and last test transaction): 856 frozen, 0 missing []
+PASS no patched node logs a bank hash mismatch or a panic | 0 lines
+PASS control n4 fC: leaves the chain where the transactions say | first slot it does not freeze with the cluster's hash: Some(537), predicted Some((537, 537)); last slot it froze 537; 733 lines refuse a block
+PASS the gate at the boundary: correct calls with parameters = 1 fail in the slot before activation and succeed in its slot | activation slot 512; correct calls with parameters = 1 near it: 507: 6 failed 0 ok (6 of the 6 compute a hash), 508: 6 failed 0 ok (6 of the 6 compute a hash), 509: 8 failed 0 ok (8 of the 8 compute a hash), 510: 7 failed 0 ok (7 of the 7 compute a hash), 511: 8 failed 0 ok (8 of the 8 compute
+PASS n0 (Firedancer P) and Agave give every transaction the same error, units and fee | 11419 of 11419 landed transactions seen in its events, 11419 equal; budget calls with cost - 1 left after activation, parameters = 1: 164
+PASS n1 (Firedancer P) and Agave give every transaction the same error, units and fee | 11419 of 11419 landed transactions seen in its events, 11419 equal; budget calls with cost - 1 left after activation, parameters = 1: 164
+banks.tsv recomputed from the kept lines: identical to the kept banks.tsv in slots 44 to 899 (the test transactions); outside them: 28 rows differ, the slots after the kept table was made

@@ -1,0 +1,74 @@
+# Agave 5426d0eec802b30661120a70fe3d48c7e0518434 + patches/1-agave-5426d0ee-gate.patch alone, solana-poseidon 5.0.1 from crates.io (untouched lockfile)
+$ cargo +1.98.1 check --locked --ignore-rust-version -p solana-syscalls -p agave-feature-set -p solana-svm-feature-set --all-targets --features agave-unstable-api
+    Finished `dev` profile [unoptimized] target(s) in 1.13s
+exit 0
+
+$ cargo +1.98.1 test --locked --ignore-rust-version -p agave-feature-set --features agave-unstable-api
+    Finished `test` profile [unoptimized] target(s) in 0.20s
+     Running unittests src/lib.rs (<work>/agave/debug/deps/agave_feature_set-b6e8b68af5013fd8)
+
+running 312 tests
+
+test result: ok. 312 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests agave_feature_set
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit 0
+
+$ cargo +1.98.1 test --locked --ignore-rust-version -p solana-syscalls --lib --features agave-unstable-api
+    Finished `test` profile [unoptimized] target(s) in 0.32s
+     Running unittests src/lib.rs (<work>/agave/debug/deps/solana_syscalls-2507c9bee0652455)
+
+running 92 tests
+
+test result: ok. 92 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+exit 0
+
+$ cargo +1.98.1 check --locked --ignore-rust-version -p agave-feature-set --features agave-unstable-api,dev-context-only-utils
+    Finished `dev` profile [unoptimized] target(s) in 0.21s
+exit 0
+
+$ cargo +1.98.1 clippy --locked --ignore-rust-version -p solana-syscalls -p agave-feature-set -p solana-svm-feature-set --all-targets --features agave-unstable-api -- -D warnings -D clippy::arithmetic_side_effects
+    Finished `dev` profile [unoptimized] target(s) in 0.32s
+exit 0
+
+$ cargo +nightly fmt -p solana-syscalls -p agave-feature-set -p solana-svm-feature-set -- --check
+exit 0
+
+$ git diff --cached HEAD --check
+exit 0
+
+# plus patches/3-agave-5426d0ee-bump.patch, with solana-poseidon 6.0.0 standing in from this folder (patched/solana-poseidon with its version set to 6.0.0)
+$ cargo +1.98.1 check --ignore-rust-version -p solana-syscalls --all-targets --features agave-unstable-api --config <solana-poseidon 6.0.0 path>
+    Checking solana-poseidon v6.0.0 (<work>/p6/solana-poseidon)
+    Checking solana-syscalls v5.0.0-alpha.2 (<work>/agave/syscalls)
+    Finished `dev` profile [unoptimized] target(s) in 9.14s
+
+$ (.) cargo +1.98.1 tree -i solana-poseidon --config <same>
+solana-poseidon v6.0.0 (<work>/p6/solana-poseidon)
+├── solana-svm v5.0.0-alpha.2 (<work>/agave/svm)
+│   [dev-dependencies]
+└── solana-syscalls v5.0.0-alpha.2 (<work>/agave/syscalls)
+    [dev-dependencies]
+$ (programs/sbf) cargo +1.98.1 tree -i solana-poseidon --config <same>
+solana-poseidon v6.0.0 (<work>/p6/solana-poseidon)
+└── solana-syscalls v5.0.0-alpha.2 (<work>/agave/syscalls)
+$ (dev-bins) cargo +1.98.1 tree -i solana-poseidon --config <same>
+solana-poseidon v6.0.0 (<work>/p6/solana-poseidon)
+├── solana-svm v5.0.0-alpha.2 (<work>/agave/svm)
+└── solana-syscalls v5.0.0-alpha.2 (<work>/agave/syscalls)
+
+# manifests and lockfiles of Agave that name solana-poseidon (all covered: 2 manifests by the patch, 3 lockfiles by cargo)
+Cargo.lock
+Cargo.toml
+dev-bins/Cargo.lock
+programs/sbf/Cargo.lock
+programs/sbf/Cargo.toml
+programs/sbf/rust/poseidon/Cargo.toml
+svm/Cargo.toml
+syscalls/Cargo.toml

@@ -1,0 +1,10 @@
++ cd ~/agave-edge/src/agave
++ nice -n 19 cargo nextest run --cargo-profile ci -p solana-runtime --build-jobs 24 --no-fail-fast -E 'test(=bank::tests::test_bank_hash_deterministic_with_stakes_cache)'
+   Compiling solana-runtime v5.0.0-alpha.2 (~/agave-edge/src/agave/runtime)
+    Finished `ci` profile [optimized + debuginfo] target(s) in 23.63s
+────────────
+ Nextest run ID 37aeda7f-2719-46e7-b998-17f9a74456c4 with nextest profile: default
+    Starting 1 test across 4 binaries (871 tests skipped)
+        PASS [   1.432s] (1/1) solana-runtime bank::tests::test_bank_hash_deterministic_with_stakes_cache
+────────────
+     Summary [   1.436s] 1 test run: 1 passed, 871 skipped

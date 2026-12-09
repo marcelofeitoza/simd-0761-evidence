@@ -1,0 +1,11 @@
+N: 2040
+Security level M: 128
+Field: Prime
+S-box: f(x) = x^5
+[6, 54, 102, 26010]
+Recommendation for N=2040, t=8:
+R_F = 6
+R_P = 54
+S-box cost = 102
+Size cost = 26010
+OTHER MARGIN (True): [8, 59, 123, 31365]

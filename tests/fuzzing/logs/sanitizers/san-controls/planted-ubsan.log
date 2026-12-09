@@ -1,0 +1,17 @@
+--log-path ""
+No log
+src/ballet/bn254/fd_poseidon_bls12_381.c:19:71: runtime error: load of address 0x50300000008f with insufficient space for an object of type 'uchar' (aka 'unsigned char')
+0x50300000008f: note: pointer points here
+ 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00
+             ^ 
+    #0 0x7802844e47c1 in fd_poseidon_bls12_381_append ~/fuzz/src/firedancer/src/ballet/bn254/fd_poseidon_bls12_381.c:19:71
+    #1 0x780283b44131 in fd_vm_syscall_sol_poseidon ~/fuzz/src/firedancer/src/flamenco/vm/syscall/fd_vm_syscall_crypto.c:327:9
+    #2 0x78028387745e in fd_solfuzz_pb_syscall_run ~/fuzz/src/firedancer/src/flamenco/runtime/tests/fd_vm_harness.c:239:21
+    #3 0x7802838464c3 in fd_solfuzz_pb_execute_wrapper ~/fuzz/src/firedancer/src/flamenco/runtime/tests/fd_solfuzz_private.h:109:20
+    #4 0x7802838464c3 in sol_compat_vm_syscall_execute_v1 ~/fuzz/src/firedancer/src/flamenco/runtime/tests/fd_sol_compat.c:275:3
+    #5 0x5c9e2fb26aaa in main ~/fuzz/fdrun/fdrun.c:42:14
+    #6 0x78028722a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #7 0x78028722a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #8 0x5c9e2fa4d374 in _start (~/fuzz/libs/fdrun-asan+0x2c374) (BuildId: a2f14dd701044668a8c2f56156739fc50f09a898)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/ballet/bn254/fd_poseidon_bls12_381.c:19:71 

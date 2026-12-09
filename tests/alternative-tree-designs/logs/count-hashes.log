@@ -1,0 +1,8 @@
+    Finished `release` profile [optimized] target(s) in 0.66s
+     Running `~/in-program-tricks/target/release/count hashes`
+HASH proposal's Poseidon, 2 inputs (t = 3), native: 238 constraints, satisfied true
+HASH SHA-256 of 64 bytes (two compressions, arkworks gadget), no output check: 74270 constraints
+HASH knapsack (subset-sum) over Fr, digest of 2 elements (2 x 2 x 255 input bits): 1026 constraints
+HASH knapsack (subset-sum) over Fr, digest of 3 elements (2 x 3 x 255 input bits): 1539 constraints
+HASH knapsack (subset-sum) over Fr, digest of 4 elements (2 x 4 x 255 input bits): 2052 constraints
+HASH BN254 Poseidon (t = 3, 8 + 57 rounds) in EMULATED BN254 arithmetic inside a BLS12-381 circuit (arkworks EmulatedFpVar, goal: constraints): 540380 constraints (2.1 s to build)

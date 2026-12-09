@@ -1,0 +1,4 @@
+PASS control, agave W (one wrong digit: leaves it at the first block with a hash of 12 inputs) | replayed slots 0 to 513: 510 bank hashes equal to the cluster's, 1 differ, first different slot Some(513); the cluster's last slot with a test transaction is 899; predicted from the landed transactions: Some((513, 513))
+     [2026-12-08T20:30:14.496676451Z WARN  solana_ledger::blockstore_processor] slot 513 failed to freeze, bank hash mismatch expected 8gEtJGa7BK3TKL4GedgfB4DSgJEbCaq7sfAoZMT7N4jk computed HZSTSwvUMbGCUqAngCDEP9NU91G1iaAnpRcGgXPhKzHa
+
+RESULT: 1 PASS, 0 FAIL, 0 s

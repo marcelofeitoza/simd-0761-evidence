@@ -1,0 +1,122 @@
+=== base ledger=ledger-on mode=interpreter n=0
+{
+  "result": "Ok(0)",
+  "instruction_count": 175,
+  "execution_time": {
+    "secs": 0,
+    "nanos": 386060
+  },
+  "log": []
+}
+
+=== one ledger=ledger-on mode=interpreter n=1
+{
+  "result": "Err(UnsupportedInstruction)",
+  "instruction_count": 70,
+  "execution_time": {
+    "secs": 0,
+    "nanos": 9170
+  },
+  "log": []
+}
+
+=== two ledger=ledger-on mode=interpreter n=2
+{
+  "result": "Err(UnsupportedInstruction)",
+  "instruction_count": 70,
+  "execution_time": {
+    "secs": 0,
+    "nanos": 16560
+  },
+  "log": []
+}
+
+=== chain33 ledger=ledger-on mode=interpreter n=33
+{
+  "result": "Err(UnsupportedInstruction)",
+  "instruction_count": 70,
+  "execution_time": {
+    "secs": 0,
+    "nanos": 14090
+  },
+  "log": []
+}
+
+=== base ledger=ledger-on mode=jit n=0
+{
+  "result": "Ok(0)",
+  "instruction_count": 175,
+  "execution_time": {
+    "secs": 0,
+    "nanos": 505570
+  },
+  "log": []
+}
+
+=== one ledger=ledger-on mode=jit n=1
+{
+  "result": "Err(UnsupportedInstruction)",
+  "instruction_count": 70,
+  "execution_time": {
+    "secs": 0,
+    "nanos": 3560
+  },
+  "log": []
+}
+
+=== two ledger=ledger-on mode=jit n=2
+{
+  "result": "Err(UnsupportedInstruction)",
+  "instruction_count": 70,
+  "execution_time": {
+    "secs": 0,
+    "nanos": 5080
+  },
+  "log": []
+}
+
+=== chain33 ledger=ledger-on mode=jit n=33
+{
+  "result": "Err(UnsupportedInstruction)",
+  "instruction_count": 70,
+  "execution_time": {
+    "secs": 0,
+    "nanos": 10630
+  },
+  "log": []
+}
+
+=== logged ledger=ledger-on mode=interpreter n=129
+{
+  "result": "Err(UnsupportedInstruction)",
+  "instruction_count": 70,
+  "execution_time": {
+    "secs": 0,
+    "nanos": 17500
+  },
+  "log": []
+}
+
+=== ctrl-wrong-expected ledger=ledger-on mode=interpreter n=1
+{
+  "result": "Err(UnsupportedInstruction)",
+  "instruction_count": 70,
+  "execution_time": {
+    "secs": 0,
+    "nanos": 17220
+  },
+  "log": []
+}
+
+=== ctrl-feature-off ledger=ledger-off mode=interpreter n=1
+{
+  "result": "Err(UnsupportedInstruction)",
+  "instruction_count": 70,
+  "execution_time": {
+    "secs": 0,
+    "nanos": 10000
+  },
+  "log": []
+}
+
+done

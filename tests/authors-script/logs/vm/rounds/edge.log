@@ -1,0 +1,7 @@
+/tmp/sage_v5mccceb/edgeu3lb51a6.sage.py:142: SyntaxWarning: invalid escape sequence '\m'
+  field_string = "\mathbb F_{p}"
+t=2 [(4, 50, False), (4, 51, False), (4, 52, False), (4, 53, False), (4, 54, False), (6, 50, False), (6, 51, False), (6, 52, True), (6, 53, True), (6, 54, True)]
+t=3 [(4, 50, False), (4, 51, False), (4, 52, False), (4, 53, False), (4, 54, False), (6, 50, False), (6, 51, False), (6, 52, True), (6, 53, True), (6, 54, True)]
+t=5 [(4, 50, False), (4, 51, False), (4, 52, False), (4, 53, False), (4, 54, False), (6, 50, False), (6, 51, False), (6, 52, True), (6, 53, True), (6, 54, True)]
+t=6 [(4, 50, False), (4, 51, False), (4, 52, False), (4, 53, False), (4, 54, False), (6, 50, False), (6, 51, False), (6, 52, False), (6, 53, True), (6, 54, True)]
+t=13 [(4, 50, False), (4, 51, False), (4, 52, False), (4, 53, False), (4, 54, False), (6, 50, False), (6, 51, False), (6, 52, False), (6, 53, True), (6, 54, True)]

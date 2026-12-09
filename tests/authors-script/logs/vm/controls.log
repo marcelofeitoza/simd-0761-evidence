@@ -1,0 +1,93 @@
+== C1 control: S-box tag 1 in the seed (the script's x^-1 setting; alpha stays 5 for the round numbers), t=3
+tag 1: Params: n=255, t=3, alpha=5, M=128, R_F=8, R_P=56; first constant 0x452088f7ec90c80818a1b5665f38ea30116456becd6709977cd8a2e0a2b38b62
+tag 0: Params: n=255, t=3, alpha=5, M=128, R_F=8, R_P=56; first constant 0x6f007a551156b3a449e44936b7c093644a0ed33f33eaccc628e942e836c1a875
+numbers in common between tag 1 and tag 0: 0
+== C2 control: BN254 prime, current script, every width (Bn254X5 deploys 56 57 56 60 60 63 64 63 60 66 60 65)
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '~/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+error    libmamba Could not set lock (Resource temporarily unavailable)
+error    libmamba Could not set lock (Resource temporarily unavailable)
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '~/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+warning  libmamba Cannot lock '~/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+warning  libmamba Cannot lock '~/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+error    libmamba Could not set lock (Resource temporarily unavailable)
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '~/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+warning  libmamba Cannot lock '~/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '~/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+BN254 t=2: Params: n=254, t=2, alpha=5, M=128, R_F=8, R_P=56
+BN254 t=3: Params: n=254, t=3, alpha=5, M=128, R_F=8, R_P=56
+BN254 t=4: Params: n=254, t=4, alpha=5, M=128, R_F=8, R_P=56
+BN254 t=5: Params: n=254, t=5, alpha=5, M=128, R_F=8, R_P=56
+BN254 t=6: Params: n=254, t=6, alpha=5, M=128, R_F=8, R_P=57
+BN254 t=7: Params: n=254, t=7, alpha=5, M=128, R_F=8, R_P=57
+BN254 t=8: Params: n=254, t=8, alpha=5, M=128, R_F=8, R_P=57
+BN254 t=9: Params: n=254, t=9, alpha=5, M=128, R_F=8, R_P=57
+BN254 t=10: Params: n=254, t=10, alpha=5, M=128, R_F=8, R_P=57
+BN254 t=11: Params: n=254, t=11, alpha=5, M=128, R_F=8, R_P=57
+BN254 t=12: Params: n=254, t=12, alpha=5, M=128, R_F=8, R_P=57
+BN254 t=13: Params: n=254, t=13, alpha=5, M=128, R_F=8, R_P=57
+== C3: deprecated generator (takes RF and RP on the command line)
+Number of round constants: 192
+Round constants for GF(p):
+['0x6f007a551156b3a449e44936b7c093644a0ed33f33eaccc628e942e836c1a875', '0x360d7470611e473d353f628f76d110f34e71162f31003b7057538c2596426303', '0x4b5fec3aa073df44019091f007a44ca996484965f7036dce3e9d0977edcdc0f6', '0x67cf1868af6396c0b84cce715e539f849e06cd1c383ac5b06100c76bcc973a11', '0x555db4d1dced819f5d3de70fde83f1c7d3e8c98968e516a23a771a5c9c
+t=3 RP=56: deprecated generator equals the proposal's file (201 numbers)
+t=13 RP=57: deprecated generator equals the proposal's file (1014 numbers)
+control RP+1: t=3 RP=57 has 0 numbers in common with RP=56; t=13 RP=58 with RP=57: 0
+== C5: published instance files against the deprecated generator with their own round numbers
+poseidonperm_x5_255_3: all 204 numbers equal
+poseidonperm_x5_255_5: all 365 numbers equal
+poseidonperm_x5_254_3: all 204 numbers equal
+poseidonperm_x5_254_5: all 365 numbers equal
+== C6: the published permutation scripts, run unchanged, against test_vectors.txt
+poseidonperm_x5_255_3: DIFFERENT (0x28ce19420fc246a05553ad1e8c98f5c9d67166be2c18e9e4cb4b4e317dd2a78a51f3e312c95343a896cfd8945ea82ba956c1118ce9b9859b6ea56637b4b1ddc43b2b69139b235626a0bfb56c9527ae66a7bf486ad8c11c14d1da0c69bbe0f79a)
+poseidonperm_x5_255_5: DIFFERENT (0x2a918b9c9f9bd7bb509331c81e297b5707f6fc7393dcee1b13901a0b22202e1865ebf8671739eeb11fb217f2d5c5bf4a0c3f210e3f3cd3b08b5db75675d797f72cc176fc26bc70737a696a9dfd1b636ce360ee76926d182390cdb7459cf585ce4dc4e29d283afd2a491fe6aef122b9a968e74eff05341f3cc23fda1781dcb56603ff622da276830b9451b88b85e6184fd6ae15c8ab3ee25a5667be8592cce3b1)
+poseidonperm_x5_254_3: DIFFERENT (0x115cc0f5e7d690413df64c6b9662e9cf2a3617f2743245519e19607a4417189a0fca49b798923ab0239de1c9e7a4a9a2210312b6a2f616d18b5a87f9b628ae290e7ae82e40091e63cbd4f16a6d16310b3729d4b6e138fcf54110e2867045a30c)
+poseidonperm_x5_254_5: DIFFERENT (0x299c867db6c1fdd79dcefa40e4510b9837e60ebb1ce0663dbaa525df652504651148aaef609aa338b27dafd89bb98862d8bb2b429aceac47d86206154ffe053d24febb87fed7462e23f6665ff9a0111f4044c38ee1672c1ac6b0637d34f249070eb08f6d809668a981c186beaf6110060707059576406b248e5d9cf6e78b3d3e07748bc6877c9b82c8b98666ee9d0626ec7f5be4205f79ee8528ef1c4a376fc7)
+== R6: the published t=3 permutation script with the proposal's RP and the script's own output for t=3; input [0, 1, 2]
+6c6
+< R_P = 57
+---
+> R_P = 56
+10c10
+< round_constants = ['0x6c4ffa723eaf1a7bf74905cc7dae4ca9ff4a2c3bc81d42e09540d1f250910880', '0x54dd837eccf180c92c2f53a347
+---
+> round_constants = ['0x6f007a551156b3a449e44936b7c093644a0ed33f33eaccc628e942e836c1a875', '0x360d7470611e473d353f628f76
+12c12
+< MDS_matrix = [['0x3d955d6c02fe4d7cb500e12f2b55eff668a7b4386bd27413766713c93f2acfcd', '0x3798866f4e6058035dcf8addb2cf17
+---
+> MDS_matrix = [['0x44d46fa01da5117cf3fbdba05adc0a64af6c34a56f1e3c6cba01b7a582af8839', '0x3fe667e00c2b55cab44507505bba0e
+Output:
+['0x3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa', '0x43fe5d
+state[0] = 0x3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa   proposal: 0x3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa
+control, the unchanged published script (RP 57): state[0] = 0x28ce19420fc246a05553ad1e8c98f5c9d67166be2c18e9e4cb4b4e317dd2a78a
+== R3: the current script with print lines that count draws and redraws (output must stay identical)
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '~/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+t=2:  file equal to the unchanged run: yes
+t=3:  file equal to the unchanged run: yes
+t=4:  file equal to the unchanged run: yes
+t=5:  file equal to the unchanged run: yes
+t=6:  file equal to the unchanged run: yes
+t=7:  file equal to the unchanged run: yes
+t=8:  file equal to the unchanged run: yes
+t=9:  file equal to the unchanged run: yes
+t=10:  file equal to the unchanged run: yes
+t=11:  file equal to the unchanged run: yes
+t=12:  file equal to the unchanged run: yes
+t=13:  file equal to the unchanged run: yes
+== R2 control: the script's three matrix tests on matrices that must fail (t=3)
+identity:  [True, 0]  [True, None]  [True, None] 
+blockdiag:  [True, 0]  [True, None]  [True, None] 
+lowertri:  [True, 0]  [True, None]  [True, None] 
+done
